@@ -73,6 +73,32 @@ test('reading links: every topic retains all destinations without overflowing or
     await reader.getByRole('button',{name:'主题目录',exact:true}).click()
   }
   expect(newTotal).toBeLessThan(oldTotal)
-  console.log(`Chapter links: ${oldTotal} → ${newTotal}; all 30 topics retain their destinations`)
+  console.log(`Chapter links: ${oldTotal} → ${newTotal}; all available topics retain their destinations`)
   expect(errors).toEqual([])
+})
+
+test('each province has a direct chapter with a relief map and the last chapter restores', async ({page}) => {
+  const topic = rawTopics.find(item => item.id === 'china-provinces')!
+  await loadArticle(page, topic.id, () => page.goto('/topics/china-provinces/#province-macao'))
+  const reader = page.locator('.topic-reading-page:visible')
+  const selector = reader.getByLabel('跳转专题章节', {exact:true})
+  await expect(selector).toHaveValue('province-macao')
+  for (const place of topic.stops) {
+    const chapter = reader.locator('#province-' + place)
+    await expect(chapter.locator('p + figure').first()).toHaveAttribute('data-media-id', 'relief-' + place)
+    await expect(chapter.locator('h2')).toBeVisible()
+  }
+  const figure = reader.locator('#province-macao figure')
+  await figure.getByRole('button', {name:'查看大图：澳门特别行政区地形图',exact:true}).click()
+  const dialog = figure.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect.poll(() => dialog.locator('img').evaluate(image => image.naturalWidth)).toBe(840)
+  await dialog.getByRole('button', {name:'关闭大图'}).click()
+  await figure.getByRole('button', {name:'看地图：澳门特别行政区地形图'}).click()
+  const inset = figure.locator('.reading-inline-map')
+  await expect(inset).toHaveAttribute('data-map-ready','true',{timeout:30000})
+  await expect.poll(async () => JSON.parse(await inset.getAttribute('data-relations-geometry') || '[]').map((f:{id:string})=>f.id)).toEqual(['province-cn-82'])
+  await inset.getByRole('button', {name:'收起配图地图'}).click()
+  await loadArticle(page, topic.id, () => page.reload())
+  await expect(selector).toHaveValue('province-macao')
 })

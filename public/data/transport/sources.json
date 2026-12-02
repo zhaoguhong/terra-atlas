@@ -1,0 +1,38 @@
+{
+  "title": "中国铁路与高速公路",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "inputs": {
+    "rail": {
+      "manifest": "/data/transport/rail-sources.json",
+      "manifestSha256": "b587dd57500d088a5d09134bebadf4f49657110778191c0c7ff9e6896669285a",
+      "snapshot": "2026-11-30",
+      "geometrySha256": "380987974a83a824ceb11122bc707e73f733ce9abb8f689e6ab6c70f6a7fc1b3"
+    },
+    "roads": {
+      "manifest": "/data/transport/roads-sources.json",
+      "manifestSha256": "32bd4a1186817ca7e839842b9e88ae324eb95ffde11dc7920f959081f925a447",
+      "snapshot": "2026-11-30",
+      "geometrySha256": "c798f4e174ac32faf98f3018a5a03ab6702784d764c10d93620b2f5163e1173b"
+    }
+  },
+  "routeCounts": {
+    "highspeed": 557,
+    "rail": 3552,
+    "expressway": 5028
+  },
+  "processing": "按数据源路线标识聚合检索条目，保留全部实际路段与分隔线形。使用 Tippecanoe 生成 0 至 8 级矢量瓦片，更大比例尺沿用最详细一级。计数单位为收录的路线标识，包括单独识别的路段。",
+  "tiler": "tippecanoe v2.79.0",
+  "outputs": {
+    "network.pmtiles": {
+      "bytes": 6499117,
+      "sha256": "37331eeb94c40975dd302c9a0459dcc841d4e239e0af0f415e54be18edb3a20e"
+    },
+    "routes.json.gz": {
+      "bytes": 337371,
+      "sha256": "ab6fb85ffdc0f35a4bcf14e0b3e2a5bab73a306b7704443fb46087bb94905910"
+    }
+  }
+}

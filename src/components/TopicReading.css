@@ -215,3 +215,7 @@
 
 .reading-essay .article-section:has(+ .reading-continuation){margin-bottom:0}
 .reading-essay .article-section.reading-continuation{margin-top:0}
+
+@media(max-width:370px){
+  .app>.header .study-navigation :is(button,a){padding-inline:4px}
+}

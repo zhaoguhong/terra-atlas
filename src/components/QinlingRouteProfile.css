@@ -1,0 +1,155 @@
+.qinling-profile {
+  min-width: 0;
+  margin: 0;
+  color: var(--route-ink);
+  container-type: inline-size;
+}
+.qinling-profile-heading,
+.qinling-profile-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 15px;
+}
+.qinling-profile-heading {
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.qinling-profile-heading h2 {
+  margin: 0;
+  color: var(--route-ink);
+  font: 600 19px/1.35 "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: .04em;
+}
+.qinling-profile-hint,
+.qinling-profile-values {
+  color: var(--route-muted);
+  font-size: 12px;
+}
+.qinling-profile-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.qinling-profile-values {
+  font-variant-numeric: tabular-nums;
+}
+.qinling-profile-values span { white-space: nowrap; }
+.qinling-profile-values b {
+  color: var(--route-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 550;
+}
+.qinling-profile-frame {
+  margin: 0 5px 0 45px;
+}
+.qinling-profile-area {
+  height: clamp(88px, 9vw, 120px);
+  position: relative;
+  isolation: isolate;
+}
+.qinling-profile-grid {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--route-line);
+}
+.qinling-profile-grid span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -1px;
+  transform: translateY(-50%);
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--route-muted);
+}
+.qinling-profile-divide {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px dashed var(--route-muted);
+}
+.qinling-profile-divide > span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  color: var(--route-muted);
+  font: 11px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.qinling-profile-terrain,
+.qinling-profile-scrubber {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.qinling-profile-marker {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--route-accent);
+  pointer-events: none;
+}
+.qinling-profile-marker > i {
+  position: absolute;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--route-accent);
+  border: 2px solid var(--route-paper);
+  box-shadow: 0 0 0 1px var(--route-accent);
+}
+.qinling-profile-scrubber {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.qinling-profile-scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 44px;
+}
+.qinling-profile-scrubber::-moz-range-thumb {
+  width: 1px;
+  height: 44px;
+  border: 0;
+}
+.qinling-profile-area:has(.qinling-profile-scrubber:focus-visible) {
+  outline: 2px solid var(--route-accent);
+  outline-offset: 4px;
+}
+.qinling-profile-axis {
+  position: relative;
+  height: 24px;
+  color: var(--route-muted);
+  font: 11px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.qinling-profile-axis span {
+  position: absolute;
+  top: 5px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.qinling-profile-axis span:first-child { transform: none; }
+.qinling-profile-axis span:last-child { transform: translateX(-100%); }
+@container (max-width: 520px) {
+  .qinling-profile-heading { gap: 7px; }
+  .qinling-profile-heading > div { gap: 5px 10px; }
+  .qinling-profile-heading h2 { font-size: 17px; }
+  .qinling-profile-hint { font-size: 11px; }
+  .qinling-profile-values { width: 100%; }
+  .qinling-profile-area { height: 86px; }
+}
+@container (max-width: 370px) {
+  .qinling-profile-axis span:nth-last-child(2) { display: none; }
+}
+.qinling-height-unit{position:absolute;bottom:calc(100% + 7px);left:0;transform:translateX(-100%);white-space:nowrap;color:var(--route-muted);font:11px/1.2 system-ui,sans-serif}
+.route-profile-preview{position:absolute;inset-block:0;pointer-events:none;border-left:1px dashed var(--route-ink)}
+.route-profile-preview span{position:absolute;left:4px;bottom:8px;padding:4px 8px;white-space:nowrap;background:var(--route-ink);color:var(--route-paper);border-radius:4px;font:12px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.route-profile-preview span[data-end=true]{left:auto;right:4px}

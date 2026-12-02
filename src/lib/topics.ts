@@ -12,7 +12,7 @@ export const topicGroups: {id:TopicGroup;name:string;description:string}[]=[
   {id:'water',name:'河流湖海',description:'水系、湖泊与海洋通道'},
   {id:'climate',name:'气候环境',description:'气候类型与自然环境'},
   {id:'people',name:'人口文化',description:'人口、宗教与语言资料'},
-  {id:'resources',name:'资源与交通',description:'农业、能源、产业与交通联系'},
+  {id:'resources',name:'资源与交通',description:'矿产、能源、产业与交通联系'},
   {id:'earth',name:'地球与地图',description:'昼夜季节、经纬位置与地图阅读'},
 ]
 export const topicKindNames={collection:'认识一组地方',distribution:'观察一种分布',connections:'理解地理联系'}
@@ -31,6 +31,8 @@ export function topicMapMembers(topic:Topic):string[] {
     return !!card&&card.mapRole!=='concept'&&(!['climate','population','religion','language'].includes(card.category)||(bindings as Record<string,string[]>)[id]?.length>0)
   })
 }
-export function topicForSelection(id:string|null|undefined) {
-  return topics.find(topic=>topic.id===(id?resolveTopicReference(id).topicId:id))||null
+export function topicForSelection(id:string|null|undefined,place?:string|null) {
+  if(!id)return null
+  const target=resolveTopicReference(id,place?'case-'+place:undefined).topicId
+  return topics.find(topic=>topic.id===target)||null
 }

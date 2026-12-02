@@ -1,4 +1,5 @@
 import {readdir,readFile,writeFile,unlink} from 'node:fs/promises'
+import {packBasinRegions} from './basin-chunks.mjs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
@@ -7,6 +8,7 @@ const rows=[]
 for(const file of await readdir(root+'/data')){
   if(!file.endsWith('.geojson'))continue
   const path=root+'/data/'+file,raw=await readFile(path),packed=gzipSync(raw,{level:9})
+  if(file==='auxiliary-basins.geojson')await packBasinRegions(root, raw)
   assert.deepEqual(gunzipSync(packed),raw)
   await writeFile(path+'.gz',packed);await unlink(path)
   rows.push({path:'data/'+file+'.gz',encoding:'gzip',bytes:packed.length,decodedBytes:raw.length,sha256:createHash('sha256').update(packed).digest('hex'),decodedSha256:createHash('sha256').update(raw).digest('hex')})

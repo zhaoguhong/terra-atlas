@@ -26,7 +26,7 @@ async function explorerSettled(page:Page){
 }
 
 test('mobile exploration and layer settings have independent entries',async({page},info)=>{
-  await expect(themeEntry(page)).toHaveText('继续随便看看')
+  await expect(themeEntry(page)).toHaveText('随便看看')
   await expect(themeEntry(page)).toBeInViewport({ratio:1})
   await expect(layerEntry(page)).toBeInViewport({ratio:1})
   await themeEntry(page).click()

@@ -2,7 +2,7 @@
   "id": "world-terrain",
   "title": "世界地形与山系",
   "introduction": "安第斯山贴着南美洲西侧延伸，从它东坡流出的水，却可能横贯大陆流进大西洋。山脉在地图上像一条线，实际上既把两侧的低地分开，又能用河水和泥沙把很远的地方接起来。沿着这条联系，可以从世界山系走到高原和平原，再回头看那些海拔超过八千米的峰顶为何集中在亚洲。",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-01",
   "parts": [
     {
       "id": "world-mountain-ranges",
@@ -50,7 +50,11 @@
         "农牧业",
         "流域与地形",
         "热带水循环",
-        "泥沙"
+        "泥沙",
+        "粮食",
+        "农业季节",
+        "稻作",
+        "水资源"
       ]
     },
     {
@@ -334,14 +338,17 @@
       "id": "world-plateaus-plains-module-plains",
       "title": "平原上的生产联系",
       "paragraphs": [
-        "北美大平原上，地图里的方格常是田块边界，圆形图案则可能来自绕中心转动的灌溉设备。平坦地面容得下大块农田，田地能种什么还要问水从哪里来、暖季有多长，以及谁来经营。",
+        "北美大平原上，地图里的方格常是田块边界，圆形田块则可能来自绕中心转动的灌溉设备。田地同样开阔，小麦的农时却有南北差异。美国大平原中南部有秋播的冬小麦，麦苗在田里越冬，春天继续生长。到了更寒冷的北部，一些产区等春天地面解冻后播春小麦，在当年的暖季成熟。地形方便大块耕作，冬季冷暖却关系到小麦能在田里过哪几个月。",
+        "湄公河三角洲的稻田也连成大片，农时却要跟着河流和海潮走。雨季来水多，低田要能排涝。旱季河流下泄的淡水少，沿海一些河渠会受到咸水入侵，能否引到淡水就会限制播种的时机。两处平原都方便开垦，小麦在大平原上需要赶上合适的暖季，三角洲里的水稻则要赶上淡水。",
         "喜马拉雅抬升与山前盆地演变建立了恒河平原的地形背景。河流出山后坡度减小，携来的物质沉积，泛滥与河道迁移继续塑造平原，也影响堤防、道路和居民点的布局。",
         "潘帕斯的平缓地形、土壤和降水支持草地与农业，今天的农牧景观又经历了长期开垦与经营。耕作、畜牧和交通组织同样重要；已经开垦的土地，不能当作原有自然草原，土地覆盖、历史生态与行政范围应分别辨认。"
       ],
       "caseIds": [
         "great-plains",
         "ganges-plain",
-        "pampas"
+        "pampas",
+        "great-plains-wheat",
+        "mekong-delta-farming"
       ],
       "partId": "world-plateaus-plains",
       "continuation": true
@@ -607,6 +614,14 @@
     {
       "title": "NASA · Topography of South America",
       "url": "https://science.nasa.gov/earth/earth-observatory/topography-of-south-america-3581/"
+    },
+    {
+      "title": "World Bank · Greening Viet Nam’s Rice Bowl: A Mekong Delta Success Story",
+      "url": "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story"
+    },
+    {
+      "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
+      "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
     },
     {
       "title": "Natural Earth · 自然地理区域参考范围",

@@ -3,7 +3,13 @@ export type ResolvedAppearance = Exclude<Appearance, 'system'>
 export type Category = 'mountains' | 'terrain' | 'rivers' | 'lakes' | 'climate' | 'population' | 'religion' | 'language' | 'regions' | 'human'
 export type View = 'china' | 'world'
 export type TopicScope = View | 'all'
+export interface MapObservation {
+  label:string; camera:Camera; layer?:keyof LayerState
+  feature?:{id:string; label:string; description:string}
+  sources:{title:string;url:string}[]
+}
 export interface Knowledge {
+  mapObservations?:MapObservation[]
   id: string; name: string; englishName: string; aliases: string[]; category: Category;
   coordinates: [number, number]; summary: string; location: string; formation: string;
   connections: string[]; facts: { label: string; value: string }[];
@@ -12,12 +18,17 @@ export interface Knowledge {
   mapZoom?: number; mapRole?: 'place' | 'concept'; mediaIds?: string[]; readingTopicIds?:string[];
   geometryType?: string;
 }
-export interface LayerState { terrain: boolean; mountains: boolean; rivers: boolean; lakes: boolean; climate: boolean; borders: boolean; population: boolean; religion: boolean; language: boolean; provinces: boolean; grid: boolean; cities: boolean; basins: boolean; plates: boolean }
+export interface LayerState { terrain: boolean; mountains: boolean; rivers: boolean; lakes: boolean; climate: boolean; borders: boolean; population: boolean; religion: boolean; language: boolean; provinces: boolean; grid: boolean; cities: boolean; basins: boolean; plates: boolean; highspeedRail:boolean; conventionalRail:boolean; expressways:boolean }
 export interface MapDisplay { basemap: 'natural' | 'detail'; terrain3d: boolean }
 export interface OnlineMapStatus { detail: 'off' | 'loading' | 'ready' | 'error'; terrain: 'off' | 'loading' | 'ready' | 'error' }
 export interface Camera { center: [number, number]; zoom: number; bearing?: number; pitch?: number }
 export interface SavedView { id: string; name: string; camera: Camera; layers: LayerState; view: View; opacity?: number; thematic?: ThematicState; place?: string; featureId?: string; subtype?: string; placeCoordinates?: [number,number]; display?: MapDisplay; topicId?: string | null }
-export interface Selection { card: Knowledge; featureId?: string; source?: string; subtype?: string; geographic?: boolean }
+export type TransportKind = 'highspeed' | 'rail' | 'expressway'
+export interface TransportRoute {
+  id:string; name:string; kind:TransportKind; ref?:string; major:boolean; center:[number,number]; bounds:[number,number,number,number]
+  aliases?:string[]; from?:string; to?:string; cities?:string[]; region?:string; sourceUrl?:string; unnamed?:boolean
+}
+export interface Selection { transport?:TransportRoute; card: Knowledge; featureId?: string; source?: string; subtype?: string; geographic?: boolean }
 export interface ThematicState { religion: string; language: string; opacity: number; climateMode?: 'groups'|'types'; languageMode?: 'overview'|'areas'|'families'|'points'; languageId?: string }
 export type TopicGroup = 'regions' | 'landforms' | 'water' | 'climate' | 'people' | 'resources' | 'earth'
 export type TopicKind = 'collection' | 'distribution' | 'connections'
@@ -32,7 +43,7 @@ export interface Topic {
   modules?: {id: string; partTitle?:string; title: string; description: string; detail?:string; stops: string[]}[];
   reading?: {parts?:ReadingPart[];chapters?:{id:string;title:string}[];coverId:string; keywords:string[]; highlights:string[]; minutes:number; relatedTopicIds:string[]};
 }
-export interface ReadingProgress {sectionId:string; offset:number; updatedAt:number}
+export interface ReadingProgress {sectionId:string; offset:number; updatedAt:number; anchor?:{id:string; offset:number; gap?:number}}
 export interface ReadingPart {id:string;title:string;sectionId:string;description:string;keywords:string[]}
 export interface TopicArticle {
   id:string; title:string; introduction:string; updatedAt:string; parts?:ReadingPart[]; presentation?:'essay';
@@ -46,7 +57,7 @@ export interface ReadingMedia {
   sourceUrls?:string[]; placeIds?:string[]; licenseUrl?:string;
 }
 export interface ClimateNote { code: string; title: string; description: string; seasons: string; landscape: string; examples: string[]; questions: string[]; sources: {title:string;url:string}[]; sections?:{title:string;body:string}[]; mediaIds?:string[]; readingTopicIds?:string[] }
-export interface ClimatePlace { id: string; name: string; coordinates: [number,number]; sampleCoordinates: [number,number]; temperature: number[]; precipitation: number[]; [key:string]: unknown }
+export interface ClimatePlace { id: string; name: string; coordinates: [number,number]; sampleCoordinates: [number,number]; sampleDistanceKm: number; referenceCardId?:string; temperature: number[]; precipitation: number[]; [key:string]: unknown }
 export interface ClimateSeries { period: string; resolution?: number; resolutionDegrees?: number; sourceId: string; places: ClimatePlace[]; [key:string]:unknown }
 export interface MapProbe { coordinates: [number,number] }
 export interface GeoProperties {

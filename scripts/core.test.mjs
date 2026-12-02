@@ -79,7 +79,7 @@ test('climate content agrees with a single A–E classification',()=>{
 
 import {geometryBounds} from '../src/lib/geo.ts'
 import {greatCircleDistance,greatCircleRoute,routeDistance} from '../src/lib/measure.ts'
-import {gridIndex,numberText} from '../src/lib/learning.ts'
+import {climateForCard,gridIndex,nearestClimate,numberText} from '../src/lib/learning.ts'
 import {defaultLayers,parsePreferences,validCamera} from '../src/lib/storage.ts'
 test('reading records migrate old preferences and reject invalid imported positions',()=>{
   const old=parsePreferences({favorites:['yangtze'],notes:{yangtze:'原有记录'}})
@@ -376,7 +376,7 @@ test('retired review chapters restore readable content for shares and saved prog
 test('consolidation retains topic identities, modules, sources and cases while publishing the edited prose',()=>{
   const old=read('data/reading/topic-inputs.json'),topics=read('src/data/topics.json')
   const lessons={...originalLandforms,...originalWaterClimate,...originalPeopleResources,...originalEarthRegions,...Object.fromEntries([...originalNewLandforms,...originalFoundations].map(item=>[item.id,item]))}
-  assert.equal(old.length,59);assert.equal(topics.length,30)
+  assert.equal(old.length,59);assert.equal(topics.length,29)
   const used=topicPlan.flatMap(group=>group.from)
   assert.equal(used.length,new Set(used).size)
   const targets=new Set()
@@ -436,6 +436,37 @@ test('consolidation retains topic identities, modules, sources and cases while p
   for(const id of ['weather-systems','climate-change'])assert(topics.some(t=>t.id===id))
 })
 
+test('retired topics keep every published chapter and case reachable',()=>{
+  const topics=read('src/data/topics.json')
+  const redirects=read('src/data/topic-redirects.json')
+  const figures=new Map(read('src/data/reading-media.json').map(figure=>[figure.id,figure]))
+  for(const id of ['agriculture-food','world-ocean-monsoon']){
+    assert(!topics.some(topic=>topic.id===id))
+    const old=read('data/reading/edited-topics/'+id+'.json')
+    const entry=redirects[id]
+    for(const section of old.sections){
+      assert(Object.hasOwn(entry.chapters,section.id),id+' chapter '+section.id)
+      const target=resolveTopicReference(id,section.id)
+      const article=read('public/reading/topics/'+target.topicId+'.json')
+      assert(article.sections.some(section=>section.id===target.sectionId),section.id+' current chapter')
+    }
+    for(const place of new Set(old.sections.flatMap(section=>section.caseIds||[]))){
+      const route=entry.chapters['case-'+place]
+      assert(route,id+' place route '+place)
+      const article=read('public/reading/topics/'+route.topicId+'.json')
+      const chapter=article.sections.find(section=>section.id===route.sectionId)
+      assert(chapter?.caseIds?.includes(place)||chapter?.mediaIds?.some(id=>figures.get(id)?.placeIds?.includes(place)),id+' mapped case '+place)
+    }
+  }
+})
+
+test('a bookmark for a retired topic follows the reader’s last chapter',()=>{
+  const id='world-ocean-monsoon'
+  const data=parsePreferences({savedTopics:[id],readingProgress:{[id]:{sectionId:'section-2',offset:.4,updatedAt:5}}})
+  assert.deepEqual(data.savedTopics,['world-oceans'])
+  assert.equal(data.readingProgress['world-oceans'].sectionId,resolveTopicReference(id,'section-2').sectionId)
+})
+
 test('world geography introduces every continent and ocean after comparable overviews',()=>{
   const topics=read('src/data/topics.json')
   const continents=read('public/reading/topics/world-continents.json')
@@ -470,4 +501,168 @@ test('packed geography decodes gzip and transparently decoded hosting responses 
   assert.deepEqual(await unpackJson(new Response(gzipSync(source))),expected)
   assert.deepEqual(await unpackJson(new Response(source)),expected)
   await assert.rejects(unpackJson(new Response(gzipSync(source).subarray(0,16))))
+})
+
+test('independent tabs persist individual record changes, deletions and newest reading positions', async()=>{
+  const {loadPreferences,createPreferenceWriter}=await import('../src/lib/storage.ts')
+  const values=new Map()
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    get length(){return values.size},key:i=>Array.from(values.keys())[i],getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k),
+  }})
+  try{
+    values.set('terra-atlas-v1',JSON.stringify({favorites:['yangtze'],notes:{yangtze:'原有笔记'}}))
+    const first=loadPreferences(),second=loadPreferences()
+    const a=createPreferenceWriter(first),b=createPreferenceWriter(second)
+    const chapter=(offset,updatedAt)=>({sectionId:'karst',offset,updatedAt})
+    const savedA={...first,favorites:[],savedTopics:['landform-landscapes'],collections:[{id:'a',name:'河流',places:['yangtze']}],readingProgress:{'landform-landscapes':chapter(.4,100)}}
+    a.update('favorites',[]);a.update('savedTopics',savedA.savedTopics);a.update('collections',savedA.collections)
+    assert.equal(a.save(savedA),true)
+    const savedB={...second,favorites:['yangtze','yellow-river'],savedTopics:['world-oceans'],notes:{...second.notes,lake:'湖岸'},readingProgress:{'landform-landscapes':chapter(.2,50)}}
+    b.update('favorites',ids=>[...ids,'yellow-river']);b.update('savedTopics',ids=>[...ids,'world-oceans']);b.update('notes',savedB.notes)
+    assert.equal(b.save(savedB),true)
+    assert.equal(a.save({...savedA,opacity:.65}),true)
+    const result=loadPreferences()
+    assert.deepEqual(result.favorites,['yellow-river'])
+    assert.deepEqual(result.savedTopics.sort(),['landform-landscapes','world-oceans'])
+    assert.deepEqual(result.notes,{yangtze:'原有笔记',lake:'湖岸'})
+    assert.deepEqual(result.collections,savedA.collections)
+    assert.equal(result.readingProgress['landform-landscapes'].updatedAt,100)
+    assert.deepEqual(JSON.parse(values.get('terra-atlas-v1')).favorites,result.favorites)
+  }finally{
+    if(original)Object.defineProperty(globalThis,'localStorage',original)
+    else delete globalThis.localStorage
+  }
+})
+
+test('BasinATLAS loads complete regions by position or exact ID, retries failures and wraps the date line',async()=>{
+  const {createBasinRegions,intersectsBasinBox}=await import('../src/lib/basin-regions.ts')
+  assert.equal(intersectsBasinBox([170,30,195,70],[-178,38,-170,59]),true)
+  assert.equal(intersectsBasinBox([170,30,-165,70],[-178,38,-170,59]),true)
+  assert.equal(intersectsBasinBox([-80,30,-60,70],[-178,38,-170,59]),false)
+  const ids=['basin-east','basin-west'], regions={east:'east.gz',west:'west.gz'}
+  const features=ids.map((id,i)=>({type:'Feature',geometry:{type:'Polygon',coordinates:[]},properties:{id,name:id,nameEn:id,i}}))
+  const index={regions,features:features.map((f,i)=>({properties:f.properties,region:i?'west':'east',geometryType:'Polygon',boxes:[i?[-178,38,-170,59]:[115,25,130,40]]}))}
+  let fail=true
+  const calls=[]
+  const store=createBasinRegions(async path=>{
+    calls.push(path)
+    if(path.includes('index'))return index
+    const west=path.includes('west')
+    if(west&&fail){fail=false;throw Error('Unavailable')}
+    return {type:'FeatureCollection',features:[features[west?1:0]]}
+  },true)
+  await Promise.all([store.load([117,31,124,36],[]),store.load(null,[ids[0]])])
+  assert.deepEqual(calls,['basins/index.json.gz','basins/east.gz'])
+  assert.deepEqual(store.collection().features,[features[0]])
+  assert.deepEqual(store.catalog().map(entry=>entry.id),ids)
+  await assert.rejects(store.load(null,[ids[1]]))
+  await store.load([170,30,195,70],[])
+  assert.equal(store.covered([-190,30,-165,70]),true)
+  assert.deepEqual(store.collection().features,features)
+})
+
+test('base geometry shares concurrent consumers, evicts oversize input and cancels abandoned reads',async()=>{
+  const {readBaseGeometry}=await import('../src/lib/map-base-cache.ts')
+  let release, calls=0, fetching
+  const read=(signal,size)=>{calls++;fetching=signal;size(800000);return new Promise(resolve=>{release=resolve})}
+  const a=new AbortController(),b=new AbortController()
+  const first=readBaseGeometry('land.geojson',a.signal,read)
+  const second=readBaseGeometry('land.geojson',b.signal,read)
+  a.abort();await assert.rejects(first);assert.equal(fetching.aborted,false)
+  const feature={type:'FeatureCollection',features:[]}
+  release(feature);assert.equal(await second,feature)
+  assert.equal(await readBaseGeometry('land.geojson',b.signal,read),feature);assert.equal(calls,1)
+  const large=async (_signal,size)=>{calls++;size(1048577);return feature}
+  await readBaseGeometry('countries.geojson',b.signal,large)
+  await readBaseGeometry('countries.geojson',b.signal,large)
+  assert.equal(calls,3)
+  const abandoned=readBaseGeometry('countries.geojson',b.signal,read)
+  b.abort();await assert.rejects(abandoned);assert.equal(fetching.aborted,true)
+  release(feature)
+})
+
+test('local landform climate samples only describe the named observation on its grid',()=>{
+  const series=read('public/data/learning-climate.json')
+  const cities={...series,places:series.places.filter(place=>!place.referenceCardId)}
+  for(const card of knowledge){
+    const sampled=series.places.find(place=>place.referenceCardId===card.id)
+    const chosen=climateForCard(series,card)
+    assert.equal(chosen?.id,(sampled||nearestClimate(cities,card.coordinates))?.id,card.id)
+    if(sampled)assert.equal(climateForCard(series,sampled)?.id,sampled.id)
+  }
+})
+
+test('record batches survive interruption, roll back cleanly and do not accumulate removed items',async()=>{
+  const {loadPreferences,createPreferenceWriter,preferencesKey}=await import('../src/lib/storage.ts')
+  const disk=new Map(),locks=[]
+  const originalStorage=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  const originalLocks=Object.getOwnPropertyDescriptor(navigator,'locks')
+  let failSnapshot=false,failRemoval=false,failAll=false
+  Object.defineProperty(navigator,'locks',{configurable:true,value:{request:(_name,task)=>new Promise(resolve=>locks.push(()=>{task();resolve()}))}})
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    get length(){if(failAll)throw Error('storage denied');return disk.size},
+    key:i=>Array.from(disk.keys())[i],getItem:k=>disk.get(k)??null,
+    setItem:(k,v)=>{if(failAll||k===preferencesKey&&failSnapshot)throw Error('quota');disk.set(k,v)},
+    removeItem:k=>{if(failRemoval)throw Error('interrupted before cleanup');disk.delete(k)},
+  }})
+  const drain=()=>{while(locks.length)locks.shift()()}
+  const pending=()=>Array.from(disk.keys()).filter(key=>key!==preferencesKey)
+  try{
+    disk.set(preferencesKey,JSON.stringify({savedTopics:['landform-karst','landform-wind']}))
+    const migrated=loadPreferences()
+    createPreferenceWriter(migrated).save(migrated);drain()
+    assert.deepEqual(JSON.parse(disk.get(preferencesKey)).savedTopics,['landform-landscapes'],'first visit materializes legacy IDs before any user edit')
+    disk.clear()
+    const initial=loadPreferences(),writer=createPreferenceWriter(initial)
+    writer.save(initial);drain()
+    const progress=n=>({sectionId:'karst',offset:.4,updatedAt:n})
+    const incoming=parsePreferences({savedTopics:['world-oceans'],favorites:['yangtze'],notes:{lake:'湖'},collections:[{id:'r',name:'河流',places:['yangtze']}],readingProgress:{'landform-landscapes':progress(200)}})
+    assert(writer.importRecords(incoming))
+    assert.equal(pending().length,1,'all imported fields use one durable append')
+    failSnapshot=true;drain()
+    assert.deepEqual(loadPreferences().collections,incoming.collections,'reload replays even after interrupted compaction')
+    failSnapshot=false;failRemoval=true
+    const second=createPreferenceWriter(loadPreferences())
+    second.save(loadPreferences());drain()
+    assert.deepEqual(JSON.parse(disk.get(preferencesKey)).favorites,['yangtze'])
+    assert.deepEqual(loadPreferences().favorites,['yangtze'],'replaying a mirrored batch is idempotent')
+    failRemoval=false
+    second.update('favorites',['yangtze']);drain()
+    assert.equal(pending().length,0)
+    const older=createPreferenceWriter(loadPreferences()),newer=createPreferenceWriter(loadPreferences())
+    newer.save({...loadPreferences(),readingProgress:{'landform-landscapes':progress(300)}})
+    older.save({...loadPreferences(),readingProgress:{'landform-landscapes':progress(250)}})
+    drain()
+    assert.equal(loadPreferences().readingProgress['landform-landscapes'].updatedAt,300)
+    const legacy=()=>JSON.parse(disk.get(preferencesKey))
+    disk.set(preferencesKey,JSON.stringify({...legacy(),favorites:[]}))
+    assert.deepEqual(loadPreferences().favorites,[],'old version removed a new favorite')
+    second.update('savedTopics',[]);drain()
+    disk.set(preferencesKey,JSON.stringify({...legacy(),savedTopics:['world-oceans']}))
+    assert.deepEqual(loadPreferences().savedTopics,['world-oceans'],'old version restored a removed topic')
+    for(let i=0;i<200;i++){
+      second.update('collections',[{id:'r'+i,name:'河流',places:[]}]);drain()
+      second.update('collections',[]);drain()
+    }
+    assert.equal(disk.size,1,'only the old-compatible snapshot remains')
+    failAll=true
+    assert.equal(second.update('favorites',list=>[...list,'yangtze']),false)
+    assert.equal(second.update('favorites',list=>[...list,'yellow-river']),false)
+    assert.deepEqual(second.current().favorites,['yangtze','yellow-river'])
+    assert.equal(second.importRecords(incoming),false)
+    assert.equal(second.save(initial),false,'a failed import cannot report success')
+    assert.deepEqual(second.current().collections,incoming.collections,'the entire import is available for export')
+    assert.deepEqual(second.current().favorites,['yangtze','yellow-river'])
+    assert.equal(second.update('favorites',list=>list.filter(id=>id!=='yangtze')),false)
+    failAll=false
+    assert.equal(second.save(initial),true)
+    drain()
+    assert.deepEqual(loadPreferences().favorites,['yellow-river'],'retry respects a deletion while storage was denied')
+    assert.deepEqual(loadPreferences().collections,incoming.collections)
+    assert.equal(disk.size,1)
+  }finally{
+    if(originalStorage)Object.defineProperty(globalThis,'localStorage',originalStorage);else delete globalThis.localStorage
+    if(originalLocks)Object.defineProperty(navigator,'locks',originalLocks);else delete navigator.locks
+  }
 })

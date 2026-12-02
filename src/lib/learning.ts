@@ -1,3 +1,4 @@
+import {unpackJson} from './packed-json.ts'
 import { useEffect, useState } from 'react'
 import type { ClimatePlace, ClimateSeries, Knowledge } from '../types'
 
@@ -7,7 +8,7 @@ export function readLocalJson<T>(path: string): Promise<T> {
   if(!cache.has(path)){
     const request:Promise<unknown>=fetch(`${import.meta.env.BASE_URL}${path}`).then(async response=>{
       if(!response.ok)throw new Error('这份资料暂时未能加载，请重试。')
-      return response.json()
+      return path.endsWith('.gz')?unpackJson(response):response.json()
     }).catch(error=>{if(cache.get(path)===request)cache.delete(path);throw error})
     cache.set(path,request)
   }
@@ -43,8 +44,12 @@ export function distanceKm(a:[number,number],b:[number,number]):number {
 }
 export function nearestClimate(series:ClimateSeries|null,coordinates:[number,number],maxKm=150):ClimatePlace|null {
   if(!series)return null
-  const points=[...series.places].sort((a,b)=>distanceKm(a.coordinates,coordinates)-distanceKm(b.coordinates,coordinates))
+  const points=series.places.filter(place=>!place.referenceCardId).sort((a,b)=>distanceKm(a.coordinates,coordinates)-distanceKm(b.coordinates,coordinates))
   return points[0]&&distanceKm(points[0].coordinates,coordinates)<=maxKm?points[0]:null
+}
+export function climateForCard(series:ClimateSeries|null,card:Pick<Knowledge,'id'|'coordinates'>):ClimatePlace|null {
+  const direct=series?.places.find(place=>(place.referenceCardId===card.id||place.id===card.id)&&place.coordinates.every((coordinate,index)=>coordinate===card.coordinates[index]))
+  return direct||nearestClimate(series,card.coordinates)
 }
 export function numberText(value:number|null|undefined,unit=''):string {
   if(value==null||!Number.isFinite(value))return '暂无资料'
@@ -61,7 +66,7 @@ export function climateReference(place:ClimatePlace):Knowledge {
     geometryNote:'此点供区域学习定位。气候值取自附近网格中心，不是城市气象站观测。'}
 }
 
-export interface CountryIndicators {year:number;note:string;countries:{countryId:string;iso3:string;name:string;population:number|null;urbanPercent:number|null;year:number}[]}
+export interface CountryIndicators {year:number;note:string;scopeNotes?:Record<string,string>;countries:{countryId:string;iso3:string;name:string;population:number|null;urbanPercent:number|null;year:number}[]}
 export interface CountryLanguages {note:string;categories:{id:string;name:string}[];countries:{countryId:string;iso3:string;name:string;languages:{id:string;name:string;status:string;sourceLabel?:string}[];untranslatedEntries?:string[];sourceEntries?:string[];sourceText:string;year:number|null;period:string;sourceUrl:string}[]}
 export interface ReligionCategory {id:string;name:string;color:string}
 export interface ReligionCountry {countryId:string;iso3:string;name:string;year:number|null;period:string|null;shares:Record<string,number|null>;reportedGroups?:unknown[];largestReportedCategory:string|null;scope:string;sourceText:string;notes?:string[]|string;sourceId:string;sourceUrl?:string;sourceFile?:string}

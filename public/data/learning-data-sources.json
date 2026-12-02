@@ -57,12 +57,11 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6",
-      "processing": "1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。取城市所在有效格网；海岸缺测时透明记录最近完整陆地格网位置及距离。未重新推导或更改Köppen–Geiger分类。",
+      "processing": "1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。采用城市坐标或地貌案例定位点所在的有效格网。海岸缺测时记录附近完整陆地格网的位置与距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。",
       "coverage": {
-        "places": 60,
+        "places": 64,
         "months": 12
       },
-      "retrievedAt": "2026-10-09T02:54:17.743203+00:00",
       "inputs": [
         {
           "path": "data/raw/learning/climate_data_0p5.zip",
@@ -80,11 +79,12 @@
           "sha256": "f4f501e47d1c3254772ecbe64d59f770dbddfa052aea48e97c52bdcdf2a373b9"
         }
       ],
+      "retrievedAt": "2026-10-09T02:54:17.743203+00:00",
       "outputs": [
         {
           "path": "public/data/learning-climate.json",
-          "bytes": 40077,
-          "sha256": "207ab24ec3fe6ea580e33a7ef278be2d34d44dce68653fda61a3349e01fc2a2a"
+          "bytes": 43102,
+          "sha256": "348672f04ae665b27a8aa40c39dc8b2e4d22f35b569652132701f77ff067f4d4"
         }
       ]
     },
@@ -716,5 +716,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-12T17:04:38.850795+00:00"
+  "generatedAt": "2026-11-25T04:43:15.177828+00:00"
 }

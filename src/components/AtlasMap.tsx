@@ -1,4 +1,6 @@
 import {packedPath,unpackJson} from '../lib/packed-json'
+import {createBasinRegions} from '../lib/basin-regions'
+import {readBaseGeometry} from '../lib/map-base-cache'
 import {sourceForId} from '../lib/map-source'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useEffect, useRef } from 'react'
@@ -13,6 +15,7 @@ import { greatCircleRoute, routeDistance, type Coordinate } from '../lib/measure
 import {landscapeLayoutQuery} from '../lib/mobile-layout'
 import {applyMapAppearance} from '../lib/map-appearance'
 import { createOnlineMap } from '../lib/online-map'
+import {createTransportMap,filterCities,hubViewChanged} from '../lib/transport-map'
 import {climateGroups,languageFamilies,languageOverview,areaLanguageColors,languageMembers,languageColor,otherLanguageColor,thematicModes} from '../lib/map-presentation'
 import {presentationForMember,TOPIC_MEMBER_COLOR,TOPIC_SELECTED_COLOR} from '../lib/topic-presentation'
 import {memberLegendSymbol} from '../lib/map-legend'
@@ -24,7 +27,7 @@ type Data = Record<string, Collection>
 export interface Measurement { distanceKm: number; points: Coordinate[] }
 export interface AtlasHandle {
   map: GLMap; data: Data;
-  locate: (selection: Selection) => void;
+  locate: (selection: Selection, options?: {animate?:boolean}) => void;
   retry: () => Promise<void>;
   resize: () => void;
   reframe: (selection?: Selection | null, camera?: Camera, display?: MapDisplay) => void;
@@ -43,12 +46,16 @@ export interface ElevationRegion {
 }
 export interface ElevationManifest { id: string; note: string; attribution: string; regions: ElevationRegion[] }
 declare global { interface Window { __terraAtlas?: AtlasHandle } }
+export type BasinStatus = 'off'|'loading'|'ready'|'error'
 interface Props {
+  onBasinStatus?: (status:BasinStatus)=>void;
+  selectedTransportId?: string;
+  onTransportSelect?: (id:string, coordinates:Coordinate)=>void;
   embedded?: boolean;
   appearance: 'light' | 'dark';
   layers: LayerState; opacity: number; selection: Selection | null; camera: Camera;
   display: MapDisplay; onOnlineStatus: (status: OnlineMapStatus) => void;
-  mode?: 'explore' | 'probe' | 'measure'; thematic?: ThematicState;
+  mode?: 'explore' | 'probe' | 'measure' | 'route'; thematic?: ThematicState;
   topic?:Topic|null;
   onSelect: (s: Selection) => void; onCamera: (c: Camera) => void;
   onReady: (h: AtlasHandle) => void; onStatus: (s: string) => void; onCatalog: (p: GeoProperties[]) => void;
@@ -77,8 +84,26 @@ function sourcesForSelection(selection: Selection) {
   if (selection.source && files[selection.source]) return [selection.source]
   return [...new Set((featureBindings[selection.card.id] || []).map(sourceForId).filter((v): v is string => !!v))]
 }
+function layerSources(layers:LayerState, thematic?:ThematicState) {
+  const names: string[] = []
+  if (layers.terrain || layers.mountains) names.push('regions')
+  if (layers.mountains) names.push('peaks', 'summits')
+  if (layers.rivers) names.push('rivers')
+  if (layers.lakes) names.push('lakes')
+  if (layers.climate) names.push('climate')
+  if (layers.provinces) names.push('provinces')
+  if(layers.cities)names.push('cities')
+  if(layers.basins)names.push('basins')
+  if(layers.plates)names.push('plates')
+  if (layers.language) names.push(thematicModes(thematic).languageMode==='overview'?'countries':thematicModes(thematic).languageMode==='points'?'languages':'language-areas')
+  if (layers.religion) names.push('human')
+  return names
+}
+function selectionIds(selection:Selection) {
+  return selection.featureId ? [selection.featureId] : featureBindings[selection.card.id] || []
+}
 function featuresForSelection(data: Data, selection: Selection): Feature<Geometry, GeoProperties>[] {
-  const ids = selection.featureId ? [selection.featureId] : featureBindings[selection.card.id] || []
+  const ids = selectionIds(selection)
   return Object.entries(data).filter(([name]) => name !== 'religion').flatMap(([name, collection]) => collection.features
     .filter(feature => ids.includes(feature.properties.id) && (!selection.source || selection.source === name))
     .map(feature => ({...feature, properties: {...feature.properties, referenceExtent: name === 'regions' || name === 'study-regions' || name === 'marine-regions' || name === 'landform-regions'}})))
@@ -95,7 +120,7 @@ function labels(data: Data, members: string[] = []): Collection {
     .map(f => point(f.properties.center!, {...f.properties, geoSource: 'peaks', category: 'mountains', curated: false, color: categoryInfo.mountains.color}))
   return {type: 'FeatureCollection', features: [...regionLabels, ...peakLabels, ...curated]}
 }
-function applyLayers(map: GLMap, layers: LayerState, opacity: number, thematic?: ThematicState) {
+function applyLayers(map: GLMap, layers: LayerState, opacity: number, thematic?: ThematicState, topic?:Topic|null) {
   const modes=thematicModes(thematic),languagePoints=layers.language&&modes.languageMode==='points'
   const visibility: Record<string, boolean> = {
     relief: layers.terrain, 'country-borders': layers.borders, 'country-hit': layers.religion || layers.language || layers.provinces,
@@ -107,7 +132,7 @@ function applyLayers(map: GLMap, layers: LayerState, opacity: number, thematic?:
     'basin-fill':layers.basins,'basin-lines':layers.basins,'plate-lines':layers.plates,'plate-hit':layers.plates,
   }
   Object.entries(visibility).forEach(([id, show]) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none') })
-  for(const id of ['city-dots','city-labels','city-hit'])if(map.getLayer(id))map.setFilter(id,['<=',['get','minZoom'],map.getZoom()])
+  const transportOverview=filterCities(map,layers,!topic)
   for (const id of ['elevation-everest', 'elevation-fuji']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', layers.terrain ? 'visible' : 'none')
   if (map.getLayer('climate-fill')) {
     map.setPaintProperty('climate-fill', 'fill-opacity', opacity)
@@ -138,13 +163,14 @@ function applyLayers(map: GLMap, layers: LayerState, opacity: number, thematic?:
   const shownAtZoom: ExpressionSpecification = ['<=', ['coalesce', ['get', 'minZoom'], 4], map.getZoom()]
   for (const id of ['place-dots', 'place-labels', 'place-hit']) if (map.getLayer(id)) {
     const filters: ExpressionSpecification[] = [['in', ['get', 'category'], ['literal', enabled]], shownAtZoom]
+    if (transportOverview) filters.push(['any',['!=',['get','rank'],1],['in',['get','id'],['literal',['tian-shan','qinling','qilian','tibetan-plateau','sichuan-basin','yangtze','yellow-river']]]])
     if (id === 'place-dots') filters.push(['any', ['==', ['get', 'curated'], true], ['==', ['get', 'geoSource'], 'peaks']])
     map.setFilter(id, ['all', ...filters])
   }
 }
 function selectGeometry(map: GLMap, data: Data, selection: Selection | null) {
   let features: Feature<Geometry, GeoProperties>[] = []
-  if (selection) {
+  if (selection && !selection.transport) {
     features = featuresForSelection(data, selection)
     if (!features.length) features = [point(selection.card.coordinates, {id: selection.card.id, name: selection.card.name, nameEn: selection.card.englishName})]
   }
@@ -166,10 +192,11 @@ export default function AtlasMap(props: Props) {
   const current = useRef(props); current.current = props
   const mapRef = useRef<GLMap | null>(null)
   const dataRef = useRef<Data>({})
-  const ensureRef = useRef<((names: string[]) => Promise<void>) | null>(null)
+  const ensureRef = useRef<((names: string[], ids?:string[]) => Promise<void>) | null>(null)
   const religionRef = useRef<(() => void) | null>(null)
   const relationRef = useRef<(() => void) | null>(null)
   const onlineRef = useRef<ReturnType<typeof createOnlineMap> | null>(null)
+  const transportRef = useRef<ReturnType<typeof createTransportMap> | null>(null)
   useEffect(() => {
     let disposed = false, initialized = false, readyReported = false
     let human: HumanData | undefined, gazetteer: GeoProperties[] = [], relationIds: string[] = [], measurementPoints: Coordinate[] = []
@@ -211,28 +238,36 @@ export default function AtlasMap(props: Props) {
     map.addControl(new maplibre.ScaleControl({maxWidth: 100, unit: 'metric'}), 'bottom-right')
     const status = () => {
       if (disposed || !readyReported) return
-      const names: Record<string, string> = {'landform-regions':'中国地貌参考范围','marine-regions':'海域概化参考范围','study-regions':'四大地理区参考范围',cities:'城市与首都',basins:'流域分区',plates:'板块边界',land: '陆地', countries: '国家轮廓', regions: '自然区域', rivers: '河流', lakes: '湖泊', peaks: '山峰', summits: '主题山峰', climate: '气候', provinces: '中国省区', languages: '语言参考点', 'language-areas':'语言区域', human: '宗教', gazetteer: '地名搜索', elevation: '局部高程', 'elevation-everest-samples': '珠峰高程', 'elevation-fuji-samples': '富士山高程'}
+      const names: Record<string, string> = {transport:'中国交通线路','landform-regions':'中国地貌参考范围','marine-regions':'海域概化参考范围','study-regions':'四大地理区参考范围',cities:'城市与首都',basins:'流域分区',plates:'板块边界',land: '陆地', countries: '国家轮廓', regions: '自然区域', rivers: '河流', lakes: '湖泊', peaks: '山峰', summits: '主题山峰', climate: '气候', provinces: '中国省区', languages: '语言参考点', 'language-areas':'语言区域', human: '宗教', gazetteer: '地名搜索', elevation: '局部高程', 'elevation-everest-samples': '珠峰高程', 'elevation-fuji-samples': '富士山高程'}
       current.current.onStatus(failed.size ? `部分图层加载失败（${[...failed].map(name => names[name] || name).join('、')}）。其他图层仍可探索，可点击重试。` : 'ready')
     }
     map.on('error', event => {
       if (disposed) return
-      if (onlineRef.current?.handleError(event)) return
+      if (onlineRef.current?.handleError(event) || transportRef.current?.handleError(event)) return
       if (/WebGL|GPU|context/i.test(event.error.message)) current.current.onStatus('当前浏览器的图形加速不可用，请开启硬件加速或换用现代浏览器。')
       else if (initialized) current.current.onStatus('部分地图资源加载失败。已保留可用图层，可点击重试。')
     })
+    const viewport = ():Bounds => {
+      const bounds = map.getBounds()
+      return [bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()]
+    }
     const emitVisible = () => {
       const bounds = map.getBounds()
       current.current.onVisible?.([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()])
+      if(initialized && current.current.layers.basins) void loadBasins()
       if (initialized && current.current.layers.terrain && map.getZoom() >= 5 && elevationCoverage.some(region => region[0] <= bounds.getEast() && region[2] >= bounds.getWest() && region[1] <= bounds.getNorth() && region[3] >= bounds.getSouth())) void loadElevationManifest()
     }
     map.on('moveend', () => {
       if (disposed) return
+      const active=current.current
+      if (initialized && hubViewChanged(map,active.layers,!active.topic)) applyLayers(map,active.layers,active.opacity,active.thematic,active.topic)
       const c = map.getCenter(); current.current.onCamera({center: [c.lng, c.lat], zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch()}); emitVisible()
     })
-    map.on('zoomend', () => { if (initialized && !disposed) applyLayers(map, current.current.layers, current.current.opacity, current.current.thematic) })
+    map.on('zoomend', () => { if (initialized && !disposed) applyLayers(map, current.current.layers, current.current.opacity, current.current.thematic, current.current.topic) })
     const catalog = () => {
       if (!catalogDirty) return
       const entries = new Map<string, GeoProperties>()
+      for(const properties of basins.catalog())entries.set(properties.id,properties)
       gazetteer.forEach(properties => entries.set(properties.id, properties))
       Object.entries(data).filter(([name]) => !['land', 'climate', 'religion', 'population'].includes(name)).forEach(([name, collection]) => collection.features.forEach(feature => entries.set(feature.properties.id, {...feature.properties, geoSource: name, geometryType: feature.geometry.type})))
       current.current.onCatalog([...entries.values()])
@@ -286,7 +321,7 @@ export default function AtlasMap(props: Props) {
       if (!initialized || disposed) return
       ;(map.getSource('places') as GeoJSONSource).setData(labels(data, relationIds))
       selectGeometry(map, data, current.current.selection); updateRelations(); updateReligion()
-      applyLayers(map, current.current.layers, current.current.opacity, current.current.thematic)
+      applyLayers(map, current.current.layers, current.current.opacity, current.current.thematic, current.current.topic)
       onlineRef.current?.update(current.current.display)
       catalog()
     }
@@ -294,15 +329,80 @@ export default function AtlasMap(props: Props) {
     const scheduleRefresh=()=>{if(!refreshFrame)refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;refresh()})}
     relationRef.current=refresh
     religionRef.current = updateReligion
-    const load = (name: string): Promise<void> => {
+    async function readFile(path:string, signal=abort.signal, size?:(bytes:number)=>void) {
+      const response = await fetch(import.meta.env.BASE_URL+'data/'+packedPath(path), {signal})
+      if (!response.ok) throw new Error(path+' '+response.status)
+      return unpackJson(response,size)
+    }
+    const basins=createBasinRegions(path=>readFile(path),import.meta.env.PROD)
+    let basinStatus:BasinStatus='off', basinEpoch=0, basinPaint:Promise<void>|undefined, readyOnRender=false
+    let submittedBasins:Collection|undefined, failedViewport:string|undefined
+    const failedBasinIds=new Set<string>()
+    function reportBasin(value:BasinStatus) {
+      if(disposed || basinStatus===value)return
+      basinStatus=value; current.current.onBasinStatus?.(value)
+    }
+    map.on('render',()=>{
+      if(readyOnRender && current.current.layers.basins && map.isSourceLoaded('basins')){
+        readyOnRender=false; reportBasin('ready')
+      }
+    })
+    async function loadBasins(ids:string[] = [], retry=false) {
+      const bounds=ids.length?null:viewport()
+      if(bounds && (!current.current.layers.basins || (!retry && failedViewport!==undefined && failedViewport===basins.scope(bounds))))return
+      if(bounds)failedViewport=undefined
+      const epoch=bounds?++basinEpoch:basinEpoch
+      if(bounds && (!basins.covered(bounds) || basinStatus==='off' || basinStatus==='error')){
+        readyOnRender=false; reportBasin('loading')
+      }
+      let success=true
+      try { await basins.load(bounds,ids) } catch { success=false }
+      if(disposed)return
+      const collection=basins.collection()
+      if(data.basins!==collection) {
+        data.basins=collection; catalogDirty=true; scheduleRefresh()
+      }
+      let painting:Promise<void>|undefined
+      try {
+        if(submittedBasins!==collection){
+          basinPaint=(map.getSource('basins') as GeoJSONSource).setData(collection)
+          submittedBasins=collection
+        }
+        painting=basinPaint
+        await painting
+      } catch {
+        success=false
+        if(painting===basinPaint)submittedBasins=undefined
+      }
+      if(disposed)return
+      if(ids.length){
+        for(const id of ids) { if(success)failedBasinIds.delete(id);else failedBasinIds.add(id) }
+      } else if(epoch!==basinEpoch || !current.current.layers.basins) return
+      if(bounds){
+        failedViewport=success?undefined:basins.scope(bounds)
+        if(success){
+          if(basinStatus!=='ready'){readyOnRender=true; map.triggerRepaint()}
+        }else{ readyOnRender=false; reportBasin('error') }
+      }
+      if(failedBasinIds.size || basinStatus==='error')failed.add('basins')
+      else failed.delete('basins')
+      status()
+    }
+    const load = (name: string, ids?:string[]): Promise<void> => {
+      if (name==='basins') return loadBasins(ids?.filter(id=>sourceForId(id)==='basins'))
       if (loaded.has(name)) return Promise.resolve()
       if (pending.has(name)) return pending.get(name)!
       if (!files[name]) return Promise.resolve()
       const request = (async () => {
         try {
-          const response = await fetch(`${import.meta.env.BASE_URL}data/${packedPath(files[name])}`, {signal: abort.signal})
-          if (!response.ok) throw new Error(`${name}: ${response.status}`)
-          const value = await unpackJson(response)
+          const path=files[name]
+          const value = name==='land' || name==='countries'
+            ? await readBaseGeometry(path,abort.signal,async (signal,size)=>{
+              const value=await readFile(path,signal,size)
+              if(value.type!=='FeatureCollection' || !Array.isArray(value.features))throw new Error('Invalid '+name)
+              return value as Collection
+            }) as Collection
+            : await readFile(path)
           if (disposed) return
           if (name === 'human') {
             if (!value.religion || !Array.isArray(value.religion.countries) || !Array.isArray(value.religion.categories)) throw new Error('Invalid human data')
@@ -330,24 +430,14 @@ export default function AtlasMap(props: Props) {
       })()
       pending.set(name, request); return request
     }
-    const ensure = async (names: string[]) => { await Promise.allSettled([...new Set(names)].map(load)) }
-    ensureRef.current = ensure
-    const wanted = () => {
-      const layers = current.current.layers, names: string[] = []
-      if (layers.terrain || layers.mountains) names.push('regions')
-      if (layers.mountains) names.push('peaks', 'summits')
-      if (layers.rivers) names.push('rivers')
-      if (layers.lakes) names.push('lakes')
-      if (layers.climate) names.push('climate')
-      if (layers.provinces) names.push('provinces')
-      if(layers.cities)names.push('cities')
-      if(layers.basins)names.push('basins')
-      if(layers.plates)names.push('plates')
-      if (layers.language) names.push(thematicModes(current.current.thematic).languageMode==='overview'?'countries':thematicModes(current.current.thematic).languageMode==='points'?'languages':'language-areas')
-      if (layers.religion) names.push('human')
-      if (current.current.selection) names.push(...sourcesForSelection(current.current.selection))
-      return names
+    const ensure = async (names: string[],ids?:string[]) => {
+      if(!current.current.layers.basins && basinStatus!=='off'){
+        ++basinEpoch; readyOnRender=false; failedViewport=undefined; reportBasin('off')
+        if(!failedBasinIds.size){failed.delete('basins');status()}
+      }
+      await Promise.allSettled([...new Set(names)].map(name=>load(name,ids)))
     }
+    ensureRef.current = ensure
     const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
     const scheduleFrame = (callback: () => void) => {
       cancelAnimationFrame(frameRequest)
@@ -383,7 +473,7 @@ export default function AtlasMap(props: Props) {
             if (!map.getSource(id)) map.addSource(id, {type: 'raster-dem', tiles: [`${location.origin}${import.meta.env.BASE_URL}elevation/${region.tileUrl}`], tileSize: region.tileSize, encoding: 'terrarium', minzoom: region.minzoom, maxzoom: region.maxzoom, bounds: region.bounds, attribution: manifest.attribution})
             if (!map.getLayer(id)) map.addLayer({id, type: 'hillshade', source: id, minzoom: 5, paint: {'hillshade-exaggeration': .55, 'hillshade-shadow-color': '#384435', 'hillshade-highlight-color': '#fffbe6', 'hillshade-accent-color': '#78836c', 'hillshade-illumination-direction': 315}}, 'population-raster')
           }
-          failed.delete('elevation'); applyLayers(map, current.current.layers, current.current.opacity, current.current.thematic); status()
+          failed.delete('elevation'); applyLayers(map, current.current.layers, current.current.opacity, current.current.thematic, current.current.topic); status()
           return manifest
         } catch (error) {
           if (!disposed && (error as Error).name !== 'AbortError') { elevationManifestPromise = null; failed.add('elevation'); status() }
@@ -424,13 +514,14 @@ export default function AtlasMap(props: Props) {
       resolveFeature: async id => {
         const source = sourceForId(id)
         if (!source) return null
-        await load(source)
+        await load(source,[id])
         if (disposed) return null
-        if (failed.has(source)) throw new Error('地点资料暂未能加载')
+        if (source==='basins'?failedBasinIds.has(id):failed.has(source)) throw new Error('地点资料暂未能加载')
         const feature = data[source]?.features.find(feature => feature.properties.id === id)
         return feature ? {properties: {...feature.properties,geometryType:feature.geometry.type}, source} : null
       },
-      locate: selection => {
+      locate: (selection, options) => {
+        const duration=options?.animate===false?0:850
         preserveCameraOnResize=false
         const epoch = ++cameraRequestEpoch
         cancelAnimationFrame(frameRequest)
@@ -444,19 +535,26 @@ export default function AtlasMap(props: Props) {
               && active.card.coordinates[0] === selection.card.coordinates[0] && active.card.coordinates[1] === selection.card.coordinates[1]
             : allowEmptySelection)
         }
-        void ensure(sourcesForSelection(selection)).then(() => {
+        void ensure(sourcesForSelection(selection),selectionIds(selection)).then(() => {
           if (disposed || epoch !== cameraRequestEpoch) { if (pendingLocateEpoch === epoch) pendingLocateEpoch = undefined; return }
           scheduleFrame(() => {
             if (pendingLocateEpoch === epoch) pendingLocateEpoch = undefined
             if (!isCurrent()) return
+            if (selection.transport) {
+              const [west,south,east,north] = selection.transport.bounds
+              map.resize()
+              const target=map.cameraForBounds([[west,south],[east,north]],{padding:mapPadding(map.getContainer()),absolutePadding:true,maxZoom:10})
+              if(target)map.easeTo({...target,duration:reducedMotion()?0:duration,essential:true})
+              return
+            }
             const features = featuresForSelection(data, selection), hasArea = features.some(feature => feature.geometry.type !== 'Point' && feature.geometry.type !== 'MultiPoint')
             // A generalized reference area can stop short of its real label point
             // (e.g. the Arctic). Fit both, without altering the displayed geometry.
-            if (hasArea) fit([...features,point(selection.card.coordinates,{id:selection.card.id,name:selection.card.name,nameEn:selection.card.englishName})])
+            if (hasArea) fit([...features,point(selection.card.coordinates,{id:selection.card.id,name:selection.card.name,nameEn:selection.card.englishName})],duration)
             else {
               const peak = selection.card.category === 'mountains' && (selection.source === 'peaks' || sourcesForSelection(selection).some(source => ['peaks', 'summits'].includes(source)))
               const covered = elevationCoverage.some(bounds => inside(selection.card.coordinates, bounds))
-              map.flyTo({center: selection.card.coordinates, zoom: selection.card.mapZoom ?? (peak ? covered ? 9 : 6.5 : selection.card.category === 'climate' ? 3 : 4.5), padding: mapPadding(map.getContainer()), duration: reducedMotion() ? 0 : 850, essential: true})
+              map.flyTo({center: selection.card.coordinates, zoom: selection.card.mapZoom ?? (peak ? covered ? 9 : 6.5 : selection.card.category === 'climate' ? 3 : 4.5), padding: mapPadding(map.getContainer()), duration: reducedMotion() ? 0 : duration, essential: true})
             }
           })
         })
@@ -488,12 +586,18 @@ export default function AtlasMap(props: Props) {
         ++cameraRequestEpoch
         cancelAnimationFrame(frameRequest);pendingLocateEpoch=undefined;pendingReframeCamera=undefined
         map.stop()
-        map.fitBounds(view==='china'?[[73,17],[136,54]]:[[-179,-58],[179,82]],{padding:mapPadding(map.getContainer()),absolutePadding:true,maxZoom:view==='china'?3.4:1.5,duration:reducedMotion()?0:800,essential:true})
+        // Closing the landscape panel widens the canvas before its ResizeObserver fires.
+        map.resize()
+        const target=map.cameraForBounds(view==='china'?[[73,17],[136,54]]:[[-179,-58],[179,82]],{padding:mapPadding(map.getContainer()),absolutePadding:true,maxZoom:view==='china'?3.4:1.5})
+        if(target)map.easeTo({...target,duration:reducedMotion()?0:800,essential:true})
       },
       retry: async () => {
         onlineRef.current?.retry()
+        transportRef.current?.retry()
         const retries = [...failed]
-        await ensure(retries.filter(name => files[name]))
+        await ensure(retries.filter(name => name!=='basins' && files[name]))
+        if(retries.includes('basins') && current.current.layers.basins)await loadBasins([],true)
+        if(failedBasinIds.size)await loadBasins([...failedBasinIds])
         if (retries.includes('elevation')) await loadElevationManifest()
         for (const region of handle.elevation?.regions || []) if (retries.includes(`elevation-${region.id}-samples`)) await ensureElevation([(region.bounds[0] + region.bounds[2]) / 2, (region.bounds[1] + region.bounds[3]) / 2])
         // Raster requests are owned by MapLibre; resetting their public URL list
@@ -515,7 +619,7 @@ export default function AtlasMap(props: Props) {
           const card = knowledge.find(card => card.id === id)
           return card ? sourcesForSelection({card}) : [sourceForId(id)].filter((name): name is string => !!name)
         })
-        await ensure(names)
+        await ensure(names,relationIds.flatMap(id=>featureBindings[id]||[id]))
         if (disposed || epoch !== cameraRequestEpoch) return
         const features = updateRelations()
         if (features.length && options?.fit !== false) scheduleFrame(() => { if (epoch === cameraRequestEpoch) fit(features, 700) })
@@ -572,7 +676,7 @@ export default function AtlasMap(props: Props) {
       map.addLayer({id:'language-overview-fill',type:'fill',source:'country-statistics',paint:{'fill-color':otherLanguageColor,'fill-opacity':.72}},'country-borders')
       map.addLayer({id:'language-area-fill',type:'fill',source:'language-areas',paint:{'fill-color':otherLanguageColor,'fill-opacity':.72}},'country-borders')
       map.addLayer({id:'language-area-lines',type:'line',source:'language-areas',paint:{'line-color':'#f8f7f0','line-width':['interpolate',['linear'],['zoom'],1,.15,5,.65],'line-opacity':.55}},'country-borders')
-      map.addLayer({id: 'place-dots', type: 'circle', source: 'places', paint: {'circle-radius': ['case', ['==', ['get', 'curated'], true], ['interpolate', ['linear'], ['zoom'], 1, 2.6, 4, 3.8, 7, 5], 2.4], 'circle-color': ['get', 'color'], 'circle-stroke-color': '#fcfaf2', 'circle-stroke-width': 1.3}})
+      map.addLayer({id: 'place-dots', type: 'circle', source: 'places', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['case',['==',['get','curated'],true],2.6,2.4], 4, ['case',['==',['get','curated'],true],3.8,2.4], 7, ['case',['==',['get','curated'],true],5,2.4]], 'circle-color': ['get', 'color'], 'circle-stroke-color': '#fcfaf2', 'circle-stroke-width': 1.3}})
       map.addLayer({id: 'place-labels', type: 'symbol', source: 'places', layout: {
         'text-field': ['get', 'name'], 'text-font': ['sans-serif'], 'text-size': ['interpolate', ['linear'], ['zoom'], 1, 11, 4, 13, 7, 15],
         'text-anchor': 'top', 'text-offset': [0, .65], 'text-padding': 10, 'symbol-sort-key': ['case', ['==', ['get', 'curated'], true], 0, ['+', ['coalesce', ['get', 'rank'], 5], 1]],
@@ -592,17 +696,31 @@ export default function AtlasMap(props: Props) {
       map.addLayer({id: 'measurement-line', type: 'line', source: 'measurement', filter: ['!=', ['geometry-type'], 'Point'], paint: {'line-color': '#704d7d', 'line-width': 2.5, 'line-dasharray': [2, 1]}})
       map.addLayer({id: 'measurement-point', type: 'circle', source: 'measurement', filter: ['==', ['geometry-type'], 'Point'], paint: {'circle-color': '#704d7d', 'circle-radius': 6, 'circle-stroke-width': 2, 'circle-stroke-color': '#fffaf0'}})
       map.addLayer({id: 'measurement-label', type: 'symbol', source: 'measurement', filter: ['==', ['geometry-type'], 'Point'], layout: {'text-field': ['get', 'label'], 'text-font': ['sans-serif'], 'text-size': 10, 'text-offset': [0, -1.3]}, paint: {'text-color': '#704d7d', 'text-halo-color': '#fffaf0', 'text-halo-width': 2}})
+      const transport = createTransportMap(map, error => {
+        if (error) failed.add('transport'); else failed.delete('transport')
+        status()
+      })
+      transportRef.current = transport
+      transport.update(current.current.layers, current.current.appearance, current.current.selectedTransportId ?? current.current.selection?.transport?.id)
       onlineRef.current = createOnlineMap(map, state => current.current.onOnlineStatus(state), current.current.appearance)
       if (props.display.terrain3d) onlineRef.current.setRequestedPitch(props.camera.pitch ?? 0)
       applyMapAppearance(map,current.current.appearance)
       initialized = true; if(!props.embedded)window.__terraAtlas = handle; refresh()
-      const pickLayers = ['relation-member-labels', 'relation-member-hit', 'relations-area', 'relations-line', 'relations-reference', 'relations-dot', 'relations-symbols','city-hit','city-labels','plate-hit','basin-fill','place-labels', 'place-hit', 'river-hit', 'lake-fill', 'province-fill', 'language-dots', 'language-labels', 'language-area-fill','country-hit', 'climate-fill']
+      const pickLayers = ['relation-member-labels', 'relation-member-hit', 'relations-area', 'relations-line', 'relations-reference', 'relations-dot', 'relations-symbols','city-hit','city-labels','city-dots','plate-hit','basin-fill','place-dots','place-labels', 'place-hit', 'river-hit', 'lake-fill', 'province-fill', 'language-dots', 'language-labels', 'language-area-fill','country-hit', 'climate-fill']
       map.on('click', event => {
+        if(current.current.mode==='route')return
         // Clicks on an adjacent world copy refer to the same canonical place.
         const coordinates: Coordinate = [wrapLongitude(event.lngLat.lng), event.lngLat.lat]
         if (current.current.mode === 'measure') { measurementPoints.push(coordinates); updateMeasurement(); return }
         if (current.current.mode === 'probe') { current.current.onProbe?.({coordinates}); return }
         const found = map.queryRenderedFeatures(event.point, {layers: pickLayers}).filter(feature => map.getLayoutProperty(feature.layer.id, 'visibility') !== 'none')
+        const transportSelect = current.current.onTransportSelect
+        const directLabel = found.some(feature => ['relation-member-labels','relation-member-hit','city-dots','city-labels','place-dots','place-labels'].includes(feature.layer.id))
+        if (transportSelect && !directLabel) {
+          const radius = matchMedia('(pointer:coarse)').matches ? 11 : 5
+          const routeId = transport.pick(event.point, event.lngLat.lng, radius)
+          if (routeId) { transportSelect(routeId,coordinates); return }
+        }
         const feature = found.find(feature => feature.source === 'relation-labels') || found.find(feature => feature.source === 'relations')
           || found.find(feature => feature.source === 'places' && feature.properties?.curated === true)
           || found.find(feature=>feature.source==='cities')
@@ -630,15 +748,18 @@ export default function AtlasMap(props: Props) {
         }
       })
       map.on('mousemove', event => {
+        if(current.current.mode==='route')return
         if (current.current.mode && current.current.mode !== 'explore') map.getCanvas().style.cursor = 'crosshair'
-        else map.getCanvas().style.cursor = map.queryRenderedFeatures(event.point, {layers: pickLayers}).length ? 'pointer' : ''
+        else map.getCanvas().style.cursor = map.queryRenderedFeatures(event.point, {layers: [...pickLayers,...transport.hitLayers()]}).length ? 'pointer' : ''
       })
       // The searchable gazetteer and optional thematic datasets never delay the base map.
       if(!props.embedded)void ensure(['gazetteer'])
       await ensure(['land', 'countries'])
       if (disposed) return
       readyReported = true; current.current.onReady(handle); status(); emitVisible()
-      void ensure(wanted())
+      void ensure(layerSources(current.current.layers,current.current.thematic))
+      const selection=current.current.selection
+      if(selection)void ensure(sourcesForSelection(selection),selectionIds(selection))
     }
     void setup().catch(error => { if (!disposed && (error as Error).name !== 'AbortError') current.current.onStatus('地图初始化失败。已保留知识内容，请重试。') })
     let resizeDeferred=false
@@ -667,31 +788,22 @@ export default function AtlasMap(props: Props) {
     const resize = new ResizeObserver(resizeMap)
     resize.observe(container.current!)
     return () => {
-      disposed = true; cancelAnimationFrame(refreshFrame); abort.abort(); cancelAnimationFrame(frameRequest); resize.disconnect(); onlineRef.current?.destroy(); onlineRef.current = null; map.remove(); mapRef.current = null; ensureRef.current = null; religionRef.current = null
+      disposed = true; cancelAnimationFrame(refreshFrame); abort.abort(); cancelAnimationFrame(frameRequest); resize.disconnect(); onlineRef.current?.destroy(); onlineRef.current = null; transportRef.current = null; map.remove(); mapRef.current = null; ensureRef.current = null; religionRef.current = null
       if (window.__terraAtlas === handle) delete window.__terraAtlas
     }
   }, [])
   useEffect(() => {
     const map = mapRef.current
     if (!map?.getLayer('relief')) return
-    applyLayers(map, props.layers, props.opacity, props.thematic)
-  }, [props.layers, props.opacity, props.thematic])
+    applyLayers(map, props.layers, props.opacity, props.thematic, props.topic)
+  }, [props.layers, props.opacity, props.thematic, props.topic])
   useEffect(() => {
     if (!mapRef.current?.getLayer('relief')) return
-    const names: string[] = []
-    if (props.layers.terrain || props.layers.mountains) names.push('regions')
-    if (props.layers.mountains) names.push('peaks', 'summits')
-    if (props.layers.rivers) names.push('rivers')
-    if (props.layers.lakes) names.push('lakes')
-    if (props.layers.climate) names.push('climate')
-    if (props.layers.provinces) names.push('provinces')
-    if(props.layers.cities)names.push('cities')
-    if(props.layers.basins)names.push('basins')
-    if(props.layers.plates)names.push('plates')
-    if (props.layers.language) names.push(thematicModes(props.thematic).languageMode==='overview'?'countries':thematicModes(props.thematic).languageMode==='points'?'languages':'language-areas')
-    if (props.layers.religion) names.push('human')
-    void ensureRef.current?.(names)
+    void ensureRef.current?.(layerSources(props.layers,props.thematic))
   }, [props.layers,props.thematic?.languageMode])
+  useEffect(() => {
+    transportRef.current?.update(props.layers,props.appearance,props.selectedTransportId ?? props.selection?.transport?.id)
+  }, [props.layers,props.appearance,props.selectedTransportId,props.selection?.transport?.id])
   useEffect(()=>{relationRef.current?.()},[props.topic])
   useEffect(() => { religionRef.current?.() }, [props.thematic?.religion])
   useEffect(() => { onlineRef.current?.update(props.display) }, [props.display])
@@ -700,12 +812,12 @@ export default function AtlasMap(props: Props) {
     const map = mapRef.current
     if (!map?.getSource('selection')) return
     selectGeometry(map, dataRef.current, props.selection)
-    if (props.selection) void ensureRef.current?.(sourcesForSelection(props.selection))
+    if (props.selection) void ensureRef.current?.(sourcesForSelection(props.selection),selectionIds(props.selection))
   }, [props.selection])
   useEffect(() => {
     const map = mapRef.current
     if (!map) return
-    if (props.mode === 'measure') map.doubleClickZoom.disable(); else map.doubleClickZoom.enable()
+    if (props.mode === 'measure'||props.mode==='route') map.doubleClickZoom.disable(); else map.doubleClickZoom.enable()
     map.getCanvas().style.cursor = props.mode && props.mode !== 'explore' ? 'crosshair' : ''
   }, [props.mode])
   return <div ref={container} className="atlas-map" aria-label={props.embedded?'配图中的交互式地理地图':'交互式地理地图'} data-testid="atlas-map" data-embedded={props.embedded||undefined}/>

@@ -70,6 +70,7 @@ test('optimization: two ordinary countries retain their comparison details and r
   await select(page,'法国');await expandCard(page)
   await page.getByRole('button',{name:'加入两地对比'}).click()
   await expect(page.getByRole('combobox',{name:'对比地点 A'})).toHaveValue('country-fra')
+  await expect(page.getByRole('group',{name:'对比示例'})).toHaveCount(0)
   await expect(page.locator('.compare-place').first()).toContainText('法国')
   await page.getByRole('button',{name:'关闭对比',exact:true}).click()
   await expect(page.locator('.knowledge-panel h2')).toHaveText('法国')
@@ -89,6 +90,8 @@ test('optimization: two ordinary countries retain their comparison details and r
     return source.data.features.map(feature=>[feature.properties.id,feature.geometry.type])
   })).toEqual([['country-fra','MultiPolygon']])
   await mapSettled(page)
+  const resume=page.getByRole('button',{name:'返回两地对比',exact:true})
+  if(await resume.isVisible())await resume.click()
   await page.getByRole('button',{name:'关闭对比',exact:true}).click()
   await expect(page.locator('.knowledge-panel h2')).toHaveText('法国')
   await page.getByRole('button',{name:'关闭知识卡片',exact:true}).click()
@@ -110,6 +113,13 @@ test('optimization: both places and annual climate values are visible together',
   await expect(summary).toContainText('1991–2020')
   await expect(summary).toContainText('不代表整个国家、山脉或流域')
   await page.screenshot({path:info.outputPath('climate-summary.png')})
+  await page.locator('.compare-chooser summary').click()
+  await page.getByRole('combobox',{name:'对比地点 A'}).selectOption('yangtze')
+  await page.locator('.compare-chooser summary').click()
+  await page.getByRole('combobox',{name:'对比地点 B'}).selectOption('yellow-river')
+  await expect(summary.getByRole('row',{name:/定位点坐标/})).toContainText('°E')
+  await expect(page.locator('.comparison-insight')).toContainText(/长江和黄河各取表中一个定位点，两点间的大圆距离/)
+  await expect(summary.getByRole('row',{name:/干流长度/})).toContainText('6,300')
 })
 
 test('optimization: a real country without statistics finishes loading with an honest empty state',async({page},info)=>{
@@ -128,6 +138,21 @@ test('optimization: a real country without statistics finishes loading with an h
     await profile.scrollIntoViewIfNeeded()
     await page.screenshot({path:info.outputPath('missing-country-data.png')})
   }finally{release()}
+})
+
+test('optimization: a country card connects its WDI reporting unit and keeps combined islands unassigned',async({page})=>{
+  for(const [name,expectedPopulation,expectedUrban,scope] of [
+    ['南苏丹','11,943,408人','21.4%',''],
+    ['巴勒斯坦','5,289,152人','87.1%','约旦河西岸和加沙地带'],
+    ['泽西','暂无本地区单列值','暂无本地区单列值','海峡群岛合并统计'],
+  ]){
+    await select(page,name)
+    const profile=page.getByTestId('country-context')
+    if(!await profile.isVisible())await page.getByText('展开地点介绍',{exact:true}).click()
+    const section=profile.locator('section').filter({has:page.getByRole('heading',{name:'人口与城镇 · 2024'})})
+    await expect(section.locator('dd')).toHaveText([expectedPopulation,expectedUrban])
+    if(scope)await expect(section).toContainText(scope)
+  }
 })
 
 test('optimization: language overviews display translated and preserved source entries in order',async({page},info)=>{

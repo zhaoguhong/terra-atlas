@@ -27,8 +27,11 @@ test('map extent clarity: five oceans render their bound reference areas in the 
     const source=window.__terraAtlas!.map.getSource('relations')!.serialize() as {data:{features:{geometry:{type:string};properties:{topicMemberId:string}}[]}}
     return source.data.features.map(feature=>({member:feature.properties.topicMemberId,type:feature.geometry.type}))
   })
-  expect(representation.every(feature=>/Polygon/.test(feature.type))).toBe(true)
-  for(const id of ids)expect(representation.some(feature=>feature.member===id)).toBe(true)
+  for(const id of ids){
+    const shapes=representation.filter(feature=>feature.member===id)
+    expect(shapes.length).toBeGreaterThan(0)
+    expect(shapes.every(feature=>/Polygon/.test(feature.type))).toBe(true)
+  }
   await page.screenshot({path:info.outputPath('five-oceans-rendered-extents.png')})
 })
 

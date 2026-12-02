@@ -2,8 +2,9 @@ import {expect,test} from '@playwright/test'
 import {baseReady,mapSettled,renderFrames} from './map-readiness'
 import {chooseTheme} from './theme-controls'
 
-test('layer toolbar independently previews settings and preserves the desktop reader',async({page},info)=>{
-  test.skip(info.project.name!=='desktop','desktop popover alongside the reader')
+test.skip(({isMobile})=>isMobile,'desktop popover alongside the reader')
+
+test('layer toolbar independently previews settings and preserves the desktop reader',async({page})=>{
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
   await page.goto('/');await baseReady(page);await mapSettled(page)

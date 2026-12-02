@@ -61,3 +61,47 @@ test('explicit chapter wins over another tab and follows reload position',async(
   await page.reload();await expect(page.locator('.reading-chapter-select select')).toHaveValue('karst')
   await other.close()
 })
+
+test('a slow reader module keeps the chapter readable and enables the first bookmark click when ready',async({page})=>{
+  const module=/\/assets\/TopicReader-[^/]+\.js(?:\?.*)?$/
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route(module,async route=>{await gate;await route.continue()})
+  try{
+    await Promise.all([
+      page.waitForRequest(module),
+      page.goto('./topics/landform-landscapes/#karst',{waitUntil:'commit'}),
+    ])
+    const reader=page.getByRole('region',{name:'完整专题阅读'})
+    const bookmark=reader.getByRole('button',{name:'收藏专题',exact:true})
+    await expect(reader.locator('#karst h2')).toBeInViewport()
+    await expect(reader.locator('#karst p').first()).toBeVisible()
+    await expect(bookmark).toBeDisabled()
+    await expect(reader.locator('button:enabled,select:enabled')).toHaveCount(0)
+    const sources=reader.locator('.article-sources')
+    await sources.locator('summary').press('Enter')
+    await expect(sources.locator('details')).toHaveAttribute('open','')
+    await expect(sources.getByRole('link').first()).toBeVisible()
+    release()
+    await expect(bookmark).toBeEnabled()
+    await expect(reader.locator('.reading-chapter-select select')).toHaveValue('karst')
+    await bookmark.click()
+    await expect(reader.getByRole('button',{name:'取消收藏专题',exact:true})).toHaveAttribute('aria-pressed','true')
+    await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')||'{}').savedTopics)).toEqual(['landform-landscapes'])
+  }finally{release()}
+})
+
+test.describe('static article navigation',()=>{
+  test.use({javaScriptEnabled:false})
+  test('related reading and the directory remain reachable through native links',async({page})=>{
+    await page.goto('./topics/landform-landscapes/#karst')
+    const related=page.locator('.reading-related a').first()
+    const destination=await related.getAttribute('href')
+    expect(destination).toBeTruthy()
+    await related.click()
+    await expect(page).toHaveURL(new URL(destination!,page.url()).href)
+    await expect(page.locator('.topic-reading-page h1')).toBeVisible()
+    await page.locator('.static-navigation').getByRole('link',{name:'学主题',exact:true}).click()
+    await expect(page.locator('.static-directory h1')).toHaveText('学主题')
+  })
+})

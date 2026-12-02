@@ -1,0 +1,67 @@
+{
+  "route": "西安至汉中",
+  "outputs": {
+    "src/data/qinling-route.json": "4535a9701bf372e655296e491db5b3342f842ed669d2db1fe589a520570589b4",
+    "public/media/routes/qinling-relief.webp": "abec16089b88fce721f88cfdff54cb05cef512ff8bb214ab5b6c782a1d814ef0"
+  },
+  "terrain": {
+    "provider": "Mapzen / Tilezen Terrain Tiles on AWS",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "inputUrlTemplate": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+    "attribution": "Elevation processing by Mapzen / Tilezen. SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1 courtesy of NOAA.",
+    "attributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "sampleProcessing": "在西安和汉中两个城区代表点之间按 WGS84 大地线取 201 个等距位置。以 Terrarium 第 7 级高程瓦片取最近格网的米值，四舍五入到整数。样点间距约 1.10 公里。",
+    "reliefProcessing": "第 9 级 Terrarium 格网经双线性重采样得到经纬度矩形的 720 × 490 图像，用分层设色和西北光照晕渲，图像纵轴自北向南。范围依次为西、南、东、北。",
+    "reliefBounds": [
+      106.65,
+      32.78,
+      109.35,
+      34.48
+    ],
+    "inputSha256": {
+      "7/102/51.png": "edaeff738f17c3ff95d740222e2a88882791ef32055c0b19a2beb00ba712fc40",
+      "9/407/203.png": "6a8ce9941930600ec7907351a499c4fb48db79b6e4eb55cb197748ce95a8c796",
+      "9/407/204.png": "8b29a7e50dbc6a0e973e1a96074863a1d54dc66388549d8790e275ee57846ad8",
+      "9/407/205.png": "351c81c0eac4a72558b04659dbc72ca354207b8338ee331e33a909ad090f8467",
+      "9/407/206.png": "6aec723abfef21ad32f7228ebf68c9f8ba0730b619520285e931c4f253c068b6",
+      "9/408/203.png": "86337c0c7e9e215c6dc5f5e711ba0993706bc768291e4386dc771df20612914f",
+      "9/408/204.png": "4ce10d7b915d5ae36ae1ff6757ad2dd6b9a79d9af3af5fe5753c8aed1b3887a4",
+      "9/408/205.png": "2c05c89155f0198b4ffa5671f743f8a8dac105b463f410e45668e1665f8556b6",
+      "9/408/206.png": "2205620b94eecafdf8295554e196b0343d57cd6f0668a6acdb9401d325015402",
+      "9/409/203.png": "8dfe9cea463644146d88db4a2f693217e0dd6edb354a51dc18f9385bebf95393",
+      "9/409/204.png": "40763e1d137a027ce0e88a82162b7b4a68fb8e9482bd3939ddb3606f65ca6528",
+      "9/409/205.png": "33d14ead38beb87644846bbbc6deb55927aeaa4dae0ad36915fc27db822ffa08",
+      "9/409/206.png": "79faf73c2b34df12f4aeceb626334b6a6352799ddd9cbb3ddb01ecdbf6e8ce94",
+      "9/410/203.png": "f2167422e03dd3b3b4aff57394377a044fbbf21c3d974f80cf889272259dca40",
+      "9/410/204.png": "739783940b5a479d58d839efe76f23dff8c2513ab86c8613579780c461cee654",
+      "9/410/205.png": "de4940f89d0466b81d89065d332d519180e4cdcba2548f287e1d58db0fbd4fb0",
+      "9/410/206.png": "7136e5c41ab86c4f9bb8081e47b2b771c8032be3ed62b244ab5e875d0cdadc4f",
+      "9/411/203.png": "077d2f3ed694050f8c59ee418c008a29363676f621d6ede602a7fdb4196ea47a",
+      "9/411/204.png": "71384c7d1b81a3a9da11d7346032f1d000e451520ced533b3eb4a5fdd33b3c14",
+      "9/411/205.png": "32d5a49ff5aa9a13daf2f3cf81b66ebdfc08e5d3aa46054eb4624192556a55c4",
+      "9/411/206.png": "81d4164f52076a5b5a163ea44e30af7281230ed898cd9594cb2f16a92d3e362c"
+    }
+  },
+  "watershed": {
+    "dataset": "BasinATLAS v1.0, level 3",
+    "doi": "10.6084/m9.figshare.9890531.v1",
+    "inputLock": "scripts/basin-atlas-inputs.lock.json",
+    "attribution": "Linke et al. (2019), doi:10.1038/s41597-019-0300-6; underlying delineations Lehner & Grill (2013), doi:10.1002/hyp.9740.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "processing": "以城区代表点起止的大地线与第 3 级流域单元求交。在相邻的异流域样点间二分定位边界，得到距西安约 102.39 公里的交点。保留最近样点（第 93 号，自零起算）供站点定位。该边界为流域数据表示的分水位置。",
+    "basinIdsFromNorthToSouth": [
+      4030007850,
+      4030009880
+    ]
+  },
+  "rivers": {
+    "dataset": "Natural Earth 1:10m Rivers + Lake Centerlines",
+    "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+    "license": "Public domain",
+    "url": "https://www.naturalearthdata.com/",
+    "input": "public/data/rivers.geojson",
+    "sha256": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324",
+    "processing": "d3-geo 等距圆柱投影，按底图范围裁剪。SVG 路径坐标保留一位小数，第二坐标乘以 rivers.verticalScale 后与 720 × 490 图像对齐。"
+  }
+}

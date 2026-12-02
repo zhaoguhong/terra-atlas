@@ -1,5 +1,5 @@
 import {expect,test} from '@playwright/test'
-import {studyReady as baseReady,selectedGeometry,sourceLoaded} from './map-readiness'
+import {studyReady as baseReady,selectedGeometry} from './map-readiness'
 
 test.use({reducedMotion:'reduce'})
 
@@ -11,15 +11,14 @@ test('figure map: lazy real geometry, local selection, one inset and full-map re
   const article=page.locator('.topic-reading-page:not([hidden])')
   const figure=article.locator('[data-media-id="china-plateaus-illustration"]')
   await expect(article.locator('.reading-inline-map')).toHaveCount(0)
-  await expect(page.locator('.maplibregl-map')).toHaveCount(1)
-  await page.evaluate(()=>{(window as unknown as {mainMapForTest:unknown}).mainMapForTest=window.__terraAtlas})
+  await expect(page.locator('.maplibregl-map')).toHaveCount(0)
   const toggle=figure.getByRole('button',{name:'看地图：中国四大高原位置示意',exact:true})
   await toggle.click()
   const inset=figure.getByRole('region',{name:'中国四大高原位置示意的交互地图',exact:true})
   await expect(inset).toHaveAttribute('data-map-ready','true',{timeout:30000})
   await expect(inset.locator('canvas.maplibregl-canvas')).toBeVisible()
   await expect(inset.locator('.maplibregl-map')).not.toHaveAttribute('inert')
-  expect(await page.evaluate(()=>window.__terraAtlas===(window as unknown as {mainMapForTest:unknown}).mainMapForTest)).toBe(true)
+  expect(await page.evaluate(()=>!!window.__terraAtlas)).toBe(false)
   await expect.poll(async()=>JSON.parse(await inset.getAttribute('data-relations-geometry')||'[]').map((feature:{type:string})=>feature.type).sort()).toEqual(['Polygon','Polygon','Polygon','MultiPolygon'].sort())
   await inset.getByRole('button',{name:'内蒙古高原 区域范围',exact:true}).click()
   await expect(inset).toHaveAttribute('data-selected-place','inner-mongolian-plateau')
@@ -39,8 +38,10 @@ test('figure map: lazy real geometry, local selection, one inset and full-map re
   await inset.getByRole('button',{name:'在完整地图中查看',exact:true}).click()
   await expect(page.locator('.knowledge-panel h2')).toHaveText('内蒙古高原')
   await selectedGeometry(page)
+  await page.evaluate(()=>{(window as unknown as {mainMapForTest:unknown}).mainMapForTest=window.__terraAtlas})
   await page.locator('.reading-return-button').click()
   await expect(article).toBeVisible()
+  await expect(inset.getByRole('button',{name:'在完整地图中查看',exact:true})).toBeFocused()
   await expect(inset).toHaveAttribute('data-selected-place','inner-mongolian-plateau')
   await expect(inset.locator('.maplibregl-map')).not.toHaveAttribute('inert')
   await inset.getByRole('button',{name:'收起配图地图',exact:true}).click()
@@ -71,7 +72,7 @@ test('retired review chapter opens the readable overview',async({page})=>{
 
 test('figure map: a failed geometry request can recover without leaving the article',async({page})=>{
   await page.goto('/#read=china-terrain&chapter=part-china-plateaus&topic=china-terrain')
-  await baseReady(page);await sourceLoaded(page,'regions')
+  await baseReady(page)
   await page.route('**/data/regions.geojson{,.gz}',route=>route.fulfill({status:503,body:'unavailable'}))
   const article=page.locator('.topic-reading-page:not([hidden])')
   const figure=article.locator('[data-media-id="china-plateaus-illustration"]')

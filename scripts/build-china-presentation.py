@@ -129,6 +129,7 @@ output = {
     'inputs': [{'path': p, 'sha256': digest(ROOT / p)} for p in inputs],
     'outputs': [{'path': 'public/data/' + name, 'sha256': digest(PUBLIC / name)} for name in changed] + [{'path': 'src/data/china-regional-cities.json', 'sha256': digest(regional_city_path)}],
     'validation': {'chinaSourceIds': CHINA_IDS, 'regionsBelongToChina': True, 'originalStatisticalFootprintsPreserved': True, 'taipeiIsNotNationalCapital': True},
+    'storageRevision': {'date': '2026-11-17', 'note': '仅将人口核验几何写入改为无损gzip；省区生成及中国展示逻辑未变。'},
 }
 write(RESEARCH / 'china-presentation-sources.json', output, pretty=True)
 write(PUBLIC / 'china-presentation-sources.json', output, pretty=True)

@@ -18,7 +18,9 @@ export function migrateReadingProgress(progress:Record<string,ReadingProgress>){
   for(const [id,value] of Object.entries(progress)){
     const target=resolveTopicReference(id,value.sectionId)
     if(!result[target.topicId]||result[target.topicId].updatedAt<value.updatedAt)
-      result[target.topicId]={...value,sectionId:target.sectionId||value.sectionId,offset:target.sectionId===value.sectionId?value.offset:0}
+      result[target.topicId]=target.sectionId&&target.sectionId!==value.sectionId
+        ?{sectionId:target.sectionId,offset:0,updatedAt:value.updatedAt}
+        :{...value}
   }
   return result
 }

@@ -80,12 +80,19 @@ test('reading: simple map, searchable catalogue, full article and attributed ima
 })
 
 test('reading: case map and browser navigation preserve chapter, position and selected geometry',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'})
   await page.goto('/');await baseReady(page);await readTopic(page)
   await selectChapter(page,'karst')
   const chapter=reader(page).locator('[data-reading-section="karst"]')
   await expect.poll(async()=>(await progress(page))?.sectionId).toBe('karst')
   await chapter.getByRole('button',{name:'在地图上看 · 桂林喀斯特 · 漓江段',exact:true}).scrollIntoViewIfNeeded()
   const top=await reader(page).locator('.reading-body').evaluate(e=>e.scrollTop)
+  const transition=await page.evaluateHandle(()=>{
+    const map=window.__terraAtlas!.map,start=map.getZoom(),result={intermediate:false}
+    const observe=()=>{if(map.getZoom()>start+.05&&map.getZoom()<7.95){result.intermediate=true;map.off('zoom',observe)}}
+    map.on('zoom',observe)
+    return result
+  })
   await chapter.getByRole('button',{name:'在地图上看 · 桂林喀斯特 · 漓江段',exact:true}).click()
   await expect(page.locator('.knowledge-panel h2')).toHaveText('桂林喀斯特 · 漓江段')
   await selectedGeometry(page)
@@ -94,6 +101,8 @@ test('reading: case map and browser navigation preserve chapter, position and se
     const source=window.__terraAtlas!.map.getSource('selection')!.serialize() as {data:{features:{geometry:{type:string}}[]}}
     return source.data.features.map(f=>f.geometry.type)
   })).toEqual(['Point'])
+  expect((await transition.jsonValue()).intermediate).toBe(true)
+  await transition.dispose()
   const mapState=await page.evaluate(()=>({center:window.__terraAtlas!.map.getCenter().toArray(),zoom:window.__terraAtlas!.map.getZoom()}))
   await page.locator('.reading-return-button').click()
   await expect(reader(page)).toBeVisible()

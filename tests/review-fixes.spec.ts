@@ -124,9 +124,9 @@ test('review fixes: newly saved city retains its readable bookmark name and full
   await clickHeaderAction(page,'打开收藏')
   await page.getByRole('textbox',{name:'地图视图名称'}).fill('丽江实存视图')
   await page.getByRole('button',{name:'保存命名地图视图'}).click()
-  const record=await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))
-  expect(record.placeNames['city-ne-1159147031']).toBe('丽江')
-  expect(record.savedViews[0]).toMatchObject({place:'city-ne-1159147031',featureId:'city-ne-1159147031'})
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))).toMatchObject({
+    placeNames:{'city-ne-1159147031':'丽江'},savedViews:[{place:'city-ne-1159147031',featureId:'city-ne-1159147031'}],
+  })
   const close=page.getByRole('button',{name:'关闭探索面板',exact:true})
   if(await close.isVisible())await close.click()
   if(await handle.isVisible())await handle.press('Home')

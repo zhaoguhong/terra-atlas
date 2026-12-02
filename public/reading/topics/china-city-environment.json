@@ -2,7 +2,7 @@
   "id": "china-city-environment",
   "title": "城市与自然环境",
   "introduction": "北京和上海的马路都要排雨水，遇到的难题却不同。北京西北的山坡会把水送向平原，上海的河道则一直通到受潮汐影响的长江口。沿一场雨往下游走，再沿一股自来水往上游找，城市与周围山河的关系就显出来了。",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-01",
   "sections": [
     {
       "id": "section-1",
@@ -67,7 +67,8 @@
       ],
       "caseIds": [
         "guangdong",
-        "sichuan"
+        "sichuan",
+        "pearl-delta"
       ],
       "continuation": true
     },
@@ -117,7 +118,13 @@
       "title": "城区以外也有城市的用地",
       "paragraphs": [
         "一座城从外地运来粮食、电力和建材，也把使用后的污水、废物送去处理。居民增加时，改变的既有城区的房屋，也有供水地的取水量、郊区的处理设施和连接产地的运输线路。循着水管、河道和运粮的道路往外看，能找到许多与这座城市一道运转的地方。"
-      ]
+      ],
+      "mediaIds": [
+        "diagram-food-water"
+      ],
+      "mediaAfterParagraph": {
+        "diagram-food-water": 0
+      }
     }
   ],
   "questions": [
@@ -154,6 +161,18 @@
     {
       "title": "中国科学院南京地湖所 · 浅水湖泊水动力",
       "url": "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
+    },
+    {
+      "title": "中国政府网 · 粤港澳大湾区发展规划纲要（2019）",
+      "url": "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html"
+    },
+    {
+      "title": "交通运输部珠江航务管理局 · 珠江水系航运简介",
+      "url": "https://zjhy.mot.gov.cn/zhuhanggk/shuixijj/201909/t20190916_3266853.html"
+    },
+    {
+      "title": "宁夏水利厅 · 珠江与沿海河流",
+      "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html"
     }
   ],
   "presentation": "essay"

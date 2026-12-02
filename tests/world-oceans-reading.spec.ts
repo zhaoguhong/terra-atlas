@@ -4,6 +4,28 @@ import {studyReady as baseReady,selectedGeometry} from './map-readiness'
 const visibleReader='.topic-reading-page:not([hidden])'
 test.use({reducedMotion:'reduce'})
 
+test('world geography: each library cover and article map displays its own topic title',async({page})=>{
+  for(const title of ['七大洲','五大洋']){
+    await page.goto('/topics/')
+    const cover=page.getByRole('button',{name:'打开专题：'+title,exact:true}).locator('img')
+    await cover.scrollIntoViewIfNeeded()
+    await cover.evaluate((img:HTMLImageElement)=>img.decode())
+    const src=await cover.evaluate((img:HTMLImageElement)=>img.currentSrc)
+    const response=await page.request.get(src)
+    expect(response.ok()).toBe(true)
+    const heading=await page.evaluate(svg=>new DOMParser().parseFromString(svg,'image/svg+xml').querySelector('text')?.textContent,await response.text())
+    expect(heading).toBe(title)
+    await cover.click()
+    const reader=page.locator(visibleReader)
+    await expect(reader.locator('h1')).toHaveText(title)
+    const map=reader.getByRole('button',{name:'放大图片：'+title,exact:true})
+    await map.click()
+    const enlarged=reader.getByRole('dialog',{name:title,exact:true}).locator('img')
+    await enlarged.evaluate((img:HTMLImageElement)=>img.decode())
+    expect(await enlarged.evaluate((img:HTMLImageElement)=>img.currentSrc)).toBe(src)
+  }
+})
+
 for(const [id,chapter,next,section] of [
   ['world-continents','world-regional-comparison-module-countries','world-regional-comparison','world-regional-comparison-module-countries'],
   ['world-continents','world-continents-module-eurasia','world-continents','asia'],

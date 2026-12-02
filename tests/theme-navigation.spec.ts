@@ -287,6 +287,7 @@ test('theme navigation: map positioning preserves the theme, member, layers and 
   await searchTheme(page,china)
   await selectMember(page,china.stops[1])
   const original=await camera(page)
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).topicId)).toBe(china.id)
   const layers=await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers)
   await page.locator('.explorer-scroll').evaluate(element=>{element.scrollTop=180})
   const scroll=await page.locator('.explorer-scroll').evaluate(element=>element.scrollTop)
@@ -296,7 +297,7 @@ test('theme navigation: map positioning preserves the theme, member, layers and 
   await expect(page.locator('.knowledge-panel h2')).toHaveText(cardById(china.stops[1]).name)
   await expect(page.getByRole('combobox',{name:'切换主题成员',exact:true})).toHaveValue(china.stops[1])
   expect(await page.locator('.explorer-scroll').evaluate(element=>element.scrollTop)).toBeCloseTo(scroll,0)
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers)).toEqual(layers)
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers)).toEqual(layers)
   expect((await camera(page)).zoom).toBeLessThan(original.zoom)
   await page.goBack()
   await memberLocated(page,china.stops[1])
@@ -366,7 +367,10 @@ for(const [id,label,source,layer] of [
       await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).thematic.opacity)).toBe(0.15)
     }
     await mapSettled(page)
-    const before=await page.evaluate(layer=>({thematic:JSON.parse(localStorage.getItem('terra-atlas-v1')!).thematic,filter:window.__terraAtlas!.map.getFilter(layer),paint:window.__terraAtlas!.map.getPaintProperty(layer,layer==='religion-fill'||layer==='language-area-fill'?'fill-color':'circle-color')}),layer)
+    const key=id==='map-religion'?'religion':'language'
+    await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).thematic[key],key)).toBe(chosen)
+    const readState=()=>page.evaluate(layer=>({thematic:JSON.parse(localStorage.getItem('terra-atlas-v1')!).thematic,filter:window.__terraAtlas!.map.getFilter(layer),paint:window.__terraAtlas!.map.getPaintProperty(layer,layer==='religion-fill'||layer==='language-area-fill'?'fill-color':'circle-color')}),layer)
+    const before=await readState()
     await searchTheme(page,topicById('china-terrain'))
     await page.goBack()
     await expect(page.locator('.topic-library')).toBeVisible()
@@ -375,8 +379,7 @@ for(const [id,label,source,layer] of [
     await expect(page.getByRole('combobox',{name:label,exact:true})).toHaveValue(chosen!)
     await sourceLoaded(page,source)
     await mapSettled(page)
-    const after=await page.evaluate(layer=>({thematic:JSON.parse(localStorage.getItem('terra-atlas-v1')!).thematic,filter:window.__terraAtlas!.map.getFilter(layer),paint:window.__terraAtlas!.map.getPaintProperty(layer,layer==='religion-fill'||layer==='language-area-fill'?'fill-color':'circle-color')}),layer)
-    expect(after).toEqual(before)
+    await expect.poll(readState).toEqual(before)
   })
 }
 

@@ -12,6 +12,7 @@ coverage/
 # Private deployment, raw source caches and review evidence
 .local/
 data/raw/
+山河图-探索记录*.json
 
 # Credentials and local settings (never part of a source release)
 .env*

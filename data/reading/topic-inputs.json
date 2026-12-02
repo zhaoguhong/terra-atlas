@@ -566,7 +566,8 @@
       "pearl-river",
       "mekong",
       "amur",
-      "tarim-river"
+      "tarim-river",
+      "south-north-water"
     ],
     "layers": [
       "terrain",
@@ -615,6 +616,14 @@
           "tarim-river"
         ],
         "detail": "河水去向影响下游环境，也影响用水协调。塔里木下游生态依赖上游来水，黑龙江则有跨境和入海联系。 黑龙江：冬季结冰、春季融雪与夏季季风降雨影响流量，不同支流的高峰时间可能不同。高纬度不等于全年缺雨；盆地、平原和山地也改变洪水传播方式。"
+      },
+      {
+        "id": "water-transfer",
+        "title": "南水北调怎样跨过分水岭",
+        "description": "天然河流的汇水范围由地势划分，人修的水渠却可以越过分水岭。南水北调中线在汉江的丹江口水库取水，把一部分原会沿汉江流向长江的水引入干渠，送往河南、河北、北京和天津。调水改变了这部分水的去向，山脊的位置和山坡天然的排水方向仍然如故。",
+        "stops": [
+          "south-north-water"
+        ]
       }
     ],
     "sources": [
@@ -661,6 +670,10 @@
       {
         "title": "中国科学院地质地球所 · 塔河生态恢复",
         "url": "https://igg.cas.cn/hejl/jldt/201510/t20151029_4450452.html"
+      },
+      {
+        "title": "中国政府网 · 南水北调中线一期通水与供水口径",
+        "url": "https://www.gov.cn/xinwen/2015-12/08/content_5021383.htm"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -1772,6 +1785,10 @@
       {
         "title": "中国政府网资料 · 中华人民共和国行政区划",
         "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+      },
+      {
+        "title": "湖南省生态环境厅 · 长江河口生态环境修复",
+        "url": "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -1821,7 +1838,8 @@
       "taklamakan",
       "tarim-river",
       "qinghai-lake",
-      "xinjiang"
+      "xinjiang",
+      "hetao-irrigation"
     ],
     "layers": [
       "terrain",
@@ -1871,6 +1889,14 @@
           "xinjiang"
         ],
         "detail": "两处属于不同水文系统。比较降水、入流与蒸发，再从省域尺度看山地、绿洲和荒漠的内部差异。 青海湖：河流和降水输入湖泊，蒸发是重要损失，缺少自然外流出口让溶解盐类累积。湖面变化取决于多年降水、入湖径流与蒸发之差，不能从一场雨直接预测多年趋势。"
+      },
+      {
+        "id": "hetao-irrigation",
+        "title": "河套灌区怎样把盐排出田间",
+        "description": "在内蒙古巴彦淖尔的河套灌区，引水渠把黄河水送到少雨的平原上。渠水给作物补水，也带来少量溶解的盐。如果灌下去的水使地下水位升高，水就更容易沿土粒间的细孔回到地表。当地蒸发旺盛，地面干了，盐却可能越积越靠近根系。",
+        "stops": [
+          "hetao-irrigation"
+        ]
       }
     ],
     "sources": [
@@ -1929,6 +1955,14 @@
       {
         "title": "中国政府网资料 · 中华人民共和国行政区划",
         "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+      },
+      {
+        "title": "内蒙古自治区人民政府 · 国土空间规划",
+        "url": "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html"
+      },
+      {
+        "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
+        "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -1972,7 +2006,8 @@
       "northeast-china-plain",
       "sichuan",
       "guangdong",
-      "yunnan"
+      "yunnan",
+      "china-grain"
     ],
     "layers": [
       "terrain",
@@ -2006,7 +2041,8 @@
         "description": "东北与华北的冬季、生长季和用水条件不同。",
         "stops": [
           "north-china-plain",
-          "northeast-china-plain"
+          "northeast-china-plain",
+          "china-grain"
         ],
         "detail": "对照作物季节与降雨季节，再看土壤、灌溉和冬季环境。北方这个大范围概括仍包含明显差异。 华北平原：约30万平方千米的概括范围内，可以分辨山前冲积扇、古河道、湖洼与沿海低地。黄河历史改道改变了沉积与水系，今天的笔直河渠还包含人工治理的结果。"
       },
@@ -2054,6 +2090,14 @@
       {
         "title": "云南宣传网 · 云南省基本情况（2024）",
         "url": "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html"
+      },
+      {
+        "title": "国家统计局 · 2024年粮食产量数据公告",
+        "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html"
+      },
+      {
+        "title": "国家统计局 · National Grain Production in 2024",
+        "url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。"
@@ -2072,7 +2116,8 @@
       "shanghai",
       "guangdong",
       "sichuan",
-      "taihu"
+      "taihu",
+      "pearl-delta"
     ],
     "layers": [
       "terrain",
@@ -2108,7 +2153,8 @@
         "description": "广东和四川为城市提供不同的省域背景。",
         "stops": [
           "guangdong",
-          "sichuan"
+          "sichuan",
+          "pearl-delta"
         ],
         "detail": "广东有沿海与三角洲，四川跨盆地和高原。代表城市不能替代全省，城市与周围农田、山地和河流仍有联系。 广东：山地丘陵与珠江三角洲：省内北部山地、东西沿海和三角洲在地形与经济联系上不同。人口层可帮助观察集聚，不能由一个城市密度推断全省密度。"
       },
@@ -2150,6 +2196,18 @@
       {
         "title": "中国科学院南京地湖所 · 浅水湖泊水动力",
         "url": "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
+      },
+      {
+        "title": "中国政府网 · 粤港澳大湾区发展规划纲要（2019）",
+        "url": "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html"
+      },
+      {
+        "title": "交通运输部珠江航务管理局 · 珠江水系航运简介",
+        "url": "https://zjhy.mot.gov.cn/zhuhanggk/shuixijj/201909/t20190916_3266853.html"
+      },
+      {
+        "title": "宁夏水利厅 · 珠江与沿海河流",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -3106,7 +3164,11 @@
       "northern-china",
       "southern-china",
       "northwestern-china",
-      "qinghai-tibet-region"
+      "qinghai-tibet-region",
+      "xilingol-pasture",
+      "hetao-irrigation",
+      "yangtze-middle-lower-plain",
+      "rice-farming"
     ],
     "layers": [
       "terrain",
@@ -3140,7 +3202,9 @@
         "title": "南方地区",
         "description": "南方总体较湿润，河网、丘陵和稻作联系紧密。",
         "stops": [
-          "southern-china"
+          "southern-china",
+          "yangtze-middle-lower-plain",
+          "rice-farming"
         ],
         "detail": "沿海、盆地和高原有不同水热条件，农田需要供水也需要排涝。城市与乡村都依赖周围水土和交通。 南方地区：湿润、山地与河网：较丰富热量与水分支持部分稻作和多种作物，但陡坡、薄土与季节旱雨限制生产。作物安排不能从一个南方标签直接推出。"
       },
@@ -3161,6 +3225,15 @@
           "qinghai-tibet-region"
         ],
         "detail": "高寒环境限制热量，局地谷地仍提供不同生活与生产空间。内流湖和外流水系还要分别看水文出口。 青藏地区：高寒环境与多种水系：低纬度或中纬度位置不保证温暖，高原气温受海拔显著影响。但东南深谷、湖盆与高山的水热也不同，区域标签不能替代点位资料。"
+      },
+      {
+        "id": "xilingol-pasture",
+        "title": "锡林郭勒的牧草和河套的渠水",
+        "description": "内蒙古的草场与粮田，可以把这种差别讲得更具体。锡林郭勒草原的牧草在暖季生长，夏季雨水的多寡会影响当年有多少草可供牲畜采食。入冬后草的生长停下来，牧户还要准备过冬的饲草。往西到了河套平原，田间渠道引来黄河水，少雨的土地也能长出庄稼。同在内蒙古，草场主要等天上落雨，灌区则要看上游来水和渠水能否按时到田。",
+        "stops": [
+          "xilingol-pasture",
+          "hetao-irrigation"
+        ]
       }
     ],
     "sources": [
@@ -3275,6 +3348,26 @@
       {
         "title": "Jiang等（2023）· 图2中国四大地理区分区图（CC BY 4.0）",
         "url": "https://nhess.copernicus.org/articles/23/3747/2023/"
+      },
+      {
+        "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
+        "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
+      },
+      {
+        "title": "中国科学院地理资源所 · 长江中下游平原",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html"
+      },
+      {
+        "title": "农业农村部 · 粮食作物区域大配方与施肥建议",
+        "url": "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
+      },
+      {
+        "title": "国家统计局 · National Grain Production in 2024",
+        "url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html"
+      },
+      {
+        "title": "World Bank · India: Managing Floods and Droughts（2023）",
+        "url": "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -3639,6 +3732,330 @@
       {
         "title": "中国科学院地理资源所 · 中国最大的咸水湖",
         "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html"
+      },
+      {
+        "title": "UNESCO · 北京中轴线",
+        "url": "https://whc.unesco.org/en/list/1714/"
+      },
+      {
+        "title": "UNESCO · 大运河",
+        "url": "https://whc.unesco.org/en/list/1443/"
+      },
+      {
+        "title": "UNESCO · 承德避暑山庄及周围寺庙",
+        "url": "https://whc.unesco.org/en/list/703/"
+      },
+      {
+        "title": "UNESCO · 平遥古城",
+        "url": "https://whc.unesco.org/en/list/812/"
+      },
+      {
+        "title": "UNESCO · 元上都遗址",
+        "url": "https://whc.unesco.org/en/list/1389/"
+      },
+      {
+        "title": "UNESCO · 北京和沈阳的明清皇宫",
+        "url": "https://whc.unesco.org/en/list/439/"
+      },
+      {
+        "title": "UNESCO · 苏州古典园林",
+        "url": "https://whc.unesco.org/en/list/813/"
+      },
+      {
+        "title": "UNESCO · 杭州西湖文化景观",
+        "url": "https://whc.unesco.org/en/list/1334/"
+      },
+      {
+        "title": "UNESCO · 皖南古村落",
+        "url": "https://whc.unesco.org/en/list/1002/"
+      },
+      {
+        "title": "UNESCO · 福建土楼",
+        "url": "https://whc.unesco.org/en/list/1113/"
+      },
+      {
+        "title": "UNESCO · 宋元中国的世界海洋商贸中心泉州",
+        "url": "https://whc.unesco.org/en/list/1561/"
+      },
+      {
+        "title": "UNESCO · 景德镇手工瓷业遗存",
+        "url": "https://whc.unesco.org/en/list/1765/"
+      },
+      {
+        "title": "UNESCO · 泰山",
+        "url": "https://whc.unesco.org/en/list/437/"
+      },
+      {
+        "title": "UNESCO · 曲阜孔庙、孔林和孔府",
+        "url": "https://whc.unesco.org/en/list/704/"
+      },
+      {
+        "title": "UNESCO · 龙门石窟",
+        "url": "https://whc.unesco.org/en/list/1003/"
+      },
+      {
+        "title": "UNESCO · 武当山古建筑群",
+        "url": "https://whc.unesco.org/en/list/705/"
+      },
+      {
+        "title": "UNESCO · 开平碉楼与村落",
+        "url": "https://whc.unesco.org/en/list/1112/"
+      },
+      {
+        "title": "UNESCO · 大足石刻",
+        "url": "https://whc.unesco.org/en/list/912/"
+      },
+      {
+        "title": "UNESCO · 青城山与都江堰",
+        "url": "https://whc.unesco.org/en/list/1001/"
+      },
+      {
+        "title": "UNESCO · 红河哈尼梯田文化景观",
+        "url": "https://whc.unesco.org/en/list/1111/"
+      },
+      {
+        "title": "UNESCO · 拉萨布达拉宫历史建筑群",
+        "url": "https://whc.unesco.org/en/list/707/"
+      },
+      {
+        "title": "UNESCO · 秦始皇陵",
+        "url": "https://whc.unesco.org/en/list/441/"
+      },
+      {
+        "title": "UNESCO · 莫高窟",
+        "url": "https://whc.unesco.org/en/list/440/"
+      },
+      {
+        "title": "UNESCO · 西夏陵",
+        "url": "https://whc.unesco.org/en/list/1736/"
+      },
+      {
+        "title": "UNESCO · 澳门历史城区",
+        "url": "https://whc.unesco.org/en/list/1110/"
+      },
+      {
+        "title": "天津市人民政府 · 杨柳青年画与运河",
+        "url": "https://www.tj.gov.cn/sy/tjxw/202406/t20240617_6653394.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 朝鲜族长鼓舞",
+        "url": "https://www.ihchina.cn/project_details/13040.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 赫哲族鱼皮制作技艺",
+        "url": "https://www.ihchina.cn/Article/Index/detail?id=14425"
+      },
+      {
+        "title": "上海市民政局 · 上海石库门",
+        "url": "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_10574.html"
+      },
+      {
+        "title": "湖南省地方志编纂院 · 岳阳楼志",
+        "url": "https://dfz.hunan.gov.cn/dfz/dqsj/202211/t20221122_29134400.html"
+      },
+      {
+        "title": "生态环境部 · 桂林市灵渠",
+        "url": "https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal3/gx/202510/t20251011_1129181.shtml"
+      },
+      {
+        "title": "UNESCO · 黎族传统纺染织绣",
+        "url": "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153"
+      },
+      {
+        "title": "UNESCO · 侗族大歌",
+        "url": "https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202"
+      },
+      {
+        "title": "UNESCO · 花儿",
+        "url": "https://ich.unesco.org/en/RL/hua-er-00211"
+      },
+      {
+        "title": "宁夏水利厅 · 青铜峡灌区",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/zdxm/xmgk/202206/t20220624_3586403.html"
+      },
+      {
+        "title": "新疆水利厅 · 坎儿井系统",
+        "url": "https://slt.xinjiang.gov.cn/xjslt/c114428/202508/ba86b42de76746e7b8ffcf2edac4d120.shtml"
+      },
+      {
+        "title": "水利署 · 乌山头水库",
+        "url": "https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19384"
+      },
+      {
+        "title": "台湾宗教文化地图 · 鹿港南靖宫",
+        "url": "https://taiwangods.moi.gov.tw/Religious_Culture/html/cultural/3_0011.aspx?i=303"
+      },
+      {
+        "title": "香港离岛民政事务处 · 大澳棚屋",
+        "url": "https://www.islands.gov.hk/tc/explores-tai-o-tai-o-stilt-houses.php"
+      },
+      {
+        "title": "北京市科委 · 中关村与电子一条街",
+        "url": "https://kw.beijing.gov.cn/ztzl/rdzt/zgcsfq/index.html"
+      },
+      {
+        "title": "天津市政府 · 天津港与海铁联运",
+        "url": "https://www.tj.gov.cn/zwgk/szfwj/tjsrmzfbgt/202306/t20230608_6271501.html"
+      },
+      {
+        "title": "河北省文旅厅 · 石家庄工业遗址",
+        "url": "https://whly.hebei.gov.cn/c/2025-10-23/583022.html"
+      },
+      {
+        "title": "包头市政府 · 包头工业与城市概况",
+        "url": "https://www.baotou.gov.cn/yxbt/yxbt_btgk/btgk/202509/t20250910_491363.html"
+      },
+      {
+        "title": "辽宁省发展改革委 · 辽宁工业布局",
+        "url": "https://fgw.ln.gov.cn/fgw/attachDir/2022/02/2022021517091875160.pdf"
+      },
+      {
+        "title": "吉林省政府 · 长春的汽车与电影工业",
+        "url": "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202410/t20241001_3305055.html"
+      },
+      {
+        "title": "黑龙江省政府 · 哈尔滨铁路与近代建筑",
+        "url": "https://www.hlj.gov.cn/hlj/c107858/202506/c00_31852728.shtml"
+      },
+      {
+        "title": "浦东新区政府 · 浦东功能区及其发展",
+        "url": "https://www.pudong.gov.cn/zwgk/ghjh-fgw/2022/306/263656/7071d37279d640fc98fb90cc07fd1ae6.pdf"
+      },
+      {
+        "title": "江苏省政府 · 苏州制造业与产业分工",
+        "url": "https://www.jiangsu.gov.cn/art/2026/11/22/art_84324_11863239.html"
+      },
+      {
+        "title": "义乌市政府 · 小商品市场与商贸流通",
+        "url": "https://www.yw.gov.cn/art/2025/1/27/art_1229138370_59518545.html"
+      },
+      {
+        "title": "中国科学技术大学档案馆 · 迁校合肥",
+        "url": "https://arch.ustc.edu.cn/2026/0104/c40489a718621/page.htm"
+      },
+      {
+        "title": "福建侨网 · 侨批中的汇款与家书",
+        "url": "https://qb.fujian.gov.cn/mrms/202601/t20260109_7073355.htm"
+      },
+      {
+        "title": "赣州市政府 · 赣南脐橙的生产与流通",
+        "url": "https://www.ganzhou.gov.cn/gzszf/c102789rtufmuummqcsrrgcntfrk/202408/669ac326ca674acd94f8ee424d718837.shtml"
+      },
+      {
+        "title": "山东省大数据局 · 寿光蔬菜生产",
+        "url": "https://bdb.shandong.gov.cn/art/2025/2/14/art_79176_10332826.html"
+      },
+      {
+        "title": "郑州市粮食和物资储备局 · 小麦与速冻食品专用面粉",
+        "url": "https://lsj.zhengzhou.gov.cn/qyzs/7922635.jhtml"
+      },
+      {
+        "title": "中国工程院 · 赵梓森与武汉光通信研究",
+        "url": "https://www.cae.cn/cae/html/main/col44/2022-12/27/20221227124818720465957_1.html"
+      },
+      {
+        "title": "湖南省政府 · 轨道交通与陶瓷等工业项目",
+        "url": "https://www.hunan.gov.cn/zqt/zcsd/202606/t20260612_33999713.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 长沙花鼓戏",
+        "url": "https://www.ihchina.cn/art/detail/id/13504.html"
+      },
+      {
+        "title": "广东省侨务办公室 · 潮汕英歌舞",
+        "url": "https://www.qb.gd.gov.cn/whjy/content/post_1279580.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 柳州螺蛳粉制作技艺",
+        "url": "https://www.ihchina.cn/project_details/23595"
+      },
+      {
+        "title": "商务部 · 南宁与中国—东盟博览会",
+        "url": "https://dzswgf.mofcom.gov.cn/news/phone/183/2026/9/m-1788745930466.html"
+      },
+      {
+        "title": "海南省农业农村厅 · 冬季瓜菜与南繁育种",
+        "url": "https://agri.hainan.gov.cn/hnsnytywdt/tt/202205/t20220524_3200147.html"
+      },
+      {
+        "title": "重庆市地方志办公室 · 抗战时期的工厂内迁",
+        "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202605/t20260512_15669791.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 自贡井盐深钻汲制技艺",
+        "url": "https://www.ihchina.cn/art/detail/id/14374.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 茅台酒酿制技艺",
+        "url": "https://www.ihchina.cn/project_details/14365/"
+      },
+      {
+        "title": "UNESCO · 普洱景迈山古茶林文化景观",
+        "url": "https://whc.unesco.org/en/list/1665/"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 藏戏",
+        "url": "https://www.ihchina.cn/zangxi.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 安塞剪纸",
+        "url": "https://www.ihchina.cn/project_details/13934.html"
+      },
+      {
+        "title": "甘肃政务服务网 · 张掖制种条件",
+        "url": "https://zwfw.gansu.gov.cn/zhangye/tsfw/yshjzq/yszt/zyys/art/2022/art_db3d50959eab466ea6d428c02f444c7c.html"
+      },
+      {
+        "title": "中国科学院青海盐湖研究所 · 察尔汗钾肥生产史",
+        "url": "https://isl.cas.cn/qt/zt/sq60/zwxs/202505/t20250516_7655772.html"
+      },
+      {
+        "title": "国家铁路局 · 青藏铁路客货运输",
+        "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202607/t20260701_351532.shtml"
+      },
+      {
+        "title": "宁夏农业农村厅 · 中宁枸杞",
+        "url": "https://nynct.nx.gov.cn/rdzt/ppny/202310/t20231030_4332075.html"
+      },
+      {
+        "title": "UNESCO · 新疆维吾尔木卡姆艺术",
+        "url": "https://ich.unesco.org/en/RL/uyghur-muqam-of-xinjiang-00109"
+      },
+      {
+        "title": "台湾科学园区主管部门 · 新竹和南部科学园区产业",
+        "url": "https://www.nstc.gov.tw/folksonomy/detail/6551f365-d098-4a73-84bf-750623629dd7%3Fl%3Den"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 歌仔戏",
+        "url": "https://www.ihchina.cn/project_details/13290/"
+      },
+      {
+        "title": "香港特别行政区政府 · 香港便览",
+        "url": "https://www.gov.hk/sc/about/abouthk/factsheets/docs/coming_hk.pdf"
+      },
+      {
+        "title": "香港运输署 · 渡轮",
+        "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/"
+      },
+      {
+        "title": "澳门教育及青年发展局 · 澳门语言与货币",
+        "url": "https://portal.dsedj.gov.mo/webdsejspace/site/studyinmacau/sc/life-information.html"
+      },
+      {
+        "title": "澳门旅游局 · 土生菜及葡国菜",
+        "url": "https://www.macaotourism.gov.mo/zh-hans/dining/taste-of-macao/macanese-and-portuguese-dishes"
+      },
+      {
+        "title": "国家统计局 · 第七次全国人口普查公报（第三号，地区人口）",
+        "url": "https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902003.html"
+      },
+      {
+        "title": "国家统计局 · 第七次全国人口普查公报（第二号，港澳台数据口径）",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901082.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 清徐老陈醋酿制技艺",
+        "url": "https://www.ihchina.cn/art/detail/id/14369.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -4651,7 +5068,9 @@
       "great-plains",
       "ganges-plain",
       "pampas",
-      "amazon-basin"
+      "amazon-basin",
+      "great-plains-wheat",
+      "mekong-delta-farming"
     ],
     "layers": [
       "terrain",
@@ -4748,6 +5167,14 @@
       {
         "title": "NASA · Mud from the Andes Carried by the Amazon",
         "url": "https://science.nasa.gov/earth/earth-observatory/mud-from-the-andes-carried-by-the-amazon-147327/"
+      },
+      {
+        "title": "World Bank · Greening Viet Nam’s Rice Bowl: A Mekong Delta Success Story",
+        "url": "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story"
+      },
+      {
+        "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
+        "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
       }
     ],
     "modules": [
@@ -4770,7 +5197,9 @@
         "stops": [
           "great-plains",
           "ganges-plain",
-          "pampas"
+          "pampas",
+          "great-plains-wheat",
+          "mekong-delta-farming"
         ],
         "detail": "比较河流、雨季、土壤和生产安排。平缓地表便于部分耕作，实际农业还依赖灌排、技术与市场。 北美大平原：草地、农田与地下水：农田的方格和圆形灌溉图案体现土地划分与灌溉方式，并非自然边界。向南北移动还能比较小麦播种季节、牧场与作物组合，理解广阔平原为何不对应一种固定生产方式。"
       },
@@ -5112,7 +5541,8 @@
       "pampas",
       "okavango-delta",
       "sundarbans-mangroves",
-      "namib-sand-sea"
+      "namib-sand-sea",
+      "kafa-coffee"
     ],
     "layers": [
       "terrain",
@@ -5177,6 +5607,18 @@
       {
         "title": "NOAA · What is upwelling?",
         "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+      },
+      {
+        "title": "UNESCO MAB · Kafa",
+        "url": "https://www.unesco.org/en/mab/kafa"
+      },
+      {
+        "title": "NASA Earth Observatory · East Africa",
+        "url": "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/"
+      },
+      {
+        "title": "UNESCO · 卡法生物圈保护区的野生咖啡资源与利用",
+        "url": "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use"
       }
     ],
     "modules": [
@@ -5218,6 +5660,14 @@
           "namib-sand-sea"
         ],
         "detail": "在少雨背景下，微地形和雾形成特殊微生境。局地生存条件需要具体观察，不能用整个沙漠的平均值替代。 纳米布砂海：雾与沙丘的相遇：砂海形态由输沙和风场塑造，但砂粒可能先由内陆河流来到海岸。把河流、海洋和风作为连续过程理解，比把沙漠简单视为岩石在原地变成沙更能解释这里的来源和格局。"
+      },
+      {
+        "id": "forest-coffee",
+        "title": "卡法山地森林里的野生咖啡",
+        "description": "埃塞俄比亚西南部卡法的山地森林里，生长着野生的阿拉比卡咖啡。当地人进林采咖啡，也会用野生植株的种子和幼苗栽种。管理得更密集的地块，为了让咖啡更好采收，人们会清除林下的灌木和杂草。即使从远处望去仍是一片树冠，林下能留下哪些植物也会随之改变。保住原有森林，还能让野生咖啡种群中丰富的遗传差异延续下去。",
+        "stops": [
+          "kafa-coffee"
+        ]
       }
     ],
     "geometryNote": "主题用已有真实要素和明确的案例参考点定位。未核验到范围一致的图形时保留点位，不由点位连线或国家范围推画自然区、板块、生态、产业或交通边界。",

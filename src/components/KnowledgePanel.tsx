@@ -4,8 +4,8 @@ import climateNotes from '../data/climate-notes.json'
 import featureBindings from '../data/feature-bindings.json'
 import climateLegend from '../../public/data/climate-legend.json'
 import {categoryInfo,knowledge} from '../lib/catalog'
-import {gridIndex,nearestClimate,useLocalJson,type Grid} from '../lib/learning'
-import type {ClimateNote,ClimateSeries,Selection} from '../types'
+import {gridIndex,climateForCard,useLocalJson,type Grid} from '../lib/learning'
+import type {ClimateNote,ClimateSeries,Selection,LayerState,MapObservation} from '../types'
 import ReadingFigure from './ReadingFigure'
 import {topics} from '../lib/topics'
 import ClimateChart from './ClimateChart'
@@ -14,18 +14,19 @@ import MobileSheetHandle from './MobileSheetHandle'
 import {useLandscapeLayout,useMobileLayout} from '../lib/mobile-layout'
 import {useReadingPosition} from '../lib/reading-position'
 import {selectionRepresentation,representationLabels} from '../lib/geometry-presentation'
+import TransportDetails from './TransportDetails'
 import './MapExtent.css'
 
-export default function KnowledgePanel({selection,favorite,countryId,sheet,onSheet,onClose,onFavorite,onLocate,onShare,onCompare,onPick,onRelations,onClimate,onReadTopic,embedded=false}:{
+export default function KnowledgePanel({selection,favorite,countryId,sheet,onSheet,onClose,onFavorite,onLocate,onShare,onCompare,onPick,onRelations,layers,onObserve,onClimate,onReadTopic,embedded=false}:{
   selection:Selection;favorite:boolean;countryId:string|null;sheet:'peek'|'half'|'full';onSheet:(s:'peek'|'half'|'full')=>void;
   onClose:()=>void;onFavorite:()=>void;onLocate:()=>void;onShare:()=>void;onCompare:()=>void;onPick:(id:string)=>void;onRelations:(ids:string[])=>void;
-  onClimate:(code:string)=>void;onReadTopic?:(id:string)=>void;
+  layers:LayerState;onObserve:(observation:MapObservation)=>void;onClimate:(code:string)=>void;onReadTopic?:(id:string)=>void;
   embedded?:boolean;
 }){
   const {card}=selection
   const monthly=useLocalJson<ClimateSeries>('data/learning-climate.json')
-  const climate=nearestClimate(monthly.data,card.coordinates)
-  const grid=useLocalJson<Grid>(card.category==='climate'?null:'data/climate-grid.json')
+  const climate=climateForCard(monthly.data,card)
+  const grid=useLocalJson<Grid>(selection.transport||card.category==='climate'?null:'data/climate-grid.json')
   const index=grid.data?gridIndex(grid.data,card.coordinates):null
   const classification=index!==null?climateLegend.find(c=>c.value===grid.data!.data[index]):null
   const coordinateDetail=(climateNotes as ClimateNote[]).find(c=>c.code===classification?.code)
@@ -42,20 +43,26 @@ export default function KnowledgePanel({selection,favorite,countryId,sheet,onShe
   const representation=selectionRepresentation(selection)
   const referenceOnly=representation==='point'&&!!bindings&&!bindings.length
   const scopeNote=selection.source==='climate'?'当前色面为1991—2020、0.5°长期气候类型的概化分布；点击位置用于查阅当地类别，不表示行政区或地貌边界。':card.geometryNote
-  const sources=[...card.sources,...(detail?.sources||[]),...(coordinateDetail?.sources||[])].filter((source,index,all)=>all.findIndex(item=>item.url===source.url)===index)
+  const observations=card.mapObservations||[]
+  const sources=[...card.sources,...observations.flatMap(item=>item.sources),...(detail?.sources||[]),...(coordinateDetail?.sources||[])].filter((source,index,all)=>all.findIndex(item=>item.url===source.url)===index)
   useLayoutEffect(()=>{
     if(scrollRef.current)scrollRef.current.scrollTop=0
   },[card.id,selection.subtype])
   useReadingPosition(scrollRef,embedded?null:`${card.id}:${selection.subtype||''}`)
   return <aside ref={panelRef} className={`knowledge-panel panel sheet-${sheet}${embedded?' embedded':' mobile-reading-sheet'}`} aria-label="地理知识卡片">
     {!embedded&&<MobileSheetHandle sheet={sheet} title={card.name} panelRef={panelRef} scrollRef={scrollRef} onSheet={onSheet} contentId="place-reading-content"/>}
-    <div className="knowledge-top" inert={collapsed}><span><MapPin size={13}/>{categoryInfo[card.category].name} · {card.region==='china'?'中国地理':'地理探索'}</span><div className="sheet-controls"><button aria-label={sheet==='full'?'返回地图与卡片':'卡片全屏'} onClick={()=>onSheet(sheet==='full'?'half':'full')}>{sheet==='full'?(landscapeLayout?'并排':'半屏'):'展开阅读'}</button></div><button className="icon-button" aria-label="关闭知识卡片" title={embedded?'返回主题全览':'关闭知识卡片'} onClick={onClose}>{embedded?<ArrowLeft size={17}/>:<X size={17}/>}</button></div>
+    <div className="knowledge-top" inert={collapsed}><span><MapPin size={13}/>{selection.transport?'交通线路':categoryInfo[card.category].name} · {card.region==='china'?'中国地理':'地理探索'}</span><div className="sheet-controls"><button aria-label={sheet==='full'?'返回地图与卡片':'卡片全屏'} onClick={()=>onSheet(sheet==='full'?'half':'full')}>{sheet==='full'?(landscapeLayout?'并排':'半屏'):'展开阅读'}</button></div><button className="icon-button" aria-label="关闭知识卡片" title={embedded?'返回主题全览':'关闭知识卡片'} onClick={onClose}>{embedded?<ArrowLeft size={17}/>:<X size={17}/>}</button></div>
     <div className="knowledge-scroll" ref={scrollRef} id={embedded?undefined:'place-reading-content'} inert={collapsed}>
+      {selection.transport?<TransportDetails route={selection.transport} favorite={favorite} onFavorite={onFavorite} onLocate={onLocate} onShare={onShare}/>:<>
       <span className="eyebrow">{curated?'EXPLORE A PLACE':'GEOGRAPHIC DATA'}</span><h2>{card.name}</h2><span className="english-name">{card.englishName}</span>
       {selection.subtype&&<div className="climate-subtype"><CloudSun size={13}/>{selection.subtype}</div>}
       <div className="knowledge-content-label"><BookOpen size={12}/>{curated?'地点介绍':'数据概览 · 尚无精选解读'}{referenceOnly&&<span><MapPin size={11}/>地图使用定位参考点</span>}</div>
       <p className="summary">{card.summary}</p>
       <div className="map-extent-description" data-representation={representation}><strong><MapPin size={12}/>{representationLabels[representation]}</strong><p>{scopeNote||'地图用于地理定位；具体范围与来源口径见资料说明。'}</p></div>
+      {!!observations.length&&<div className="map-observations">
+        {observations.map(item=><button key={item.label} onClick={()=>onObserve(item)}>{item.layer?<Layers size={14}/>:<LocateFixed size={14}/>} {item.label}</button>)}
+        {observations.map(({feature,layer})=>feature&&(!layer||layers[layer])&&<p key={feature.id}>{feature.description}<button onClick={()=>onPick(feature.id)}>{feature.label}</button></p>)}
+      </div>}
       <div className="card-actions"><button className="favorite-button" aria-pressed={favorite} onClick={onFavorite}><Bookmark size={14} fill={favorite?'currentColor':'none'}/>{favorite?'已收藏':'收藏地点'}</button><button onClick={onLocate}><LocateFixed size={14}/>定位</button><button aria-label="加入两地对比" onClick={onCompare}><ArrowLeftRight size={14}/>对比</button><button aria-label="分享这个地点" onClick={onShare}><Share2 size={15}/></button></div>
       {card.mediaIds?.[0]&&<ReadingFigure id={card.mediaIds[0]} compact/>}
       {onReadTopic&&<section className="card-topic-reading" aria-label="相关图文专题">{topics.filter(topic=>card.readingTopicIds?.includes(topic.id)||topic.stops.includes(card.id)).slice(0,3).map(topic=><button key={topic.id} onClick={()=>onReadTopic(topic.id)}><BookOpen size={14}/>{topic.title}<ArrowRight size={13}/></button>)}</section>}
@@ -74,6 +81,7 @@ export default function KnowledgePanel({selection,favorite,countryId,sheet,onShe
       <details className="sources" key={card.id+':'+(selection.subtype||'')}><summary>核对资料 <span>{sources.length} 项来源</span><ChevronDown size={13}/></summary>{sources.map(source=><a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowRight size={12}/></a>)}</details>
       </details>
       {monthly.error&&<p className="resource-error">{monthly.error}<button onClick={monthly.retry}>重试月气候资料</button></p>}
+      </>}
     </div><div className="knowledge-foot"><BookOpen size={13}/>在地图上观察，也读懂地方之间的联系。</div>
   </aside>
 }

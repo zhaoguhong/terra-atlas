@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {chinaSeasArticle,chinaSeasGuide} from './add-china-seas.mjs'
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const knowledge=read('src/data/knowledge.json')
 const bindings=read('src/data/feature-bindings.json')
@@ -36,6 +37,25 @@ for(const k of knowledge){
   if(k.category!=='climate')assert(Array.isArray(bindings[k.id]),`${k.id}: explicit geometry decision missing`)
 }
 for(const [id,values] of Object.entries(bindings))for(const feature of values)assert(features.has(feature),`${id}: missing geometry ${feature}`)
+// Decimal coordinates independently transcribed from the UNESCO component tables.
+// A minute/second swap can still produce a plausible point inside the same province.
+for(const [id,component,lng,lat] of [
+  ['guilin-karst','1248bis-009',110.421111,25.002222],
+  ['shilin-karst','1248bis-001',103.353611,24.908889],
+  ['wulong-karst','1248bis-006',107.797219,29.437500],
+  ['danxiashan','1335-006',113.703333,24.965278],
+  ['langshan-danxia','1335-005',110.779167,26.340000],
+]){
+  const card=knowledge.find(item=>item.id===id)
+  assert(card.facts.some(fact=>fact.value.includes(component)),id+' UNESCO component ID')
+  assert(Math.abs(card.coordinates[0]-lng)<1e-6&&Math.abs(card.coordinates[1]-lat)<1e-6,id+' UNESCO component point')
+  assert.deepEqual(bindings[id],[],id+' point without inferred extent')
+}
+const yangtzeLine=features.get('river-yangtze').geometry
+assert.equal(yangtzeLine.type,'MultiLineString')
+const easternLimit=Math.max(...yangtzeLine.coordinates.flat().map(point=>point[0]))
+const riverCard=knowledge.find(card=>card.id==='yangtze')
+assert(riverCard.geometryNote.includes(easternLimit.toFixed(1)+'°'), 'Yangtze card explains its actual downstream coverage')
 const gazetteer=read('public/data/gazetteer.json')
 for(const name of ['china-reference-region-sources','area-presentation-review','geographic-name-review'])assert.equal(fs.readFileSync(`data/research/${name}.json`,'utf8'),fs.readFileSync(`public/data/${name}.json`,'utf8'),name+' provenance copies')
 const regionSources=read('data/research/china-reference-region-sources.json')
@@ -52,6 +72,17 @@ for(const name of ['marine-reference-sources','china-presentation-sources','land
   for(const row of [...(manifest.inputs||[]),...(manifest.outputs||[]),...(manifest.output?[manifest.output]:[])]){
     if(row.path.startsWith('data/raw/'))continue
     assert.equal(createHash('sha256').update(fs.readFileSync(row.path)).digest('hex'),row.sha256,name+': '+row.path)
+  }
+}
+const marineLock=read('scripts/marine-reference-inputs.lock.json')
+for(const member of marineLock.members){
+  const expected=member.features.map(([id])=>'region-marine-ne-'+id)
+  assert.deepEqual(bindings[member.cardId],expected,member.name+' explicit marine bindings')
+  for(const [id,name] of member.features){
+    const shape=features.get('region-marine-ne-'+id)
+    assert.equal(shape.properties.sourceName,name)
+    assert.equal(shape.properties.cardId,member.cardId)
+    assert(shape.properties.referenceExtent&&shape.geometry.type.includes('Polygon'))
   }
 }
 const nameReview=read('scripts/geographic-name-corrections.json')
@@ -122,6 +153,27 @@ for(const artifact of contextSources.artifacts){
   assert.equal(createHash('sha256').update(fs.readFileSync('public'+artifact.path)).digest('hex'),artifact.sha256,artifact.path)
   learningHashes++
 }
+assert.deepEqual(read('data/research/country-context-validation.json').artifacts,contextSources.artifacts,'WDI validation covers the published tables')
+const wdi=read('public/data/learning-country-indicators.json')
+const wdiRows=new Map(wdi.countries.map(row=>[row.countryId,row]))
+assert.equal(wdi.year,2024)
+assert.equal(wdiRows.size,wdi.countries.length,'WDI map units are unique')
+assert.equal(new Set(wdi.countries.map(row=>row.iso3)).size,wdiRows.size,'WDI reporting units are unique')
+for(const [id,iso3,population,urbanPercent] of [
+  ['country-sds','SSD',11943408,21.3768190444906],
+  ['country-psx','PSE',5289152,87.1196014117004],
+  ['country-kos','XKX',1594353,50.3214443938994],
+]){
+  const row=wdiRows.get(id)
+  assert.deepEqual([row.iso3,row.year,row.population,row.urbanPercent],[iso3,2024,population,urbanPercent],id+' WDI reporting unit and values')
+}
+assert(wdi.scopeNotes['country-psx'].includes('West Bank and Gaza'))
+for(const id of ['country-ggy','country-jey']){
+  assert(!wdiRows.has(id)&&wdi.scopeNotes[id].includes('海峡群岛'),id+' combined statistic stays unassigned')
+}
+assert.equal(contextSources.coverage.mapUnits,read('public/data/countries.geojson').features.length)
+assert.equal(contextSources.coverage.indicators,wdiRows.size)
+for(const field of ['population','urbanPercent'])assert.equal(contextSources.coverage[field],wdi.countries.filter(row=>row[field]!=null).length)
 const population=read('public/data/learning-population.json')
 assert.equal(population.values.length,population.height)
 assert(population.values.every(row=>row.length===population.width))
@@ -153,7 +205,14 @@ assert.equal(populationValidation.sha256,populationOutput.sha256)
 assert.equal(populationValidation.features,populationVectors.features.length)
 assert.equal(createHash('sha256').update(populationDecoded).digest('hex'),populationValidation.decodedSha256)
 const monthly=read('public/data/learning-climate.json')
-assert.equal(monthly.places.length,60)
+const monthlySource=learningSources.sources.find(source=>source.id===monthly.sourceId)
+assert.equal(monthly.places.length,monthlySource.coverage.places)
+for(const id of ['northeast-china-plain','north-china-plain','yangtze-middle-lower-plain','guilin-karst']){
+  const card=knowledge.find(row=>row.id===id),place=monthly.places.find(row=>row.referenceCardId===id)
+  assert.deepEqual(place?.coordinates,card.coordinates,id+' monthly series uses the actual reference point')
+  assert.equal(place.sampling,'containing grid cell')
+  assert(place.sampleDistanceKm<40&&place.sampleCoordinates.every((v,i)=>Math.abs(v-card.coordinates[i])<=.25),id+' containing 0.5-degree grid cell')
+}
 assert.equal(monthly.resolutionDegrees,.5)
 assert.equal(monthly.period,'1991–2020')
 for(const p of monthly.places){
@@ -208,7 +267,7 @@ for(const region of elevation.regions){
   assert.equal(createHash('sha256').update(fs.readFileSync('public/elevation/'+region.grid.path)).digest('hex'),region.grid.sha256,region.grid.path);elevationHashes++
 }
 assert.equal(elevationHashes,87)
-console.log('Verified '+learningHashes+' learning artifact hashes, 60 monthly series, 228 religion records, 30 detailed climate notes and '+elevationHashes+' elevation artifacts.')
+console.log('Verified '+learningHashes+' learning artifact hashes, '+monthly.places.length+' monthly series, 228 religion records, 30 detailed climate notes and '+elevationHashes+' elevation artifacts.')
 
 const content=read('public/data/content-sources.json')
 assert.equal(content.contentCount,knowledge.length)
@@ -293,6 +352,12 @@ assert.equal(fs.readFileSync('public/data/topic-intro-review.json','utf8'),fs.re
 assert.equal(introReview.outputSha256,createHash('sha256').update(fs.readFileSync('src/data/topics.json')).digest('hex'))
 assert.deepEqual(introReview.topics.map(entry=>entry.id),introTopics.map(topic=>topic.id))
 for(const entry of introReview.topics)assert.deepEqual(entry.modulesReviewed,introTopics.find(t=>t.id===entry.id).modules.map(m=>m.id))
+for(const card of knowledge)for(const observation of card.mapObservations||[]){
+  const {center,zoom}=observation.camera
+  assert(center.length===2 && center.every(Number.isFinite) && Math.abs(center[0])<=180 && Math.abs(center[1])<=85 && zoom>=0 && zoom<=11.5,card.id+' observation camera')
+  if(observation.feature)assert(ids.has(observation.feature.id)||auxiliaryIds.has(observation.feature.id),card.id+' observation must link a published feature')
+  assert(observation.sources.length && observation.sources.every(s=>sourceUrls.has(s.url)),card.id+' observation provenance')
+}
 console.log('Verified 3 versioned auxiliary layers, '+auxiliaryIds.size+' real features, and review coverage for '+introTopics.length+' themes / '+introTopics.reduce((n,t)=>n+t.modules.length,0)+' modules.')
 
 const themeSources=read('public/data/theme-sources.json')
@@ -426,7 +491,7 @@ for(const item of media){
     }
   }
 }
-assert.equal(readingTopics.length,30,'two landform articles and three distinct world geography subjects')
+assert.equal(readingTopics.length,29,'regional agriculture and ocean climate cases consolidated alongside the new China seas topic')
 const revisedLandforms=read('data/reading/landform-articles.json')
 const revisedGuides=read('data/reading/landform-map-guides.json')
 const revisedWorldGeography=read('data/reading/world-geography-articles.json')
@@ -456,7 +521,7 @@ for(const topic of readingTopics){
   assert(topic.reading&&mediaIds.has(topic.reading.coverId),topic.id+' real cover asset')
   for(const id of topic.reading.relatedTopicIds)assert(topicIds.has(id)&&id!==topic.id,topic.id+' related article')
   const article=read(`public/reading/topics/${topic.id}.json`)
-  assert.deepEqual(article,revisedWorldGeography.find(a=>a.id===topic.id)||revisedLandforms.find(a=>a.id===topic.id)||read(`data/reading/edited-topics/${topic.id}.json`),topic.id+' authored prose survives generation')
+  assert.deepEqual(article,[chinaSeasArticle,...revisedWorldGeography].find(a=>a.id===topic.id)||revisedLandforms.find(a=>a.id===topic.id)||read(`data/reading/edited-topics/${topic.id}.json`),topic.id+' authored prose survives generation')
   assert.equal(article.id,topic.id);assert.equal(article.title,topic.title)
   assert(topic.mapGuide,topic.id+' map guide')
   assert(topic.mapGuide.sections.length>=3&&topic.mapGuide.sections.length<=4,topic.id+' concise guide structure')
@@ -465,7 +530,7 @@ for(const topic of readingTopics){
   for(const section of topic.mapGuide.sections){
     const original=article.sections.find(s=>s.id===section.sectionId)
     assert(original,topic.id+' traceable guide excerpt')
-    const authored=(worldGuides[topic.id]||revisedGuides[topic.id]||read('data/reading/map-essays.json')[topic.id]).sections.find(s=>s.sectionId===section.sectionId)
+    const authored=((topic.id==='china-near-seas'?chinaSeasGuide:null)||worldGuides[topic.id]||revisedGuides[topic.id]||read('data/reading/map-essays.json')[topic.id]).sections.find(s=>s.sectionId===section.sectionId)
     assert.deepEqual(section,authored,topic.id+' authored short essay preserved')
   }
   assert.equal(topic.mapGuide.cases.length,3,topic.id+' three observation entries')
@@ -504,3 +569,5 @@ for(const card of knowledge){
 for(const note of notes){assert.equal(note.sections?.length,2,note.code+' curve and comparison explanation');assert(note.sections.every(s=>s.body.length>35),note.code+' substantive explanation')}
 for(const output of readingSources.outputs)assert.equal(createHash('sha256').update(fs.readFileSync(output.path)).digest('hex'),output.sha256,output.path+' reading artifact hash')
 console.log(`Verified ${readingTopics.length} full reading articles, ${media.length} attributed local figures, every case link, all reading routes and climate-note comparisons.`)
+
+await import('./check-transport.mjs')

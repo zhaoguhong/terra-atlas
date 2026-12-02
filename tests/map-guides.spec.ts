@@ -5,7 +5,7 @@ import topics from '../src/data/topics.json' with {type:'json'}
 import knowledge from '../src/data/knowledge.json' with {type:'json'}
 import {readFileSync} from 'node:fs'
 
-for(const id of ['china-terrain','map-climate','landform-landscapes','weather-systems','climate-change']){
+for(const id of ['china-near-seas','china-terrain','map-climate','landform-landscapes','weather-systems','climate-change']){
   test(`map guide: ${id} explains the map before full reading and preserves case navigation`,async({page},info)=>{
     const topic=topics.find(t=>t.id===id)!,guide=topic.mapGuide
     const requests:string[]=[],errors:string[]=[]

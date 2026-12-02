@@ -239,7 +239,8 @@ test('learning: actual map clicks create and clear a great-circle measurement',a
 
 test('learning: a topic highlights multiple real locations and allows free jumping and exit',async({page},info)=>{
   await chooseTheme(page,'中国河流与湖泊')
-  await expect(page.locator('.topic-summary')).toContainText('中国的河流从高原和山地汇水')
+  const guides=JSON.parse(await readFile('data/reading/map-essays.json','utf8'))
+  await expect(page.locator('.topic-summary')).toContainText(guides['china-rivers'].summary)
   await page.waitForFunction(()=>{const atlas=window.__terraAtlas!,data=atlas.map.getSource('relations')!.serialize() as {data?:{features?:unknown[]}};return (data.data?.features?.length||0)>2&&atlas.map.isSourceLoaded('relations')},undefined,{timeout:45000})
   await mapSettled(page)
   await page.getByRole('button',{name:/选择模块/}).click()
@@ -286,14 +287,14 @@ test('learning: favorites and named collections export and import without notes 
 test('learning: old browser preferences retain favorites and camera while receiving new defaults',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('terra-atlas-v1',JSON.stringify({favorites:['yangtze'],savedViews:[{id:'old-view',name:'旧地图视图',camera:{center:[107,33],zoom:4.7},layers:{terrain:true,mountains:true,rivers:true,lakes:false,climate:false,borders:true},view:'world'}],layers:{terrain:true,mountains:true,rivers:true,lakes:false,climate:false,borders:true},camera:{center:[107,33],zoom:4.7},view:'world'})))
   await page.goto('/?legacy-preferences=1');await baseReady(page)
-  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))
-  expect(state.view).toBe('world')
-  expect(state.camera.center[0]).toBeCloseTo(107)
-  expect(state.camera.center[1]).toBeCloseTo(33)
-  expect(state.camera.zoom).toBeCloseTo(4.7)
-  expect(state.favorites).toEqual(['yangtze']);expect(state.savedViews[0].name).toBe('旧地图视图')
-  expect(state.layers.language).toBe(false);expect(state.layers.population).toBe(false);expect(state.opacity).toBe(.48);expect(state.thematic.language).toBe('all')
-  expect(state.notes).toEqual({});expect(state.collections).toEqual([])
+  const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))
+  await expect.poll(state).toMatchObject({view:'world',favorites:['yangtze'],layers:{language:false,population:false},opacity:.48,thematic:{language:'all'},collections:[]})
+  const saved=await state()
+  expect(saved.notes).toEqual({})
+  expect(saved.savedViews[0].name).toBe('旧地图视图')
+  expect(saved.camera.center[0]).toBeCloseTo(107)
+  expect(saved.camera.center[1]).toBeCloseTo(33)
+  expect(saved.camera.zoom).toBeCloseTo(4.7)
 })
 
 test('learning: a card shows its own climate grid class without inventing monthly observations',async({page})=>{

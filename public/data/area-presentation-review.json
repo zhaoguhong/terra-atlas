@@ -1,7 +1,7 @@
 {
-  "reviewedAt": "2026-11-13",
+  "reviewedAt": "2026-12-01",
   "policy": "按对象的地理含义优先显示已核验区域，河流显示河道线，山峰和地点案例显示点；缺少范围一致的数据时保留点，不使用父区域或行政区替代。",
-  "changedCards": 30,
+  "changedCards": 38,
   "decisions": [
     {
       "cardId": "himalayas",
@@ -2007,6 +2007,84 @@
       "featureIds": [],
       "changed": true,
       "reason": "UNESCO 组成地参考坐标；无范围一致的地貌数据，明确保留点位，不推测面积。"
+    },
+    {
+      "cardId": "bohai-sea",
+      "name": "渤海",
+      "decision": "area",
+      "featureIds": [
+        "region-marine-ne-1159117171"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。"
+    },
+    {
+      "cardId": "yellow-sea",
+      "name": "黄海",
+      "decision": "area",
+      "featureIds": [
+        "region-marine-ne-1159115999"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。"
+    },
+    {
+      "cardId": "east-china-sea",
+      "name": "东海",
+      "decision": "area",
+      "featureIds": [
+        "region-marine-ne-1159116027"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。"
+    },
+    {
+      "cardId": "south-china-sea",
+      "name": "南海",
+      "decision": "area",
+      "featureIds": [
+        "region-marine-ne-1159115273"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。"
+    },
+    {
+      "cardId": "bohai-strait",
+      "name": "渤海海峡",
+      "decision": "point",
+      "featureIds": [],
+      "changed": true,
+      "reason": "渤海海峡使用 NGA 地名记录的参考坐标。当前地图保留该点和两岸真实海岸线，不推绘海峡的范围。"
+    },
+    {
+      "cardId": "taiwan-strait",
+      "name": "台湾海峡",
+      "decision": "area",
+      "featureIds": [
+        "region-marine-ne-1159116947"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。"
+    },
+    {
+      "cardId": "qiongzhou-strait",
+      "name": "琼州海峡",
+      "decision": "area",
+      "featureIds": [
+        "region-marine-ne-1159118261"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。"
+    },
+    {
+      "cardId": "hainan-island",
+      "name": "海南岛",
+      "decision": "area",
+      "featureIds": [
+        "region-1159103373"
+      ],
+      "changed": true,
+      "reason": "色面采用 Natural Earth 海南岛自然地理要素的概化标注范围，只对应主岛。"
     }
   ],
   "rejectedCandidates": [

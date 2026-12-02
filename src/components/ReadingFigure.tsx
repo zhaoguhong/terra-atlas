@@ -31,7 +31,7 @@ export default function ReadingFigure({id,compact=false,onExplore}:{id:string;co
   function toggleMap(){if(!mapOpen)for(const close of closeFigureMaps)close();setMapOpen(!mapOpen)}
   function closeMap(){setMapOpen(false);mapButton.current?.focus({preventScroll:true})}
   function enlarge(){setEnlarged(true);dialog.current?.showModal()}
-  return <figure className={`reading-figure${compact?' compact':''}${illustrated?' reading-illustration':''}`} data-media-id={id}>
+  return <figure className={`reading-figure${compact?' compact':''}${illustrated?' reading-illustration':''}`} data-media-id={id} data-reading-anchor={'figure-'+id}>
     <div className="reading-image-frame">{failed?<div className="reading-image-error"><p>{item.alt}</p><button onClick={()=>setFailed(false)}>重新加载图片</button></div>:<button className="reading-image-button" aria-label={`放大图片：${item.title}`} onClick={enlarge}><img src={src} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" onError={()=>setFailed(true)}/><span><Expand size={14}/>查看大图</span></button>}
     <div className="reading-image-actions">{!failed&&<button aria-label={`查看大图：${item.title}`} onClick={enlarge}><Expand size={14}/>查看大图</button>}{!!places.length&&<button ref={mapButton} aria-label={'看地图：'+item.title} aria-expanded={mapOpen} aria-controls={'reading-map-'+id} onClick={toggleMap}><Map size={15}/>{mapOpen?'收起地图':'看地图'}</button>}</div></div>
     {mapOpen&&!!places.length&&<Suspense fallback={<p role="status">正在打开配图地图…</p>}><ReadingInlineMap id={id} title={item.title} places={places} onClose={closeMap} onExplore={onExplore}/></Suspense>}

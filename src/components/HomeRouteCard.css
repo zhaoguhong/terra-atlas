@@ -1,0 +1,21 @@
+.discovery-panel .home-route-card{display:flex;width:100%;text-align:left;gap:12px;align-items:center;margin:10px 0 13px;padding:7px 11px 7px 7px;border:1px solid var(--line,#d6dbcc);border-radius:9px;background:var(--surface,#f7f7ef);color:var(--ink,#294834);text-decoration:none;transition:background .18s,border-color .18s}
+.home-route-card img{width:55px;height:48px;object-fit:cover;border-radius:5px}
+.home-route-card strong,.home-route-card small{display:block}
+.home-route-card strong{font:650 16px/1.4 "Songti SC",serif;letter-spacing:.03em}
+.home-route-card small{margin-top:3px;font-size:11px;color:var(--ink-muted,#566853)}
+.home-route-card .home-route-arrow{margin-left:auto;font-size:18px}
+.discovery-panel .home-route-card:hover{background:var(--surface-alt,#eaf0e3);border-color:var(--green,#70886a)}
+
+.map-tools[data-layout=desktop]{overflow:visible}
+.map-tools[data-layout=desktop] button:first-child{border-radius:8px 8px 0 0}
+.map-tools[data-layout=desktop] button:last-child{border-radius:0 0 8px 8px}
+.atlas-route-launch{position:relative}
+.atlas-route-launch span{white-space:nowrap}
+.map-tools[data-layout=desktop] .atlas-route-launch span{
+  position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);visibility:hidden;
+  pointer-events:none;padding:5px 9px;border-radius:6px;background:var(--ink,#294834);
+  color:var(--surface,#faf9f2);box-shadow:var(--shadow);font-size:12px;line-height:1.4
+}
+.map-tools[data-layout=desktop] .atlas-route-launch:is(:hover,:focus-visible) span{visibility:visible}
+.map-tools[data-layout=mobile] .atlas-route-launch{flex-direction:column;gap:1px;min-height:44px}
+.map-tools[data-layout=mobile] .atlas-route-launch span{font-size:10px;line-height:1.15}

@@ -1,6 +1,6 @@
 import {dataCard,knowledge} from './catalog'
 import regionalCities from '../data/china-regional-cities.json'
-import type {GeoProperties,Selection} from '../types'
+import type {GeoProperties,Selection,Knowledge} from '../types'
 
 const currentCards=new Map(knowledge.map(card=>[card.id,card]))
 const currentRegionalCities=new Map((regionalCities as unknown as GeoProperties[]).map(city=>[city.id,city]))
@@ -25,11 +25,16 @@ function coordinates(value:unknown):[number,number]|undefined {
   return Array.isArray(value)&&value.length===2&&value.every(v=>typeof v==='number'&&Number.isFinite(v))&&Math.abs(value[0])<=180&&Math.abs(value[1])<=90?[value[0],value[1]]:undefined
 }
 
+// Older saves and links used 8 minutes of latitude for the UNESCO site's 8 seconds.
+export function restorePlaceCoordinates(card:Pick<Knowledge,'id'|'coordinates'>,saved:[number,number]):[number,number] {
+  return card.id==='guilin-karst'&&saved[0]===110+25/60+16/3600&&saved[1]===25+8/60?card.coordinates:saved
+}
+
 /** History stores navigation identity, never a permanent copy of lesson prose. */
 export function rehydrateSelection(saved:Selection|null|undefined):Selection|null {
   if(!saved?.card||typeof saved.card.id!=='string')return null
   const current=currentCards.get(saved.card.id)
-  if(current)return {...saved,card:{...current,coordinates:coordinates(saved.card.coordinates)||current.coordinates}}
+  if(current)return {...saved,card:{...current,coordinates:restorePlaceCoordinates(current,coordinates(saved.card.coordinates)||current.coordinates)}}
   const city=currentRegionalCities.get(saved.card.id)
   if(city)return {...saved,card:dataCard({...city,geometryType:'Point'},coordinates(saved.card.coordinates)||city.center!,'cities')}
   const record=Object.hasOwn(chinaRecords,saved.card.id)?chinaRecords[saved.card.id]:undefined

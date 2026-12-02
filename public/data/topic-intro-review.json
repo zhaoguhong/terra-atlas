@@ -2,7 +2,7 @@
   "reviewedAt": "2026-10-11",
   "version": "topic-intros-2026-10-11-v2",
   "inputSha256": "cf3fcfbcbf4489046a08cccbee1f8013e9ceba7d6f5bba8917cd241bfc2f1b91",
-  "outputSha256": "9c87924fd5c48362f208fe29d67c8f8dafad0345244776369badd0949eb2e040",
+  "outputSha256": "d0be407122412f04c02f30582f91b40103f3cf7cf9b7a0fc336814c040d9d78e",
   "license": "说明与图表代码原创；参考文章和源数据分别保留原许可。",
   "processing": "按主题逐项审查摘要、正文、模块和图表，删除操作套话与重复地点列表；详细解释由用户展开，地图阅读保持自由顺序。",
   "topics": [
@@ -87,6 +87,7 @@
         "china-rivers-large-rivers",
         "china-rivers-southern",
         "china-rivers-northeast-inland",
+        "china-rivers-water-transfer",
         "china-lakes-closed",
         "china-lakes-river-connected",
         "china-lakes-shallow-network",
@@ -112,6 +113,7 @@
         "https://science.nasa.gov/earth/earth-observatory/strait-of-tartary-in-autumn-150619/",
         "https://www.cas.cn/cm/202308/t20230817_4964150.shtml",
         "https://igg.cas.cn/hejl/jldt/201510/t20151029_4450452.html",
+        "https://www.gov.cn/xinwen/2015-12/08/content_5021383.htm",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692408.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692506.html",
@@ -124,7 +126,8 @@
         "https://pubs.usgs.gov/gip/dynamic/understanding.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html",
         "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
-        "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+        "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
+        "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html"
       ]
     },
     {
@@ -179,6 +182,8 @@
         "https://www.nature.com/articles/nature22039",
         "https://science.nasa.gov/photojournal/where-on-earth-misr-mystery-image-quiz-17the-pampas-of-argentina/",
         "https://science.nasa.gov/earth/earth-observatory/topography-of-south-america-3581/",
+        "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story",
+        "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience",
         "https://www.theuiaa.org/8000m-peaks/",
         "https://www.wikidata.org/wiki/Q513",
         "https://www.wikidata.org/wiki/Q43512",
@@ -258,6 +263,7 @@
         "climate-causes-case-atacama-desert",
         "climate-causes-case-indian-monsoon",
         "climate-causes-case-gulf-stream",
+        "climate-causes-case-deccan-plateau",
         "world-latitude-height-module-1",
         "world-latitude-height-module-2",
         "world-latitude-height-module-3"
@@ -285,6 +291,7 @@
         "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon",
         "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience",
         "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents",
+        "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/",
         "https://whc.unesco.org/en/list/800/",
         "https://www.usgs.gov/publications/seismicity-earth-1900-2013-east-african-rift",
         "https://www.nature.com/articles/s41597-022-01742-3",
@@ -393,7 +400,8 @@
         "world-deserts-regional",
         "china-dry-water-mountain-water",
         "china-dry-water-basin-river",
-        "china-dry-water-regional-comparison"
+        "china-dry-water-regional-comparison",
+        "china-dry-water-hetao-irrigation"
       ],
       "visuals": [
         "comparison",
@@ -424,7 +432,9 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692408.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html",
         "https://jtyst.xinjiang.gov.cn/xjjtysj/zxdt/202407/a0284b35255f42b49c4531b0dbbd81d9.shtml",
-        "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+        "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
+        "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html",
+        "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
       ]
     },
     {
@@ -437,6 +447,7 @@
         "china-regions-south",
         "china-regions-northwest",
         "china-regions-plateau",
+        "china-regions-xilingol-pasture",
         "china-north-south-mountain",
         "china-north-south-north",
         "china-north-south-south"
@@ -474,10 +485,16 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692408.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html",
         "https://nhess.copernicus.org/articles/23/3747/2023/",
+        "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html",
+        "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm",
+        "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html",
+        "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts",
         "https://www.sc.gov.cn/10462/10778/10876/2022/7/8/57f745e2c9f74c66a606f4c88cbe96db/files/484782a06c0144d39954782ac50d7696.pdf",
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
         "https://www.gd.gov.cn/zwgk/gongbao/2012/31/content/mpost_3363740.html",
-        "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html"
+        "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html",
+        "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html"
       ]
     },
     {
@@ -501,63 +518,10 @@
         "https://www.gd.gov.cn/zwgk/gongbao/2012/31/content/mpost_3363740.html",
         "https://www.sc.gov.cn/10462/10778/10876/2022/7/8/57f745e2c9f74c66a606f4c88cbe96db/files/484782a06c0144d39954782ac50d7696.pdf",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html",
-        "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
-      ]
-    },
-    {
-      "id": "agriculture-food",
-      "title": "农业与粮食系统",
-      "summaryReviewed": true,
-      "sectionsReviewed": 4,
-      "modulesReviewed": [
-        "china-agriculture-northern-fields",
-        "china-agriculture-rice-water",
-        "china-agriculture-oasis-pasture",
-        "world-agriculture-food-staples",
-        "world-agriculture-food-land-use",
-        "china-food-water-cities-food",
-        "china-food-water-cities-water",
-        "china-food-water-cities-markets"
-      ],
-      "visuals": [
-        "comparison",
-        "comparison",
-        "comparison"
-      ],
-      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
-      "sourceUrls": [
-        "https://qys.moa.gov.cn/gdxw/202604/t20260427_6483675.htm",
-        "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm",
-        "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html",
-        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692360.html",
-        "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html",
-        "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts",
-        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html",
-        "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm",
-        "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html",
-        "https://ers.usda.gov/topics/crops/wheat/wheat-sector-at-a-glance",
-        "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story",
-        "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience",
-        "https://www.unesco.org/en/mab/kafa",
-        "https://education.nationalgeographic.org/resource/south-america-physical-geography/",
-        "https://science.nasa.gov/earth/earth-observatory/agriculture-patterns-in-the-great-plains-145932/",
-        "https://science.nasa.gov/photojournal/where-on-earth-misr-mystery-image-quiz-17the-pampas-of-argentina/",
-        "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/",
-        "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html",
-        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692361.html",
-        "https://www.gov.cn/xinwen/2015-12/08/content_5021383.htm",
-        "https://app.www.gov.cn/govdata/gov/201912/01/451514/article.html",
-        "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
-        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html",
         "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html",
         "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html",
-        "https://www.gd.gov.cn/zwgk/gongbao/2012/31/content/mpost_3363740.html",
         "https://zjhy.mot.gov.cn/zhuhanggk/shuixijj/201909/t20190916_3266853.html",
-        "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html",
-        "https://www.weather.gov.hk/en/education/weather/rain/00045-why-is-there-more-rain-in-tai-mo-shan-.html",
-        "https://www.mardep.gov.hk/en/materials-and-publications/publications/hk-fact-sheet/index.html",
-        "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
-        "https://www.macaotourism.gov.mo/zh-hant/article/about-macao/location-and-time"
+        "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html"
       ]
     },
     {
@@ -727,7 +691,88 @@
         "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692364.html",
         "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692408.html",
-        "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html"
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html",
+        "https://whc.unesco.org/en/list/1714/",
+        "https://whc.unesco.org/en/list/1443/",
+        "https://whc.unesco.org/en/list/703/",
+        "https://whc.unesco.org/en/list/812/",
+        "https://whc.unesco.org/en/list/1389/",
+        "https://whc.unesco.org/en/list/439/",
+        "https://whc.unesco.org/en/list/813/",
+        "https://whc.unesco.org/en/list/1334/",
+        "https://whc.unesco.org/en/list/1002/",
+        "https://whc.unesco.org/en/list/1113/",
+        "https://whc.unesco.org/en/list/1561/",
+        "https://whc.unesco.org/en/list/1765/",
+        "https://whc.unesco.org/en/list/437/",
+        "https://whc.unesco.org/en/list/704/",
+        "https://whc.unesco.org/en/list/1003/",
+        "https://whc.unesco.org/en/list/705/",
+        "https://whc.unesco.org/en/list/1112/",
+        "https://whc.unesco.org/en/list/912/",
+        "https://whc.unesco.org/en/list/1001/",
+        "https://whc.unesco.org/en/list/1111/",
+        "https://whc.unesco.org/en/list/707/",
+        "https://whc.unesco.org/en/list/441/",
+        "https://whc.unesco.org/en/list/440/",
+        "https://whc.unesco.org/en/list/1736/",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.tj.gov.cn/sy/tjxw/202406/t20240617_6653394.html",
+        "https://www.ihchina.cn/project_details/13040.html",
+        "https://www.ihchina.cn/Article/Index/detail?id=14425",
+        "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_10574.html",
+        "https://dfz.hunan.gov.cn/dfz/dqsj/202211/t20221122_29134400.html",
+        "https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal3/gx/202510/t20251011_1129181.shtml",
+        "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153",
+        "https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202",
+        "https://ich.unesco.org/en/RL/hua-er-00211",
+        "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/zdxm/xmgk/202206/t20220624_3586403.html",
+        "https://slt.xinjiang.gov.cn/xjslt/c114428/202508/ba86b42de76746e7b8ffcf2edac4d120.shtml",
+        "https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19384",
+        "https://taiwangods.moi.gov.tw/Religious_Culture/html/cultural/3_0011.aspx?i=303",
+        "https://www.islands.gov.hk/tc/explores-tai-o-tai-o-stilt-houses.php",
+        "https://kw.beijing.gov.cn/ztzl/rdzt/zgcsfq/index.html",
+        "https://www.tj.gov.cn/zwgk/szfwj/tjsrmzfbgt/202306/t20230608_6271501.html",
+        "https://whly.hebei.gov.cn/c/2025-10-23/583022.html",
+        "https://www.baotou.gov.cn/yxbt/yxbt_btgk/btgk/202509/t20250910_491363.html",
+        "https://fgw.ln.gov.cn/fgw/attachDir/2022/02/2022021517091875160.pdf",
+        "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202410/t20241001_3305055.html",
+        "https://www.hlj.gov.cn/hlj/c107858/202506/c00_31852728.shtml",
+        "https://www.pudong.gov.cn/zwgk/ghjh-fgw/2022/306/263656/7071d37279d640fc98fb90cc07fd1ae6.pdf",
+        "https://www.jiangsu.gov.cn/art/2026/11/22/art_84324_11863239.html",
+        "https://www.yw.gov.cn/art/2025/1/27/art_1229138370_59518545.html",
+        "https://arch.ustc.edu.cn/2026/0104/c40489a718621/page.htm",
+        "https://qb.fujian.gov.cn/mrms/202601/t20260109_7073355.htm",
+        "https://www.ganzhou.gov.cn/gzszf/c102789rtufmuummqcsrrgcntfrk/202408/669ac326ca674acd94f8ee424d718837.shtml",
+        "https://bdb.shandong.gov.cn/art/2025/2/14/art_79176_10332826.html",
+        "https://lsj.zhengzhou.gov.cn/qyzs/7922635.jhtml",
+        "https://www.cae.cn/cae/html/main/col44/2022-12/27/20221227124818720465957_1.html",
+        "https://www.hunan.gov.cn/zqt/zcsd/202606/t20260612_33999713.html",
+        "https://www.ihchina.cn/art/detail/id/13504.html",
+        "https://www.qb.gd.gov.cn/whjy/content/post_1279580.html",
+        "https://www.ihchina.cn/project_details/23595",
+        "https://dzswgf.mofcom.gov.cn/news/phone/183/2026/9/m-1788745930466.html",
+        "https://agri.hainan.gov.cn/hnsnytywdt/tt/202205/t20220524_3200147.html",
+        "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202605/t20260512_15669791.html",
+        "https://www.ihchina.cn/art/detail/id/14374.html",
+        "https://www.ihchina.cn/project_details/14365/",
+        "https://whc.unesco.org/en/list/1665/",
+        "https://www.ihchina.cn/zangxi.html",
+        "https://www.ihchina.cn/project_details/13934.html",
+        "https://zwfw.gansu.gov.cn/zhangye/tsfw/yshjzq/yszt/zyys/art/2022/art_db3d50959eab466ea6d428c02f444c7c.html",
+        "https://isl.cas.cn/qt/zt/sq60/zwxs/202505/t20250516_7655772.html",
+        "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202607/t20260701_351532.shtml",
+        "https://nynct.nx.gov.cn/rdzt/ppny/202310/t20231030_4332075.html",
+        "https://ich.unesco.org/en/RL/uyghur-muqam-of-xinjiang-00109",
+        "https://www.nstc.gov.tw/folksonomy/detail/6551f365-d098-4a73-84bf-750623629dd7%3Fl%3Den",
+        "https://www.ihchina.cn/project_details/13290/",
+        "https://www.gov.hk/sc/about/abouthk/factsheets/docs/coming_hk.pdf",
+        "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/",
+        "https://portal.dsedj.gov.mo/webdsejspace/site/studyinmacau/sc/life-information.html",
+        "https://www.macaotourism.gov.mo/zh-hans/dining/taste-of-macao/macanese-and-portuguese-dishes",
+        "https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902003.html",
+        "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901082.html",
+        "https://www.ihchina.cn/art/detail/id/14369.html"
       ]
     },
     {
@@ -811,7 +856,7 @@
         "https://education.nationalgeographic.org/resource/oceania-physical-geography/",
         "https://www.usgs.gov/faqs/what-a-hotspot-and-how-do-you-know-its-there",
         "https://igsnrr.cas.cn/sourcedb/zw/lw/202103/t20210301_5962358.html",
-        "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
+        "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
         "https://education.nationalgeographic.org/resource/asia/"
       ]
     },
@@ -822,6 +867,7 @@
       "sectionsReviewed": 3,
       "modulesReviewed": [
         "pacific",
+        "peru-upwelling",
         "atlantic",
         "indian",
         "southern",
@@ -844,7 +890,11 @@
         "https://oceanservice.noaa.gov/facts/howmanyoceans.html",
         "https://science.nasa.gov/blogs/earth-matters/2013/03/25/matters-of-scale-and-why-they-matter/",
         "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts",
-        "https://science.nasa.gov/earth/earth-observatory/ice-and-clouds-in-the-bering-strait-42464/"
+        "https://science.nasa.gov/earth/earth-observatory/ice-and-clouds-in-the-bering-strait-42464/",
+        "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+        "https://oceanservice.noaa.gov/facts/upwelling.html",
+        "https://oceanservice.noaa.gov/facts/ninonina.html",
+        "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/"
       ]
     },
     {
@@ -967,7 +1017,8 @@
         "world-ecosystems-forests",
         "world-ecosystems-grasslands",
         "world-ecosystems-wetlands",
-        "world-ecosystems-dry-life"
+        "world-ecosystems-dry-life",
+        "world-ecosystems-forest-coffee"
       ],
       "visuals": [
         "comparison"
@@ -992,34 +1043,10 @@
         "https://education.nationalgeographic.org/resource/africa-physical-geography/",
         "https://science.nasa.gov/photojournal/where-on-earth-misr-mystery-image-quiz-17the-pampas-of-argentina/",
         "https://education.nationalgeographic.org/resource/south-america-physical-geography/",
-        "https://oceanservice.noaa.gov/facts/upwelling.html"
-      ]
-    },
-    {
-      "id": "world-ocean-monsoon",
-      "title": "洋流、季风与海陆联系",
-      "summaryReviewed": true,
-      "sectionsReviewed": 4,
-      "modulesReviewed": [
-        "currents",
-        "coast-land",
-        "circumpolar"
-      ],
-      "visuals": [
-        "comparison"
-      ],
-      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
-      "sourceUrls": [
-        "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents",
         "https://oceanservice.noaa.gov/facts/upwelling.html",
-        "https://oceanservice.noaa.gov/facts/ninonina.html",
-        "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon",
-        "https://www.aoml.noaa.gov/phod/altimetry/cvar/acc/index.php",
-        "https://astrobiology.nasa.gov/news/the-driest-place-on-earth/",
-        "https://education.nationalgeographic.org/resource/south-america-physical-geography/",
-        "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience",
-        "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/",
-        "https://nsidc.org/learn/ask-scientist/how-does-antarctic-sea-ice-differ-arctic-sea-ice"
+        "https://www.unesco.org/en/mab/kafa",
+        "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/",
+        "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use"
       ]
     },
     {
@@ -1290,6 +1317,38 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html",
         "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
       ]
+    },
+    {
+      "id": "china-near-seas",
+      "title": "中国近海、海峡与岛屿",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "four-seas",
+        "bohai-gateway",
+        "yellow-sea-flats",
+        "yangtze-zhoushan",
+        "taiwan-strait",
+        "hainan-and-south-china-sea"
+      ],
+      "visuals": [
+        "bars"
+      ],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf",
+        "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html",
+        "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
+        "https://whc.unesco.org/en/list/1606/",
+        "https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html",
+        "https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html",
+        "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html",
+        "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028",
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      ]
     }
   ],
   "amendments": [
@@ -1311,10 +1370,10 @@
   "readingRevision": {
     "reviewedAt": "2026-11-06",
     "version": "topics-2026-11-06-v3",
-    "scope": "先前59个原专题整合并补充为32篇；六篇地貌重写为两篇，世界海陆与区域比较再拆为七大洲、五大洋与世界区域比较，当前30篇。保留旧链接转向与地图案例，按同类对象比较补充相关主题。非外部独立审核。"
+    "scope": "先前59个原专题整合并补充为32篇；六篇地貌重写为两篇，世界海陆与区域比较再拆为七大洲、五大洋与世界区域比较，当前29篇。保留旧链接转向与地图案例，按同类对象比较补充相关主题。非外部独立审核。"
   },
   "editorialRevision": {
-    "reviewedAt": "2026-11-19",
+    "reviewedAt": "2026-12-01",
     "topicIds": [
       "china-terrain",
       "china-rivers",
@@ -1327,7 +1386,6 @@
       "drylands",
       "china-regions",
       "china-city-environment",
-      "agriculture-food",
       "transport-trade",
       "earth-seasons",
       "earth-map-reading",
@@ -1338,16 +1396,16 @@
       "world-regional-comparison",
       "world-tectonics",
       "world-ecosystems",
-      "world-ocean-monsoon",
       "world-polar-comparison",
       "water-cycle",
       "earth-hazards",
       "weather-systems",
       "climate-change",
       "landform-processes",
-      "landform-landscapes"
+      "landform-landscapes",
+      "china-near-seas"
     ],
-    "scope": "全站30篇专题按题材重组正文和独立地图简版。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。"
+    "scope": "农业案例归入区域与水土专题，洋流与季风分别进入海洋和气候专题，新增中国近海正文与地图导读。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。"
   },
   "landformRevision": {
     "version": "landforms-two-articles-2026-11-12",
@@ -1412,14 +1470,14 @@
     ]
   },
   "worldGeographyRevision": {
-    "version": "world-geography-2026-11-12",
-    "reviewedAt": "2026-11-12",
+    "version": "world-geography-2026-12-01",
+    "reviewedAt": "2026-12-01",
     "topicIds": [
       "world-continents",
       "world-oceans",
       "world-regional-comparison"
     ],
-    "processing": "将世界海陆与区域比较拆为七大洲、五大洋、世界区域比较。七洲面积图前置并逐洲介绍；新增同口径五洋面积图，逐洋解释位置及自然联系。保留区域章节、旧章节显式转向和所有原案例来源；复用真实海陆位置图，不绘制新地理范围。",
+    "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。",
     "licenses": "新增正文与图表编排采用CC BY 4.0；面积数字保留原始来源和统计口径。IHO文献仅作事实依据，不转载PDF或整段原文；海陆图沿用Natural Earth公共领域几何。",
     "sources": [
       {
@@ -1447,11 +1505,42 @@
       },
       {
         "title": "全球变化数据学报 · 2015年全球岛礁、陆地面积与海岸线（表7）",
-        "url": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
-        "accessedAt": "2026-11-12",
+        "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
+        "accessedAt": "2026-11-30",
         "version": "2019研究，2015±2年遥感影像；表7",
-        "scope": "检索可核对原始研究表7各洲面积，与现有CAS来源记录一致；页面全文访问失败，未声称重新读取完整论文。",
+        "scope": "按论文七洲统计核对各洲陆地面积约数，含大陆及所属岛礁。",
         "license": "事实数值引用；原研究与其数据许可保留。"
+      },
+      {
+        "title": "NOAA · 赤道太平洋的信风、上升流与厄尔尼诺",
+        "url": "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+        "accessedAt": "2026-11-30",
+        "scope": "赤道太平洋常态与厄尔尼诺时信风、海温和降雨的东西差异。",
+        "license": "参考NOAA公开科普资料，正文为原创概述。"
+      },
+      {
+        "title": "NOAA · What is upwelling?",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+        "accessedAt": "2026-12-01",
+        "version": "2026-12-01 查阅的机构科普网页",
+        "scope": "核对 NOAA 的沿岸风、离岸输送、冷水与营养物质回到表层及渔场联系。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "NOAA · What are El Niño and La Niña?",
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+        "accessedAt": "2026-12-01",
+        "version": "2026-12-01 查阅的机构科普网页",
+        "scope": "核对 NOAA 关于厄尔尼诺期间信风、表层暖水及沿岸养分供给变化的说明。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "Australian Antarctic Program · Antarctic geography",
+        "url": "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/",
+        "accessedAt": "2026-12-01",
+        "version": "2026-12-01 查阅的机构科普网页",
+        "scope": "核对澳大利亚南极计划对南大洋连接三大洋、环流总体自西向东及水团交汇的说明。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
       }
     ],
     "conflictingSources": [
@@ -1468,7 +1557,7 @@
     ],
     "areaInputs": {
       "continents": {
-        "sourceUrl": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
+        "sourceUrl": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
         "period": "2015±2年",
         "unit": "km²",
         "values": [

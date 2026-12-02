@@ -896,5 +896,555 @@
         "sectionId": "questions"
       }
     }
+  },
+  "agriculture-food": {
+    "topicId": "china-regions",
+    "sectionId": "china-regions-section-2",
+    "chapters": {
+      "introduction": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "questions": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "part-china-agriculture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "china-agriculture-section-1": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-section-2"
+      },
+      "china-agriculture-section-2": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-module-case-northeast-blacksoil"
+      },
+      "china-agriculture-module-northern-fields": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "case-northeast-blacksoil": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-module-case-northeast-blacksoil"
+      },
+      "case-north-china-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "china-agriculture-section-3": {
+        "topicId": "drylands",
+        "sectionId": "china-dry-water-module-hetao-irrigation"
+      },
+      "china-agriculture-module-rice-water": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "case-rice-farming": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "case-yangtze-middle-lower-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "china-agriculture-section-4": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "china-agriculture-module-oasis-pasture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "case-hetao-irrigation": {
+        "topicId": "drylands",
+        "sectionId": "china-dry-water-module-hetao-irrigation"
+      },
+      "case-xilingol-pasture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "part-world-agriculture-food": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "world-agriculture-food-section-1": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "world-agriculture-food-section-2": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "world-agriculture-food-module-staples": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-great-plains-wheat": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-mekong-delta-farming": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-china-grain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "world-agriculture-food-module-land-use": {
+        "topicId": "world-ecosystems",
+        "sectionId": "world-ecosystems-module-forest-coffee"
+      },
+      "case-pampas": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-kafa-coffee": {
+        "topicId": "world-ecosystems",
+        "sectionId": "world-ecosystems-module-forest-coffee"
+      },
+      "world-agriculture-food-section-3": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "world-agriculture-food-section-4": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-section-4"
+      },
+      "part-china-food-water-cities": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "china-food-water-cities-section-1": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "china-food-water-cities-module-food": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "case-northeast-china-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "china-food-water-cities-section-2": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "china-food-water-cities-section-3": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "china-food-water-cities-module-water": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "case-south-north-water": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "china-food-water-cities-section-4": {
+        "topicId": "china-city-environment",
+        "sectionId": "module-province-background"
+      },
+      "china-food-water-cities-module-markets": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "case-yangtze-delta": {
+        "topicId": "landform-landscapes",
+        "sectionId": "rivers"
+      },
+      "case-pearl-delta": {
+        "topicId": "china-city-environment",
+        "sectionId": "module-province-background"
+      },
+      "case-hong-kong": {
+        "topicId": "china-provinces",
+        "sectionId": "province-hong-kong"
+      },
+      "case-macao": {
+        "topicId": "china-provinces",
+        "sectionId": "province-macao"
+      }
+    }
+  },
+  "china-agriculture": {
+    "topicId": "china-regions",
+    "sectionId": "china-regions-section-2",
+    "chapters": {
+      "introduction": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "questions": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "part-china-agriculture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "china-agriculture-section-1": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-section-2"
+      },
+      "section-1": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-section-2"
+      },
+      "china-agriculture-section-2": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-module-case-northeast-blacksoil"
+      },
+      "section-2": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-module-case-northeast-blacksoil"
+      },
+      "china-agriculture-module-northern-fields": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "module-northern-fields": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "case-northeast-blacksoil": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-module-case-northeast-blacksoil"
+      },
+      "case-north-china-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "china-agriculture-section-3": {
+        "topicId": "drylands",
+        "sectionId": "china-dry-water-module-hetao-irrigation"
+      },
+      "section-3": {
+        "topicId": "drylands",
+        "sectionId": "china-dry-water-module-hetao-irrigation"
+      },
+      "china-agriculture-module-rice-water": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "module-rice-water": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "case-rice-farming": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "case-yangtze-middle-lower-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "china-agriculture-section-4": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "section-4": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "china-agriculture-module-oasis-pasture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "module-oasis-pasture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      },
+      "case-hetao-irrigation": {
+        "topicId": "drylands",
+        "sectionId": "china-dry-water-module-hetao-irrigation"
+      },
+      "case-xilingol-pasture": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-xilingol-pasture"
+      }
+    }
+  },
+  "world-agriculture-food": {
+    "topicId": "world-terrain",
+    "sectionId": "world-plateaus-plains-section-3",
+    "chapters": {
+      "introduction": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "questions": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "part-world-agriculture-food": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "world-agriculture-food-section-1": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "section-1": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-section-3"
+      },
+      "world-agriculture-food-section-2": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "section-2": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "world-agriculture-food-module-staples": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "module-staples": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-great-plains-wheat": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-mekong-delta-farming": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-rice-farming": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "case-china-grain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "world-agriculture-food-module-land-use": {
+        "topicId": "world-ecosystems",
+        "sectionId": "world-ecosystems-module-forest-coffee"
+      },
+      "module-land-use": {
+        "topicId": "world-ecosystems",
+        "sectionId": "world-ecosystems-module-forest-coffee"
+      },
+      "case-pampas": {
+        "topicId": "world-terrain",
+        "sectionId": "world-plateaus-plains-module-plains"
+      },
+      "case-kafa-coffee": {
+        "topicId": "world-ecosystems",
+        "sectionId": "world-ecosystems-module-forest-coffee"
+      },
+      "world-agriculture-food-section-3": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "section-3": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "world-agriculture-food-section-4": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-section-4"
+      },
+      "section-4": {
+        "topicId": "world-ecosystems",
+        "sectionId": "soil-land-section-4"
+      }
+    }
+  },
+  "china-food-water-cities": {
+    "topicId": "china-city-environment",
+    "sectionId": "section-4",
+    "chapters": {
+      "introduction": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "questions": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "part-china-food-water-cities": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "china-food-water-cities-section-1": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "section-1": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "china-food-water-cities-module-food": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "module-food": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "case-china-grain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "case-rice-farming": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-module-south"
+      },
+      "case-northeast-china-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "case-north-china-plain": {
+        "topicId": "china-regions",
+        "sectionId": "china-north-south-module-north"
+      },
+      "china-food-water-cities-section-2": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "section-2": {
+        "topicId": "china-regions",
+        "sectionId": "china-regions-section-2"
+      },
+      "china-food-water-cities-section-3": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "section-3": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "china-food-water-cities-module-water": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "module-water": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "case-south-north-water": {
+        "topicId": "china-rivers",
+        "sectionId": "china-rivers-module-water-transfer"
+      },
+      "china-food-water-cities-section-4": {
+        "topicId": "china-city-environment",
+        "sectionId": "module-province-background"
+      },
+      "section-4": {
+        "topicId": "china-city-environment",
+        "sectionId": "module-province-background"
+      },
+      "china-food-water-cities-module-markets": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "module-markets": {
+        "topicId": "china-city-environment",
+        "sectionId": "section-4"
+      },
+      "case-yangtze-delta": {
+        "topicId": "landform-landscapes",
+        "sectionId": "rivers"
+      },
+      "case-pearl-delta": {
+        "topicId": "china-city-environment",
+        "sectionId": "module-province-background"
+      },
+      "case-hong-kong": {
+        "topicId": "china-provinces",
+        "sectionId": "province-hong-kong"
+      },
+      "case-macao": {
+        "topicId": "china-provinces",
+        "sectionId": "province-macao"
+      }
+    }
+  },
+  "world-ocean-monsoon": {
+    "topicId": "map-climate",
+    "sectionId": "climate-causes-section-4",
+    "chapters": {
+      "introduction": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-section-4"
+      },
+      "questions": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-section-4"
+      },
+      "section-1": {
+        "topicId": "world-oceans",
+        "sectionId": "atlantic"
+      },
+      "section-2": {
+        "topicId": "world-oceans",
+        "sectionId": "peru-upwelling"
+      },
+      "section-3": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-indian-monsoon"
+      },
+      "section-4": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-atacama-desert"
+      },
+      "module-currents": {
+        "topicId": "world-oceans",
+        "sectionId": "peru-upwelling"
+      },
+      "module-coast-land": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-indian-monsoon"
+      },
+      "module-circumpolar": {
+        "topicId": "world-oceans",
+        "sectionId": "southern"
+      },
+      "currents": {
+        "topicId": "world-oceans",
+        "sectionId": "peru-upwelling"
+      },
+      "coast-land": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-indian-monsoon"
+      },
+      "circumpolar": {
+        "topicId": "world-oceans",
+        "sectionId": "southern"
+      },
+      "case-gulf-stream": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-gulf-stream"
+      },
+      "case-peru-upwelling": {
+        "topicId": "world-oceans",
+        "sectionId": "peru-upwelling"
+      },
+      "case-indian-monsoon": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-indian-monsoon"
+      },
+      "case-atacama-desert": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-atacama-desert"
+      },
+      "case-deccan-plateau": {
+        "topicId": "map-climate",
+        "sectionId": "climate-causes-module-case-deccan-plateau"
+      },
+      "case-southern-ocean": {
+        "topicId": "world-oceans",
+        "sectionId": "southern"
+      }
+    }
   }
 }

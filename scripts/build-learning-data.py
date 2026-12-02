@@ -85,14 +85,19 @@ def record(source, inputs, outputs, validation):
     previous = next((s for s in manifest['sources'] if s['id'] == source['id']), None)
     source['retrievedAt'] = previous['retrievedAt'] if previous and previous.get('inputs') == source['inputs'] and previous.get('version') == source.get('version') else NOW()
     source['outputs'] = [{'path': str(p.relative_to(ROOT)), 'bytes': p.stat().st_size, 'sha256': sha(p), **({'published': False, 'encoding': 'gzip', 'decodedSha256': hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest(), 'decodedBytes': len(gzip.decompress(p.read_bytes()))} if p == RESEARCH / 'learning-population.geojson.gz' else {})} for p in outputs]
-    manifest['sources'] = [s for s in manifest['sources'] if s['id'] != source['id']] + [source]
-    manifest['generatedAt'] = NOW()
+    if previous:
+        manifest['sources'][manifest['sources'].index(previous)] = source
+    else:
+        manifest['sources'].append(source)
+    if source != previous:
+        manifest['generatedAt'] = NOW()
     write(manifest_path, manifest)
     write(PUBLIC / 'learning-data-sources.json', manifest)
     vp = RESEARCH / 'learning-validation.json'
     result = json.loads(vp.read_text()) if vp.exists() else {'checks': {}}
-    result['checks'][source['id']] = validation
-    result['generatedAt'] = NOW()
+    if result['checks'].get(source['id']) != validation:
+        result['checks'][source['id']] = validation
+        result['generatedAt'] = NOW()
     write(vp, result)
     print(source['id'], validation, flush=True)
 
@@ -246,7 +251,10 @@ def build_climate():
         for s in sources:
             assert s.count == 12 and s.width == 720 and s.height == 360
             assert s.tags()['NETCDF_DIM_time_VALUES'] == '{1,2,3,4,5,6,7,8,9,10,11,12}'
-        for pid, name, lon, lat in CLIMATE_PLACES:
+        card_ids = ['northeast-china-plain', 'north-china-plain', 'yangtze-middle-lower-plain', 'guilin-karst']
+        cards = {card['id']: card for card in json.loads((ROOT/'src/data/knowledge.json').read_text())}
+        cases = [(id, cards[id]['name']+'定位点', *cards[id]['coordinates']) for id in card_ids]
+        for pid, name, lon, lat in [*CLIMATE_PLACES, *cases]:
             row, col = sources[0].index(lon,lat)
             sample = list(sources[0].xy(row,col))
             # Coastal cities may fall into an ocean/no-data climate pixel. Choose
@@ -259,18 +267,22 @@ def build_climate():
                         xy = list(sources[0].xy(rr,cc)); d = ((xy[0]-lon)*math.cos(math.radians(lat)))**2 + (xy[1]-lat)**2
                         choices.append((d,rr,cc,xy,vals))
             assert choices, (pid, 'no nearby complete land climate cell')
-            _,rr,cc,sample,vals = min(choices,key=lambda c:c[0])
+            # For a coordinate exactly on a grid edge, keep rasterio's containing
+            # cell when valid. Only displace the sample when that cell is missing.
+            _,rr,cc,sample,vals = min(choices,key=lambda c:(c[1:3] != (row,col), c[0]))
             t,p,ts,ps = [[round(float(x),3) for x in v] for v in vals]
             assert all(-100 < x < 70 for x in t) and all(x >= 0 for x in p)
             moved = rr != row or cc != col
             distance = Geod(ellps='WGS84').inv(lon,lat,*sample)[2]/1000
             kgvalue = int(kg.read(1,window=Window(cc,rr,1,1))[0,0])
             places.append({'id':'climate-place-'+pid,'name':name,'coordinates':[lon,lat], 'sampleCoordinates':sample,'sampleDistanceKm':round(distance,2),'sampling':'nearest complete land pixel within 1 degree' if moved else 'containing grid cell', 'temperature':t,'precipitation':p,'temperatureStd':ts,'precipitationStd':ps,'annualTemperature':round(sum(t)/12,2),'annualPrecipitation':round(sum(p),1),'climateValue':kgvalue,'sourceId':'beck-v3-monthly-1991-2020'})
+            if pid in card_ids:
+                places[-1]['referenceCardId'] = pid
     finally:
         for s in sources: s.close()
         kg.close()
     out = PUBLIC / 'learning-climate.json'
-    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。取城市所在有效格网；海岸缺测时透明记录最近完整陆地格网位置及距离。未重新推导或更改Köppen–Geiger分类。'
+    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。采用城市坐标或地貌案例定位点所在的有效格网。海岸缺测时记录附近完整陆地格网的位置与距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
     write(out, {'period':'1991–2020','resolution':0.5,'resolutionDegrees':0.5,'sourceId':'beck-v3-monthly-1991-2020','version':'V3, January 2026 correction','months':list(range(1,13)),'units':{'temperature':'°C','precipitation':'mm/month'},'note':note,'places':places})
     record({'id':'beck-v3-monthly-1991-2020','title':'Beck V3 1991–2020月气温与降水气候平均', 'url':'https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074','downloadUrls':[url],'version':'V3, January 2026 correction; file 61012816','archiveMd5':expected_md5,'period':'1991–2020','license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','attribution':'Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6','processing':note,'coverage':{'places':len(places),'months':12}},[archive,mean,std],[out],{'valid':True,'archiveMd5Verified':True,'places':len(places),'months':12,'monthlyVariablesVerified':True,'coastalSamplesMoved':[p['id'] for p in places if p['sampling']!='containing grid cell'],'allFinite':True})
 

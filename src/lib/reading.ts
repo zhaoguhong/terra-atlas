@@ -21,6 +21,7 @@ export function parseReadingProgress(value:unknown):Record<string,ReadingProgres
   if(!value||typeof value!=='object'||Array.isArray(value))return {}
   return Object.fromEntries(Object.entries(value).filter(([id,p])=>readingId(id)&&p&&typeof p==='object'&&readingId((p as ReadingProgress).sectionId)&&Number.isFinite((p as ReadingProgress).offset)&&Number.isFinite((p as ReadingProgress).updatedAt)).slice(-200).map(([id,p])=>{
     const item=p as ReadingProgress
-    return [id,{sectionId:item.sectionId,offset:Math.max(0,Math.min(1,item.offset)),updatedAt:Math.max(0,item.updatedAt)}]
+    const anchor=item.anchor&&readingId(item.anchor.id)&&Number.isFinite(item.anchor.offset)&&item.anchor.offset>=0&&item.anchor.offset<=1?{id:item.anchor.id,offset:item.anchor.offset,...(typeof item.anchor.gap==='number'&&item.anchor.gap>0&&item.anchor.gap<=48?{gap:item.anchor.gap}:{})}:undefined
+    return [id,{...(anchor?{anchor}:{}),sectionId:item.sectionId,offset:Math.max(0,Math.min(1,item.offset)),updatedAt:Math.max(0,item.updatedAt)}]
   }))
 }

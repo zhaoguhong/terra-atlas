@@ -13,7 +13,7 @@ export default [
 ['地下水大多存在于孔隙与裂隙','地下水可以储存在砂砾孔隙和岩石裂隙中，并沿压力条件缓慢流动。具有储水和输水能力的地层可构成含水层，岩溶地区还可能发育较大的地下通道。\n\n把所有地下水想成一条看得见的地下河，会漏掉最普遍的孔隙和裂隙储水。泉是地下水出露地表的一种形式，河流也可能与地下水互相交换。'],
 ['可再生的水仍可能用得过快','长期抽水超过补给时，地下储量可能下降。补给还需要时间，污染物在地下的移动和清除也受地层条件限制。\n\n判断供水能力，要同时看数量、水质、补给速度与使用时刻。流域中的河湖、地下水和取水工程应放在同一个水量关系中理解。']
 ],question:['地下水能被降雨补给，是否就可以无限抽取？','不可以。补给速度有限，过量抽取会消耗储量并改变与河湖的交换，需要比较长期补给和消耗。']},
-{id:'climate-causes',title:'气候为什么不同',group:'climate',diagram:'rain-shadow',stops:['tibetan-plateau','atacama-desert','indian-monsoon','gulf-stream'],keywords:['气候成因','纬度','海陆','环流','地形雨','洋流','雨影'],lead:'纬度给出热量背景，环流与海陆决定水汽路径，地形和洋流再改变局地条件。用这几条线索解释气候分布。',sources:['https://www.noaa.gov/jetstream/global/global-atmospheric-circulations','https://www.noaa.gov/jetstream/global/climate-zones','https://oceanservice.noaa.gov/facts/currents.html'],sections:[
+{id:'climate-causes',title:'气候为什么不同',group:'climate',diagram:'rain-shadow',stops:['tibetan-plateau','atacama-desert','indian-monsoon','gulf-stream','deccan-plateau'],keywords:['气候成因','纬度','海陆','环流','地形雨','洋流','雨影'],lead:'纬度给出热量背景，环流与海陆决定水汽路径，地形和洋流再改变局地条件。用这几条线索解释气候分布。',sources:['https://www.noaa.gov/jetstream/global/global-atmospheric-circulations','https://www.noaa.gov/jetstream/global/climate-zones','https://oceanservice.noaa.gov/facts/currents.html'],sections:[
 ['纬度先影响太阳辐射条件','太阳高度和昼长随纬度与季节变化，形成热量分配的基本背景。海拔、地表和云量等条件又改变实际温度，所以同纬度地区并非同样冷热。\n\n解释一处气候时，先确定它位于哪个半球、怎样的纬度，再看海拔和海陆位置。这样能避免用一个因素解释全部差异。'],
 ['水汽需要被输送，也需要冷却','风把水汽带向不同地区，空气上升冷却有利于凝结，而持续下沉可能抑制降水。大气环流使这些过程形成大尺度分布，并随季节移动。\n\n海洋近并不自动意味着雨多。空气是否能到达、是否抬升以及区域环流条件，都会影响降水。沿海干旱区就是值得追问的例子。'],
 ['山地把水平差异变成立体差异','气流遇山可能上升，迎风侧与背风侧的水分条件因此不同；海拔上升又通常带来温度降低。河谷和坡向会进一步改变局地环境。\n\n迎风侧随主要气流和季节而变，雨影也需要放在区域环流中理解。不能看到山脉就把它的某一侧固定称为多雨或干旱。'],

@@ -5,7 +5,7 @@ import {mapRepresentation,representationLabels} from '../lib/geometry-presentati
 import type {Camera,Knowledge,LayerState,ResolvedAppearance,Selection,Topic} from '../types'
 import './ReadingInlineMap.css'
 
-const layers:LayerState={terrain:true,borders:true,mountains:false,rivers:true,lakes:true,climate:false,population:false,religion:false,language:false,provinces:false,grid:false,cities:false,basins:false,plates:false}
+const layers:LayerState={terrain:true,borders:true,mountains:false,rivers:true,lakes:true,climate:false,population:false,religion:false,language:false,provinces:false,grid:false,cities:false,basins:false,plates:false,highspeedRail:false,conventionalRail:false,expressways:false}
 const display={basemap:'natural',terrain3d:false} as const
 const noop=()=>{}
 

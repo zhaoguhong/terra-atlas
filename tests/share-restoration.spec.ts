@@ -47,12 +47,12 @@ for(const [id,name,source,layer] of [
     await page.goto(shared(id,{feature:id,source}));await baseSources(page)
     await expect(page.locator('.knowledge-panel h2')).toHaveText(name)
     await sourceLoaded(page,source);await selectedGeometry(page)
-    const state=await page.evaluate(({source,layer})=>({
-      enabled:JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers[source==='languages'?'language':'provinces'],
+    await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers[key],source==='languages'?'language':'provinces')).toBe(false)
+    const state=await page.evaluate(layer=>({
       visibility:window.__terraAtlas!.map.getLayoutProperty(layer,'visibility'),
       zoom:window.__terraAtlas!.map.getZoom(),
-    }),{source,layer})
-    expect(state.enabled).toBe(false);expect(state.visibility).toBe('none');expect(state.zoom).toBe(4.25)
+    }),layer)
+    expect(state.visibility).toBe('none');expect(state.zoom).toBe(4.25)
     await expect(page.getByRole('button',{name:'关闭分享提示',exact:true})).toHaveCount(0)
   })
 }
@@ -70,9 +70,9 @@ test('shared: delayed place resolution keeps newer layer settings and the shared
     await closeLayers(page)
     release();await sourceLoaded(page,'provinces');await selectedGeometry(page)
     await expect(page.locator('.knowledge-panel h2')).toHaveText(tianjinName)
-    const state=await page.evaluate(()=>({layers:JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers,zoom:window.__terraAtlas!.map.getZoom()}))
-    expect(state.layers.grid).toBe(true);expect(state.layers.rivers).toBe(false);expect(state.layers.provinces).toBe(false)
-    expect(state.zoom).toBe(4.25)
+    await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers))
+      .toMatchObject({grid:true,rivers:false,provinces:false})
+    expect(await page.evaluate(()=>window.__terraAtlas!.map.getZoom())).toBe(4.25)
   }finally{release()}
 })
 
@@ -117,7 +117,7 @@ test('shared: a monthly reference waits for its real data without replaying sett
     await openLayers(page);await page.getByRole('checkbox',{name:'经纬网图层',exact:true}).check();await closeLayers(page)
     release()
     await expect(page.locator('.knowledge-panel h2')).toHaveText('拉萨');await selectedGeometry(page)
-    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
+    await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
   }finally{release()}
 })
 
@@ -134,7 +134,7 @@ test('shared: retrying failed place data restores the card without resetting con
   await sourceLoaded(page,'provinces')
   await expect(page.locator('.knowledge-panel h2')).toHaveText(tianjinName);await selectedGeometry(page);await renderFrames(page)
   expect(attempts).toBe(2)
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
 })
 
 test('shared: failed monthly data can be retried from the warning and restores search references',async({page})=>{
@@ -155,8 +155,33 @@ test('shared: failed monthly data can be retried from the warning and restores s
     await expect(page.locator('.knowledge-panel h2')).toHaveText('拉萨');await selectedGeometry(page)
     await expect(page.locator('.map-status')).toHaveCount(0)
     expect(attempts).toBe(2)
-    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
+    await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
     await page.getByRole('combobox',{name:'搜索地理对象'}).fill('拉萨')
-    await expect(page.locator('.search-results>button').filter({hasText:'拉萨'})).toHaveCount(1)
+    // Roads containing 拉萨 may also match the query after the place reference.
+    await expect(page.locator('.search-results>button strong').filter({hasText:/^拉萨$/})).toHaveCount(1)
+  }finally{release()}
+})
+
+for(const delayed of ['gazetteer','countries'] as const)test(`shared country and explicit camera survive a delayed ${delayed}`,async({page})=>{
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  const held=delayed==='gazetteer'?'**/data/gazetteer.json':'**/data/countries.geojson{,.gz}'
+  await page.route(held,async route=>{await gate;await route.continue()})
+  const first=page.waitForResponse(response=>delayed==='countries'?response.url().endsWith('/gazetteer.json'):/\/countries\.geojson(?:\.gz)?$/.test(response.url()))
+  try{
+    await page.goto(shared('country-sds',{feature:'country-sds',lng:'29.7079',lat:'7.8799',z:'6'}))
+    await first
+    if(delayed==='countries')release()
+    await expect(page.locator('.knowledge-panel h2')).toHaveText('南苏丹')
+    await selectedGeometry(page)
+    const check=async()=>{
+      const state=await page.evaluate(()=>{
+        const map=window.__terraAtlas!.map
+        return {center:map.getCenter().toArray(),zoom:map.getZoom(),painted:map.queryRenderedFeatures({layers:['selection-area']}).some(feature=>feature.properties.id==='country-sds')}
+      })
+      expect(state.painted).toBe(true);expect(state.zoom).toBeCloseTo(6,4)
+      expect(state.center[0]).toBeCloseTo(29.7079,4);expect(state.center[1]).toBeCloseTo(7.8799,4)
+    }
+    await check();release();await mapSettled(page);await check()
   }finally{release()}
 })

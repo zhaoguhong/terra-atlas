@@ -15,11 +15,22 @@ export function applyReadingEdits(topics,articles){
     const index=articles.findIndex(article=>article.id===edited.id)
     assert(index>=0,'Unknown editorial topic '+edited.id)
     const original=articles[index]
+    const topic=topics.find(topic=>topic.id===edited.id)
+    const expectedSections=[...original.sections]
+    if(edited.id==='china-provinces'){
+      for(const place of topic.stops){
+        const id='province-'+place
+        const chapter=edited.sections.find(section=>section.id===id)
+        assert.deepEqual(chapter?.mediaAfterParagraph,{['relief-'+place]:0},id+' terrain map follows the opening terrain description')
+        assert(!chapter.continuation&&chapter.paragraphs.length>=2,id+' dedicated geographic and cultural chapter')
+        expectedSections.push({id})
+      }
+    }
     const articleIdentity=({introduction,sections,parts,questions,presentation,updatedAt,...identity})=>identity
     const sectionIdentity=({title,paragraphs,mediaIds,mediaPlacement,mediaAfterParagraph,visuals,partId,continuation,...identity})=>original.parts?{...identity,partId}:identity
     const partIdentity=({description,...identity})=>identity
     assert.deepEqual(articleIdentity(edited),articleIdentity(original),edited.id+' metadata and sources preserved')
-    assert.deepEqual(edited.sections.map(sectionIdentity).sort((a,b)=>a.id.localeCompare(b.id)),original.sections.map(sectionIdentity).sort((a,b)=>a.id.localeCompare(b.id)),edited.id+' chapter addresses and map cases preserved')
+    assert.deepEqual(edited.sections.map(sectionIdentity).sort((a,b)=>a.id.localeCompare(b.id)),expectedSections.map(sectionIdentity).sort((a,b)=>a.id.localeCompare(b.id)),edited.id+' chapter addresses and map cases preserved')
     if(original.parts)assert.deepEqual(edited.parts?.map(partIdentity).sort((a,b)=>a.id.localeCompare(b.id)),original.parts?.map(partIdentity).sort((a,b)=>a.id.localeCompare(b.id)),edited.id+' reading groups preserved')
     assert.equal(edited.questions.length,original.questions.length,edited.id+' review questions preserved')
     assert(edited.introduction.trim()&&edited.sections.every(section=>section.title.trim()&&section.paragraphs.length&&section.paragraphs.every(p=>typeof p==='string'&&p.trim().length>=20)),edited.id+' complete authored prose')
@@ -27,7 +38,6 @@ export function applyReadingEdits(topics,articles){
     assert.equal(new Set(placedMedia).size,placedMedia.length,edited.id+' each figure appears once')
     for(const mediaId of new Set(original.sections.flatMap(section=>section.mediaIds||[])))assert(placedMedia.includes(mediaId),edited.id+' existing figure retained '+mediaId)
     assert.equal(edited.presentation,'essay',edited.id+' continuous article presentation')
-    const topic=topics.find(topic=>topic.id===edited.id)
     topic.sections=edited.sections.filter(section=>!section.id.startsWith('part-')&&!section.caseIds?.length).slice(0,4).map(section=>({title:section.title,body:section.paragraphs.join('')}))
     topic.question=edited.questions[0].question
     topic.takeaway=edited.questions[0].answer

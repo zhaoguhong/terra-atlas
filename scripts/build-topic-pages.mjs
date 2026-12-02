@@ -18,7 +18,7 @@ try {
   const absolute=value=>new URL(value,origin).href
   const withCanonical = route => template.replace(canonicalTag, (_, prefix) => prefix + escape(absolute(route)))
   const links=`<nav class="static-navigation"><a href="${base}">山河图首页</a><a href="${base}topics/">学主题</a></nav>`
-  const urls=[base,base+'topics/']
+  const urls=[base,base+'topics/',base+'routes/',base+'routes/qinling/']
   const paths=topics.filter(t=>t.reading).map(path)
   if(new Set(paths).size!==paths.length)throw new Error('Duplicate topic URL')
   async function page(route,title,description,body,article){
@@ -35,10 +35,23 @@ try {
     const article=JSON.parse(await readFile(`public/reading/topics/${topic.id}.json`,'utf8'))
     await page(path(topic),topic.title,topic.description,renderArticle(topic.id,article),article);urls.push(path(topic))
   }
+  // Static hosts need a real file at old reading URLs. The app resolves the
+  // fragment to its exact new chapter; the link also works without JavaScript.
+  const redirects=JSON.parse(await readFile('src/data/topic-redirects.json','utf8'))
+  for(const [id,entry] of Object.entries(redirects)){
+    if(topics.some(topic=>topic.id===id))continue
+    const target=topics.find(topic=>topic.id===entry.topicId)
+    const href=path(target)+'#'+entry.sectionId
+    const html=withCanonical(path(target)).replace('<div id="root"></div>',
+      `<div id="root"><main><a href="${escape(href)}">继续阅读《${escape(target.title)}》</a></main></div>`)
+    const directory=resolve(outputRoot,'topics',id)
+    await mkdir(directory,{recursive:true})
+    await writeFile(resolve(directory,'index.html'),html)
+  }
   await page(base+'topics/','学主题','从山川的形态，到气候与生活。沿着图文认识一个主题，再到地图中寻找它的位置。',`<main class="static-directory"><h1>学主题</h1><ul>${topics.filter(t=>t.reading).map(t=>`<li><a href="${path(t)}">${escape(t.title)}</a><p>${escape(t.description)}</p></li>`).join('')}</ul></main>`)
   // Expose the directory even when JavaScript is unavailable on the map homepage.
   await writeFile(resolve(outputRoot,'index.html'),withCanonical(base).replace('<div id="root"></div>',`<div id="root">${links}</div>`))
   await writeFile(resolve(outputRoot,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>`<url><loc>${absolute(url)}</loc></url>`).join('')}</urlset>`)
   await writeFile(resolve(outputRoot,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${absolute(base+'sitemap.xml')}\n`)
-  console.log(`Generated ${urls.length-1} topic pages with complete HTML, metadata and sitemap`)
+  console.log(`Generated ${topics.length} articles and the topic directory with complete HTML, metadata and sitemap`)
 } finally {await server.close()}

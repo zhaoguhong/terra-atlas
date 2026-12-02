@@ -14,7 +14,19 @@ export default function CountryContext({countryId}:{countryId:string}){
   const scopeNote=countryId==='country-chn'?'人口、语言和宗教资料沿用来源的中国大陆统计口径；台湾、香港、澳门资料按原来源分列，地图上的中国范围包含这些地区。':countryId==='country-twn'?'中国台湾地区资料，沿用来源的统计范围与年份；与福建省金门、马祖等岛屿相关的统计口径须按具体来源理解。':countryId==='country-hkg'?'中国香港特别行政区资料。':countryId==='country-mac'?'中国澳门特别行政区资料。':null
   return <div className="country-context" data-testid="country-context">
     {scopeNote&&<p className="scope-note" data-testid="china-statistics-scope">{scopeNote}</p>}
-    {stat&&<section className="reading-section"><h3>人口与城镇 · {stat.year}</h3><dl className="facts"><div><dt>总人口</dt><dd>{numberText(stat.population,'人')}</dd></div><div><dt>城镇人口占比</dt><dd>{numberText(stat.urbanPercent,'%')}</dd></div></dl><p className="data-caption">世界银行 WDI。城镇定义因国家与地区而异；人口年度与2020空间人口图不同。</p></section>}
+    {indicators.data&&<section className="reading-section">
+      <h3>人口与城镇 · {indicators.data.year}</h3>
+      <dl className="facts">
+        <div><dt>总人口</dt><dd>{stat?.population==null?'暂无本地区单列值':numberText(stat.population,'人')}</dd></div>
+        <div><dt>城镇人口占比</dt><dd>{stat?.urbanPercent==null?'暂无本地区单列值':numberText(stat.urbanPercent,'%')}</dd></div>
+      </dl>
+      {indicators.data.scopeNotes?.[countryId]&&<p className="scope-note">{indicators.data.scopeNotes[countryId]}</p>}
+      <p className="data-caption">世界银行 WDI。各地按各自的城镇定义统计。地图上的人口密度另用 2020 年格网估计。</p>
+      <details><summary>查看指标来源</summary>
+        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener noreferrer">世界银行 · 总人口 ↗</a>
+        <a href="https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS" target="_blank" rel="noopener noreferrer">世界银行 · 城镇人口占总人口比例 ↗</a>
+      </details>
+    </section>}
     {religion&&<section className="reading-section religion-profile"><h3>宗教构成 · {religion.period||'原资料未注明时期'}</h3>
       {religion.scope!=='population'&&<p className="scope-note">统计口径：{religion.scope==='affiliated'?'有宗教关联者':religion.scope==='practicing'?'实践者估计':religion.scope==='citizens'?'本国公民':religion.scope==='age-limited'?'限定年龄组':'混合或不明确口径'}，不按全体居民比例与其他国家或地区比较。</p>}
       <div className="share-bars">{human.data!.religion.categories.map(c=>{const value=religion.shares[c.id];return value==null?null:<div key={c.id}><span>{c.name}</span><div><i style={{width:`${Math.min(100,value)}%`,background:c.color}}/></div><strong>{numberText(value,'%')}</strong></div>})}</div>
@@ -27,6 +39,9 @@ export default function CountryContext({countryId}:{countryId:string}){
       if(language)return <li key={index}><span>{language.name}</span></li>
       return lang.untranslatedEntries?.includes(entry)?<li className="untranslated-language" key={index}><small>原文条目</small><span>{entry}</span></li>:null
     })}</ul><p className="data-caption">{lang.period}。按资料原有顺序列举，未译名称与混合说明保留原文；不是完整语言名录，也不表示当前法定地位或使用比例。</p><details><summary>查看历史资料说明</summary><p className="source-excerpt">{lang.sourceText}</p><a href={lang.sourceUrl} target="_blank" rel="noopener noreferrer">固定资料快照 ↗</a></details></section>}
+    {loaded&&(stat||lang||religion)&&(!lang||!religion)&&<p className="data-caption">
+      {(!lang&&!religion)?'历史语言资料及宗教构成资料均未收录本地区。':!lang?'历史语言资料未收录本地区。':'宗教构成资料未收录本地区。'}
+    </p>}
     {!stat&&!lang&&!religion&&!error&&<p className="data-caption" role="status">{loaded?'当前资料未收录这个地区的统计信息，仍可结合地图观察自然环境。':'正在读取区域统计资料…'}</p>}
     {error&&<p className="resource-error">{error}<button onClick={()=>{indicators.retry();languages.retry();human.retry()}}>重新读取</button></p>}
   </div>

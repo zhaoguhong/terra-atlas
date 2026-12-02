@@ -169,6 +169,10 @@ const authoredRules: Record<string, PresentationRule> = {
     note: '颜色区分北方、南方、西北与青藏四个地理区；选择区域可查看比较。',
     caseNote: '色面依据Jiang等（2023）分区图数字化，虚线为概化分界，区域之间存在过渡；适合全国尺度学习，不是行政区界。',
     named: ['northern-china', 'southern-china', 'northwestern-china', 'qinghai-tibet-region'],
+    classes: [
+      {semantic:landform,members:['qinling']},
+      {semantic:{id:'farm',label:'农牧业观察点',color:'#5c834f'},members:['hetao-irrigation','xilingol-pasture','rice-farming','china-grain']},
+    ],
   },
   'china-provinces': {
     note: '省区使用统一色面和边界，名称区分34个行政区；选中省区统一突出。',
@@ -255,16 +259,6 @@ const authoredRules: Record<string, PresentationRule> = {
       { semantic: { id: 'desert', label: '干旱景观案例', color: '#bd9755' }, members: ['namib-sand-sea'] },
     ],
   },
-  'world-ocean-monsoon': {
-    note: '长期气候作背景；颜色区分暖流、上升流、季风与海陆对照案例。',
-    caseNote: '当前使用海区与地区参考点，尚未加载洋流方向、流速或季风矢量。',
-    classes: [
-      { semantic: { id: 'warm-current', label: '暖流观察点', color: '#bc654e' }, members: ['gulf-stream'] },
-      { semantic: { id: 'upwelling', label: '沿岸上升流观察点', color: '#428aae' }, members: ['peru-upwelling'] },
-      { semantic: { id: 'monsoon', label: '季风观察点', color: '#4b9277' }, members: ['indian-monsoon'] },
-      { semantic: { id: 'comparison', label: '海陆环境对照点', color: '#a3874e' }, members: ['atacama-desert', 'deccan-plateau', 'southern-ocean'] },
-    ],
-  },
   'world-energy-industry': {
     note: '颜色与符号区分油气、矿产、产业转型和港口案例。',
     caseNote: '当前显示典型地点，不表示全部产地、矿区、工业区或运输网络。',
@@ -328,11 +322,20 @@ const mergedRules:Record<string,PresentationRule>={
   'world-rivers':{note:'河道与湖面分别表示真实水系要素，区域和地点提供环境背景。'},
   'drylands':{note:'沙漠与盆地参考范围、山地水源和河湖共同构成干旱地区的观察入口。',caseNote:'荒漠不全是沙丘，绿洲范围与地下水路径未作推测。'},
   'world-ecosystems':{note:'土壤、森林、草原与湿地通过地点案例联系；同类参考使用同色。',caseNote:'案例点和地形范围不表示完整土壤、植被或生态系统分布。'},
-  'agriculture-food':{note:'中国与世界的农田、灌区、牧区和供水城市提供生产与消费联系的案例。',caseNote:'参考点不是作物种植边界、产量图或调水线路。',classes:[{semantic:crop,members:['northeast-blacksoil','rice-farming','great-plains-wheat','mekong-delta-farming','kafa-coffee']},{semantic:irrigation,members:['hetao-irrigation']},{semantic:pasture,members:['xilingol-pasture','pampas']}]},
+  'china-near-seas':{
+    note:'沿大陆海岸从北向南可辨认渤海、黄海、东海和南海。两道海峡和邻近岛屿可以分别点选。',
+    caseNote:'海域色面取自 Natural Earth 概化标注范围。海图上的法定界线、通航水深和航道需按各自资料阅读。',
+    named:['bohai-sea','yellow-sea','east-china-sea','south-china-sea'],
+    classes:[
+      {semantic:{...strait,label:'海峡参考范围'},members:['taiwan-strait','qiongzhou-strait']},
+      {semantic:{id:'island',label:'岛屿参考范围',color:'#818748'},members:['hainan-island','taiwan-region']},
+      {semantic:{id:'coastal-place',label:'沿岸观察点',color:'#3a736f'},members:['bohai-strait','yangtze-delta','pearl-delta','ningbo-zhoushan-port']},
+    ],
+  },
   'energy-industry':{note:'能源、矿产、产业与港口案例连接资源地、加工地和消费地。',caseNote:'地点不表示资源储量或完整产业范围；地形参照不表示矿区范围，当前未绘制输送网络。',classes:[...authoredRules['china-energy-resources'].classes!,...authoredRules['world-energy-industry'].classes!]},
   'transport-trade':{note:'港口、枢纽和运河使用定位点；已有海峡参考面、河道与区域提供自然背景。',caseNote:'参考点不代表真实航线、铁路线路或贸易流量。',classes:[{semantic:port,members:['rotterdam-port','singapore-port','ningbo-zhoushan-port']},{semantic:transport,members:['gotthard-rail','qinghai-tibet-railway','zhengzhou-transport']},{semantic:canal,members:['suez-canal','panama-canal']}]},
   'world-continents':{...authoredRules['world-continents']},
-  'world-oceans':{note:'不同颜色的概化参考面帮助辨认五大洋的位置和展布；海洋相互连通。',caseNote:'色面采用Natural Earth海洋标注参考范围，不是完整水面或法定海界。南大洋正文采用IHO 2023年决议的南纬60°北界约定，图面保留各自注明的资料口径。',named:['pacific-ocean','atlantic-ocean','indian-ocean','southern-ocean','arctic-ocean']},
+  'world-oceans':{classes:[{semantic:{id:'upwelling',label:'沿岸上升流观察点',color:'#428aae'},members:['peru-upwelling']}],note:'不同颜色的概化参考面帮助辨认五大洋的位置和展布；海洋相互连通。',caseNote:'色面采用Natural Earth海洋标注参考范围，不是完整水面或法定海界。南大洋正文采用IHO 2023年决议的南纬60°北界约定，图面保留各自注明的资料口径。',named:['pacific-ocean','atlantic-ocean','indian-ocean','southern-ocean','arctic-ocean']},
   'world-regional-comparison':{note:'区域参考点与已绑定的国家范围用于比较位置、自然环境和生产联系。',caseNote:'宽泛区域使用参考点，不以国家范围代替区域边界。'},
   'weather-systems':{note:'北京、香港与印度季风区提供海陆、地形和季节背景。',caseNote:'地图不显示当前天气、锋面、台风路径或预警，天气过程见专题示意。'},
   'climate-change':{note:'北极、高原与三角洲案例用于定位不同环境和人类活动。',caseNote:'地图不是变化趋势或淹没预测；1991—2020气候分类仅为长期背景。'},

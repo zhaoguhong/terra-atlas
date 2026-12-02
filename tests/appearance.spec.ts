@@ -24,7 +24,7 @@ test('appearance follows live system changes, overrides explicitly and persists 
   await appearance(page,'dark');await theme(page,'dark')
   await page.emulateMedia({colorScheme:'dark'});await page.emulateMedia({colorScheme:'light'});await theme(page,'dark')
   await page.reload();await baseReady(page);await theme(page,'dark')
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))).toMatchObject({appearance:'dark',favorites:['yangtze'],notes:{yangtze:'保留笔记'}})
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))).toMatchObject({appearance:'dark',favorites:['yangtze'],notes:{yangtze:'保留笔记'}})
   await appearance(page,'light');await page.emulateMedia({colorScheme:'dark'});await theme(page,'light')
   await appearance(page,'system');await theme(page,'dark')
 })

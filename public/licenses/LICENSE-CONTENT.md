@@ -29,6 +29,8 @@ Copyright © 2026 Terra Atlas contributors（山河图贡献者）。
 
 ## 第三方材料与例外
 
+中国交通路网的线形与路线索引由 OpenStreetMap 数据加工，按 ODbL 1.0 提供。数据版本与下载文件见 [交通来源清单](../data/transport/sources.json)，署名与许可见 [OpenStreetMap](https://www.openstreetmap.org/copyright)。
+
 第三方材料不会因为转换、简化、中文整理、截图或打包而自动适用本项目的 MIT 或原创内容许可：
 
 - Natural Earth 保留公有领域属性，Wikidata 结构化数据保留 CC0。

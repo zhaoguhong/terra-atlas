@@ -94,3 +94,16 @@ test('selection restoration: old regional city cards and trails refresh China af
   expect(restored.trail[0].card.facts).toEqual(restored.selection.card.facts)
   }
 })
+
+test('selection restoration: a legacy Guilin marker uses the verified UNESCO point',async({page})=>{
+  await page.goto('/#place=guilin-karst&plng=110.42111111111112&plat=25.133333333333333')
+  await baseReady(page)
+  await expect(page.locator('.knowledge-panel h2')).toHaveText('桂林喀斯特 · 漓江段')
+  await selectedGeometry(page)
+  const point=await page.evaluate(()=>{
+    const source=window.__terraAtlas!.map.getSource('selection')!.serialize() as {data:{features:{properties:{id:string};geometry:{coordinates:number[]}}[]}}
+    return source.data.features.find(feature=>feature.properties.id==='guilin-karst')!.geometry.coordinates
+  })
+  expect(point[0]).toBeCloseTo(110.421111,6)
+  expect(point[1]).toBeCloseTo(25.002222,6)
+})

@@ -2,7 +2,7 @@
   "id": "drylands",
   "title": "干旱地区、沙漠与绿洲",
   "introduction": "撒哈拉的裸岩、纳米布的沙丘、塔里木盆地边缘的绿洲，都能出现在干旱地区。为什么缺水的地方可以隔着一条河就有树林，为什么海边也会有荒漠？先弄清一个地区怎样得到水、又怎样失水，再看水会沿着哪几条路集中起来。",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-01",
   "parts": [
     {
       "id": "world-deserts",
@@ -53,7 +53,9 @@
         "高原生态",
         "三山两盆",
         "绿洲",
-        "内陆水资源"
+        "内陆水资源",
+        "灌溉",
+        "水盐平衡"
       ]
     }
   ],
@@ -235,6 +237,19 @@
       "continuation": true
     },
     {
+      "id": "china-dry-water-module-hetao-irrigation",
+      "title": "河套灌区怎样把盐排出田间",
+      "paragraphs": [
+        "在内蒙古巴彦淖尔的河套灌区，引水渠把黄河水送到少雨的平原上。渠水给作物补水，也带来少量溶解的盐。如果灌下去的水使地下水位升高，水就更容易沿土粒间的细孔回到地表。当地蒸发旺盛，地面干了，盐却可能越积越靠近根系。",
+        "排水沟给多余的水留了一条低处的出路。水从地表往下渗时，可以把土中的一部分盐带到根层以下，再由排水系统带走。灌渠从黄河引来多少水，排水沟又能送走多少含盐的水，要放在一起看。"
+      ],
+      "caseIds": [
+        "hetao-irrigation"
+      ],
+      "partId": "china-dry-water",
+      "continuation": true
+    },
+    {
       "id": "china-dry-water-module-regional-comparison",
       "title": "封闭湖与省区联系",
       "paragraphs": [
@@ -358,6 +373,14 @@
     {
       "title": "中国政府网资料 · 中华人民共和国行政区划",
       "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+    },
+    {
+      "title": "内蒙古自治区人民政府 · 国土空间规划",
+      "url": "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html"
+    },
+    {
+      "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
+      "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
     }
   ],
   "presentation": "essay"

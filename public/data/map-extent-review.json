@@ -1,27 +1,27 @@
 {
-  "reviewedAt": "2026-11-13",
+  "reviewedAt": "2026-12-01",
   "scope": "逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。",
-  "contentCount": 216,
-  "topicCount": 30,
+  "contentCount": 224,
+  "topicCount": 29,
   "summary": {
-    "area": 105,
+    "area": 112,
     "line": 12,
-    "point": 78,
+    "point": 79,
     "concept": 0,
     "distribution": 21
   },
   "inputs": [
     {
       "path": "src/data/knowledge.json",
-      "sha256": "75ac121698c429d36db6c2b18da5ce81c70597008c4d8581baa18bb71ff69049"
+      "sha256": "4b8e8a5321959d5a6816c60907e25beda69fdb51e654a2c9453132fec1b1bcc8"
     },
     {
       "path": "src/data/feature-bindings.json",
-      "sha256": "79a2a54e164b223c74c67fa73b79aced057df2b03a158962cd0208670f591c5f"
+      "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4"
     },
     {
       "path": "src/data/topics.json",
-      "sha256": "9c87924fd5c48362f208fe29d67c8f8dafad0345244776369badd0949eb2e040"
+      "sha256": "d0be407122412f04c02f30582f91b40103f3cf7cf9b7a0fc336814c040d9d78e"
     }
   ],
   "decisions": [
@@ -298,7 +298,6 @@
       "topics": [
         "china-terrain",
         "china-regions",
-        "agriculture-food",
         "landform-landscapes"
       ]
     },
@@ -317,8 +316,7 @@
       "geometryNote": "地图色面采用Natural Earth的东北平原概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
       "topics": [
         "china-terrain",
-        "china-regions",
-        "agriculture-food"
+        "china-regions"
       ]
     },
     {
@@ -455,7 +453,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "图示合并沱沱河、通天河、金沙江及长江下游等经核对的干流河段。定位点位于宜昌附近；线条是全球尺度的概化河道，不能表示全部支流、河宽或实时水文。",
+      "geometryNote": "高亮线取自 Natural Earth 1∶1000万概化河道，包含沱沱河、通天河、金沙江等干流河段。线条最东到江苏约东经119.6°，真正的河口还在下游。向东看崇明岛两侧的岸线，可以辨认入海水道。宜昌附近的定位点用于查看当地汇水单元。",
       "topics": [
         "china-rivers",
         "landform-processes",
@@ -478,7 +476,8 @@
       "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
       "topics": [
         "china-rivers",
-        "landform-landscapes"
+        "landform-landscapes",
+        "china-near-seas"
       ]
     },
     {
@@ -1333,7 +1332,9 @@
       "scope": "概化标注参考范围",
       "needsExtent": false,
       "geometryNote": "高亮为Natural Earth台湾主岛的自然岛屿参考范围；本卡不把主岛形状当作全部行政范围。",
-      "topics": []
+      "topics": [
+        "china-near-seas"
+      ]
     },
     {
       "cardId": "fujisan",
@@ -1737,7 +1738,7 @@
       "needsExtent": false,
       "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
       "topics": [
-        "agriculture-food",
+        "china-regions",
         "world-ecosystems"
       ]
     },
@@ -1751,7 +1752,7 @@
       "needsExtent": false,
       "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
       "topics": [
-        "agriculture-food"
+        "china-regions"
       ]
     },
     {
@@ -1777,11 +1778,11 @@
       "needsExtent": true,
       "geometryNote": "定位点帮助探索长江下游；未将自然三角洲、三省一市规划区或城市群伪画为同一边界。",
       "topics": [
-        "agriculture-food",
         "earth-map-reading",
         "landform-landscapes",
         "earth-hazards",
-        "climate-change"
+        "climate-change",
+        "china-near-seas"
       ]
     },
     {
@@ -1794,7 +1795,8 @@
       "needsExtent": true,
       "geometryNote": "代表点位于珠江口区域；未用广东省或珠江主干冒充珠三角自然面与大湾区规划边界。",
       "topics": [
-        "agriculture-food"
+        "china-city-environment",
+        "china-near-seas"
       ]
     },
     {
@@ -1807,7 +1809,7 @@
       "needsExtent": false,
       "geometryNote": "代表点仅选丹江口附近；没有将自然河线当作东中西线工程图，也不展示未核对的规划线路。",
       "topics": [
-        "agriculture-food"
+        "china-rivers"
       ]
     },
     {
@@ -1905,7 +1907,6 @@
       "needsExtent": false,
       "geometryNote": "高亮为概化的香港特别行政区范围；不是连续建成区、港口范围或2026实时岸线。",
       "topics": [
-        "agriculture-food",
         "china-provinces",
         "weather-systems"
       ]
@@ -1924,7 +1925,6 @@
       "needsExtent": false,
       "geometryNote": "高亮为概化的澳门特别行政区范围；不声称对应最新每处填海岸线或连续建成区。",
       "topics": [
-        "agriculture-food",
         "china-provinces"
       ]
     },
@@ -1956,7 +1956,7 @@
       "geometryNote": "本站没有范围一致的整片平原图形，使用长江沿岸代表点定位；未把长江三角洲或沿江省区当作全部平原边界。",
       "topics": [
         "china-terrain",
-        "agriculture-food"
+        "china-regions"
       ]
     },
     {
@@ -2714,7 +2714,6 @@
       "needsExtent": false,
       "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
       "topics": [
-        "agriculture-food",
         "world-ecosystems"
       ]
     },
@@ -2728,7 +2727,8 @@
       "needsExtent": false,
       "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
       "topics": [
-        "agriculture-food"
+        "drylands",
+        "china-regions"
       ]
     },
     {
@@ -2741,7 +2741,7 @@
       "needsExtent": false,
       "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
       "topics": [
-        "agriculture-food"
+        "china-regions"
       ]
     },
     {
@@ -2806,7 +2806,8 @@
       "needsExtent": false,
       "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
       "topics": [
-        "transport-trade"
+        "transport-trade",
+        "china-near-seas"
       ]
     },
     {
@@ -2989,8 +2990,8 @@
       "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
       "topics": [
         "world-terrain",
+        "map-climate",
         "world-tectonics",
-        "world-ocean-monsoon",
         "landform-processes",
         "landform-landscapes"
       ]
@@ -3044,7 +3045,6 @@
       "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
       "topics": [
         "world-terrain",
-        "agriculture-food",
         "world-ecosystems"
       ]
     },
@@ -3063,8 +3063,7 @@
       "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
       "topics": [
         "map-climate",
-        "drylands",
-        "world-ocean-monsoon"
+        "drylands"
       ]
     },
     {
@@ -3218,8 +3217,7 @@
       "needsExtent": false,
       "geometryNote": "北卡罗来纳近海观察参考点；未加载流轴、流速或时间序列，不绘制固定海流路径。",
       "topics": [
-        "map-climate",
-        "world-ocean-monsoon"
+        "map-climate"
       ]
     },
     {
@@ -3232,7 +3230,7 @@
       "needsExtent": false,
       "geometryNote": "秘鲁中部近海参考点；不是流速场、渔场范围或当前厄尔尼诺监测图。",
       "topics": [
-        "world-ocean-monsoon"
+        "world-oceans"
       ]
     },
     {
@@ -3246,7 +3244,6 @@
       "geometryNote": "孟买附近的观察案例点；不绘制风向箭头、季风界线或实时天气图，气候分类继续采用本站Beck V3。",
       "topics": [
         "map-climate",
-        "world-ocean-monsoon",
         "weather-systems"
       ]
     },
@@ -3299,7 +3296,7 @@
       "needsExtent": false,
       "geometryNote": "堪萨斯州附近的农业观察参考点，不表示地块、全美小麦带或最新种植面积。",
       "topics": [
-        "agriculture-food"
+        "world-terrain"
       ]
     },
     {
@@ -3312,7 +3309,7 @@
       "needsExtent": false,
       "geometryNote": "UNESCO卡法生物圈保护区参考坐标；不绘制保护区、森林或咖啡种植地范围。",
       "topics": [
-        "agriculture-food"
+        "world-ecosystems"
       ]
     },
     {
@@ -3325,7 +3322,7 @@
       "needsExtent": true,
       "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
       "topics": [
-        "agriculture-food",
+        "world-terrain",
         "landform-landscapes"
       ]
     },
@@ -3398,7 +3395,6 @@
       "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认南大洋的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。南大洋正文使用南纬60°北界约定，色面沿用独立注明的Natural Earth标注口径。",
       "topics": [
         "world-oceans",
-        "world-ocean-monsoon",
         "world-polar-comparison"
       ]
     },
@@ -3470,6 +3466,138 @@
       "topics": [
         "landform-landscapes"
       ]
+    },
+    {
+      "cardId": "bohai-sea",
+      "name": "渤海",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-ne-1159117171"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "yellow-sea",
+      "name": "黄海",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-ne-1159115999"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "east-china-sea",
+      "name": "东海",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-ne-1159116027"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "south-china-sea",
+      "name": "南海",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-ne-1159115273"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "bohai-strait",
+      "name": "渤海海峡",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "区域定位，尚无范围一致的完整区域",
+      "needsExtent": true,
+      "geometryNote": "渤海海峡使用 NGA 地名记录的参考坐标。当前地图保留该点和两岸真实海岸线，不推绘海峡的范围。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "taiwan-strait",
+      "name": "台湾海峡",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-ne-1159116947"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "qiongzhou-strait",
+      "name": "琼州海峡",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-ne-1159118261"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "topics": [
+        "china-near-seas"
+      ]
+    },
+    {
+      "cardId": "hainan-island",
+      "name": "海南岛",
+      "representation": "area",
+      "featureIds": [
+        "region-1159103373"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "色面采用 Natural Earth 海南岛自然地理要素的概化标注范围，只对应主岛。",
+      "topics": [
+        "china-near-seas"
+      ]
     }
   ],
   "topics": [
@@ -3539,6 +3667,7 @@
         "mekong",
         "amur",
         "tarim-river",
+        "south-north-water",
         "qinghai-lake",
         "poyang-lake",
         "dongting-lake",
@@ -3556,7 +3685,9 @@
         "sichuan-basin",
         "shanghai"
       ],
-      "locationOnly": [],
+      "locationOnly": [
+        "south-north-water"
+      ],
       "unresolvedExtents": []
     },
     {
@@ -3577,6 +3708,8 @@
         "ganges-plain",
         "pampas",
         "amazon-basin",
+        "great-plains-wheat",
+        "mekong-delta-farming",
         "summit-everest",
         "summit-k2",
         "summit-kangchenjunga",
@@ -3609,6 +3742,8 @@
       "locationOnly": [
         "fujisan",
         "ganges-plain",
+        "great-plains-wheat",
+        "mekong-delta-farming",
         "summit-everest",
         "summit-k2",
         "summit-kangchenjunga",
@@ -3625,7 +3760,8 @@
         "summit-shishapangma"
       ],
       "unresolvedExtents": [
-        "ganges-plain"
+        "ganges-plain",
+        "mekong-delta-farming"
       ]
     },
     {
@@ -3678,6 +3814,7 @@
         "atacama-desert",
         "indian-monsoon",
         "gulf-stream",
+        "deccan-plateau",
         "kenya",
         "east-african-rift",
         "brazil",
@@ -3687,6 +3824,7 @@
       "areas": [
         "tibetan-plateau",
         "atacama-desert",
+        "deccan-plateau",
         "kenya",
         "east-african-rift",
         "brazil",
@@ -3762,7 +3900,8 @@
         "tarim-basin",
         "tarim-river",
         "qinghai-lake",
-        "xinjiang"
+        "xinjiang",
+        "hetao-irrigation"
       ],
       "areas": [
         "sahara",
@@ -3777,7 +3916,8 @@
         "xinjiang"
       ],
       "locationOnly": [
-        "namib-sand-sea"
+        "namib-sand-sea",
+        "hetao-irrigation"
       ],
       "unresolvedExtents": [
         "namib-sand-sea"
@@ -3791,12 +3931,17 @@
         "southern-china",
         "northwestern-china",
         "qinghai-tibet-region",
+        "xilingol-pasture",
+        "hetao-irrigation",
+        "yangtze-middle-lower-plain",
+        "rice-farming",
         "qinling",
         "north-china-plain",
         "northeast-china-plain",
         "sichuan",
         "guangdong",
-        "yunnan"
+        "yunnan",
+        "china-grain"
       ],
       "areas": [
         "northern-china",
@@ -3810,8 +3955,16 @@
         "guangdong",
         "yunnan"
       ],
-      "locationOnly": [],
-      "unresolvedExtents": []
+      "locationOnly": [
+        "xilingol-pasture",
+        "hetao-irrigation",
+        "yangtze-middle-lower-plain",
+        "rice-farming",
+        "china-grain"
+      ],
+      "unresolvedExtents": [
+        "yangtze-middle-lower-plain"
+      ]
     },
     {
       "id": "china-city-environment",
@@ -3821,7 +3974,8 @@
         "shanghai",
         "guangdong",
         "sichuan",
-        "taihu"
+        "taihu",
+        "pearl-delta"
       ],
       "areas": [
         "beijing",
@@ -3830,56 +3984,10 @@
         "sichuan",
         "taihu"
       ],
-      "locationOnly": [],
-      "unresolvedExtents": []
-    },
-    {
-      "id": "agriculture-food",
-      "title": "农业与粮食系统",
-      "members": [
-        "northeast-blacksoil",
-        "north-china-plain",
-        "rice-farming",
-        "yangtze-middle-lower-plain",
-        "hetao-irrigation",
-        "xilingol-pasture",
-        "great-plains-wheat",
-        "mekong-delta-farming",
-        "pampas",
-        "kafa-coffee",
-        "china-grain",
-        "northeast-china-plain",
-        "south-north-water",
-        "yangtze-delta",
-        "pearl-delta",
-        "hong-kong",
-        "macao"
-      ],
-      "areas": [
-        "north-china-plain",
-        "pampas",
-        "northeast-china-plain",
-        "hong-kong",
-        "macao"
-      ],
       "locationOnly": [
-        "northeast-blacksoil",
-        "rice-farming",
-        "yangtze-middle-lower-plain",
-        "hetao-irrigation",
-        "xilingol-pasture",
-        "great-plains-wheat",
-        "mekong-delta-farming",
-        "kafa-coffee",
-        "china-grain",
-        "south-north-water",
-        "yangtze-delta",
         "pearl-delta"
       ],
       "unresolvedExtents": [
-        "yangtze-middle-lower-plain",
-        "mekong-delta-farming",
-        "yangtze-delta",
         "pearl-delta"
       ]
     },
@@ -4115,6 +4223,7 @@
       "title": "五大洋",
       "members": [
         "pacific-ocean",
+        "peru-upwelling",
         "atlantic-ocean",
         "indian-ocean",
         "southern-ocean",
@@ -4127,7 +4236,9 @@
         "southern-ocean",
         "arctic-ocean"
       ],
-      "locationOnly": [],
+      "locationOnly": [
+        "peru-upwelling"
+      ],
       "unresolvedExtents": []
     },
     {
@@ -4202,7 +4313,8 @@
         "pampas",
         "okavango-delta",
         "sundarbans-mangroves",
-        "namib-sand-sea"
+        "namib-sand-sea",
+        "kafa-coffee"
       ],
       "areas": [
         "loess-plateau",
@@ -4216,7 +4328,8 @@
         "serengeti-savanna",
         "okavango-delta",
         "sundarbans-mangroves",
-        "namib-sand-sea"
+        "namib-sand-sea",
+        "kafa-coffee"
       ],
       "unresolvedExtents": [
         "amazon-rainforest",
@@ -4226,29 +4339,6 @@
         "sundarbans-mangroves",
         "namib-sand-sea"
       ]
-    },
-    {
-      "id": "world-ocean-monsoon",
-      "title": "洋流、季风与海陆联系",
-      "members": [
-        "gulf-stream",
-        "peru-upwelling",
-        "atacama-desert",
-        "indian-monsoon",
-        "deccan-plateau",
-        "southern-ocean"
-      ],
-      "areas": [
-        "atacama-desert",
-        "deccan-plateau",
-        "southern-ocean"
-      ],
-      "locationOnly": [
-        "gulf-stream",
-        "peru-upwelling",
-        "indian-monsoon"
-      ],
-      "unresolvedExtents": []
     },
     {
       "id": "world-polar-comparison",
@@ -4437,6 +4527,46 @@
       "unresolvedExtents": [
         "arctic-region",
         "yangtze-delta"
+      ]
+    },
+    {
+      "id": "china-near-seas",
+      "title": "中国近海、海峡与岛屿",
+      "members": [
+        "bohai-sea",
+        "yellow-sea",
+        "east-china-sea",
+        "south-china-sea",
+        "bohai-strait",
+        "yellow-river",
+        "yangtze-delta",
+        "ningbo-zhoushan-port",
+        "taiwan-strait",
+        "taiwan-region",
+        "pearl-delta",
+        "qiongzhou-strait",
+        "hainan-island"
+      ],
+      "areas": [
+        "bohai-sea",
+        "yellow-sea",
+        "east-china-sea",
+        "south-china-sea",
+        "taiwan-strait",
+        "taiwan-region",
+        "qiongzhou-strait",
+        "hainan-island"
+      ],
+      "locationOnly": [
+        "bohai-strait",
+        "yangtze-delta",
+        "ningbo-zhoushan-port",
+        "pearl-delta"
+      ],
+      "unresolvedExtents": [
+        "bohai-strait",
+        "yangtze-delta",
+        "pearl-delta"
       ]
     }
   ]

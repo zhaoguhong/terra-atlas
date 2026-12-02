@@ -104,9 +104,11 @@ test('themes: all four distribution themes replace each other and preserve the v
     if(overlay!=='population')await sourceLoaded(page,source)
     else await page.waitForFunction(()=>window.__terraAtlas!.map.isSourceLoaded('population-raster'))
     await relations(page,0)
-    const state=await page.evaluate(()=>({preferences:JSON.parse(localStorage.getItem('terra-atlas-v1')!),center:window.__terraAtlas!.map.getCenter().toArray(),zoom:window.__terraAtlas!.map.getZoom(),visible:Object.fromEntries(['climate-fill','population-raster','religion-fill','language-overview-fill','language-area-fill'].map(id=>[id,window.__terraAtlas!.map.getLayoutProperty(id,'visibility')]))}))
-    expect(['climate','population','religion','language'].filter(key=>state.preferences.layers[key])).toEqual([overlay])
-    expect(state.preferences.topicId).toBe('map-'+overlay)
+    await expect.poll(()=>page.evaluate(()=>{
+      const {layers,topicId}=JSON.parse(localStorage.getItem('terra-atlas-v1')!)
+      return {overlays:['climate','population','religion','language'].filter(key=>layers[key]),topicId}
+    })).toEqual({overlays:[overlay],topicId:'map-'+overlay})
+    const state=await page.evaluate(()=>({center:window.__terraAtlas!.map.getCenter().toArray(),zoom:window.__terraAtlas!.map.getZoom(),visible:Object.fromEntries(['climate-fill','population-raster','religion-fill','language-overview-fill','language-area-fill'].map(id=>[id,window.__terraAtlas!.map.getLayoutProperty(id,'visibility')]))}))
     expect(state.zoom).toBeCloseTo(before.zoom,5);state.center.forEach((coordinate,index)=>expect(coordinate).toBeCloseTo(before.center[index],5))
     expect(Object.values(state.visible).filter(value=>value==='visible')).toHaveLength(1)
   }
@@ -187,7 +189,7 @@ test('themes: legacy preferences preserve one overlay and an exact camera on the
   await page.goto('/?legacy-preferences=1');await baseReady(page);await sourceLoaded(page,'religion');await relations(page,0)
   await expect(page.locator('.app')).toHaveAttribute('data-study-screen','map')
   await expect(page.locator('.topic-reader')).toHaveCount(0)
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).topicId)).toBe('map-religion')
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).topicId)).toBe('map-religion')
   expect(await page.evaluate(()=>window.__terraAtlas!.map.getZoom())).toBe(4.25)
   const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!))
   expect(state.favorites).toEqual(['yangtze']);expect(state.layers.language).toBe(false)

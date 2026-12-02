@@ -11,7 +11,7 @@
     "size:check": "node scripts/check-size.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "data:check": "node scripts/check-data.mjs",
-    "reading:build": "node scripts/build-reading-content.mjs && node scripts/sync-content-manifests.mjs",
+    "reading:build": "node scripts/build-reading-content.mjs && node scripts/review-map-extents.mjs && node scripts/sync-content-manifests.mjs",
     "test": "node --experimental-strip-types --test scripts/core.test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:smoke": "playwright test --config playwright.smoke.config.ts"
@@ -19,10 +19,12 @@
   "dependencies": {
     "lucide-react": "1.52.0",
     "maplibre-gl": "6.13.0",
+    "pmtiles": "4.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@mapbox/vector-tile": "3.0.0",
     "@maplibre/geojson-vt": "6.1.2",
     "@maplibre/vt-pbf": "4.3.2",
     "@playwright/test": "1.64.0",
@@ -31,6 +33,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
+    "pbf": "5.1.2",
     "typescript": "7.0.2",
     "vite": "8.3.4"
   },

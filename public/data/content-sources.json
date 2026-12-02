@@ -1,8 +1,8 @@
 {
-  "reviewedAt": "2026-11-19",
+  "reviewedAt": "2026-12-01",
   "onlineMapSourceManifest": "/data/online-map-sources.json",
-  "contentCount": 216,
-  "scope": "个人自由探索：中国与世界216张精选自然及人文地理卡片、30种气候笔记、30个单选主题；按区域、地形、水系、气候、人口文化、资源交通及地球地图七类组织。",
+  "contentCount": 224,
+  "scope": "个人自由探索：中国与世界224张精选自然及人文地理卡片、30种气候笔记、29个单选主题；按区域、地形、水系、气候、人口文化、资源交通及地球地图七类组织。",
   "authoring": "根据公开一手及权威资料原创中文概括、解释与观察问题，未整篇转载文章或复制其他项目代码；每卡与笔记保留可核对来源。代表点不构成范围，量化事实标注年份、单位和统计口径。",
   "climateClassification": {
     "scheme": "Köppen–Geiger",
@@ -194,11 +194,11 @@
         "hetao-irrigation",
         "xilingol-pasture",
         "topic:china-terrain",
+        "topic:drylands",
         "topic:china-regions",
-        "topic:agriculture-food",
         "reading:china-terrain",
+        "reading:drylands",
         "reading:china-regions",
-        "reading:agriculture-food",
         "media:diagram-rain-shadow",
         "media:diagram-soil",
         "media:diagram-region-method"
@@ -643,11 +643,9 @@
         "northern-china",
         "topic:china-terrain",
         "topic:china-regions",
-        "topic:agriculture-food",
         "topic:landform-landscapes",
         "reading:china-terrain",
         "reading:china-regions",
-        "reading:agriculture-food",
         "reading:landform-landscapes",
         "media:diagram-river-deposition",
         "media:diagram-steps",
@@ -665,10 +663,8 @@
         "northern-china",
         "topic:china-terrain",
         "topic:china-regions",
-        "topic:agriculture-food",
         "reading:china-terrain",
         "reading:china-regions",
-        "reading:agriculture-food",
         "media:diagram-river-deposition",
         "media:diagram-steps",
         "media:diagram-climate-gradient",
@@ -974,6 +970,30 @@
       ]
     },
     {
+      "title": "HydroATLAS · BasinATLAS v1.0 汇水分区",
+      "url": "https://www.hydrosheds.org/hydroatlas",
+      "usedBy": [
+        "yangtze"
+      ]
+    },
+    {
+      "title": "湖南省生态环境厅 · 长江河口生态环境修复",
+      "url": "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html",
+      "usedBy": [
+        "yangtze",
+        "topic:china-rivers",
+        "reading:china-rivers",
+        "media:diagram-river-system"
+      ]
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万河道与湖泊中心线",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "usedBy": [
+        "yangtze"
+      ]
+    },
+    {
       "title": "生态环境部 · 黄河流域生态保护规划",
       "url": "https://www.mee.gov.cn/zcwj/zyygwj/202110/t20211009_955779.shtml",
       "usedBy": [
@@ -1010,11 +1030,12 @@
         "southern-china",
         "topic:china-rivers",
         "topic:china-regions",
-        "topic:agriculture-food",
+        "topic:china-city-environment",
         "reading:china-rivers",
         "reading:china-regions",
-        "reading:agriculture-food",
+        "reading:china-city-environment",
         "media:diagram-river-system",
+        "media:diagram-city-water",
         "media:diagram-food-water",
         "media:diagram-region-method"
       ]
@@ -1028,11 +1049,12 @@
         "southern-china",
         "topic:china-rivers",
         "topic:china-regions",
-        "topic:agriculture-food",
+        "topic:china-city-environment",
         "reading:china-rivers",
         "reading:china-regions",
-        "reading:agriculture-food",
+        "reading:china-city-environment",
         "media:diagram-river-system",
+        "media:diagram-city-water",
         "media:diagram-food-water",
         "media:diagram-region-method"
       ]
@@ -1289,14 +1311,12 @@
         "yangtze-delta",
         "topic:china-rivers",
         "topic:china-city-environment",
-        "topic:agriculture-food",
         "topic:earth-map-reading",
         "topic:landform-landscapes",
         "topic:earth-hazards",
         "topic:climate-change",
         "reading:china-rivers",
         "reading:china-city-environment",
-        "reading:agriculture-food",
         "reading:earth-map-reading",
         "reading:earth-hazards",
         "reading:climate-change",
@@ -1319,14 +1339,12 @@
         "yangtze-delta",
         "topic:china-rivers",
         "topic:china-city-environment",
-        "topic:agriculture-food",
         "topic:earth-map-reading",
         "topic:landform-landscapes",
         "topic:earth-hazards",
         "topic:climate-change",
         "reading:china-rivers",
         "reading:china-city-environment",
-        "reading:agriculture-food",
         "reading:earth-map-reading",
         "reading:earth-hazards",
         "reading:climate-change",
@@ -1771,7 +1789,6 @@
         "topic:drylands",
         "topic:china-regions",
         "topic:china-city-environment",
-        "topic:agriculture-food",
         "topic:transport-trade",
         "topic:china-provinces",
         "topic:weather-systems",
@@ -1780,7 +1797,6 @@
         "reading:drylands",
         "reading:china-regions",
         "reading:china-city-environment",
-        "reading:agriculture-food",
         "reading:transport-trade",
         "reading:china-provinces",
         "reading:weather-systems",
@@ -1870,12 +1886,12 @@
         "india",
         "indian-ocean",
         "rice-farming",
-        "topic:agriculture-food",
+        "topic:china-regions",
         "topic:transport-trade",
         "topic:world-oceans",
         "topic:world-regional-comparison",
         "topic:world-ecosystems",
-        "reading:agriculture-food",
+        "reading:china-regions",
         "reading:transport-trade",
         "reading:world-oceans",
         "reading:world-regional-comparison",
@@ -2145,7 +2161,6 @@
         "topic:china-rivers",
         "topic:map-population",
         "topic:china-city-environment",
-        "topic:agriculture-food",
         "topic:earth-map-reading",
         "topic:china-provinces",
         "topic:landform-landscapes",
@@ -2154,7 +2169,6 @@
         "reading:china-rivers",
         "reading:map-population",
         "reading:china-city-environment",
-        "reading:agriculture-food",
         "reading:earth-map-reading",
         "reading:china-provinces",
         "reading:earth-hazards",
@@ -2181,11 +2195,9 @@
         "pearl-delta",
         "topic:china-regions",
         "topic:china-city-environment",
-        "topic:agriculture-food",
         "topic:china-provinces",
         "reading:china-regions",
         "reading:china-city-environment",
-        "reading:agriculture-food",
         "reading:china-provinces",
         "media:diagram-climate-gradient",
         "media:diagram-city-water",
@@ -2360,16 +2372,26 @@
         "gibraltar-strait",
         "mediterranean",
         "southern-ocean",
+        "bohai-sea",
+        "yellow-sea",
+        "east-china-sea",
+        "south-china-sea",
+        "taiwan-strait",
+        "qiongzhou-strait",
+        "topic:china-near-seas",
         "reading:transport-trade",
-        "reading:world-ocean-monsoon",
-        "reading:world-polar-comparison"
+        "reading:world-polar-comparison",
+        "reading:china-near-seas",
+        "media:china-near-seas-map"
       ],
       "inputVersion": "Natural Earth v5.1.2 / 1:10m marine geography label polygons",
       "license": "Public domain",
       "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "processing": "按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。",
+      "processing": "按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡，以及渤海、黄海、东海、南海、台湾海峡和琼州海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。",
       "geometrySourceManifest": "/data/marine-reference-sources.json",
-      "accessedAt": "2026-11-13"
+      "accessedAt": "2026-12-01",
+      "version": "Natural Earth v5.1.2，1:1000万海洋地理标注参考面",
+      "scope": "沿用海域输入锁，核对四海及台湾、琼州两海峡对应的六个 NE_ID 和源名称。"
     },
     {
       "title": "NOAA · Atlantic Meridional Overturning Circulation",
@@ -2711,14 +2733,15 @@
         "rice-farming",
         "northeast-blacksoil",
         "topic:china-terrain",
-        "topic:agriculture-food",
+        "topic:china-regions",
         "topic:world-ecosystems",
         "reading:china-terrain",
-        "reading:agriculture-food",
+        "reading:china-regions",
         "reading:world-ecosystems",
         "media:diagram-river-deposition",
         "media:diagram-food-water",
-        "media:diagram-soil"
+        "media:diagram-soil",
+        "media:diagram-region-method"
       ],
       "review": {
         "accessedAt": "2026-10-11",
@@ -2736,12 +2759,14 @@
       "usedBy": [
         "rice-farming",
         "china-grain",
-        "topic:agriculture-food",
+        "topic:china-regions",
         "topic:world-ecosystems",
-        "reading:agriculture-food",
+        "reading:china-regions",
         "reading:world-ecosystems",
+        "media:diagram-climate-gradient",
         "media:diagram-food-water",
-        "media:diagram-soil"
+        "media:diagram-soil",
+        "media:diagram-region-method"
       ]
     },
     {
@@ -2749,8 +2774,9 @@
       "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html",
       "usedBy": [
         "china-grain",
-        "topic:agriculture-food",
-        "reading:agriculture-food",
+        "topic:china-regions",
+        "reading:china-regions",
+        "media:diagram-climate-gradient",
         "media:diagram-food-water"
       ]
     },
@@ -2759,12 +2785,10 @@
       "url": "https://app.www.gov.cn/govdata/gov/201912/01/451514/article.html",
       "usedBy": [
         "yangtze-delta",
-        "topic:agriculture-food",
         "topic:earth-map-reading",
         "topic:landform-landscapes",
         "topic:earth-hazards",
         "topic:climate-change",
-        "reading:agriculture-food",
         "reading:earth-map-reading",
         "reading:earth-hazards",
         "reading:climate-change",
@@ -2784,12 +2808,13 @@
         "pearl-delta",
         "hong-kong",
         "macao",
-        "topic:agriculture-food",
+        "topic:china-city-environment",
         "topic:china-provinces",
         "topic:weather-systems",
-        "reading:agriculture-food",
+        "reading:china-city-environment",
         "reading:china-provinces",
         "reading:weather-systems",
+        "media:diagram-city-water",
         "media:diagram-food-water",
         "media:diagram-region-method",
         "media:diagram-weather-fronts"
@@ -2800,8 +2825,9 @@
       "url": "https://www.gov.cn/xinwen/2015-12/08/content_5021383.htm",
       "usedBy": [
         "south-north-water",
-        "topic:agriculture-food",
-        "reading:agriculture-food",
+        "topic:china-rivers",
+        "reading:china-rivers",
+        "media:diagram-river-system",
         "media:diagram-food-water"
       ]
     },
@@ -2834,10 +2860,8 @@
       "url": "https://www.weather.gov.hk/en/education/weather/rain/00045-why-is-there-more-rain-in-tai-mo-shan-.html",
       "usedBy": [
         "hong-kong",
-        "topic:agriculture-food",
         "topic:china-provinces",
         "topic:weather-systems",
-        "reading:agriculture-food",
         "reading:china-provinces",
         "reading:weather-systems",
         "media:rain-shadow-landscape-illustration",
@@ -2851,10 +2875,8 @@
       "url": "https://www.mardep.gov.hk/en/materials-and-publications/publications/hk-fact-sheet/index.html",
       "usedBy": [
         "hong-kong",
-        "topic:agriculture-food",
         "topic:china-provinces",
         "topic:weather-systems",
-        "reading:agriculture-food",
         "reading:china-provinces",
         "reading:weather-systems",
         "media:diagram-food-water",
@@ -2867,9 +2889,7 @@
       "url": "https://www.macaotourism.gov.mo/zh-hant/article/about-macao/location-and-time",
       "usedBy": [
         "macao",
-        "topic:agriculture-food",
         "topic:china-provinces",
-        "reading:agriculture-food",
         "reading:china-provinces",
         "media:diagram-food-water",
         "media:diagram-region-method"
@@ -2893,12 +2913,13 @@
       "usedBy": [
         "yangtze-middle-lower-plain",
         "topic:china-terrain",
-        "topic:agriculture-food",
+        "topic:china-regions",
         "reading:china-terrain",
-        "reading:agriculture-food",
+        "reading:china-regions",
         "media:diagram-river-deposition",
         "media:diagram-steps",
-        "media:diagram-soil"
+        "media:diagram-soil",
+        "media:diagram-region-method"
       ],
       "review": {
         "accessedAt": "2026-10-11",
@@ -2923,13 +2944,11 @@
         "southeast-hills",
         "topic:china-terrain",
         "topic:china-regions",
-        "topic:agriculture-food",
         "topic:china-provinces",
         "topic:energy-industry",
         "topic:landform-landscapes",
         "reading:china-terrain",
         "reading:china-regions",
-        "reading:agriculture-food",
         "reading:china-provinces",
         "reading:energy-industry",
         "reading:landform-landscapes",
@@ -3827,9 +3846,7 @@
       "url": "https://qys.moa.gov.cn/gdxw/202604/t20260427_6483675.htm",
       "usedBy": [
         "northeast-blacksoil",
-        "topic:agriculture-food",
         "topic:world-ecosystems",
-        "reading:agriculture-food",
         "reading:world-ecosystems",
         "media:diagram-soil"
       ],
@@ -3848,9 +3865,13 @@
       "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html",
       "usedBy": [
         "hetao-irrigation",
-        "topic:agriculture-food",
-        "reading:agriculture-food",
-        "media:diagram-soil"
+        "topic:drylands",
+        "topic:china-regions",
+        "reading:drylands",
+        "reading:china-regions",
+        "media:diagram-rain-shadow",
+        "media:diagram-soil",
+        "media:diagram-region-method"
       ],
       "review": {
         "accessedAt": "2026-10-11",
@@ -4072,14 +4093,15 @@
         "ethiopian-highlands",
         "kafa-coffee",
         "topic:world-terrain",
-        "topic:agriculture-food",
         "topic:world-continents",
         "topic:world-regional-comparison",
+        "topic:world-ecosystems",
         "reading:world-terrain",
-        "reading:agriculture-food",
         "reading:world-continents",
         "reading:world-regional-comparison",
+        "reading:world-ecosystems",
         "media:diagram-plateaus",
+        "media:diagram-ecosystems",
         "media:diagram-food-water",
         "media:diagram-latitude-belts"
       ],
@@ -4133,29 +4155,35 @@
         "pampas",
         "atacama-desert",
         "gobi-desert",
+        "hainan-island",
         "topic:map-climate",
         "topic:world-continents",
         "topic:world-regional-comparison",
         "topic:world-tectonics",
         "topic:landform-processes",
         "topic:landform-landscapes",
+        "topic:china-near-seas",
         "reading:world-terrain",
         "reading:map-climate",
         "reading:drylands",
-        "reading:agriculture-food",
         "reading:world-continents",
         "reading:world-regional-comparison",
         "reading:world-tectonics",
         "reading:world-ecosystems",
-        "reading:world-ocean-monsoon",
         "reading:landform-processes",
         "reading:landform-landscapes",
+        "reading:china-near-seas",
         "media:diagram-rain-shadow",
         "media:diagram-yardang",
         "media:diagram-volcanoes",
         "media:diagram-rocks",
-        "media:world-mountain-map"
-      ]
+        "media:world-mountain-map",
+        "media:china-near-seas-map"
+      ],
+      "version": "Natural Earth 1:1000万自然地理区域，本站 regions.geojson",
+      "scope": "核对海南岛和台湾岛的自然地理要素；海南岛使用 NE_ID 1159103373。",
+      "license": "Public domain",
+      "accessedAt": "2026-12-01"
     },
     {
       "title": "National Geographic Society · Europe: Physical Geography",
@@ -4267,11 +4295,9 @@
         "great-plains",
         "great-plains-wheat",
         "topic:world-terrain",
-        "topic:agriculture-food",
         "topic:world-continents",
         "topic:world-regional-comparison",
         "reading:world-terrain",
-        "reading:agriculture-food",
         "reading:world-continents",
         "reading:world-regional-comparison",
         "media:diagram-plateaus",
@@ -4299,19 +4325,15 @@
         "topic:world-terrain",
         "topic:map-climate",
         "topic:drylands",
-        "topic:agriculture-food",
         "topic:world-continents",
         "topic:world-regional-comparison",
         "topic:world-ecosystems",
-        "topic:world-ocean-monsoon",
         "reading:world-terrain",
         "reading:map-climate",
         "reading:drylands",
-        "reading:agriculture-food",
         "reading:world-continents",
         "reading:world-regional-comparison",
         "reading:world-ecosystems",
-        "reading:world-ocean-monsoon",
         "media:diagram-plateaus",
         "media:diagram-rain-shadow",
         "media:diagram-dryness",
@@ -4372,13 +4394,11 @@
         "topic:energy-industry",
         "topic:world-continents",
         "topic:world-regional-comparison",
-        "topic:world-ocean-monsoon",
         "reading:map-climate",
         "reading:drylands",
         "reading:energy-industry",
         "reading:world-continents",
         "reading:world-regional-comparison",
-        "reading:world-ocean-monsoon",
         "media:diagram-rain-shadow",
         "media:diagram-dryness",
         "media:diagram-monsoon",
@@ -4474,16 +4494,17 @@
       "usedBy": [
         "deccan-plateau",
         "topic:world-terrain",
+        "topic:map-climate",
         "topic:world-tectonics",
-        "topic:world-ocean-monsoon",
         "topic:landform-processes",
         "topic:landform-landscapes",
         "reading:world-terrain",
+        "reading:map-climate",
         "reading:world-tectonics",
-        "reading:world-ocean-monsoon",
         "reading:landform-processes",
         "reading:landform-landscapes",
         "media:diagram-plateaus",
+        "media:diagram-rain-shadow",
         "media:diagram-monsoon",
         "media:diagram-volcanoes",
         "media:diagram-rocks"
@@ -4509,7 +4530,6 @@
         "topic:world-oceans",
         "topic:world-regional-comparison",
         "topic:world-tectonics",
-        "topic:world-ocean-monsoon",
         "topic:landform-processes",
         "topic:landform-landscapes",
         "topic:weather-systems",
@@ -4518,7 +4538,6 @@
         "reading:world-oceans",
         "reading:world-regional-comparison",
         "reading:world-tectonics",
-        "reading:world-ocean-monsoon",
         "reading:weather-systems",
         "reading:landform-processes",
         "reading:landform-landscapes",
@@ -4547,10 +4566,11 @@
         "ethiopian-highlands",
         "kafa-coffee",
         "topic:world-terrain",
-        "topic:agriculture-food",
+        "topic:world-ecosystems",
         "reading:world-terrain",
-        "reading:agriculture-food",
+        "reading:world-ecosystems",
         "media:diagram-plateaus",
+        "media:diagram-ecosystems",
         "media:diagram-food-water"
       ],
       "review": {
@@ -4570,9 +4590,7 @@
         "great-plains",
         "great-plains-wheat",
         "topic:world-terrain",
-        "topic:agriculture-food",
         "reading:world-terrain",
-        "reading:agriculture-food",
         "media:agriculture-landscapes-illustration",
         "media:diagram-plateaus",
         "media:diagram-food-water"
@@ -4593,10 +4611,8 @@
       "usedBy": [
         "pampas",
         "topic:world-terrain",
-        "topic:agriculture-food",
         "topic:world-ecosystems",
         "reading:world-terrain",
-        "reading:agriculture-food",
         "reading:world-ecosystems",
         "media:diagram-plateaus",
         "media:diagram-ecosystems",
@@ -4621,13 +4637,13 @@
         "peru-upwelling",
         "topic:map-climate",
         "topic:drylands",
+        "topic:world-oceans",
         "topic:world-ecosystems",
-        "topic:world-ocean-monsoon",
         "topic:landform-landscapes",
         "reading:map-climate",
         "reading:drylands",
+        "reading:world-oceans",
         "reading:world-ecosystems",
-        "reading:world-ocean-monsoon",
         "reading:landform-landscapes",
         "media:diagram-rain-shadow",
         "media:diagram-dryness",
@@ -4644,7 +4660,11 @@
         "version": "2026-09-23网页更新",
         "license": "原网页保留权利；仅核对事实并原创中文概述，未复制图文或下载地理数据",
         "processing": "通过联网检索/打开原发布机构页面核对列出事实。正文为原创中文概述；点位为依据地区位置选取的约略观察中心，不用作精确边界、设施测量或导航。未制作连续分布数据。"
-      }
+      },
+      "accessedAt": "2026-12-01",
+      "version": "2026-12-01 查阅的机构科普网页",
+      "scope": "核对 NOAA 的沿岸风、离岸输送、冷水与营养物质回到表层及渔场联系。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
     },
     {
       "title": "UNESCO · Namib Sand Sea",
@@ -4755,7 +4775,10 @@
         "reading:landform-landscapes",
         "media:diagram-ecosystems",
         "media:diagram-polar",
-        "media:diagram-coasts"
+        "media:diagram-coasts",
+        "media:relief-shanghai",
+        "media:relief-hong-kong",
+        "media:relief-macao"
       ],
       "review": {
         "accessedAt": "2026-10-11",
@@ -4836,9 +4859,7 @@
       "usedBy": [
         "gulf-stream",
         "topic:map-climate",
-        "topic:world-ocean-monsoon",
         "reading:map-climate",
-        "reading:world-ocean-monsoon",
         "media:diagram-rain-shadow",
         "media:diagram-monsoon"
       ],
@@ -4857,9 +4878,9 @@
       "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
       "usedBy": [
         "peru-upwelling",
-        "topic:world-ocean-monsoon",
+        "topic:world-oceans",
         "topic:climate-change",
-        "reading:world-ocean-monsoon",
+        "reading:world-oceans",
         "reading:climate-change",
         "media:diagram-monsoon",
         "media:diagram-climate-energy"
@@ -4873,11 +4894,13 @@
         "license": "原网页保留权利；仅核对事实并原创中文概述，未复制图文或下载地理数据",
         "processing": "通过联网检索/打开原发布机构页面核对列出事实。正文为原创中文概述；点位为依据地区位置选取的约略观察中心，不用作精确边界、设施测量或导航。未制作连续分布数据。"
       },
-      "accessedAt": "2026-11-06",
+      "accessedAt": "2026-12-01",
       "inputVersion": "Official web explainer reviewed 2026-11-06",
       "processing": "参考机制后原创概述；不复制正文和图像。",
-      "license": "来源网页保留原发布机构条件；仅作资料引用。",
-      "sourceSnapshotSha256": "80b6b256a530114ce1720922745060725d0040600b3fd723087f9ac7d9db61d7"
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。",
+      "sourceSnapshotSha256": "80b6b256a530114ce1720922745060725d0040600b3fd723087f9ac7d9db61d7",
+      "version": "2026-12-01 查阅的机构科普网页",
+      "scope": "核对 NOAA 关于厄尔尼诺期间信风、表层暖水及沿岸养分供给变化的说明。"
     },
     {
       "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
@@ -4885,16 +4908,15 @@
       "usedBy": [
         "indian-monsoon",
         "mekong-delta-farming",
+        "topic:world-terrain",
         "topic:map-climate",
-        "topic:agriculture-food",
-        "topic:world-ocean-monsoon",
         "topic:landform-landscapes",
         "topic:weather-systems",
+        "reading:world-terrain",
         "reading:map-climate",
-        "reading:agriculture-food",
-        "reading:world-ocean-monsoon",
         "reading:weather-systems",
         "reading:landform-landscapes",
+        "media:diagram-plateaus",
         "media:diagram-river-deposition",
         "media:diagram-rain-shadow",
         "media:diagram-monsoon",
@@ -4973,10 +4995,11 @@
       "url": "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story",
       "usedBy": [
         "mekong-delta-farming",
-        "topic:agriculture-food",
+        "topic:world-terrain",
         "topic:landform-landscapes",
-        "reading:agriculture-food",
+        "reading:world-terrain",
         "reading:landform-landscapes",
+        "media:diagram-plateaus",
         "media:diagram-river-deposition",
         "media:diagram-food-water"
       ],
@@ -5038,11 +5061,9 @@
         "arctic-region",
         "southern-ocean",
         "topic:world-oceans",
-        "topic:world-ocean-monsoon",
         "topic:world-polar-comparison",
         "topic:climate-change",
         "reading:world-oceans",
-        "reading:world-ocean-monsoon",
         "reading:world-polar-comparison",
         "reading:climate-change",
         "media:polar-worlds-illustration",
@@ -5110,10 +5131,8 @@
       "usedBy": [
         "southern-ocean",
         "topic:world-oceans",
-        "topic:world-ocean-monsoon",
         "topic:world-polar-comparison",
         "reading:world-oceans",
-        "reading:world-ocean-monsoon",
         "reading:world-polar-comparison",
         "media:diagram-monsoon",
         "media:diagram-polar"
@@ -5175,6 +5194,121 @@
         "media:diagram-danxia",
         "media:diagram-rocks"
       ]
+    },
+    {
+      "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+      "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf",
+      "usedBy": [
+        "bohai-sea",
+        "yellow-sea",
+        "east-china-sea",
+        "south-china-sea",
+        "taiwan-strait",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "2023年公报，2024年6月发布，印刷页2—3",
+      "scope": "核对四个海区的位置、入海河流、滩涂、大陆架和深海盆地，以及同一公报中的四个平均水深。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所 · 渤海",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html",
+      "usedBy": [
+        "bohai-sea",
+        "bohai-strait",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "中国地理科普网页，2020年路径",
+      "scope": "核对黄河、海河、辽河等河流入海，三个主要海湾的位置关系及东侧海峡。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "中国海洋大学 · 中国的管辖海域（渤海、黄海、东海地理概况）",
+      "url": "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm",
+      "usedBy": [
+        "yellow-sea",
+        "east-china-sea",
+        "bohai-strait",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "网页标注日期2024-07-17",
+      "scope": "核对渤海两侧半岛、黄海与朝鲜半岛的位置、东海与南北相邻海区的关系。本文按自然地理组织，不使用管辖面积或法定界线。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "UNESCO 世界遗产中心 · 中国黄（渤）海候鸟栖息地",
+      "url": "https://whc.unesco.org/en/list/1606/",
+      "usedBy": [
+        "yellow-sea",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "联合国教科文组织遗产名录项目1606，含2024年扩展",
+      "scope": "核对潮间带泥滩的泥沙来源，以及湿地对候鸟停歇、摄食和长距离迁徙的意义。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "舟山市政协 · 舟山简介",
+      "url": "https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html",
+      "usedBy": [
+        "east-china-sea",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "2021-02-26版",
+      "scope": "核对群岛与杭州湾、东海和上海的方位，大小岛屿和港口联系。未沿用港口年度排名。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "海南省人民政府 · 海南省概况（地理位置）",
+      "url": "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf",
+      "usedBy": [
+        "south-china-sea",
+        "qiongzhou-strait",
+        "hainan-island",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "商务部存档PDF，2020年，第一页",
+      "scope": "核对海南岛与雷州半岛的相对位置、琼州海峡东西出入口以及省区和岛屿的范围区别。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "NGA GEOnet Names Server · 渤海海峡（UFI −1899028）",
+      "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028",
+      "usedBy": [
+        "bohai-strait",
+        "topic:china-near-seas",
+        "reading:china-near-seas",
+        "media:china-near-seas-map"
+      ],
+      "version": "地名标识−1899028，STRT，2026-12-01核对",
+      "scope": "取地名记录中的经纬度121.0°E、38.4°N作参考点。",
+      "license": "美国政府公开地名数据；保留机构与记录标识。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所 · 中国的海峡",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html",
+      "usedBy": [
+        "taiwan-strait",
+        "qiongzhou-strait",
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "中国地理科普网页，2020年路径",
+      "scope": "核对台湾海峡的陆架浅海、两岸位置与沿海通道。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
     },
     {
       "title": "noaa.gov · global atmospheric circulations",
@@ -5290,6 +5424,735 @@
       ]
     },
     {
+      "title": "UNESCO · 北京中轴线",
+      "url": "https://whc.unesco.org/en/list/1714/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 大运河",
+      "url": "https://whc.unesco.org/en/list/1443/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 承德避暑山庄及周围寺庙",
+      "url": "https://whc.unesco.org/en/list/703/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 平遥古城",
+      "url": "https://whc.unesco.org/en/list/812/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 元上都遗址",
+      "url": "https://whc.unesco.org/en/list/1389/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 北京和沈阳的明清皇宫",
+      "url": "https://whc.unesco.org/en/list/439/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 苏州古典园林",
+      "url": "https://whc.unesco.org/en/list/813/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 杭州西湖文化景观",
+      "url": "https://whc.unesco.org/en/list/1334/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 皖南古村落",
+      "url": "https://whc.unesco.org/en/list/1002/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 福建土楼",
+      "url": "https://whc.unesco.org/en/list/1113/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 宋元中国的世界海洋商贸中心泉州",
+      "url": "https://whc.unesco.org/en/list/1561/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 景德镇手工瓷业遗存",
+      "url": "https://whc.unesco.org/en/list/1765/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 泰山",
+      "url": "https://whc.unesco.org/en/list/437/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 曲阜孔庙、孔林和孔府",
+      "url": "https://whc.unesco.org/en/list/704/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 龙门石窟",
+      "url": "https://whc.unesco.org/en/list/1003/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 武当山古建筑群",
+      "url": "https://whc.unesco.org/en/list/705/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 开平碉楼与村落",
+      "url": "https://whc.unesco.org/en/list/1112/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 大足石刻",
+      "url": "https://whc.unesco.org/en/list/912/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 青城山与都江堰",
+      "url": "https://whc.unesco.org/en/list/1001/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 红河哈尼梯田文化景观",
+      "url": "https://whc.unesco.org/en/list/1111/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 拉萨布达拉宫历史建筑群",
+      "url": "https://whc.unesco.org/en/list/707/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 秦始皇陵",
+      "url": "https://whc.unesco.org/en/list/441/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 莫高窟",
+      "url": "https://whc.unesco.org/en/list/440/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 西夏陵",
+      "url": "https://whc.unesco.org/en/list/1736/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 澳门历史城区",
+      "url": "https://whc.unesco.org/en/list/1110/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "天津市人民政府 · 杨柳青年画与运河",
+      "url": "https://www.tj.gov.cn/sy/tjxw/202406/t20240617_6653394.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 朝鲜族长鼓舞",
+      "url": "https://www.ihchina.cn/project_details/13040.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 赫哲族鱼皮制作技艺",
+      "url": "https://www.ihchina.cn/Article/Index/detail?id=14425",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "上海市民政局 · 上海石库门",
+      "url": "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_10574.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "湖南省地方志编纂院 · 岳阳楼志",
+      "url": "https://dfz.hunan.gov.cn/dfz/dqsj/202211/t20221122_29134400.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "生态环境部 · 桂林市灵渠",
+      "url": "https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal3/gx/202510/t20251011_1129181.shtml",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 黎族传统纺染织绣",
+      "url": "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 侗族大歌",
+      "url": "https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 花儿",
+      "url": "https://ich.unesco.org/en/RL/hua-er-00211",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "宁夏水利厅 · 青铜峡灌区",
+      "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/zdxm/xmgk/202206/t20220624_3586403.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "新疆水利厅 · 坎儿井系统",
+      "url": "https://slt.xinjiang.gov.cn/xjslt/c114428/202508/ba86b42de76746e7b8ffcf2edac4d120.shtml",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "水利署 · 乌山头水库",
+      "url": "https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19384",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "台湾宗教文化地图 · 鹿港南靖宫",
+      "url": "https://taiwangods.moi.gov.tw/Religious_Culture/html/cultural/3_0011.aspx?i=303",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "香港离岛民政事务处 · 大澳棚屋",
+      "url": "https://www.islands.gov.hk/tc/explores-tai-o-tai-o-stilt-houses.php",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "北京市科委 · 中关村与电子一条街",
+      "url": "https://kw.beijing.gov.cn/ztzl/rdzt/zgcsfq/index.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "天津市政府 · 天津港与海铁联运",
+      "url": "https://www.tj.gov.cn/zwgk/szfwj/tjsrmzfbgt/202306/t20230608_6271501.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "河北省文旅厅 · 石家庄工业遗址",
+      "url": "https://whly.hebei.gov.cn/c/2025-10-23/583022.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "包头市政府 · 包头工业与城市概况",
+      "url": "https://www.baotou.gov.cn/yxbt/yxbt_btgk/btgk/202509/t20250910_491363.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "辽宁省发展改革委 · 辽宁工业布局",
+      "url": "https://fgw.ln.gov.cn/fgw/attachDir/2022/02/2022021517091875160.pdf",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "吉林省政府 · 长春的汽车与电影工业",
+      "url": "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202410/t20241001_3305055.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "黑龙江省政府 · 哈尔滨铁路与近代建筑",
+      "url": "https://www.hlj.gov.cn/hlj/c107858/202506/c00_31852728.shtml",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "浦东新区政府 · 浦东功能区及其发展",
+      "url": "https://www.pudong.gov.cn/zwgk/ghjh-fgw/2022/306/263656/7071d37279d640fc98fb90cc07fd1ae6.pdf",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "江苏省政府 · 苏州制造业与产业分工",
+      "url": "https://www.jiangsu.gov.cn/art/2026/11/22/art_84324_11863239.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "义乌市政府 · 小商品市场与商贸流通",
+      "url": "https://www.yw.gov.cn/art/2025/1/27/art_1229138370_59518545.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国科学技术大学档案馆 · 迁校合肥",
+      "url": "https://arch.ustc.edu.cn/2026/0104/c40489a718621/page.htm",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "福建侨网 · 侨批中的汇款与家书",
+      "url": "https://qb.fujian.gov.cn/mrms/202601/t20260109_7073355.htm",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "赣州市政府 · 赣南脐橙的生产与流通",
+      "url": "https://www.ganzhou.gov.cn/gzszf/c102789rtufmuummqcsrrgcntfrk/202408/669ac326ca674acd94f8ee424d718837.shtml",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "山东省大数据局 · 寿光蔬菜生产",
+      "url": "https://bdb.shandong.gov.cn/art/2025/2/14/art_79176_10332826.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "郑州市粮食和物资储备局 · 小麦与速冻食品专用面粉",
+      "url": "https://lsj.zhengzhou.gov.cn/qyzs/7922635.jhtml",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国工程院 · 赵梓森与武汉光通信研究",
+      "url": "https://www.cae.cn/cae/html/main/col44/2022-12/27/20221227124818720465957_1.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "湖南省政府 · 轨道交通与陶瓷等工业项目",
+      "url": "https://www.hunan.gov.cn/zqt/zcsd/202606/t20260612_33999713.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 长沙花鼓戏",
+      "url": "https://www.ihchina.cn/art/detail/id/13504.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "广东省侨务办公室 · 潮汕英歌舞",
+      "url": "https://www.qb.gd.gov.cn/whjy/content/post_1279580.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 柳州螺蛳粉制作技艺",
+      "url": "https://www.ihchina.cn/project_details/23595",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "商务部 · 南宁与中国—东盟博览会",
+      "url": "https://dzswgf.mofcom.gov.cn/news/phone/183/2026/9/m-1788745930466.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "海南省农业农村厅 · 冬季瓜菜与南繁育种",
+      "url": "https://agri.hainan.gov.cn/hnsnytywdt/tt/202205/t20220524_3200147.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "重庆市地方志办公室 · 抗战时期的工厂内迁",
+      "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202605/t20260512_15669791.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 自贡井盐深钻汲制技艺",
+      "url": "https://www.ihchina.cn/art/detail/id/14374.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 茅台酒酿制技艺",
+      "url": "https://www.ihchina.cn/project_details/14365/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 普洱景迈山古茶林文化景观",
+      "url": "https://whc.unesco.org/en/list/1665/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 藏戏",
+      "url": "https://www.ihchina.cn/zangxi.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 安塞剪纸",
+      "url": "https://www.ihchina.cn/project_details/13934.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "甘肃政务服务网 · 张掖制种条件",
+      "url": "https://zwfw.gansu.gov.cn/zhangye/tsfw/yshjzq/yszt/zyys/art/2022/art_db3d50959eab466ea6d428c02f444c7c.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国科学院青海盐湖研究所 · 察尔汗钾肥生产史",
+      "url": "https://isl.cas.cn/qt/zt/sq60/zwxs/202505/t20250516_7655772.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "国家铁路局 · 青藏铁路客货运输",
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202607/t20260701_351532.shtml",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "宁夏农业农村厅 · 中宁枸杞",
+      "url": "https://nynct.nx.gov.cn/rdzt/ppny/202310/t20231030_4332075.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "UNESCO · 新疆维吾尔木卡姆艺术",
+      "url": "https://ich.unesco.org/en/RL/uyghur-muqam-of-xinjiang-00109",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "台湾科学园区主管部门 · 新竹和南部科学园区产业",
+      "url": "https://www.nstc.gov.tw/folksonomy/detail/6551f365-d098-4a73-84bf-750623629dd7%3Fl%3Den",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 歌仔戏",
+      "url": "https://www.ihchina.cn/project_details/13290/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "香港特别行政区政府 · 香港便览",
+      "url": "https://www.gov.hk/sc/about/abouthk/factsheets/docs/coming_hk.pdf",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "香港运输署 · 渡轮",
+      "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "澳门教育及青年发展局 · 澳门语言与货币",
+      "url": "https://portal.dsedj.gov.mo/webdsejspace/site/studyinmacau/sc/life-information.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "澳门旅游局 · 土生菜及葡国菜",
+      "url": "https://www.macaotourism.gov.mo/zh-hans/dining/taste-of-macao/macanese-and-portuguese-dishes",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "国家统计局 · 第七次全国人口普查公报（第三号，地区人口）",
+      "url": "https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902003.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "国家统计局 · 第七次全国人口普查公报（第二号，港澳台数据口径）",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901082.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "中国非物质文化遗产网 · 清徐老陈醋酿制技艺",
+      "url": "https://www.ihchina.cn/art/detail/id/14369.html",
+      "usedBy": [
+        "topic:china-provinces",
+        "reading:china-provinces",
+        "media:diagram-region-method"
+      ]
+    },
+    {
       "title": "中国科学院地理资源所 · 全球海陆岸线面积研究（2019）",
       "url": "https://igsnrr.cas.cn/sourcedb/zw/lw/202103/t20210301_5962358.html",
       "usedBy": [
@@ -5312,14 +6175,14 @@
     },
     {
       "title": "全球变化数据学报 · 2015年全球岛礁、陆地面积与海岸线（表7）",
-      "url": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
+      "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
       "usedBy": [
         "topic:world-continents",
         "reading:world-continents"
       ],
-      "accessedAt": "2026-11-12",
+      "accessedAt": "2026-11-30",
       "version": "2019研究，2015±2年遥感影像；表7",
-      "scope": "检索可核对原始研究表7各洲面积，与现有CAS来源记录一致；页面全文访问失败，未声称重新读取完整论文。",
+      "scope": "按论文七洲统计核对各洲陆地面积约数，含大陆及所属岛礁。",
       "license": "事实数值引用；原研究与其数据许可保留。"
     },
     {
@@ -5340,6 +6203,29 @@
         "topic:world-oceans",
         "reading:world-oceans"
       ]
+    },
+    {
+      "title": "NOAA · 赤道太平洋的信风、上升流与厄尔尼诺",
+      "url": "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+      "usedBy": [
+        "topic:world-oceans",
+        "reading:world-oceans"
+      ],
+      "accessedAt": "2026-11-30",
+      "scope": "赤道太平洋常态与厄尔尼诺时信风、海温和降雨的东西差异。",
+      "license": "参考NOAA公开科普资料，正文为原创概述。"
+    },
+    {
+      "title": "Australian Antarctic Program · Antarctic geography",
+      "url": "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/",
+      "usedBy": [
+        "topic:world-oceans",
+        "reading:world-oceans"
+      ],
+      "accessedAt": "2026-12-01",
+      "version": "2026-12-01 查阅的机构科普网页",
+      "scope": "核对澳大利亚南极计划对南大洋连接三大洋、环流总体自西向东及水团交汇的说明。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
     },
     {
       "title": "USGS · 板块边界数据与原始归属",
@@ -5405,6 +6291,15 @@
         "topic:world-ecosystems",
         "reading:world-ecosystems",
         "media:diagram-soil"
+      ]
+    },
+    {
+      "title": "UNESCO · 卡法生物圈保护区的野生咖啡资源与利用",
+      "url": "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use",
+      "usedBy": [
+        "topic:world-ecosystems",
+        "reading:world-ecosystems",
+        "media:diagram-ecosystems"
       ]
     },
     {
@@ -5816,6 +6711,30 @@
       "retrievalNote": "直接下载受限；依据本次已核读的官方网页检索内容，不声称已保存完整原件。"
     },
     {
+      "title": "NASA Earth Observatory · World of Change: Yellow River Delta",
+      "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
+      "usedBy": [
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "Landsat影像比较，1989—2020年",
+      "scope": "核对1996年改道以及1999年影像中新口门淤长、旧口门侵蚀的对照。仅使用影像解读事实，不转载图像。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
+      "title": "盐城市人民政府 · 条子泥湿地迁徙监测",
+      "url": "https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html",
+      "usedBy": [
+        "topic:china-near-seas",
+        "reading:china-near-seas"
+      ],
+      "version": "2026-07-26版",
+      "scope": "核对条子泥湿地高潮位栖息地与潮退后的鸟类观测。",
+      "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+      "accessedAt": "2026-12-01"
+    },
+    {
       "title": "Michael Gasser · 语言与方言",
       "url": "https://socialsci.libretexts.org/Bookshelves/Linguistics/How_Language_Works_(Gasser)/01%3A_Introduction/1.04%3A_Dialects_and_Languages",
       "usedBy": [
@@ -6041,9 +6960,11 @@
         "media:language-world-areas",
         "media:language-austronesian-points",
         "media:world-land-ocean-map",
+        "media:world-oceans-map",
         "media:world-mountain-map",
         "media:china-regions-map",
-        "media:china-middle-yangtze-map"
+        "media:china-middle-yangtze-map",
+        "media:china-near-seas-map"
       ]
     },
     {
@@ -6058,8 +6979,10 @@
       "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
       "usedBy": [
         "media:world-land-ocean-map",
+        "media:world-oceans-map",
         "media:world-mountain-map",
-        "media:china-regions-map"
+        "media:china-regions-map",
+        "media:china-near-seas-map"
       ]
     },
     {
@@ -6073,21 +6996,170 @@
       "title": "长江中游的三省与两湖 · 配图依据",
       "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
       "usedBy": [
-        "media:china-middle-yangtze-map"
+        "media:china-middle-yangtze-map",
+        "media:relief-beijing",
+        "media:relief-tianjin",
+        "media:relief-hebei",
+        "media:relief-shanxi",
+        "media:relief-inner-mongolia",
+        "media:relief-liaoning",
+        "media:relief-jilin",
+        "media:relief-heilongjiang",
+        "media:relief-shanghai",
+        "media:relief-jiangsu",
+        "media:relief-zhejiang",
+        "media:relief-anhui",
+        "media:relief-fujian",
+        "media:relief-jiangxi",
+        "media:relief-shandong",
+        "media:relief-henan",
+        "media:relief-hubei",
+        "media:relief-hunan",
+        "media:relief-guangdong",
+        "media:relief-guangxi",
+        "media:relief-hainan-province",
+        "media:relief-chongqing",
+        "media:relief-sichuan",
+        "media:relief-guizhou",
+        "media:relief-yunnan",
+        "media:relief-xizang",
+        "media:relief-shaanxi",
+        "media:relief-gansu",
+        "media:relief-qinghai",
+        "media:relief-ningxia",
+        "media:relief-xinjiang",
+        "media:relief-taiwan-province",
+        "media:relief-hong-kong",
+        "media:relief-macao"
       ]
     },
     {
       "title": "长江中游的三省与两湖 · 配图依据",
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson",
       "usedBy": [
-        "media:china-middle-yangtze-map"
+        "media:china-middle-yangtze-map",
+        "media:relief-shanxi",
+        "media:relief-inner-mongolia",
+        "media:relief-liaoning",
+        "media:relief-jilin",
+        "media:relief-heilongjiang",
+        "media:relief-jiangsu",
+        "media:relief-anhui",
+        "media:relief-jiangxi",
+        "media:relief-shandong",
+        "media:relief-henan",
+        "media:relief-hubei",
+        "media:relief-hunan",
+        "media:relief-guangdong",
+        "media:relief-guangxi",
+        "media:relief-chongqing",
+        "media:relief-sichuan",
+        "media:relief-guizhou",
+        "media:relief-yunnan",
+        "media:relief-xizang",
+        "media:relief-shaanxi",
+        "media:relief-gansu",
+        "media:relief-qinghai",
+        "media:relief-ningxia",
+        "media:relief-xinjiang"
       ]
     },
     {
       "title": "长江中游的三省与两湖 · 配图依据",
       "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson",
       "usedBy": [
-        "media:china-middle-yangtze-map"
+        "media:china-middle-yangtze-map",
+        "media:relief-inner-mongolia",
+        "media:relief-heilongjiang",
+        "media:relief-jiangsu",
+        "media:relief-zhejiang",
+        "media:relief-anhui",
+        "media:relief-jiangxi",
+        "media:relief-shandong",
+        "media:relief-hubei",
+        "media:relief-xizang",
+        "media:relief-qinghai",
+        "media:relief-xinjiang"
+      ]
+    },
+    {
+      "title": "北京市地形图 · 配图依据",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "usedBy": [
+        "media:relief-beijing",
+        "media:relief-tianjin",
+        "media:relief-hebei",
+        "media:relief-shanxi",
+        "media:relief-inner-mongolia",
+        "media:relief-liaoning",
+        "media:relief-jilin",
+        "media:relief-heilongjiang",
+        "media:relief-shanghai",
+        "media:relief-jiangsu",
+        "media:relief-zhejiang",
+        "media:relief-anhui",
+        "media:relief-fujian",
+        "media:relief-jiangxi",
+        "media:relief-shandong",
+        "media:relief-henan",
+        "media:relief-hubei",
+        "media:relief-hunan",
+        "media:relief-guangdong",
+        "media:relief-guangxi",
+        "media:relief-hainan-province",
+        "media:relief-chongqing",
+        "media:relief-sichuan",
+        "media:relief-guizhou",
+        "media:relief-yunnan",
+        "media:relief-xizang",
+        "media:relief-shaanxi",
+        "media:relief-gansu",
+        "media:relief-qinghai",
+        "media:relief-ningxia",
+        "media:relief-xinjiang",
+        "media:relief-taiwan-province",
+        "media:relief-hong-kong",
+        "media:relief-macao"
+      ]
+    },
+    {
+      "title": "北京市地形图 · 配图依据",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "usedBy": [
+        "media:relief-beijing",
+        "media:relief-tianjin",
+        "media:relief-hebei",
+        "media:relief-shanxi",
+        "media:relief-inner-mongolia",
+        "media:relief-liaoning",
+        "media:relief-jilin",
+        "media:relief-heilongjiang",
+        "media:relief-shanghai",
+        "media:relief-jiangsu",
+        "media:relief-zhejiang",
+        "media:relief-anhui",
+        "media:relief-fujian",
+        "media:relief-jiangxi",
+        "media:relief-shandong",
+        "media:relief-henan",
+        "media:relief-hubei",
+        "media:relief-hunan",
+        "media:relief-guangdong",
+        "media:relief-guangxi",
+        "media:relief-hainan-province",
+        "media:relief-chongqing",
+        "media:relief-sichuan",
+        "media:relief-guizhou",
+        "media:relief-yunnan",
+        "media:relief-xizang",
+        "media:relief-shaanxi",
+        "media:relief-gansu",
+        "media:relief-qinghai",
+        "media:relief-ningxia",
+        "media:relief-xinjiang",
+        "media:relief-taiwan-province",
+        "media:relief-hong-kong",
+        "media:relief-macao"
       ]
     }
   ],
@@ -6095,7 +7167,7 @@
     "reviewedAt": "2026-10-11",
     "method": "每个非气候卡采用明确真实要素ID或空数组；逐卡比对名称、尺度、坐标与对象归属，独立审查全部绑定和人文量化来源，不采用模糊别名或邻近点替代身份。",
     "naturalCards": 82,
-    "boundCards": 132,
+    "boundCards": 139,
     "bindingsFile": "src/data/feature-bindings.json",
     "pointOnlyCards": [
       "ganges-plain",
@@ -6176,7 +7248,8 @@
       "shilin-karst",
       "wulong-karst",
       "danxiashan",
-      "langshan-danxia"
+      "langshan-danxia",
+      "bohai-strait"
     ],
     "notes": [
       "鄱阳湖仅绑定lake-1159114015；安徽鄱湖lake-1159114699是不同对象。",
@@ -6190,10 +7263,10 @@
       "新增准噶尔、柴达木使用明确 Natural Earth 要素 ID；长江中下游平原保留空绑定与代表点。",
       "十四座主峰逐一核对经典名录与 Wikidata 实体 ID，记录坐标快照版本；全部为真实参考点，未生成山体范围。"
     ],
-    "nonClimateCards": 211
+    "nonClimateCards": 219
   },
   "climateNoteCount": 30,
-  "topicCount": 30,
+  "topicCount": 29,
   "curriculumCoverage": {
     "path": "data/research/curriculum-coverage.json",
     "referenceTitle": "教育部 · 义务教育地理课程标准（2022年版）",
@@ -6251,11 +7324,11 @@
     "public/data/learning-data-sources.json",
     "public/data/country-context-sources.json"
   ],
-  "sourceCount": 361,
+  "sourceCount": 460,
   "themeSourceManifest": "/data/theme-sources.json",
   "editorialRevision": {
-    "version": "illustrated-science-articles-2026-11-19",
-    "reviewedAt": "2026-11-19",
+    "version": "reading-2026-12-01",
+    "reviewedAt": "2026-12-01",
     "topicIds": [
       "china-terrain",
       "china-rivers",
@@ -6268,7 +7341,6 @@
       "drylands",
       "china-regions",
       "china-city-environment",
-      "agriculture-food",
       "transport-trade",
       "earth-seasons",
       "earth-map-reading",
@@ -6279,16 +7351,16 @@
       "world-regional-comparison",
       "world-tectonics",
       "world-ecosystems",
-      "world-ocean-monsoon",
       "world-polar-comparison",
       "water-cycle",
       "earth-hazards",
       "weather-systems",
       "climate-change",
       "landform-processes",
-      "landform-landscapes"
+      "landform-landscapes",
+      "china-near-seas"
     ],
-    "processing": "全站30篇专题按题材重组正文和独立地图简版。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。",
+    "processing": "农业案例归入区域与水土专题，洋流与季风分别进入海洋和气候专题，新增中国近海正文与地图导读。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。",
     "scope": "专题组织、图文编辑及界面一致性检查。各图的数据版本、地理范围和制作方式见媒体记录。"
   },
   "languageAreaSourceManifest": "/data/language-area-sources.json",
@@ -6305,8 +7377,8 @@
   "areaPresentationReview": "data/research/area-presentation-review.json",
   "chinaReferenceRegionSourceManifest": "data/research/china-reference-region-sources.json",
   "readingSourceManifest": "/data/reading-sources.json",
-  "readingArticleCount": 30,
-  "readingMediaCount": 80,
+  "readingArticleCount": 29,
+  "readingMediaCount": 116,
   "landformRevision": {
     "version": "landforms-two-articles-2026-11-12",
     "reviewedAt": "2026-11-12",
@@ -6370,14 +7442,14 @@
     ]
   },
   "worldGeographyRevision": {
-    "version": "world-geography-2026-11-12",
-    "reviewedAt": "2026-11-12",
+    "version": "world-geography-2026-12-01",
+    "reviewedAt": "2026-12-01",
     "topicIds": [
       "world-continents",
       "world-oceans",
       "world-regional-comparison"
     ],
-    "processing": "将世界海陆与区域比较拆为七大洲、五大洋、世界区域比较。七洲面积图前置并逐洲介绍；新增同口径五洋面积图，逐洋解释位置及自然联系。保留区域章节、旧章节显式转向和所有原案例来源；复用真实海陆位置图，不绘制新地理范围。",
+    "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。",
     "licenses": "新增正文与图表编排采用CC BY 4.0；面积数字保留原始来源和统计口径。IHO文献仅作事实依据，不转载PDF或整段原文；海陆图沿用Natural Earth公共领域几何。",
     "sources": [
       {
@@ -6405,11 +7477,42 @@
       },
       {
         "title": "全球变化数据学报 · 2015年全球岛礁、陆地面积与海岸线（表7）",
-        "url": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
-        "accessedAt": "2026-11-12",
+        "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
+        "accessedAt": "2026-11-30",
         "version": "2019研究，2015±2年遥感影像；表7",
-        "scope": "检索可核对原始研究表7各洲面积，与现有CAS来源记录一致；页面全文访问失败，未声称重新读取完整论文。",
+        "scope": "按论文七洲统计核对各洲陆地面积约数，含大陆及所属岛礁。",
         "license": "事实数值引用；原研究与其数据许可保留。"
+      },
+      {
+        "title": "NOAA · 赤道太平洋的信风、上升流与厄尔尼诺",
+        "url": "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+        "accessedAt": "2026-11-30",
+        "scope": "赤道太平洋常态与厄尔尼诺时信风、海温和降雨的东西差异。",
+        "license": "参考NOAA公开科普资料，正文为原创概述。"
+      },
+      {
+        "title": "NOAA · What is upwelling?",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+        "accessedAt": "2026-12-01",
+        "version": "2026-12-01 查阅的机构科普网页",
+        "scope": "核对 NOAA 的沿岸风、离岸输送、冷水与营养物质回到表层及渔场联系。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "NOAA · What are El Niño and La Niña?",
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+        "accessedAt": "2026-12-01",
+        "version": "2026-12-01 查阅的机构科普网页",
+        "scope": "核对 NOAA 关于厄尔尼诺期间信风、表层暖水及沿岸养分供给变化的说明。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "Australian Antarctic Program · Antarctic geography",
+        "url": "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/",
+        "accessedAt": "2026-12-01",
+        "version": "2026-12-01 查阅的机构科普网页",
+        "scope": "核对澳大利亚南极计划对南大洋连接三大洋、环流总体自西向东及水团交汇的说明。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
       }
     ],
     "conflictingSources": [
@@ -6426,7 +7529,7 @@
     ],
     "areaInputs": {
       "continents": {
-        "sourceUrl": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
+        "sourceUrl": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
         "period": "2015±2年",
         "unit": "km²",
         "values": [
@@ -6493,6 +7596,7 @@
     },
     "validation": "生成时检查七洲五洋均有独立章节、图表行与已有真实卡片ID一致、区域章节和转向可达。浏览器和自动检查结果由实际执行记录另存。"
   },
+  "transportSourceManifest": "/data/transport/sources.json",
   "mapExtentReview": "/data/map-extent-review.json",
   "mapExtentSourceManifests": [
     "/data/marine-reference-sources.json",
@@ -6522,5 +7626,187 @@
       }
     ],
     "processing": "依据 USGS 水科学学校的说明改写正文并原创绘制三幅 SVG。箭头表示水的去向，剖面用于解释理想条件下的过程。原创文字与图示按 CC BY 4.0 提供。"
+  },
+  "provinceRevision": {
+    "topicId": "china-provinces",
+    "reviewedAt": "2026-12-01",
+    "chapterIds": [
+      "province-beijing",
+      "province-tianjin",
+      "province-hebei",
+      "province-shanxi",
+      "province-inner-mongolia",
+      "province-liaoning",
+      "province-jilin",
+      "province-heilongjiang",
+      "province-shanghai",
+      "province-jiangsu",
+      "province-zhejiang",
+      "province-anhui",
+      "province-fujian",
+      "province-jiangxi",
+      "province-shandong",
+      "province-henan",
+      "province-hubei",
+      "province-hunan",
+      "province-guangdong",
+      "province-guangxi",
+      "province-hainan-province",
+      "province-chongqing",
+      "province-sichuan",
+      "province-guizhou",
+      "province-yunnan",
+      "province-xizang",
+      "province-shaanxi",
+      "province-gansu",
+      "province-qinghai",
+      "province-ningxia",
+      "province-xinjiang",
+      "province-taiwan-province",
+      "province-hong-kong",
+      "province-macao"
+    ],
+    "mediaIds": [
+      "relief-beijing",
+      "relief-tianjin",
+      "relief-hebei",
+      "relief-shanxi",
+      "relief-inner-mongolia",
+      "relief-liaoning",
+      "relief-jilin",
+      "relief-heilongjiang",
+      "relief-shanghai",
+      "relief-jiangsu",
+      "relief-zhejiang",
+      "relief-anhui",
+      "relief-fujian",
+      "relief-jiangxi",
+      "relief-shandong",
+      "relief-henan",
+      "relief-hubei",
+      "relief-hunan",
+      "relief-guangdong",
+      "relief-guangxi",
+      "relief-hainan-province",
+      "relief-chongqing",
+      "relief-sichuan",
+      "relief-guizhou",
+      "relief-yunnan",
+      "relief-xizang",
+      "relief-shaanxi",
+      "relief-gansu",
+      "relief-qinghai",
+      "relief-ningxia",
+      "relief-xinjiang",
+      "relief-taiwan-province",
+      "relief-hong-kong",
+      "relief-macao"
+    ],
+    "processing": "34篇地方小传从全域地形、主要城市写到生产、人口往来和地方生活；地区组附第七次全国人口普查资料，台湾地区及港澳沿用公报所列范围、时点和统计口径。地形图使用真实高程，省区轮廓与海岸资料的取舍见逐图记录。"
+  },
+  "chinaSeasRevision": {
+    "version": "china-near-seas-2026-12-01",
+    "reviewedAt": "2026-12-01",
+    "topicId": "china-near-seas",
+    "processing": "沿中国大陆海岸编写正文和独立导读。平均水深直接取自自然资源部同一公报；地图使用锁定的地理要素，渤海海峡沿用地名参考点。数值和位置不由插图反推。",
+    "licenses": "原创正文、比较图表和地图编排采用 CC BY 4.0。地图的 Natural Earth 输入为公共领域。文献与资料保留各自权利，不复制其正文、配图或海图。",
+    "sources": [
+      {
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf",
+        "version": "2023年公报，2024年6月发布，印刷页2—3",
+        "scope": "核对四个海区的位置、入海河流、滩涂、大陆架和深海盆地，以及同一公报中的四个平均水深。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "中国海洋大学 · 中国的管辖海域（渤海、黄海、东海地理概况）",
+        "url": "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm",
+        "version": "网页标注日期2024-07-17",
+        "scope": "核对渤海两侧半岛、黄海与朝鲜半岛的位置、东海与南北相邻海区的关系。本文按自然地理组织，不使用管辖面积或法定界线。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 渤海",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html",
+        "version": "中国地理科普网页，2020年路径",
+        "scope": "核对黄河、海河、辽河等河流入海，三个主要海湾的位置关系及东侧海峡。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "NASA Earth Observatory · World of Change: Yellow River Delta",
+        "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
+        "version": "Landsat影像比较，1989—2020年",
+        "scope": "核对1996年改道以及1999年影像中新口门淤长、旧口门侵蚀的对照。仅使用影像解读事实，不转载图像。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "UNESCO 世界遗产中心 · 中国黄（渤）海候鸟栖息地",
+        "url": "https://whc.unesco.org/en/list/1606/",
+        "version": "联合国教科文组织遗产名录项目1606，含2024年扩展",
+        "scope": "核对潮间带泥滩的泥沙来源，以及湿地对候鸟停歇、摄食和长距离迁徙的意义。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "盐城市人民政府 · 条子泥湿地迁徙监测",
+        "url": "https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html",
+        "version": "2026-07-26版",
+        "scope": "核对条子泥湿地高潮位栖息地与潮退后的鸟类观测。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "舟山市政协 · 舟山简介",
+        "url": "https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html",
+        "version": "2021-02-26版",
+        "scope": "核对群岛与杭州湾、东海和上海的方位，大小岛屿和港口联系。未沿用港口年度排名。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "海南省人民政府 · 海南省概况（地理位置）",
+        "url": "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf",
+        "version": "商务部存档PDF，2020年，第一页",
+        "scope": "核对海南岛与雷州半岛的相对位置、琼州海峡东西出入口以及省区和岛屿的范围区别。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 中国的海峡",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html",
+        "version": "中国地理科普网页，2020年路径",
+        "scope": "核对台湾海峡的陆架浅海、两岸位置与沿海通道。",
+        "license": "原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "NGA GEOnet Names Server · 渤海海峡（UFI −1899028）",
+        "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028",
+        "version": "地名标识−1899028，STRT，2026-12-01核对",
+        "scope": "取地名记录中的经纬度121.0°E、38.4°N作参考点。",
+        "license": "美国政府公开地名数据；保留机构与记录标识。",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "Natural Earth · 海洋与海峡标注参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "version": "Natural Earth v5.1.2，1:1000万海洋地理标注参考面",
+        "scope": "沿用海域输入锁，核对四海及台湾、琼州两海峡对应的六个 NE_ID 和源名称。",
+        "license": "Public domain",
+        "accessedAt": "2026-12-01"
+      },
+      {
+        "title": "Natural Earth · 自然地理区域参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/",
+        "version": "Natural Earth 1:1000万自然地理区域，本站 regions.geojson",
+        "scope": "核对海南岛和台湾岛的自然地理要素；海南岛使用 NE_ID 1159103373。",
+        "license": "Public domain",
+        "accessedAt": "2026-12-01"
+      }
+    ]
   }
 }

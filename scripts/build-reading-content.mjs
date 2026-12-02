@@ -17,9 +17,13 @@ import {readingDiagram} from './reading-diagrams.mjs'
 import {languageReadingFigures} from './language-reading-figures.mjs'
 import {editorialReadingMaps} from './editorial-reading-maps.mjs'
 import {languageSources} from '../data/reading/language-lesson.mjs'
+import {provinceReadingMaps,provinceMapInputs} from './province-reading-maps.mjs'
 import {applyReadingEdits} from './apply-reading-edits.mjs'
 import {reviseLandformTopics,landformInput,landformGuideInput} from './revise-landform-topics.mjs'
 import {reviseWorldGeography,worldGeographyBaselineSources,worldGeographyInput,worldGeographyGuideInput,worldGeographySourceInput} from './revise-world-geography.mjs'
+import {retireAgricultureTopic} from './agriculture-topic-retirement.mjs'
+import {retireOceanTopic} from './ocean-topic-retirement.mjs'
+import {addChinaSeas,chinaSeasInputs,chinaSeasReview,chinaSeasAreaDecisions} from './add-china-seas.mjs'
 
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'))
 const write=(path,data)=>fs.writeFileSync(path,JSON.stringify(data,null,2)+'\n')
@@ -34,12 +38,17 @@ lessons['landform-volcanoes'].photo='volcano-photo'
 lessons['landform-dunes'].photo='dunes-photo'
 const oldModuleIntros=read('data/reading/module-introductions.json')
 const knowledge=read('src/data/knowledge.json'),bindings=read('src/data/feature-bindings.json')
+function decimalDegrees([degrees,minutes,seconds]){
+  if(!Number.isInteger(degrees)||!Number.isInteger(minutes)||minutes<0||minutes>=60||!Number.isFinite(seconds)||seconds<0||seconds>=60)throw new Error('Invalid UNESCO component coordinates')
+  return degrees+minutes/60+seconds/3600
+}
 for(const place of newPlaces){
-  const {source,sections,...fields}=place
-  const card={...fields,category:'terrain',region:'china',mapRole:'place',mapZoom:8,
+  const {id,name,englishName,aliases,source,sections,componentId,eastDms,northDms,...fields}=place
+  const coordinates=[decimalDegrees(eastDms),decimalDegrees(northDms)]
+  const card={id,name,englishName,aliases,coordinates,...fields,category:'terrain',region:'china',mapRole:'place',mapZoom:8,
     sections:sections.map(([title,body])=>({title,body})),
     connections:sections.map(([,body])=>body.split('。')[0]+'。'),
-    facts:[{label:'观察主题',value:source.includes('1248')?'喀斯特地貌':'丹霞地貌'},{label:'定位依据',value:'UNESCO 世界遗产组成地参考坐标'}],
+    facts:[{label:'观察主题',value:source.includes('1248')?'喀斯特地貌':'丹霞地貌'},{label:'定位依据',value:'UNESCO 世界遗产组成地 '+componentId+' 参考坐标'}],
     tags:source.includes('1248')?['岩溶','碳酸盐岩','地下水']:['红层','丹霞','流水侵蚀'],
     geometryNote:'仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。',
     sources:[{title:source.includes('1248')?'UNESCO · South China Karst':'UNESCO · China Danxia',url:source},{title:'UNESCO · 组成地地图与参考坐标',url:source+'maps/'}]}
@@ -72,7 +81,7 @@ for(const lesson of [...newLandforms,...foundations,...atmosphere]){
 }
 const photos=read('data/reading/photos.json')
 const captions={
-  'guilin-photo':['桂林漓江岩溶景观','广西阳朔漓江沿岸的山峰与河谷。观察峰体之间的连接和低地空间，再与喀斯特剖面图对照。',['guilin-karst']],
+  'guilin-photo':['桂林漓江岩溶景观','照片拍于广西阳朔的漓江沿岸。留意山峰的基部是否连在一起，再与岩溶剖面图对照。地图标记的是桂林喀斯特漓江组成地的参考点。',['guilin-karst']],
   'danxia-photo':['丹霞山红层崖壁','广东丹霞山的红层峰体与陡崖。照片帮助看形态，岩性与成因还需结合地质资料。',['danxiashan']],
   'glacier-photo':['优胜美地谷地','美国优胜美地，从 Glacier Point 观察谷地。宽阔谷底与陡峭谷壁是讨论过去冰川作用的线索。',[]],
   'coast-photo':['澳大利亚十二使徒岩岸','澳大利亚坎贝尔港国家公园的海蚀柱与崖壁，摄于 2007 年。岩柱形态会随侵蚀继续变化。',[]],
@@ -104,6 +113,8 @@ for(const {svg,...info} of editorialMaps){
   fs.writeFileSync('public/'+info.path,svg)
   media.push(info)
 }
+const provinceMaps=provinceReadingMaps()
+media.push(...provinceMaps)
 const mediaById=new Map(media.map(m=>[m.id,m]))
 const relatedOverride={
  'landform-karst':['landform-danxia','water-cycle','china-plateaus'],
@@ -165,6 +176,15 @@ for(const topic of topics){
   topic.mapGuide={summary:essay.summary,sections:essay.sections,cases:guide.cases}
   for(const item of guide.cases)if(!topic.stops.includes(item.id)||!byId.has(item.id))throw new Error(topic.id+' invalid guide case '+item.id)
 }
+const retired={
+  ...retireAgricultureTopic(topics,articles),
+  ...retireOceanTopic(topics,articles),
+}
+write('src/data/topic-redirects.json',{...read('src/data/topic-redirects.json'),...retired})
+addChinaSeas(topics,articles,knowledge,bindings)
+for(const topic of topics){
+  topic.reading.relatedTopicIds=[...new Set(topic.reading.relatedTopicIds.map(id=>retired[id]?.topicId||id))].filter(id=>id!==topic.id)
+}
 for(const file of fs.readdirSync('public/reading/topics'))if(file.endsWith('.json')&&!topics.some(t=>file===t.id+'.json'))fs.unlinkSync('public/reading/topics/'+file)
 for(const article of articles)write(`public/reading/topics/${article.id}.json`,article)
 // Every curated place gets a route into full reading, including the seven original orphan cards.
@@ -201,27 +221,35 @@ for(const place of newPlaces){
   const index=area.decisions.findIndex(d=>d.cardId===place.id)
   if(index===-1)area.decisions.push(decision);else area.decisions[index]=decision
 }
+for(const decision of chinaSeasAreaDecisions){
+  const index=area.decisions.findIndex(row=>row.cardId===decision.cardId)
+  if(index===-1)area.decisions.push(decision)
+  else area.decisions[index]=decision
+}
+area.changedCards=area.decisions.filter(row=>row.changed).length
 area.readingAddition={reviewedAt:date,placeIds:newPlaces.map(p=>p.id),coordinateSources:[...new Set(newPlaces.map(p=>p.source+'maps/'))]}
 for(const path of ['data/research/area-presentation-review.json','public/data/area-presentation-review.json'])write(path,area)
 const intro=read('data/research/topic-intro-review.json')
 intro.readingRevision={reviewedAt:date,version,scope:`先前59个原专题整合并补充为32篇；六篇地貌重写为两篇，世界海陆与区域比较再拆为七大洲、五大洋与世界区域比较，当前${topics.length}篇。保留旧链接转向与地图案例，按同类对象比较补充相关主题。非外部独立审核。`}
 intro.outputSha256=sha('src/data/topics.json')
-intro.editorialRevision={reviewedAt:'2026-11-19',topicIds:articles.map(a=>a.id),scope:'全站30篇专题按题材重组正文和独立地图简版。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。'}
+intro.editorialRevision={reviewedAt:'2026-12-01',topicIds:articles.map(a=>a.id),scope:'农业案例归入区域与水土专题，洋流与季风分别进入海洋和气候专题，新增中国近海正文与地图导读。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。'}
 intro.landformRevision=read('data/reading/landform-sources.json')
 intro.worldGeographyRevision=worldGeographyRevision.review
 intro.topics=topics.map(t=>({id:t.id,title:t.title,summaryReviewed:true,sectionsReviewed:t.sections.length,modulesReviewed:t.modules.map(m=>m.id),visuals:(t.visuals||[]).map(v=>v.kind),decision:'地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。',sourceUrls:t.sources.map(s=>s.url)}))
 for(const path of ['data/research/topic-intro-review.json','public/data/topic-intro-review.json'])write(path,intro)
-const inputs=['data/reading/topic-inputs.json','data/reading/topic-plan.mjs','data/reading/atmosphere-lessons.mjs','data/reading/atmosphere-sources.json','data/reading/map-guides.mjs']
+const inputs=['data/reading/topic-inputs.json','data/reading/topic-plan.mjs','data/reading/new-places.mjs','data/reading/atmosphere-lessons.mjs','data/reading/atmosphere-sources.json','data/reading/map-guides.mjs']
 inputs.push('data/reading/foundations.mjs','data/reading/water-cycle-figures.mjs','data/reading/ai-illustrations.json',...illustrations.figures.map(figure=>'public/'+figure.path))
 inputs.push('data/reading/language-lesson.mjs','scripts/language-reading-figures.mjs','public/data/land.geojson','public/data/language-areas.geojson','public/data/learning-languages.geojson','public/data/language-overview.json')
 inputs.push('scripts/apply-reading-edits.mjs','scripts/reading-diagrams.mjs','scripts/reading-process-figures.mjs','data/reading/map-essays.json','docs/writing.md',...editorialInputs)
 inputs.push('scripts/editorial-reading-maps.mjs',...new Set(editorialMaps.flatMap(item=>item.inputs.map(input=>input.path)).filter(path=>!inputs.includes(path))))
+inputs.push(...provinceMapInputs.filter(path=>!inputs.includes(path)))
 const outputs=[...articles.map(a=>`public/reading/topics/${a.id}.json`),...media.map(m=>'public/'+m.path),'src/data/reading-media.json']
 inputs.push(landformInput,landformGuideInput,'data/reading/landform-sources.json','scripts/revise-landform-topics.mjs')
 inputs.push(worldGeographyInput,worldGeographyGuideInput,worldGeographySourceInput,'scripts/revise-world-geography.mjs')
+inputs.push('scripts/agriculture-topic-retirement.mjs','scripts/ocean-topic-retirement.mjs',...chinaSeasInputs.filter(path=>!inputs.includes(path)))
 outputs.push('src/data/topic-redirects.json')
-const manifest={version:'illustrated-science-articles-2026-11-19',reviewedAt:'2026-11-19',atmosphereSourceReview,inputs:inputs.map(path=>({path,sha256:sha(path)})),license:'原创正文与 SVG 为 CC BY 4.0；第三方照片按各自许可，见 media。',processing:'正文按专题编写，案例引用已有精选卡片的原创解读；图片下载到本地，保留原图来源和署名。概念 SVG 标注非实测；语言地图另由既有真实使用区及语言参考点直接投影，各自记录版本和处理；不生成或推测地理边界。',
-  mapGuides:{method:'逐主题独立编写简版科普短文，每段链接支持该解释的完整章节；地图案例观察入口沿用真实对象。不新增地理范围或实测数据。',topics:topics.map(t=>({id:t.id,sectionIds:t.mapGuide.sections.map(s=>s.sectionId),characters:t.mapGuide.sections.reduce((n,s)=>n+s.body.length,0),caseIds:t.mapGuide.cases.map(c=>c.id)}))},
+const manifest={version:'reading-2026-12-01',reviewedAt:'2026-12-01',atmosphereSourceReview,inputs:inputs.map(path=>({path,sha256:sha(path)})),license:'原创正文与 SVG 为 CC BY 4.0；第三方照片按各自许可，见 media。',processing:'正文按专题编写，案例引用已有精选卡片的原创解读；图片下载到本地，保留原图来源和署名。概念 SVG 标注非实测；语言地图另由既有真实使用区及语言参考点直接投影，各自记录版本和处理；近海使用锁定的海域及岛屿要素。',
+  mapGuides:{method:'逐主题独立编写简版科普短文，每段链接支持该解释的完整章节；地图案例指向有来源的地理对象或标明依据的观察地点。',topics:topics.map(t=>({id:t.id,sectionIds:t.mapGuide.sections.map(s=>s.sectionId),characters:t.mapGuide.sections.reduce((n,s)=>n+s.body.length,0),caseIds:t.mapGuide.cases.map(c=>c.id)}))},
   topicCount:topics.length,cardCount:knowledge.length,moduleCount:topics.reduce((n,t)=>n+t.modules.length,0),climateNoteCount:notes.length,
   reviewLimits:['本次为编写过程中的来源与一致性自查，不声称外部专家审定。','原有来源保留其原始时期；没有把旧统计更新为实时数据。','照片是特定地点与拍摄时刻的景观记录，不能代替地貌完整范围。'],
   articles:articles.map(a=>({id:a.id,path:`public/reading/topics/${a.id}.json`,sections:a.sections.length,characters:a.sections.reduce((n,s)=>n+s.paragraphs.join('').length,0),sourceUrls:a.sources.map(s=>s.url)})),
@@ -229,19 +257,24 @@ const manifest={version:'illustrated-science-articles-2026-11-19',reviewedAt:'20
   languageRevision:{version:'language-essay-2026-11-08',reviewedAt:'2026-11-08',topicId:'map-language',sources:languageSources,dataInputs:[{id:'glottography-asher2007-v2',version:'2.0',period:'2007年图集contemporary使用区',license:'CC BY 4.0'},{id:'glottolog-5.3',version:'5.3',license:'CC BY 4.0'},{id:'natural-earth-50m-land',version:'ca96624a56bd078437bca8184e78163e5039ad19',license:'Public domain'}],sourceAccessNote:'UNESCO口头传统页与联合国语言教学页全文访问受限，采用搜索服务可核对的页面摘录；其余新增来源已读取页面或公开摘要。',processing:'仅重写语言分布一篇；原创正文配一幅亲缘示意及两幅真实数据地图。沿用原有语言ID、使用区和参考点，不新增或推测语言范围。',validation:'生成时逐项选择既有Glottocode；输入、输出和媒体文件保留SHA-256。浏览器与自动检查结果另存本地验证目录。'},
   outputs:outputs.map(path=>({path,sha256:sha(path)}))}
 manifest.processing+=' 中国地形格局沿用4张位置插图，另增10张跨主题概念插图，类型为 illustration；图像不是实测地图，不进入交互地图几何。生成说明与本次核对范围见 illustrationRevision。'
+manifest.provinceRevision={topicId:'china-provinces',reviewedAt:'2026-12-01',chapterIds:provinceMaps.map(m=>'province-'+m.placeIds[0]),mediaIds:provinceMaps.map(m=>m.id),processing:'34篇地方小传从全域地形、主要城市写到生产、人口往来和地方生活；地区组附第七次全国人口普查资料，台湾地区及港澳沿用公报所列范围、时点和统计口径。地形图使用真实高程，省区轮廓与海岸资料的取舍见逐图记录。'}
 manifest.waterCycleRevision=waterCycleReview
 manifest.landformRevision=read('data/reading/landform-sources.json')
 manifest.worldGeographyRevision=worldGeographyRevision.review
+manifest.chinaSeasRevision=chinaSeasReview
 manifest.license='原创正文、SVG 与项目 AI 辅助插图按 CC BY 4.0 提供；第三方照片与地图输入保留各自许可，见 media。'
 manifest.illustrationRevision={version:illustrations.version,reviewedAt:illustrations.reviewedAt,topicIds:articles.filter(article=>article.sections.some(section=>section.mediaIds?.some(id=>mediaById.get(id)?.kind==='illustration'))).map(article=>article.id),sourceReview:illustrations.sourceReview,additionalSourceReviews:illustrations.additionalSourceReviews,mediaIds:illustrations.figures.map(figure=>figure.id)}
 manifest.editorialRevision={version:manifest.version,reviewedAt:manifest.reviewedAt,topicIds:articles.map(a=>a.id),processing:intro.editorialRevision.scope,scope:'专题组织、图文编辑及界面一致性检查。各图的数据版本、地理范围和制作方式见媒体记录。'}
-manifest.mapRevision={reviewedAt:'2026-11-19',mediaIds:editorialMaps.map(item=>item.id),processing:'复用本站真实陆地、山系标注参考范围、四区分区及长江中游省界与河湖几何；直接投影，保留输入版本、许可、要素ID和SHA-256，不推测新边界。'}
+manifest.mapRevision={reviewedAt:'2026-12-01',mediaIds:editorialMaps.map(item=>item.id),processing:'复用本站陆地、山系、四区分区、河湖、省界及近海地理数据；直接投影，保留输入版本、许可、要素ID和SHA-256，不推测新边界。'}
 for(const item of manifest.media)if(item.kind==='illustration'){
   item.accessedAt=illustrations.sourceReview.accessedAt
   item.processing=mediaById.get(item.id).processing
   item.generation=illustrations.figures.find(figure=>figure.id===item.id).generation
+}else if(provinceMaps.some(map=>map.id===item.id)){
+  item.accessedAt='2026-12-01'
+  item.processing=mediaById.get(item.id).processing
 }else if(editorialMaps.some(map=>map.id===item.id)){
-  item.accessedAt=item.id==='china-middle-yangtze-map'?manifest.reviewedAt:'2026-11-12'
+  item.accessedAt=item.id==='china-near-seas-map'?'2026-12-01':item.id==='china-middle-yangtze-map'?'2026-11-19':'2026-11-12'
   item.processing=mediaById.get(item.id).processing
 }else if(Object.hasOwn(waterCycleFigures,item.id.replace(/^diagram-/,''))){
   item.accessedAt=waterCycleReview.reviewedAt

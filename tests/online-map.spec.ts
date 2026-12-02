@@ -268,8 +268,8 @@ test('browser preferences and named views restore online mode and the three-dime
   await clickHeaderAction(page,'打开收藏')
   await page.getByRole('textbox', { name: '地图视图名称', exact: true }).fill('在线三维学习视图')
   await page.getByRole('button', { name: '保存命名地图视图', exact: true }).click()
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('terra-atlas-v1')!).savedViews.find((view: { name: string }) => view.name === '在线三维学习视图'))
-  expect(saved.display).toEqual({ basemap: 'detail', terrain3d: true }); expect(saved.camera.pitch).toBeCloseTo(35)
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('terra-atlas-v1')!).savedViews.find((view: { name: string }) => view.name === '在线三维学习视图')))
+    .toMatchObject({display:{basemap:'detail',terrain3d:true},camera:{pitch:35}})
   await closeLayers(page); await openLayers(page)
   await page.getByRole('button', { name: '自然地理底图', exact: true }).click()
   await page.getByRole('checkbox', { name: '三维地形', exact: true }).uncheck()
@@ -294,10 +294,12 @@ test('a legacy shared view overrides persisted online preferences before request
   await expect(page.locator('.knowledge-panel h2')).toHaveText('阿尔卑斯山脉')
   await status(page, 'detail', 'off'); await status(page, 'terrain', 'off')
   expect(external).toEqual([])
-  const state = await page.evaluate(() => ({ preferences: JSON.parse(localStorage.getItem('terra-atlas-v1')!),
+  await expect.poll(() => page.evaluate(() => {
+    const { favorites, display } = JSON.parse(localStorage.getItem('terra-atlas-v1')!)
+    return { favorites, display }
+  })).toEqual({ favorites: ['yangtze'], display: { basemap: 'natural', terrain3d: false } })
+  const state = await page.evaluate(() => ({
     terrain: window.__terraAtlas!.map.getTerrain(), pitch: window.__terraAtlas!.map.getPitch(), zoom: window.__terraAtlas!.map.getZoom() }))
-  expect(state.preferences.favorites).toEqual(['yangtze'])
-  expect(state.preferences.display).toEqual({ basemap: 'natural', terrain3d: false })
   expect(state.terrain).toBeNull(); expect(state.pitch).toBe(0); expect(state.zoom).toBeCloseTo(4.5)
 })
 

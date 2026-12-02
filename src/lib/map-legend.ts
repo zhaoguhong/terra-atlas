@@ -7,14 +7,15 @@ import type {HumanData} from './learning'
 import type {LayerState,Selection,ThematicState,Topic} from '../types'
 import knowledge from '../data/knowledge.json' with {type:'json'}
 import {mapRepresentation} from './geometry-presentation.ts'
-import type {Knowledge} from '../types'
+import {transportClasses,transportKinds} from './transport-style.ts'
+import type {Knowledge,ResolvedAppearance} from '../types'
 
 export function memberLegendSymbol(member:Pick<TopicMemberPresentation,'kind'|'symbol'>):LegendSymbol {
   if(member.kind==='reference'||member.kind==='point')return member.symbol==='◆'?'port':member.symbol==='■'?'city':member.symbol==='▲'?'peak':'point'
   return member.kind
 }
-interface Input {layers:LayerState;thematic:ThematicState;topic:Topic|null;selection:Selection|null;human:HumanData|null;languageMeta:LanguageAreaMeta|null}
-export function buildMapLegend({layers,thematic,topic,selection,human,languageMeta}:Input):{title:string;subtitle?:string;sections:LegendSection[]} {
+interface Input {appearance?:ResolvedAppearance;layers:LayerState;thematic:ThematicState;topic:Topic|null;selection:Selection|null;human:HumanData|null;languageMeta:LanguageAreaMeta|null}
+export function buildMapLegend({appearance,layers,thematic,topic,selection,human,languageMeta}:Input):{title:string;subtitle?:string;sections:LegendSection[]} {
   const sections:LegendSection[]=[],modes=thematicModes(thematic)
   let title=topic?.title||'阅读地图',subtitle:string|undefined
   if(layers.population){
@@ -55,13 +56,30 @@ export function buildMapLegend({layers,thematic,topic,selection,human,languageMe
   if(topic&&topic.kind!=='distribution'){
     symbols.push({id:'reference',label:'参考点：用于定位',color:'#7b8970',symbol:'point'},{id:'reference-range',label:'虚线：概化标注参考范围',color:'#7b8970',symbol:'dashed'})
   }
-  if(selection)symbols.push({id:'selection',label:'橙色轮廓或点：当前选中',color:TOPIC_SELECTED_COLOR,symbol:'line'})
+  const activeTransport=transportKinds.filter(kind=>layers[transportClasses[kind].layer])
+  if(activeTransport.length){
+    if(!topic)title='中国交通路网'
+    sections.push({id:'transport',title:'中国交通路网',entries:activeTransport.map(kind=>{
+      const style=transportClasses[kind]
+      return {id:kind,label:style.label,color:appearance==='dark'?style.dark:style.color,symbol:kind==='rail'?'dashed':'line'}
+    }),note:'全国视野显示主要线路。放大可查看支线、地方高速和线路名称。'})
+  }
+  if(selection?.transport)symbols.push({id:'selected-transport',label:'已选线路',color:appearance==='dark'?'#fff0a8':'#582459',symbol:'line'})
+  else if(selection)symbols.push({id:'selection',label:'橙色轮廓或点：当前选中',color:TOPIC_SELECTED_COLOR,symbol:'line'})
   if(layers.rivers)symbols.push({id:'river',label:'河道',color:'#40849e',symbol:'line'})
   if(layers.lakes)symbols.push({id:'lake',label:'湖面',color:'#669daa',symbol:'area'})
   if(layers.provinces)symbols.push({id:'province',label:'省区边界',color:'#4f7864',symbol:'line'})
   if(layers.borders)symbols.push({id:'border',label:'国家／地区轮廓',color:'#617664',symbol:'line'})
   if(layers.cities)symbols.push({id:'capital',label:'较大深色点：源版本首都',color:'#455c6e',symbol:'point'},{id:'city',label:'其他代表城市',color:'#ad8955',symbol:'point'})
-  if(layers.basins)sections.push({id:'basins',title:'汇水分区 · BasinATLAS 第3级',entries:[{id:'basin-edge',label:'概化汇水分界',color:'#6b9290',symbol:'dashed'}],note:'淡色只用于辨认分区，不表示水量。包含沿海汇水分组，单元未必等于完整命名流域；不表示精确山脊。'})
+  if(layers.basins){
+    const entries:LegendEntry[]=[{id:'basin-edge',label:'概化汇水分界',color:'#6b9290',symbol:'dashed'}]
+    if(selection?.card.category==='rivers')entries.unshift({id:'selected-river',label:'当前选中 · '+selection.card.name+'河段',color:TOPIC_SELECTED_COLOR,symbol:'line'})
+    else if(selection?.source==='basins')entries.unshift({id:'selected-basin',label:'当前选中 · 汇水分区',color:TOPIC_SELECTED_COLOR,symbol:'area'})
+    if(layers.rivers)entries.push({id:'river-course',label:'河道',color:'#40849e',symbol:'line'})
+    const section={id:'basins',title:'汇水分区 · BasinATLAS 第3级',entries,note:'淡色区分汇水单元。一个命名流域可包含多个单元，沿海也有合并分组。虚线仅供辨认大致分界。'}
+    if(selection?.card.category==='rivers'||selection?.source==='basins')sections.unshift(section)
+    else sections.push(section)
+  }
   if(layers.plates)sections.push({id:'plates',title:'板块边界 · USGS',entries:[{id:'convergent',label:'汇聚',color:'#ba664d',symbol:'line'},{id:'divergent',label:'分离',color:'#48859f',symbol:'line'},{id:'transform',label:'转换（水平错动）',color:'#956eaa',symbol:'line'},{id:'plate-other',label:'其他边界',color:'#7c817b',symbol:'line'}],note:'概化模型边界，非地震目录或风险图。源汇聚类别不细分碰撞和俯冲。'})
   if(layers.grid)symbols.push({id:'grid-special',label:'赤道与回归线',color:'#98633f',symbol:'dashed'},{id:'grid',label:'其他经纬线',color:'#83968e',symbol:'dashed'})
   if(symbols.length)sections.push({id:'symbols',title:'地图符号',entries:symbols,note:layers.terrain?'地形底图使用土地覆盖配色与阴影；底色没有统一海拔色阶。':undefined})

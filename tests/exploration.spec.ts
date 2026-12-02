@@ -152,7 +152,7 @@ test('favorites persist and saved map views restore layers and camera',async({pa
   await clickHeaderAction(page,'全球视野')
   await clickHeaderAction(page,'打开收藏')
   await page.locator('.saved-list').nth(1).getByRole('button',{name:/^中国/}).click()
-  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).view)).toBe('china')
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).view)).toBe('china')
 })
 test('layer visibility, empty search and sources dialog behave correctly',async({page})=>{
   await layers(page)

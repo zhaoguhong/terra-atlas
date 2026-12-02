@@ -2,7 +2,7 @@
   "id": "china-regions",
   "title": "中国区域与南北差异",
   "introduction": "长江中下游的水田、塔里木盆地边缘的绿洲和青藏高地的牧场，各自依靠什么样的水和热量？从这些土地向外看，能认识中国自然地理常用的四大区。东部南北之间，冬天的冷暖和雨季的长短很重要；向西走，山脉能不能截住水汽、地面究竟有多高，又会改变整片土地的样貌。",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-01",
   "parts": [
     {
       "id": "china-regions",
@@ -21,7 +21,16 @@
         "水量平衡",
         "高寒",
         "自然行政范围",
-        "亚洲水源"
+        "亚洲水源",
+        "牧业",
+        "草畜平衡",
+        "灌溉",
+        "水盐平衡",
+        "冲积平原",
+        "河湖联系",
+        "季风农业",
+        "农时",
+        "统计口径"
       ]
     },
     {
@@ -47,7 +56,10 @@
         "海陆联系",
         "低纬高原",
         "坝子",
-        "跨境河流"
+        "跨境河流",
+        "农业统计",
+        "黑土",
+        "节水"
       ]
     }
   ],
@@ -113,10 +125,17 @@
       "id": "china-regions-section-2",
       "title": "水和热量怎样配合",
       "paragraphs": [
-        "对一株作物来说，一年平均有多少热量、总共落了多少雨，还要换成它生长那几个月的条件。雨若在播种前很久就落下，土壤又没能把水留住，出苗时仍需灌溉。雨若集中在成熟期，一些低洼田反而需要尽快排水。"
+        "对一株作物来说，一年平均有多少热量、总共落了多少雨，还要换成它生长那几个月的条件。雨若在播种前很久就落下，土壤又没能把水留住，出苗时仍需灌溉。雨若集中在成熟期，一些低洼田反而需要尽快排水。",
+        "平原上的粮田、顺着山坡修成的梯田和牧草连片生长的草场，各有一套利用水土的办法。沿四大地理区寻找这些景观，还可以看到，同一个区域里往往就有好几种用地方式。"
       ],
       "partId": "china-regions",
-      "continuation": true
+      "continuation": true,
+      "mediaIds": [
+        "agriculture-landscapes-illustration"
+      ],
+      "mediaAfterParagraph": {
+        "agriculture-landscapes-illustration": 1
+      }
     },
     {
       "id": "china-regions-module-north",
@@ -134,13 +153,22 @@
       "id": "china-regions-module-south",
       "title": "南方地区",
       "paragraphs": [
-        "南方的长江中下游平原有河网和湖泊，田地可以从附近取水，同样也需要在高水位时排水。再向云贵高原或东南丘陵走，起伏地面使成片耕地更多集中在坝子、河谷和条件合适的坡地。同属南方，并不处处拥有平原上的水田条件。"
+        "南方的长江中下游平原有河网和湖泊，田地可以从附近取水，同样也需要在高水位时排水。再向云贵高原或东南丘陵走，起伏地面使成片耕地更多集中在坝子、河谷和条件合适的坡地。同属南方，并不处处拥有平原上的水田条件。",
+        "广西龙脊的稻田沿山坡逐级展开。雨水在斜坡上容易往低处跑，把坡面修成一级级平缓的田面，田边再筑起田埂，每块田就能暂时蓄住一层浅水。长江中下游的低田到了汛期却常要往外排水。同样种水稻，两地要照顾的是水在不同地形上怎样流。"
       ],
       "caseIds": [
-        "southern-china"
+        "southern-china",
+        "yangtze-middle-lower-plain",
+        "rice-farming"
       ],
       "partId": "china-regions",
-      "continuation": true
+      "continuation": true,
+      "mediaIds": [
+        "terraces-photo"
+      ],
+      "mediaAfterParagraph": {
+        "terraces-photo": 1
+      }
     },
     {
       "id": "china-regions-module-northwest",
@@ -152,6 +180,19 @@
         "northwestern-china"
       ],
       "partId": "china-regions"
+    },
+    {
+      "id": "china-regions-module-xilingol-pasture",
+      "title": "锡林郭勒的牧草和河套的渠水",
+      "paragraphs": [
+        "内蒙古的草场与粮田，可以把这种差别讲得更具体。锡林郭勒草原的牧草在暖季生长，夏季雨水的多寡会影响当年有多少草可供牲畜采食。入冬后草的生长停下来，牧户还要准备过冬的饲草。往西到了河套平原，田间渠道引来黄河水，少雨的土地也能长出庄稼。同在内蒙古，草场主要等天上落雨，灌区则要看上游来水和渠水能否按时到田。"
+      ],
+      "caseIds": [
+        "xilingol-pasture",
+        "hetao-irrigation"
+      ],
+      "partId": "china-regions",
+      "continuation": true
     },
     {
       "id": "china-regions-module-plateau",
@@ -245,11 +286,13 @@
       "id": "china-north-south-module-north",
       "title": "东北与华北：同为平原，农时和用水不同",
       "paragraphs": [
-        "东北平原包括松嫩、辽河和三江等平原，寒季较长，合适品种要能在有限暖季里成熟。华北平原一些地方种植越冬的小麦，返青到灌浆的春季需水与夏季降雨高峰又未必重合。两地地势都比较平坦，一年的用水与耕作安排却各有节奏。"
+        "东北平原包括松嫩、辽河和三江等平原，寒季较长，合适品种要能在有限暖季里成熟。华北平原一些地方种植越冬的小麦，返青到灌浆的春季需水与夏季降雨高峰又未必重合。两地地势都比较平坦，一年的用水与耕作安排却各有节奏。",
+        "比较两个粮食产区时，地面上连片的田只是第一条线索。一年中每收获一季作物，都有相应的播种面积和单位面积产量。把各季、各类粮食加在一起，才得到当地的粮食总产量。这也解释了为什么仅凭平原在地图上铺得有多宽，很难判断一年的收成。"
       ],
       "caseIds": [
         "north-china-plain",
-        "northeast-china-plain"
+        "northeast-china-plain",
+        "china-grain"
       ],
       "partId": "china-north-south",
       "continuation": true
@@ -290,7 +333,7 @@
   ],
   "sources": [
     {
-      "title": "中国政府网资料 · 地形分布",
+      "title": "中国政府网资料 · 中国地形的分布（高原、平原与盆地）",
       "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
     },
     {
@@ -402,6 +445,26 @@
       "url": "https://nhess.copernicus.org/articles/23/3747/2023/"
     },
     {
+      "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
+      "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
+    },
+    {
+      "title": "中国科学院地理资源所 · 长江中下游平原",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html"
+    },
+    {
+      "title": "农业农村部 · 粮食作物区域大配方与施肥建议",
+      "url": "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
+    },
+    {
+      "title": "国家统计局 · National Grain Production in 2024",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html"
+    },
+    {
+      "title": "World Bank · India: Managing Floods and Droughts（2023）",
+      "url": "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts"
+    },
+    {
       "title": "四川省人民政府 · 国土空间生态修复规划",
       "url": "https://www.sc.gov.cn/10462/10778/10876/2022/7/8/57f745e2c9f74c66a606f4c88cbe96db/files/484782a06c0144d39954782ac50d7696.pdf"
     },
@@ -416,6 +479,10 @@
     {
       "title": "云南宣传网 · 云南省基本情况（2024）",
       "url": "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html"
+    },
+    {
+      "title": "国家统计局 · 2024年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html"
     }
   ],
   "presentation": "essay"

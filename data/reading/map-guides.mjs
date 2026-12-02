@@ -5,7 +5,7 @@ export default {
   'china-terrain':guide('china-relief-steps:1 china-relief-steps:3 china-basins:1 china-plains:1',[
     ['tibetan-plateau','先找西部高地，再沿河流观察向东的高低变化。'],['qaidam-basin','把盆底与周围山地比较，区分相对低地和绝对海拔。'],['yangtze-middle-lower-plain','对照河道、湖泊与平原，思考低地怎样接收上游来水。']]),
   'china-rivers':guide('china-rivers:1 china-rivers:2 china-lakes:3',[
-    ['yangtze','沿干流看上游高地、中游湖泊与下游河口的联系。'],['tarim-river','观察山地、沙漠与河流的位置，比较它与入海河流的去向。'],['poyang-lake','把湖泊放回长江水系，结合解读认识季节性的江湖联系。']]),
+    ['yangtze','沿高亮河段从高原追到江苏，再向东移到崇明岛，看江水从岛的两侧入海。'],['tarim-river','观察山地、沙漠与河流的位置，比较它与入海河流的去向。'],['poyang-lake','把湖泊放回长江水系，结合解读认识季节性的江湖联系。']]),
   'world-terrain':guide('world-mountain-ranges:1 world-mountain-ranges:2 world-plateaus-plains:1 world-high-peaks:1',[
     ['andes','沿南美洲西侧辨认山地带，再比较它与海岸和低地的位置。'],['amazon-basin','从盆地向周围高地看，联系河流汇集的方向。'],['summit-everest','放大看一座山峰，再缩小看它所属的山脉与高原边缘。']]),
   'world-rivers':guide('world-river-contrast:1 world-river-contrast:2 world-lakes:2',[

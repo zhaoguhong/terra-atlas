@@ -1,0 +1,139 @@
+{
+  "title": "中国铁路路网",
+  "snapshot": "2026-11-30",
+  "inputs": [
+    {
+      "url": "https://download.geofabrik.de/asia/china/china-261130.osm.pbf",
+      "md5": "e918c08b3f5520499b395dc8612cdd06",
+      "replicationTimestamp": "2026-11-30T21:26:17Z"
+    },
+    {
+      "url": "https://download.geofabrik.de/asia/taiwan-261130.osm.pbf",
+      "md5": "64c63f0a6d4a54e60b95d3820f20bba0",
+      "replicationTimestamp": "2026-11-30T21:26:17Z"
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "copyrightUrl": "https://www.openstreetmap.org/copyright",
+  "scope": "采用 Geofabrik 中国（含香港、澳门）及台湾两份提取范围，另按本站省区合并外轮廓加 0.09 度缓冲裁切，保留海岸桥隧和边境口岸附近的跨境接轨段，排除提取边缘较远的邻国线路。状态依 OSM 截至快照时的标注，不能逐段证明客运或货运班次。未标注或延迟更新的线路可能遗漏或错分。",
+  "method": [
+    "提取 railway=rail。剔除建设、规划、废弃等状态、未来开通日期、车场侧线，以及标注为工业、军事、旅游和试验用途的线路。缺少名称及铁路等级的线段不收录。",
+    "以线路中文名称归并轨道，用无歧义的 route=railway 关系补充桥隧或缺名段，京沪、兰新系列名称另以官方资料核对。未获核对的同名线段以 1/15 度相邻网格作空间分组；远隔两地的同名短线具有不同标识。通用名称和缺名线段保留独立要素。只连接共端点的实际轨道，保留间断和多股正线，未构造缺失的连接。",
+    "明确标注为客货混行或货运、最高时速不超过 200 公里的轨道归入普速；其余轨道依 highspeed=yes 归入高铁，缺少该标记时结合每小时至少 250 公里的 maxspeed 或明确的高速线路名称。同名路线按带有上述标识的轨道长度占优归类，京沪高铁和兰新高铁另按官方资料确认；普速层也含普通货运铁路及高铁识别依据不足的铁路。",
+    "全国视图优先呈现横跨约 120 公里的高铁和横跨约 240 公里、标有 usage=main 的普速干线。经纬度线形简化容差 0.00015 度，仅用于辨认路网走向。路线数是制图要素数，不能用来推算铁路营业里程。"
+  ],
+  "statusSpotChecks": [
+    {
+      "status": "已开通",
+      "osmName": "包西高速线",
+      "mapAlias": "西延高铁",
+      "note": "收录延安至西安既有段；原数据中另有在建段，未收录。",
+      "url": "https://source.nra.gov.cn/xwzx/xwxx/xwlb/202512/t20251226_350314.shtml"
+    },
+    {
+      "status": "已开通",
+      "osmName": "天蒲线",
+      "mapAlias": "天蒲铁路",
+      "note": "客货共线铁路，采用参建单位公布的用途归入普速层。",
+      "url": "https://www.hollysys.com.cn/news/company-news/1614"
+    },
+    {
+      "status": "已开通",
+      "lines": [
+        "淮蚌高速线",
+        "淮阜高速线",
+        "巢马高速线"
+      ],
+      "date": "2026-11-27",
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml"
+    },
+    {
+      "status": "已开通",
+      "osmName": "哈伊高速线",
+      "date": "2026-09-28",
+      "url": "https://jt.hlj.gov.cn/jt/c105090/202609/c00_31979977.shtml"
+    },
+    {
+      "status": "运行试验，排除",
+      "osmName": "银巴线",
+      "note": "OSM标为rail，按11月25日试验消息剔除。",
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/yjxw/"
+    },
+    {
+      "status": "山西段联调，排除",
+      "osmName": "雄忻高速线",
+      "note": "OSM标为rail且opening_date=2027。",
+      "url": "https://www.dt.gov.cn/dtszf/sxyw/202611/f074817e4e0d4e0d897db8b0b872eb17.shtml"
+    },
+    {
+      "status": "渝宜段已开，宜昆段仍在建",
+      "osmName": "渝昆高速线",
+      "note": "排除建设段及坐落在昆明端仍被标注为rail的孤立线段。",
+      "url": "https://wap.sasac.gov.cn/n2588025/n2588129/c36101372/content.html"
+    }
+  ],
+  "references": [
+    {
+      "title": "京沪高速铁路股份有限公司招股说明书（中国证监会）",
+      "url": "https://www.csrc.gov.cn/csrc/c101803/c1005307/1005307/files/%E4%BA%AC%E6%B2%AA%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E5%8F%91%E8%A1%8C%E8%82%A1%E7%A5%A8%E6%8B%9B%E8%82%A1%E8%AF%B4%E6%98%8E%E4%B9%A6%EF%BC%88%E7%94%B3%E6%8A%A5%E7%A8%BF2019%E5%B9%B410%E6%9C%8822%E6%97%A5%E6%8A%A5%E9%80%81%EF%BC%89.pdf",
+      "route": "京沪高铁"
+    },
+    {
+      "title": "国家铁路局：中国三条重要高铁干线开通运营",
+      "url": "https://source.nra.gov.cn/ztzl/hy/gsgt/zgtl/gtxx/201602/t20160216_146056.shtml",
+      "route": "兰新高铁"
+    },
+    {
+      "title": "国家民委《1962年：历经10年兰新铁路全线贯通》",
+      "url": "https://www.neac.gov.cn/seac/c100508/201509/1085877.shtml",
+      "route": "兰新铁路"
+    },
+    {
+      "title": "OpenRailwayMap 标注约定",
+      "url": "https://wiki.openstreetmap.org/wiki/OpenRailwayMap/Tagging"
+    }
+  ],
+  "build": "scripts/transport/build-rail.py",
+  "inputWays": 245821,
+  "geometrySpotChecks": [
+    {
+      "route": "京沪高铁",
+      "nearAtlasCities": [
+        "北京",
+        "济南",
+        "徐州",
+        "南京",
+        "上海"
+      ],
+      "angularToleranceDegrees": 0.35
+    },
+    {
+      "route": "兰新铁路",
+      "nearAtlasCities": [
+        "兰州",
+        "武威",
+        "张掖",
+        "乌鲁木齐"
+      ],
+      "angularToleranceDegrees": 0.35
+    },
+    {
+      "route": "兰新高铁",
+      "nearAtlasCities": [
+        "兰州",
+        "西宁",
+        "张掖",
+        "吐鲁番",
+        "乌鲁木齐"
+      ],
+      "angularToleranceDegrees": 0.35
+    }
+  ],
+  "counts": {
+    "rail": 3552,
+    "highspeed": 557
+  },
+  "nationalOverviewFeatures": 209
+}

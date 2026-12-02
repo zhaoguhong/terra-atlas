@@ -18,9 +18,9 @@ async function openTopic(page:Page,title:string,articleId?:string){
   await expect(reader(page).locator('h1')).toHaveText(title)
 }
 
-test('consolidation: 30 main subjects and direct access to retired titles inside the same article',async({page},info)=>{
+test('consolidation: 29 main subjects and direct access to retired titles inside the same article',async({page},info)=>{
   await page.goto('/');await baseReady(page);await openThemeLibrary(page)
-  await expect(page.locator('.topic-library-card')).toHaveCount(30)
+  await expect(page.locator('.topic-library-card')).toHaveCount(29)
   for(const [query,chapter] of [['四大盆地','中国四大盆地'],['四大高原','中国四大高原']] as const){
     await openThemeLibrary(page)
     await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(query)
@@ -86,7 +86,7 @@ for(const [id,title,sectionId,claim,diagramId] of [
     await page.screenshot({path:info.outputPath(id+'.png')})
     await reader(page).locator('.reading-place-links button').first().click();await selectedGeometry(page);await mapSettled(page)
     await expect(page.locator('.topic-reader')).toHaveAttribute('data-topic-id',id)
-    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.climate)).toBe(false)
+    await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.climate)).toBe(false)
     await page.locator('.reading-return-button').click();await expect(reader(page).locator('h1')).toHaveText(title)
     expect(errors).toEqual([])
   })
@@ -94,17 +94,17 @@ for(const [id,title,sectionId,claim,diagramId] of [
 
 test('consolidation: new bookmarks and shared group chapters work in a fresh browser',async({page,context,browser})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write'])
-  await page.goto('/');await baseReady(page);await openTopic(page,'农业与粮食系统')
-  await reader(page).locator('.reading-part-index button').filter({hasText:'世界农业与粮食联系'}).click()
+  await page.goto('/');await baseReady(page);await openTopic(page,'中国地形格局')
+  await reader(page).locator('.reading-part-index button').filter({hasText:'中国四大盆地'}).click()
   await reader(page).getByRole('button',{name:'收藏专题',exact:true}).click()
-  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).savedTopics)).toContain('agriculture-food')
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).savedTopics)).toContain('china-terrain')
   await reader(page).getByRole('button',{name:'分享专题阅读',exact:true}).click()
   await expect(page.locator('.reading-toast')).toContainText('已复制')
   const url=await page.evaluate(()=>navigator.clipboard.readText())
-  expect(new URL(url).pathname).toBe('/topics/agriculture-food/');expect(new URL(url).hash).toBe('#part-world-agriculture-food')
+  expect(new URL(url).pathname).toBe('/topics/china-terrain/');expect(new URL(url).hash).toBe('#part-china-basins')
   const fresh=await browser.newContext({viewport:page.viewportSize()!}),other=await fresh.newPage()
   await other.goto(url);await baseReady(other)
-  await expect(reader(other).locator('h1')).toHaveText('农业与粮食系统')
-  await expect.poll(()=>other.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).readingProgress?.['agriculture-food']?.sectionId)).toBe('part-world-agriculture-food')
+  await expect(reader(other).locator('h1')).toHaveText('中国地形格局')
+  await expect.poll(()=>other.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).readingProgress?.['china-terrain']?.sectionId)).toBe('part-china-basins')
   await fresh.close()
 })

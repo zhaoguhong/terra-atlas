@@ -913,6 +913,7 @@
       "mekong",
       "amur",
       "tarim-river",
+      "south-north-water",
       "qinghai-lake",
       "poyang-lake",
       "dongting-lake",
@@ -978,6 +979,16 @@
         "partTitle": "中国主要河流"
       },
       {
+        "id": "china-rivers-water-transfer",
+        "title": "南水北调怎样跨过分水岭",
+        "description": "天然河流的汇水范围由地势划分，人修的水渠却可以越过分水岭。南水北调中线在汉江的丹江口水库取水，把一部分原会沿汉江流向长江的水引入干渠，送往河南、河北、北京和天津。调水改变了这部分水的去向，山脊的位置和山坡天然的排水方向仍然如故。",
+        "stops": [
+          "south-north-water"
+        ],
+        "partTitle": "中国主要河流",
+        "detail": "在取水的一端，水库要兼顾汉江下游的供水和河道所需的水量。沿线城市能用上多少水，也取决于源头来水、库区水质和工程调度。水渠把相隔很远的地方连起来，沿线城市的饮水，也要靠汉江上游山地涵养水源。"
+      },
+      {
         "id": "china-lakes-closed",
         "title": "高原内流湖",
         "description": "青海湖位于青藏高原东北部。河流把水和溶解物送入湖盆，湖水以蒸发等方式离开。连续几年雨水增多或蒸发减弱时，湖泊都可能多存下一些水。因此，同样是封闭咸水湖，湖面仍然能够扩张或收缩。",
@@ -1033,6 +1044,7 @@
         "stops": [
           "shanghai"
         ],
+        "detail": "高亮干流在江苏约东经119.6°处就到了本图数据的尽头，江水还要继续向东。把地图移到上海以北，崇明岛横在江中，岛的两侧各有一支水道。沿着岸线向海看，就能理解河水怎样从分汊的河口进入东海。",
         "partTitle": "从雪山到江湖"
       }
     ],
@@ -1080,6 +1092,10 @@
       {
         "title": "中国科学院地质地球所 · 塔河生态恢复",
         "url": "https://igg.cas.cn/hejl/jldt/201510/t20151029_4450452.html"
+      },
+      {
+        "title": "中国政府网 · 南水北调中线一期通水与供水口径",
+        "url": "https://www.gov.cn/xinwen/2015-12/08/content_5021383.htm"
       },
       {
         "title": "中国科学院地理资源所 · 青海湖",
@@ -1132,6 +1148,10 @@
       {
         "title": "中国政府网资料 · 中华人民共和国行政区划",
         "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+      },
+      {
+        "title": "湖南省生态环境厅 · 长江河口生态环境修复",
+        "url": "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -1238,6 +1258,9 @@
         "内流河",
         "生态输水",
         "绿洲用水",
+        "跨流域调水",
+        "水资源管理",
+        "人地协调",
         "中国主要湖泊",
         "内流湖",
         "盐分平衡",
@@ -1267,7 +1290,7 @@
         "顺着干流往上，每到一个岔口，都能循着支流再找到一片山坡。",
         "不一定。附近可能存在分水岭或另一套排水系统。需要看地表径流最终汇入哪个出口，不能只凭距离判断。"
       ],
-      "minutes": 7,
+      "minutes": 8,
       "relatedTopicIds": [
         "water-cycle",
         "landform-landscapes",
@@ -1297,7 +1320,10 @@
             "东北水系",
             "内流河",
             "生态输水",
-            "绿洲用水"
+            "绿洲用水",
+            "跨流域调水",
+            "水资源管理",
+            "人地协调"
           ]
         },
         {
@@ -1381,6 +1407,10 @@
           "title": "上下游共享一套水路"
         },
         {
+          "id": "china-rivers-module-water-transfer",
+          "title": "南水北调怎样跨过分水岭"
+        },
+        {
           "id": "part-china-lakes",
           "title": "湖水有来路，也有不同的出路"
         },
@@ -1452,7 +1482,7 @@
         {
           "sectionId": "china-rivers-section-1",
           "title": "一片土地怎样成为流域",
-          "body": "支流汇到干流，坡面上的水汇到支流，最后从同一出口流走。能向这个出口汇集地表水的土地合起来就是流域，分水岭两侧相邻的山坡可以属于不同水系。"
+          "body": "支流汇到干流，坡面上的水汇到支流，最后从同一出口流走。能向这个出口汇集地表水的土地合起来就是流域，分水岭两侧相邻的山坡可以属于不同水系。图上的长江高亮线表示河道，流域图层里的色面是按统一层级划出的汇水分区。宜昌落在其中一个分区里，它的面积和以长江入海口为出口的全流域面积要分清。"
         },
         {
           "sectionId": "china-lakes-section-2",
@@ -1463,12 +1493,17 @@
           "sectionId": "china-water-journey-section-3",
           "title": "江水为什么影响湖水",
           "body": "洞庭湖、鄱阳湖既接纳各自支流的来水，又有出口与长江相连。长江水位较高时，湖水外排可能变慢，低滩被淹的范围也会改变。"
+        },
+        {
+          "sectionId": "china-rivers-module-water-transfer",
+          "title": "工程让水越过分水岭",
+          "body": "南水北调中线从汉江上的丹江口水库取水，北方城市的供水由此和长江流域连在一起。人工渠道能够跨过分水岭，落在两侧山坡的雨水仍沿各自的天然河道汇流。"
         }
       ],
       "cases": [
         {
           "id": "yangtze",
-          "prompt": "沿干流看上游高地、中游湖泊与下游河口的联系。"
+          "prompt": "沿高亮河段从高原追到江苏，再向东移到崇明岛，看江水从岛的两侧入海。"
         },
         {
           "id": "tarim-river",
@@ -1503,6 +1538,8 @@
       "ganges-plain",
       "pampas",
       "amazon-basin",
+      "great-plains-wheat",
+      "mekong-delta-farming",
       "summit-everest",
       "summit-k2",
       "summit-kangchenjunga",
@@ -1667,6 +1704,14 @@
         "url": "https://science.nasa.gov/earth/earth-observatory/topography-of-south-america-3581/"
       },
       {
+        "title": "World Bank · Greening Viet Nam’s Rice Bowl: A Mekong Delta Success Story",
+        "url": "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story"
+      },
+      {
+        "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
+        "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
+      },
+      {
         "title": "UIAA · 经典十四座8000米主峰的名录口径",
         "url": "https://www.theuiaa.org/8000m-peaks/"
       },
@@ -1778,13 +1823,15 @@
       {
         "id": "world-plateaus-plains-plains",
         "title": "平原上的生产联系",
-        "description": "北美大平原上，地图里的方格常是田块边界，圆形图案则可能来自绕中心转动的灌溉设备。平坦地面容得下大块农田，田地能种什么还要问水从哪里来、暖季有多长，以及谁来经营。",
+        "description": "北美大平原上，地图里的方格常是田块边界，圆形田块则可能来自绕中心转动的灌溉设备。田地同样开阔，小麦的农时却有南北差异。美国大平原中南部有秋播的冬小麦，麦苗在田里越冬，春天继续生长。到了更寒冷的北部，一些产区等春天地面解冻后播春小麦，在当年的暖季成熟。地形方便大块耕作，冬季冷暖却关系到小麦能在田里过哪几个月。",
         "stops": [
           "great-plains",
           "ganges-plain",
-          "pampas"
+          "pampas",
+          "great-plains-wheat",
+          "mekong-delta-farming"
         ],
-        "detail": "喜马拉雅抬升与山前盆地演变建立了恒河平原的地形背景。河流出山后坡度减小，携来的物质沉积，泛滥与河道迁移继续塑造平原，也影响堤防、道路和居民点的布局。潘帕斯的平缓地形、土壤和降水支持草地与农业，今天的农牧景观又经历了长期开垦与经营。耕作、畜牧和交通组织同样重要；已经开垦的土地，不能当作原有自然草原，土地覆盖、历史生态与行政范围应分别辨认。",
+        "detail": "湄公河三角洲的稻田也连成大片，农时却要跟着河流和海潮走。雨季来水多，低田要能排涝。旱季河流下泄的淡水少，沿海一些河渠会受到咸水入侵，能否引到淡水就会限制播种的时机。两处平原都方便开垦，小麦在大平原上需要赶上合适的暖季，三角洲里的水稻则要赶上淡水。喜马拉雅抬升与山前盆地演变建立了恒河平原的地形背景。河流出山后坡度减小，携来的物质沉积，泛滥与河道迁移继续塑造平原，也影响堤防、道路和居民点的布局。潘帕斯的平缓地形、土壤和降水支持草地与农业，今天的农牧景观又经历了长期开垦与经营。耕作、畜牧和交通组织同样重要；已经开垦的土地，不能当作原有自然草原，土地覆盖、历史生态与行政范围应分别辨认。",
         "partTitle": "世界高原与平原"
       },
       {
@@ -1945,9 +1992,14 @@
         "流域与地形",
         "热带水循环",
         "泥沙",
+        "粮食",
+        "农业季节",
+        "稻作",
+        "水资源",
         "世界十四座8000米高峰",
         "8000米主峰",
-        "山峰定位"
+        "山峰定位",
+        "世界农业与粮食联系"
       ],
       "highlights": [
         "把两座美洲大陆接在一起看，西侧都有长长的山地带。",
@@ -1959,7 +2011,7 @@
         "world-tectonics",
         "landform-landscapes",
         "china-terrain",
-        "world-rivers"
+        "china-regions"
       ],
       "parts": [
         {
@@ -2008,7 +2060,11 @@
             "农牧业",
             "流域与地形",
             "热带水循环",
-            "泥沙"
+            "泥沙",
+            "粮食",
+            "农业季节",
+            "稻作",
+            "水资源"
           ]
         },
         {
@@ -2679,6 +2735,7 @@
       "atacama-desert",
       "indian-monsoon",
       "gulf-stream",
+      "deccan-plateau",
       "kenya",
       "east-african-rift",
       "brazil",
@@ -2785,6 +2842,10 @@
         "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents"
       },
       {
+        "title": "NASA Earth Observatory · Lonar Crater, India",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/"
+      },
+      {
         "title": "UNESCO · Mount Kenya National Park/Natural Forest",
         "url": "https://whc.unesco.org/en/list/800/"
       },
@@ -2869,7 +2930,7 @@
       {
         "id": "climate-causes-case-indian-monsoon",
         "title": "印度季风：风向、雨季与地形",
-        "description": "印度暖季的季风把海洋水汽送往陆地。气流遇到西高止山脉等地形抬升，降水在迎风一带集中。背风的内陆，雨季节律和雨量又会改变。判断一个地方多雨，既要知道风从哪儿来，也要看它是否经过能够抬升空气的山坡。",
+        "description": "印度西岸朝向阿拉伯海。春夏之交，南亚陆地比邻近的海水升温快，海陆之间的气压分布随之改变。随着热带雨带向北移动，夏季盛行风把海上的湿空气不断送向印度半岛。到了冷季，陆地降温较快，许多地方的盛行风又转为从大陆吹向海洋。这样随季节转换的风系叫季风。",
         "stops": [
           "indian-monsoon"
         ],
@@ -2881,6 +2942,15 @@
         "description": "墨西哥湾流沿北美东部近海输送暖水，使海洋的热量到达更高纬度。海面与上方的空气交换热量和水汽，风再把这些影响带到陆地。隔着海盆比较气候时，还需看到盛行风的路径和大陆形状。",
         "stops": [
           "gulf-stream"
+        ],
+        "partTitle": "气候为什么不同"
+      },
+      {
+        "id": "climate-causes-case-deccan-plateau",
+        "title": "德干高原：玄武岩与季风之间",
+        "description": "同一股夏季风，从海岸吹进内陆，沿途落下的雨很不均匀。西高止山脉沿印度半岛西缘延伸，正好挡在阿拉伯海送来的湿气前面。空气沿西坡抬升、冷却，水汽凝结，给西坡带来丰沛的雨。翻过山脊进入德干高原时，气流已经失去部分水汽，又在下沉途中增温，高原背风一侧的雨量便少得多。",
+        "stops": [
+          "deccan-plateau"
         ],
         "partTitle": "气候为什么不同"
       },
@@ -3011,6 +3081,8 @@
         "季风",
         "水热季节",
         "热量输送",
+        "高原",
+        "火山岩",
         "低纬度也有高寒环境",
         "东非",
         "垂直分异",
@@ -3026,7 +3098,11 @@
         "人口分布",
         "极地",
         "冰盖",
-        "科学观测"
+        "科学观测",
+        "洋流、季风与海陆联系",
+        "印度季风",
+        "西高止山",
+        "德干高原"
       ],
       "highlights": [
         "记录一个地方全年有多热、多冷、雨水落在哪几个月，比写下某一天的天气费时得多。",
@@ -3035,8 +3111,7 @@
       ],
       "minutes": 8,
       "relatedTopicIds": [
-        "world-ocean-monsoon",
-        "weather-systems",
+        "world-terrain",
         "world-continents"
       ],
       "parts": [
@@ -3083,7 +3158,9 @@
             "海陆联系",
             "季风",
             "水热季节",
-            "热量输送"
+            "热量输送",
+            "高原",
+            "火山岩"
           ]
         },
         {
@@ -3161,6 +3238,10 @@
           "title": "印度季风：风向、雨季与地形"
         },
         {
+          "id": "climate-causes-module-case-deccan-plateau",
+          "title": "从西高止山的迎风坡到德干高原"
+        },
+        {
           "id": "climate-causes-section-4",
           "title": "沿海地区怎样得到热量和水汽"
         },
@@ -3228,9 +3309,9 @@
           "body": "先从温度曲线找出暖季，再看同一排月份的雨柱。年雨量相近的两地，一个雨随高温一起来，另一个盛夏偏干，植物生长和耕地用水会遇到不同条件。"
         },
         {
-          "sectionId": "climate-causes-section-3",
-          "title": "山的两侧怎样分到雨水",
-          "body": "湿空气沿迎风坡上升，膨胀、冷却，容易成云降雨。越过山脊后，空气往下走时增温，相对湿度降低，背风坡就可能出现雨影。"
+          "sectionId": "climate-causes-module-case-deccan-plateau",
+          "title": "印度西海岸与德干高原怎样分到季风雨",
+          "body": "夏季风从阿拉伯海带来水汽，气流沿西高止山西坡抬升、冷却，雨先落在面海的山坡。翻过山脊，同一股气流已经失去部分水分，再向德干高原下沉时又会增温。相隔一座山，两地的雨量就能相差很大。"
         }
       ],
       "cases": [
@@ -4166,7 +4247,8 @@
       "tarim-basin",
       "tarim-river",
       "qinghai-lake",
-      "xinjiang"
+      "xinjiang",
+      "hetao-irrigation"
     ],
     "layers": [
       "terrain",
@@ -4292,6 +4374,14 @@
       {
         "title": "中国政府网资料 · 中华人民共和国行政区划",
         "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+      },
+      {
+        "title": "内蒙古自治区人民政府 · 国土空间规划",
+        "url": "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html"
+      },
+      {
+        "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
+        "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
       }
     ],
     "modules": [
@@ -4355,6 +4445,16 @@
           "xinjiang"
         ],
         "partTitle": "干旱地区的水从哪里来"
+      },
+      {
+        "id": "china-dry-water-hetao-irrigation",
+        "title": "河套灌区怎样把盐排出田间",
+        "description": "在内蒙古巴彦淖尔的河套灌区，引水渠把黄河水送到少雨的平原上。渠水给作物补水，也带来少量溶解的盐。如果灌下去的水使地下水位升高，水就更容易沿土粒间的细孔回到地表。当地蒸发旺盛，地面干了，盐却可能越积越靠近根系。",
+        "stops": [
+          "hetao-irrigation"
+        ],
+        "partTitle": "干旱地区的水从哪里来",
+        "detail": "排水沟给多余的水留了一条低处的出路。水从地表往下渗时，可以把土中的一部分盐带到根层以下，再由排水系统带走。灌渠从黄河引来多少水，排水沟又能送走多少含盐的水，要放在一起看。"
       }
     ],
     "geometryNote": "主题用已有真实要素和明确的案例参考点定位。未核验到范围一致的图形时保留点位，不由点位连线或国家范围推画自然区、板块、生态、产业或交通边界。 自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -4450,14 +4550,16 @@
         "高原生态",
         "三山两盆",
         "绿洲",
-        "内陆水资源"
+        "内陆水资源",
+        "灌溉",
+        "水盐平衡"
       ],
       "highlights": [
         "干旱说的是长期的水分条件。",
         "要理解缺水，得同时看两端。",
         "海水的存在不等于水汽能形成降雨。近海水温、大气稳定度、下沉气流和区域环流都会影响降水条件。"
       ],
-      "minutes": 4,
+      "minutes": 5,
       "relatedTopicIds": [
         "landform-landscapes",
         "china-terrain",
@@ -4513,7 +4615,9 @@
             "高原生态",
             "三山两盆",
             "绿洲",
-            "内陆水资源"
+            "内陆水资源",
+            "灌溉",
+            "水盐平衡"
           ]
         }
       ],
@@ -4579,6 +4683,10 @@
           "title": "盐分为什么会留在低地"
         },
         {
+          "id": "china-dry-water-module-hetao-irrigation",
+          "title": "河套灌区怎样把盐排出田间"
+        },
+        {
           "id": "china-dry-water-module-regional-comparison",
           "title": "封闭湖与省区联系"
         }
@@ -4601,6 +4709,11 @@
           "sectionId": "china-dry-water-section-3",
           "title": "绿洲跟着水路展开",
           "body": "高山雨雪补给出山河流，水再沿河道、灌渠和地下砂砾层进入低地。上游取水、河道变化和地下水位，都会改变下游农田与河岸林能够得到的水。"
+        },
+        {
+          "sectionId": "china-dry-water-module-hetao-irrigation",
+          "title": "河套的田还需要排水",
+          "body": "河套灌区从黄河引水种田。干燥的地面不断蒸发，浅层地下水中的盐容易随水上移，积在作物根旁。灌渠把水送进来，排水沟让下渗的水带着盐离开田地。"
         }
       ],
       "cases": [
@@ -4633,12 +4746,17 @@
       "southern-china",
       "northwestern-china",
       "qinghai-tibet-region",
+      "xilingol-pasture",
+      "hetao-irrigation",
+      "yangtze-middle-lower-plain",
+      "rice-farming",
       "qinling",
       "north-china-plain",
       "northeast-china-plain",
       "sichuan",
       "guangdong",
-      "yunnan"
+      "yunnan",
+      "china-grain"
     ],
     "layers": [
       "terrain",
@@ -4654,7 +4772,7 @@
       },
       {
         "title": "水和热量怎样配合",
-        "body": "对一株作物来说，一年平均有多少热量、总共落了多少雨，还要换成它生长那几个月的条件。雨若在播种前很久就落下，土壤又没能把水留住，出苗时仍需灌溉。雨若集中在成熟期，一些低洼田反而需要尽快排水。"
+        "body": "对一株作物来说，一年平均有多少热量、总共落了多少雨，还要换成它生长那几个月的条件。雨若在播种前很久就落下，土壤又没能把水留住，出苗时仍需灌溉。雨若集中在成熟期，一些低洼田反而需要尽快排水。平原上的粮田、顺着山坡修成的梯田和牧草连片生长的草场，各有一套利用水土的办法。沿四大地理区寻找这些景观，还可以看到，同一个区域里往往就有好几种用地方式。"
       },
       {
         "title": "山地、河谷和盆地细分了环境",
@@ -4680,8 +4798,11 @@
         "title": "南方地区",
         "description": "南方的长江中下游平原有河网和湖泊，田地可以从附近取水，同样也需要在高水位时排水。再向云贵高原或东南丘陵走，起伏地面使成片耕地更多集中在坝子、河谷和条件合适的坡地。同属南方，并不处处拥有平原上的水田条件。",
         "stops": [
-          "southern-china"
+          "southern-china",
+          "yangtze-middle-lower-plain",
+          "rice-farming"
         ],
+        "detail": "广西龙脊的稻田沿山坡逐级展开。雨水在斜坡上容易往低处跑，把坡面修成一级级平缓的田面，田边再筑起田埂，每块田就能暂时蓄住一层浅水。长江中下游的低田到了汛期却常要往外排水。同样种水稻，两地要照顾的是水在不同地形上怎样流。",
         "partTitle": "中国四大地理区"
       },
       {
@@ -4703,6 +4824,16 @@
         "partTitle": "中国四大地理区"
       },
       {
+        "id": "china-regions-xilingol-pasture",
+        "title": "锡林郭勒的牧草和河套的渠水",
+        "description": "内蒙古的草场与粮田，可以把这种差别讲得更具体。锡林郭勒草原的牧草在暖季生长，夏季雨水的多寡会影响当年有多少草可供牲畜采食。入冬后草的生长停下来，牧户还要准备过冬的饲草。往西到了河套平原，田间渠道引来黄河水，少雨的土地也能长出庄稼。同在内蒙古，草场主要等天上落雨，灌区则要看上游来水和渠水能否按时到田。",
+        "stops": [
+          "xilingol-pasture",
+          "hetao-irrigation"
+        ],
+        "partTitle": "中国四大地理区"
+      },
+      {
         "id": "china-north-south-mountain",
         "title": "秦岭参照",
         "description": "秦岭山脊既是许多支流水路的分界，也会改变空气的去路。湿润气流碰上山坡可以抬升冷却，两坡收到的雨量因此可能不同。水却顺着谷地从山中流出，把山里的降水带到南北两面的低地。",
@@ -4717,8 +4848,10 @@
         "description": "东北平原包括松嫩、辽河和三江等平原，寒季较长，合适品种要能在有限暖季里成熟。华北平原一些地方种植越冬的小麦，返青到灌浆的春季需水与夏季降雨高峰又未必重合。两地地势都比较平坦，一年的用水与耕作安排却各有节奏。",
         "stops": [
           "north-china-plain",
-          "northeast-china-plain"
+          "northeast-china-plain",
+          "china-grain"
         ],
+        "detail": "比较两个粮食产区时，地面上连片的田只是第一条线索。一年中每收获一季作物，都有相应的播种面积和单位面积产量。把各季、各类粮食加在一起，才得到当地的粮食总产量。这也解释了为什么仅凭平原在地图上铺得有多宽，很难判断一年的收成。",
         "partTitle": "跨过秦岭再比较"
       },
       {
@@ -4847,6 +4980,26 @@
         "url": "https://nhess.copernicus.org/articles/23/3747/2023/"
       },
       {
+        "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
+        "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
+      },
+      {
+        "title": "中国科学院地理资源所 · 长江中下游平原",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html"
+      },
+      {
+        "title": "农业农村部 · 粮食作物区域大配方与施肥建议",
+        "url": "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
+      },
+      {
+        "title": "国家统计局 · National Grain Production in 2024",
+        "url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html"
+      },
+      {
+        "title": "World Bank · India: Managing Floods and Droughts（2023）",
+        "url": "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts"
+      },
+      {
         "title": "四川省人民政府 · 国土空间生态修复规划",
         "url": "https://www.sc.gov.cn/10462/10778/10876/2022/7/8/57f745e2c9f74c66a606f4c88cbe96db/files/484782a06c0144d39954782ac50d7696.pdf"
       },
@@ -4861,6 +5014,10 @@
       {
         "title": "云南宣传网 · 云南省基本情况（2024）",
         "url": "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html"
+      },
+      {
+        "title": "国家统计局 · 2024年粮食产量数据公告",
+        "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -4914,10 +5071,18 @@
         "高寒",
         "自然行政范围",
         "亚洲水源",
+        "牧业",
+        "草畜平衡",
+        "灌溉",
+        "水盐平衡",
+        "冲积平原",
+        "河湖联系",
+        "季风农业",
+        "农时",
+        "统计口径",
         "跨过秦岭再比较",
         "南北过渡",
         "分水岭",
-        "冲积平原",
         "旱涝",
         "黑土保护",
         "商品农业",
@@ -4930,19 +5095,23 @@
         "海陆联系",
         "低纬高原",
         "坝子",
-        "跨境河流"
+        "跨境河流",
+        "农业统计",
+        "黑土",
+        "节水",
+        "农业与粮食系统",
+        "中国农业与牧业"
       ],
       "highlights": [
         "北方和南方主要位于中国东部，秦岭—淮河一带是两者之间常用的参照。",
         "从北方到南方，冬季总体变暖，无霜的日子和雨季长短也在改变。",
         "不能。行政区划与自然分区目的不同，应继续看省内地形、水热和土地利用差异。"
       ],
-      "minutes": 5,
+      "minutes": 7,
       "relatedTopicIds": [
-        "china-provinces",
-        "world-continents",
-        "world-polar-comparison",
-        "china-terrain"
+        "china-terrain",
+        "drylands",
+        "china-provinces"
       ],
       "parts": [
         {
@@ -4962,7 +5131,16 @@
             "水量平衡",
             "高寒",
             "自然行政范围",
-            "亚洲水源"
+            "亚洲水源",
+            "牧业",
+            "草畜平衡",
+            "灌溉",
+            "水盐平衡",
+            "冲积平原",
+            "河湖联系",
+            "季风农业",
+            "农时",
+            "统计口径"
           ]
         },
         {
@@ -4988,7 +5166,10 @@
             "海陆联系",
             "低纬高原",
             "坝子",
-            "跨境河流"
+            "跨境河流",
+            "农业统计",
+            "黑土",
+            "节水"
           ]
         }
       ],
@@ -5016,6 +5197,10 @@
         {
           "id": "china-regions-module-northwest",
           "title": "西北的山中水，青藏的河谷暖地"
+        },
+        {
+          "id": "china-regions-module-xilingol-pasture",
+          "title": "锡林郭勒的牧草和河套的渠水"
         },
         {
           "id": "china-regions-module-plateau",
@@ -5080,6 +5265,11 @@
           "sectionId": "china-north-south-section-1",
           "title": "秦岭—淮河是一片过渡地带",
           "body": "东部冬季温度、雨水和植被的南北差别，在秦岭到淮河附近比较集中。不同指标各有过渡位置，山谷与山脊的高低还会影响局地气候，所以一条线只能概括大势。"
+        },
+        {
+          "sectionId": "china-regions-module-xilingol-pasture",
+          "title": "草场和灌区怎样用水",
+          "body": "锡林郭勒的牧草跟着暖季的降水生长，冬天牲畜还要靠储下的饲草。向西到河套平原，田里的庄稼靠灌渠引来的黄河水。两处都在内蒙古，能用到的水却有不同的来路。"
         }
       ],
       "cases": [
@@ -5112,7 +5302,8 @@
       "shanghai",
       "guangdong",
       "sichuan",
-      "taihu"
+      "taihu",
+      "pearl-delta"
     ],
     "layers": [
       "terrain",
@@ -5156,7 +5347,8 @@
         "description": "这种差别在同一省内也看得到。广东北部山地的河谷城镇，与珠江三角洲水网里的城市，同遇一场暴雨，前者要关注山坡汇水来得有多急，后者要关注河道能否及时向下游排水。",
         "stops": [
           "guangdong",
-          "sichuan"
+          "sichuan",
+          "pearl-delta"
         ],
         "detail": "四川盆地给成都等城市提供了连片发展的土地。往西走到高山峡谷，适合建设的地面被山脊和河谷分开，交通也要寻找可以跨越河谷、穿过山岭的地方。省名相同，城市能够利用的地形差别很大。"
       },
@@ -5198,6 +5390,18 @@
       {
         "title": "中国科学院南京地湖所 · 浅水湖泊水动力",
         "url": "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
+      },
+      {
+        "title": "中国政府网 · 粤港澳大湾区发展规划纲要（2019）",
+        "url": "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html"
+      },
+      {
+        "title": "交通运输部珠江航务管理局 · 珠江水系航运简介",
+        "url": "https://zjhy.mot.gov.cn/zhuhanggk/shuixijj/201909/t20190916_3266853.html"
+      },
+      {
+        "title": "宁夏水利厅 · 珠江与沿海河流",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -5243,7 +5447,11 @@
         "交通",
         "浅水湖",
         "富营养化",
-        "城市水环境"
+        "城市水环境",
+        "湾区",
+        "范围区分",
+        "城市网络",
+        "粮食、水与城市一起看"
       ],
       "highlights": [
         "河边的平地容易修路、连片建房，河道还能通船。",
@@ -5317,641 +5525,6 @@
         {
           "id": "taihu",
           "prompt": "把湖泊与周边城市一起看，思考用地、来水和水质的联系。"
-        }
-      ]
-    }
-  },
-  {
-    "id": "agriculture-food",
-    "title": "农业与粮食系统",
-    "region": "world",
-    "group": "resources",
-    "kind": "connections",
-    "overlay": null,
-    "description": "水稻和小麦在粮店里可以摆在同一个货架上，在田里却要按各自的时节生长。播种以后，哪一段日子够暖，最需要水时田里有没有水，秋收以后粮食能不能干燥入库，都会影响最后端上餐桌的那一碗饭。从田间走到城市，可以一路看到气候、土壤、水利和运输怎样接在一起。",
-    "question": "提高农田产量，为什么不能只关注肥料？",
-    "stops": [
-      "northeast-blacksoil",
-      "north-china-plain",
-      "rice-farming",
-      "yangtze-middle-lower-plain",
-      "hetao-irrigation",
-      "xilingol-pasture",
-      "great-plains-wheat",
-      "mekong-delta-farming",
-      "pampas",
-      "kafa-coffee",
-      "china-grain",
-      "northeast-china-plain",
-      "south-north-water",
-      "yangtze-delta",
-      "pearl-delta",
-      "hong-kong",
-      "macao"
-    ],
-    "layers": [
-      "terrain",
-      "borders",
-      "provinces",
-      "rivers",
-      "lakes"
-    ],
-    "takeaway": "产量还受水分、温度、土壤结构、病虫害和管理影响，过量投入也不能替代良好的土壤与灌排条件。",
-    "sections": [
-      {
-        "title": "热量和水要在合适的时候到",
-        "body": "东北春季升温，土壤解冻，田间才逐渐适合播种。秋季降温以前，作物还得完成成熟。寒冷季节长，不等于暖季一定不能获得好收成；选用生长期合适的品种，在有限的日子里及时播种、管理和收获，同样重要。"
-      },
-      {
-        "title": "一层黑土需要怎样形成",
-        "body": "草叶、根系等有机物进入土中，其中一部分分解，一部分逐年积累，使表土有较多有机质、颜色较深。厚实的表土可以给根系提供养分，保住一部分水。若雨水把裸露坡面的表土冲走，损失的正是长期积累的那一层。"
-      },
-      {
-        "title": "灌溉与排水为什么要一起做",
-        "body": "引水进田，可以补上作物生长时雨水的不足。可田里长期积水也会改变根部环境；在蒸发旺盛的灌区，水分向地表移动并蒸发，还可能把盐留在根系附近。因此，灌渠负责送水，合适的排水设施也有用处，要让多余的水和盐有路可走。在干旱灌区尤其容易看清这个过程。灌溉水本身带有少量溶解盐类，地下浅处的水也可能沿土粒间细小孔隙向上移动。到了地表，水可以蒸发，盐却留了下来。能够灌水又能排出含盐水的农田，才有条件把积在土里的盐带走。"
-      },
-      {
-        "title": "草场的“收成”",
-        "body": "草场上，植物先利用阳光和水分长出茎叶，牲畜再把其中一部分转化为畜产品。一个丰水季草长得旺，并不意味着整个冬季也有足够草料。安排利用强度时，还要为草的再生和枯草季留下余地。"
-      }
-    ],
-    "modules": [
-      {
-        "id": "china-agriculture-northern-fields",
-        "title": "北方粮田：土壤与生长季",
-        "description": "东北黑土区常要利用从春到秋的一个暖季。华北平原一些地区种植冬小麦，麦苗在入冬前生长，越冬后继续发育。到了春季，麦田的需水可能早于大量夏雨。两片平原都能产粮，农民等待的温度、降雨和灌溉时间却不一样。",
-        "stops": [
-          "northeast-blacksoil",
-          "north-china-plain"
-        ],
-        "partTitle": "中国农业与牧业"
-      },
-      {
-        "id": "china-agriculture-rice-water",
-        "title": "南方稻作：水田与排灌",
-        "description": "山坡斜，水容易沿坡流走。修成一级一级的田面后，每一级相对平缓，田埂能拦住一部分水，进出水口则让人调节水深。龙脊梯田的照片能看见这些台阶如何顺着山势铺开，具体哪块田在何时放水，还取决于当地的水源与农时。",
-        "stops": [
-          "rice-farming",
-          "yangtze-middle-lower-plain"
-        ],
-        "detail": "长江中下游平原的稻田面临另一种情形。雨季河湖水位上涨，低田要设法排水；遇到少雨时，沟渠又要把水引回来。水稻能适应淹水环境，整季田水仍需按生长阶段管理。",
-        "partTitle": "中国农业与牧业"
-      },
-      {
-        "id": "china-agriculture-oasis-pasture",
-        "title": "灌区与牧区：两种用地方式",
-        "description": "河套灌区把黄河水送入农田，需要同时处理引水、蒸发与排盐。锡林郭勒草原更多依赖季节降水维持牧草，草场的恢复速度会限制可以持续放牧的强度。把同样面积的土地圈在图上，一处最该追问渠水从哪里来，另一处要问草什么时候能长回来。",
-        "stops": [
-          "hetao-irrigation",
-          "xilingol-pasture"
-        ],
-        "partTitle": "中国农业与牧业"
-      },
-      {
-        "id": "world-agriculture-food-staples",
-        "title": "粮食与季节",
-        "description": "北美大平原的小麦产区地面开阔，方便连片作业与机械收获。转到湄公河三角洲，稻作要面对雨季来水、低地积水以及部分近海地区的咸水影响。小麦田和水稻田所需的农机与水利条件不同，收后都还要经过储藏和运输。",
-        "stops": [
-          "great-plains-wheat",
-          "mekong-delta-farming",
-          "rice-farming",
-          "china-grain"
-        ],
-        "partTitle": "世界农业与粮食联系"
-      },
-      {
-        "id": "world-agriculture-food-land-use",
-        "title": "土地利用与商品",
-        "description": "潘帕斯草原的农牧产品要经过集散才进入市场。埃塞俄比亚卡法的咖啡则要经过采收与加工，品质和运输条件会影响能卖给谁。土地提供了生长环境，从收成到卖价之间仍有许多由人完成的工作。",
-        "stops": [
-          "pampas",
-          "kafa-coffee"
-        ],
-        "partTitle": "世界农业与粮食联系"
-      },
-      {
-        "id": "china-food-water-cities-food",
-        "title": "粮食与生产空间",
-        "description": "东北、华北等粮食产区有各自的种植季节和收获时间。铁路、公路与粮库把分散的田块接入城市供应，储藏使一次秋收能够支持接下来许多个月的消费。供应稳定与否还取决于交通、库存和各地收成能否互相补充。",
-        "stops": [
-          "china-grain",
-          "rice-farming",
-          "northeast-china-plain",
-          "north-china-plain"
-        ],
-        "partTitle": "粮食、水与城市一起看"
-      },
-      {
-        "id": "china-food-water-cities-water",
-        "title": "跨流域水资源联系",
-        "description": "南水北调把不同流域、不同城市的供水联系起来。受水地增加了一种水源，供水地则要兼顾当地用水和河湖需要。到达多少、什么时候到，都取决于实际可调水量与工程运行。接入调水系统以后，节水和保护本地水源仍然有意义。",
-        "stops": [
-          "south-north-water"
-        ],
-        "partTitle": "粮食、水与城市一起看"
-      },
-      {
-        "id": "china-food-water-cities-markets",
-        "title": "三角洲与城市联系",
-        "description": "长江三角洲、珠江三角洲以及香港、澳门的市场，同周围及更远的生产地区有运输和消费联系。一座城市可以买到许多不同气候区的农产品，并不表示本地田里能同时种出它们。从一餐饭反过来追问产地、用水和运输，就能看见货架背后的地理范围。",
-        "stops": [
-          "yangtze-delta",
-          "pearl-delta",
-          "hong-kong",
-          "macao"
-        ],
-        "partTitle": "粮食、水与城市一起看"
-      }
-    ],
-    "sources": [
-      {
-        "title": "农业农村部 · 黑土同耕 稳粮兴邦",
-        "url": "https://qys.moa.gov.cn/gdxw/202604/t20260427_6483675.htm"
-      },
-      {
-        "title": "农业农村部 · 粮食作物区域大配方与施肥建议",
-        "url": "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
-      },
-      {
-        "title": "内蒙古自治区人民政府 · 国土空间规划",
-        "url": "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html"
-      },
-      {
-        "title": "中国科学院地理资源所 · 华北平原",
-        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692360.html"
-      },
-      {
-        "title": "国家统计局 · National Grain Production in 2024",
-        "url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241219_1957784.html"
-      },
-      {
-        "title": "World Bank · India: Managing Floods and Droughts（2023）",
-        "url": "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts"
-      },
-      {
-        "title": "中国科学院地理资源所 · 长江中下游平原",
-        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692359.html"
-      },
-      {
-        "title": "中国政府网资料 · 中国地形的分布（高原、平原与盆地）",
-        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
-      },
-      {
-        "title": "内蒙古自治区农牧厅 · 河套灌区农业节水与盐碱地治理（2025）",
-        "url": "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
-      },
-      {
-        "title": "USDA ERS · Wheat Sector at a Glance",
-        "url": "https://ers.usda.gov/topics/crops/wheat/wheat-sector-at-a-glance"
-      },
-      {
-        "title": "World Bank · Greening Viet Nam’s Rice Bowl: A Mekong Delta Success Story",
-        "url": "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story"
-      },
-      {
-        "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
-        "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
-      },
-      {
-        "title": "UNESCO MAB · Kafa",
-        "url": "https://www.unesco.org/en/mab/kafa"
-      },
-      {
-        "title": "National Geographic Society · South America: Physical Geography",
-        "url": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
-      },
-      {
-        "title": "NASA Earth Observatory · Agriculture Patterns in the Great Plains",
-        "url": "https://science.nasa.gov/earth/earth-observatory/agriculture-patterns-in-the-great-plains-145932/"
-      },
-      {
-        "title": "NASA JPL/MISR · The Pampas of Argentina",
-        "url": "https://science.nasa.gov/photojournal/where-on-earth-misr-mystery-image-quiz-17the-pampas-of-argentina/"
-      },
-      {
-        "title": "NASA Earth Observatory · East Africa",
-        "url": "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/"
-      },
-      {
-        "title": "国家统计局 · 2024年粮食产量数据公告",
-        "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html"
-      },
-      {
-        "title": "中国科学院地理资源所 · 东北平原",
-        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692361.html"
-      },
-      {
-        "title": "中国政府网 · 南水北调中线一期通水与供水口径",
-        "url": "https://www.gov.cn/xinwen/2015-12/08/content_5021383.htm"
-      },
-      {
-        "title": "中国政府网 · 长江三角洲区域一体化发展规划纲要（2019）",
-        "url": "https://app.www.gov.cn/govdata/gov/201912/01/451514/article.html"
-      },
-      {
-        "title": "上海市人民政府 · Geography（2024年末面积）",
-        "url": "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html"
-      },
-      {
-        "title": "中国科学院地理资源所 · 太湖",
-        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html"
-      },
-      {
-        "title": "中国科学院南京地湖所 · 浅水湖泊水动力",
-        "url": "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
-      },
-      {
-        "title": "中国政府网 · 粤港澳大湾区发展规划纲要（2019）",
-        "url": "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html"
-      },
-      {
-        "title": "广东省人民政府 · 主体功能区规划自然状况",
-        "url": "https://www.gd.gov.cn/zwgk/gongbao/2012/31/content/mpost_3363740.html"
-      },
-      {
-        "title": "交通运输部珠江航务管理局 · 珠江水系航运简介",
-        "url": "https://zjhy.mot.gov.cn/zhuhanggk/shuixijj/201909/t20190916_3266853.html"
-      },
-      {
-        "title": "宁夏水利厅 · 珠江与沿海河流",
-        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html"
-      },
-      {
-        "title": "香港天文台 · 地形雨与1981—2010降雨分布",
-        "url": "https://www.weather.gov.hk/en/education/weather/rain/00045-why-is-there-more-rain-in-tai-mo-shan-.html"
-      },
-      {
-        "title": "香港海事处 · Hong Kong Fact Sheet — the Port",
-        "url": "https://www.mardep.gov.hk/en/materials-and-publications/publications/hk-fact-sheet/index.html"
-      },
-      {
-        "title": "中国政府网资料 · 中华人民共和国行政区划",
-        "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
-      },
-      {
-        "title": "澳门旅游局 · 地理位置及时间",
-        "url": "https://www.macaotourism.gov.mo/zh-hant/article/about-macao/location-and-time"
-      }
-    ],
-    "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。 主题用已有真实要素和明确的案例参考点定位。未核验到范围一致的图形时保留点位，不由点位连线或国家范围推画自然区、板块、生态、产业或交通边界。",
-    "visuals": [
-      {
-        "kind": "comparison",
-        "title": "生产方式与管理重点",
-        "columns": [
-          "案例",
-          "利用条件",
-          "管理重点"
-        ],
-        "rows": [
-          [
-            "东北粮田",
-            "黑土与暖季",
-            "保护土壤"
-          ],
-          [
-            "华北农田",
-            "作物季节需水",
-            "灌溉与节水"
-          ],
-          [
-            "南方稻作",
-            "热量、水源与低地",
-            "供水与排涝"
-          ],
-          [
-            "河套灌区",
-            "引黄灌溉",
-            "水盐管理"
-          ],
-          [
-            "锡林郭勒",
-            "牧草与季节水分",
-            "草畜平衡"
-          ]
-        ]
-      },
-      {
-        "kind": "comparison",
-        "title": "农业结果要分开读",
-        "columns": [
-          "指标",
-          "说明什么"
-        ],
-        "rows": [
-          [
-            "收获面积",
-            "当期实际收获的面积"
-          ],
-          [
-            "单产",
-            "单位面积产出"
-          ],
-          [
-            "总产量",
-            "该范围的总体产出"
-          ],
-          [
-            "贸易收入／营养",
-            "还受价格、分配等因素影响"
-          ]
-        ]
-      },
-      {
-        "kind": "comparison",
-        "title": "农业统计的面积不同",
-        "columns": [
-          "指标",
-          "含义"
-        ],
-        "rows": [
-          [
-            "耕地面积",
-            "土地的面积"
-          ],
-          [
-            "播种面积",
-            "各季作物播种面积累计"
-          ],
-          [
-            "单产",
-            "每单位收获或播种面积的产量"
-          ],
-          [
-            "总产量",
-            "对应范围和时期的产出"
-          ]
-        ],
-        "note": "同一块地一年多季种植，播种面积可以重复计入。具体统计按来源定义。"
-      }
-    ],
-    "reading": {
-      "coverId": "agriculture-landscapes-illustration",
-      "keywords": [
-        "中国农业与牧业",
-        "黑土",
-        "农业",
-        "耕作制度",
-        "冲积平原",
-        "农业用水",
-        "旱涝",
-        "季风农业",
-        "农时",
-        "统计口径",
-        "河湖联系",
-        "灌溉",
-        "水盐平衡",
-        "牧业",
-        "草畜平衡",
-        "世界农业与粮食联系",
-        "粮食",
-        "农业季节",
-        "稻作",
-        "水资源",
-        "平原",
-        "农牧业",
-        "经济作物",
-        "生物多样性",
-        "农业统计",
-        "节水",
-        "粮食、水与城市一起看",
-        "黑土保护",
-        "商品农业",
-        "山环水绕",
-        "跨流域调水",
-        "水资源管理",
-        "人地协调",
-        "规划自然范围",
-        "城市群",
-        "跨界水环境",
-        "湾区",
-        "范围区分",
-        "城市网络",
-        "港湾城市",
-        "地形雨",
-        "行政与城区",
-        "填海",
-        "岸线变化",
-        "区域联系"
-      ],
-      "highlights": [
-        "种子发芽、长叶、开花、结实，各有合适的温度和水分。",
-        "东北春季升温，土壤解冻，田间才逐渐适合播种。",
-        "产量还受水分、温度、土壤结构、病虫害和管理影响，过量投入也不能替代良好的土壤与灌排条件。"
-      ],
-      "minutes": 7,
-      "relatedTopicIds": [
-        "china-terrain",
-        "world-terrain"
-      ],
-      "parts": [
-        {
-          "id": "china-agriculture",
-          "title": "中国农业与牧业",
-          "sectionId": "part-china-agriculture",
-          "description": "从东北平原的粮田向南方稻田、西北灌区和北方草原展开，中国农业呈现出不同的用地方式。它们并非只由温度或雨量中的某一项决定，而是把作物和牧草的生长过程，与季节、水源、土壤及人的管理配合起来。",
-          "keywords": [
-            "黑土",
-            "农业",
-            "耕作制度",
-            "冲积平原",
-            "农业用水",
-            "旱涝",
-            "季风农业",
-            "农时",
-            "统计口径",
-            "河湖联系",
-            "灌溉",
-            "水盐平衡",
-            "牧业",
-            "草畜平衡"
-          ]
-        },
-        {
-          "id": "world-agriculture-food",
-          "title": "世界农业与粮食联系",
-          "sectionId": "part-world-agriculture-food",
-          "description": "世界不同产区将季节与土地用成了不同模样。北美大平原安排春小麦和冬小麦，湄公河三角洲的稻作适应洪水与咸水变化，潘帕斯结合耕作和畜牧，卡法森林则保存咖啡的野生种质。它们生产的食物与商品，再通过市场和运输进入远方生活。",
-          "keywords": [
-            "粮食",
-            "农业季节",
-            "稻作",
-            "水资源",
-            "季风农业",
-            "农时",
-            "统计口径",
-            "平原",
-            "农牧业",
-            "经济作物",
-            "生物多样性",
-            "农业统计",
-            "黑土",
-            "节水"
-          ]
-        },
-        {
-          "id": "china-food-water-cities",
-          "title": "粮食、水与城市一起看",
-          "sectionId": "part-china-food-water-cities",
-          "description": "粮食主产地需要大片可用土地，人口密集的城市却常常远离部分主要产区。粮食沿交通网络运来，水也可以经工程跨流域输送。产地、河流与城市由此相连，一地的日常供应开始依赖更广阔的地区。",
-          "keywords": [
-            "农业统计",
-            "黑土",
-            "节水",
-            "季风农业",
-            "农时",
-            "统计口径",
-            "黑土保护",
-            "商品农业",
-            "山环水绕",
-            "冲积平原",
-            "农业用水",
-            "旱涝",
-            "跨流域调水",
-            "水资源管理",
-            "人地协调",
-            "规划自然范围",
-            "城市群",
-            "跨界水环境",
-            "湾区",
-            "范围区分",
-            "城市网络",
-            "港湾城市",
-            "地形雨",
-            "行政与城区",
-            "填海",
-            "岸线变化",
-            "区域联系"
-          ]
-        }
-      ],
-      "chapters": [
-        {
-          "id": "part-china-agriculture",
-          "title": "一季庄稼怎样长成"
-        },
-        {
-          "id": "china-agriculture-section-1",
-          "title": "热量和水要在合适的时候到"
-        },
-        {
-          "id": "china-agriculture-section-2",
-          "title": "一层黑土需要怎样形成"
-        },
-        {
-          "id": "china-agriculture-module-northern-fields",
-          "title": "东北与华北的粮田"
-        },
-        {
-          "id": "china-agriculture-section-3",
-          "title": "灌溉与排水为什么要一起做"
-        },
-        {
-          "id": "china-agriculture-module-rice-water",
-          "title": "梯田里怎样留住一层水"
-        },
-        {
-          "id": "china-agriculture-section-4",
-          "title": "草场的“收成”"
-        },
-        {
-          "id": "china-agriculture-module-oasis-pasture",
-          "title": "河套与锡林郭勒的两种用地"
-        },
-        {
-          "id": "part-world-agriculture-food",
-          "title": "从一处农田看到不同产区"
-        },
-        {
-          "id": "world-agriculture-food-section-1",
-          "title": "作物和牲畜怎样利用土地"
-        },
-        {
-          "id": "world-agriculture-food-section-2",
-          "title": "一张农业日历怎样读"
-        },
-        {
-          "id": "world-agriculture-food-module-staples",
-          "title": "平原上的小麦与三角洲里的水稻"
-        },
-        {
-          "id": "world-agriculture-food-module-land-use",
-          "title": "原料何时变成商品"
-        },
-        {
-          "id": "world-agriculture-food-section-3",
-          "title": "丰收以后还可能缺粮吗"
-        },
-        {
-          "id": "world-agriculture-food-section-4",
-          "title": "今年多收和以后还能收"
-        },
-        {
-          "id": "part-china-food-water-cities",
-          "title": "一座城市的粮田在哪里"
-        },
-        {
-          "id": "china-food-water-cities-section-1",
-          "title": "食物也带着对水的需求"
-        },
-        {
-          "id": "china-food-water-cities-module-food",
-          "title": "产地之间怎样接续供应"
-        },
-        {
-          "id": "china-food-water-cities-section-2",
-          "title": "水要赶上作物生长"
-        },
-        {
-          "id": "china-food-water-cities-section-3",
-          "title": "跨过分水岭调水"
-        },
-        {
-          "id": "china-food-water-cities-module-water",
-          "title": "一条调水线路的两端"
-        },
-        {
-          "id": "china-food-water-cities-section-4",
-          "title": "三角洲的土地怎样分配"
-        },
-        {
-          "id": "china-food-water-cities-module-markets",
-          "title": "从市场反看田间"
-        }
-      ]
-    },
-    "shared": true,
-    "mapGuide": {
-      "summary": "一季粮食能否成熟，要看作物在需要热量和水的时候，田间能否提供。收获之后，储藏和运输又决定了它何时能送到城市。",
-      "sections": [
-        {
-          "sectionId": "china-agriculture-module-northern-fields",
-          "title": "种植要赶上季节",
-          "body": "东北许多粮田利用春到秋的暖季，华北部分地区的冬小麦在秋季播种、越冬后继续生长。春季需水与夏季降雨高峰并不同步，灌溉便参与安排农时。"
-        },
-        {
-          "sectionId": "china-agriculture-module-rice-water",
-          "title": "稻田怎样管水",
-          "body": "梯田把斜坡分成较平的田面，田埂与进出水口让水能留也能排。平原低地旱时需要引水，雨季河湖水位高时又要设法排出过多的水。"
-        },
-        {
-          "sectionId": "china-food-water-cities-module-food",
-          "title": "丰收怎样延伸到全年",
-          "body": "粮食收割后还要干燥、入库，并沿铁路或公路运向加工地和消费地。城市一年都在吃粮，一处产地的收获却集中在特定季节，粮库正好连接这两种节奏。"
-        }
-      ],
-      "cases": [
-        {
-          "id": "northeast-blacksoil",
-          "prompt": "从生长季、土壤与地形入手，理解农业条件怎样配合。"
-        },
-        {
-          "id": "hetao-irrigation",
-          "prompt": "沿黄河观察灌溉地区，阅读供水与排水为何要一起考虑。"
-        },
-        {
-          "id": "mekong-delta-farming",
-          "prompt": "把三角洲农业与水网、季节来水联系起来，再与内陆地区比较。"
         }
       ]
     }
@@ -6362,7 +5935,7 @@
       "relatedTopicIds": [
         "world-oceans",
         "china-provinces",
-        "agriculture-food",
+        "china-regions",
         "world-polar-comparison",
         "china-rivers"
       ],
@@ -7142,8 +6715,8 @@
     "group": "regions",
     "kind": "collection",
     "overlay": null,
-    "description": "顺着长江向东，可以从青海的高地走到上海的河口。地势一路降低，省区换了好几次，河水始终沿自己的河道流。中国的34个省级行政区，适合这样放回山河之间去认识。23个省、5个自治区、4个直辖市和2个特别行政区划出了行政范围，也给我们提供了辨认位置的起点。",
-    "question": "沿省界比较气候时，为什么常看不到突然变化？",
+    "description": "长春在许多人记忆里是解放牌汽车和老电影的故乡，景德镇的名字则随着瓷器传到了海内外。长春是吉林省会，景德镇则是江西的山间城市。第一次认识一个省，省会固然值得找，省会之外还住着怎样的人、做着什么事，往往更值得多走几步。中国有23个省、5个自治区、4个直辖市和2个特别行政区。下面的34篇地方小传，可以从自己的家乡读起，也可以沿着一条铁路、一种物产去找相邻的地方。",
+    "question": "为什么只读省会，还不足以认识一个省？",
     "stops": [
       "beijing",
       "tianjin",
@@ -7186,30 +6759,30 @@
       "provinces",
       "rivers"
     ],
-    "takeaway": "行政边界并非依据所有气候条件划定，温度和降水通常连续变化，地形与环流更直接影响分布。",
+    "takeaway": "省会是行政和公共服务中心，港口、农区、工业城市和边境集市却常分布在别处。把两三个地方放在一起，才能看出省内怎样分工和往来。",
     "sections": [
       {
-        "title": "四川的省界之内，地形变了几次",
-        "body": "从成都平原向西，离开盆地，走入四川西部的高山高原。气温、河流落差和聚落所占的地面都有变化，人仍然可以一直在四川省内。反过来，一片自然形成的山地或平原也可能分属几个相邻省区。"
+        "title": "一个省名，容得下多少种生活",
+        "body": "在四川，成都平原的农户要按时分到岷江的灌溉水，自贡的盐工却要从地下提出卤水，川西商旅还得带着货物翻越山口。同一个省名说清了这些地方属于哪一级行政区，却还没有说清人们在哪里相遇、凭什么谋生。省和自治区分别设省会、首府。直辖市也有广阔的郊区、农田甚至山地，比如北京城外的长城和天津北部的蓟州都在各自市域之内。"
       },
       {
-        "title": "两种记位置的办法",
-        "body": "先沿一条河认上下游。长江流过四川盆地、穿过峡谷、进入湖北的平原，最后从上海一带入海；记住河流的大方向，几个省市就有了相对位置。再沿海岸认南北。山东半岛伸入海中，往南经江苏、上海，海岸又接入浙江、福建等省。一条连续的线能把分开的省名串起来。"
+        "title": "城市往往沿着来往的路长大",
+        "body": "全国许多重要城市可以沿一条江、一条铁路串起来。南京利用长江渡口，武汉坐落在汉江与长江交汇处，石家庄则从铁路相接的地方成长为省会。各章地形图以同一套海拔颜色、不同的比例尺显示山地、平原和谷地；港口开在哪里、厂房建在哪片街区，还要看当时有哪些人、哪些货物需要来往。"
       },
       {
-        "title": "越过省界的水路",
-        "body": "从湖南出发，一部分水沿湘江等河流汇入洞庭湖，再进长江；江西许多河流则先入鄱阳湖，再北流至长江。湖北沿长江干流与湖南、江西的来水相联系。几条河各有自己的流域，把水汇到不同湖中，最后接入同一条干流。在某段上游取水、排水，会影响省界另一侧。"
+        "title": "江湖相接，地方也彼此往来",
+        "body": "长江中游有一个容易认的例子。湖南的湘江经洞庭湖通向长江，江西的赣江经鄱阳湖通向长江，湖北的武汉正扼住长江与汉江的交汇口。过去，稻米、茶叶、瓷器沿各自的支流运出产地，又能在长江港口换船。省界隔开了行政事务，船上的人和货却可以接着走。"
       },
       {
-        "title": "省会之外还有什么",
-        "body": "地图上一个省会的标记只占一点，整片省域可能包含高山、河谷、城镇和农田。以下按彼此相邻的位置分组，每到一组，先找相通的水路或相邻的地形，再看各省内部有哪些差别。这些位置组与按气候、地形划出的自然区用途不同。"
+        "title": "省会之外，还有哪些城市",
+        "body": "一省常有几座分工不同的城市。山东省会济南位于内陆，青岛靠海运联系远方，寿光的菜农与批发市场又在打理另一桩生意。下文按相邻位置分组，组内附人口对照和省会、首府等基本资料。数字取自2020年这一共同参照年份，表示整个省区的人口；城市章节所写的街坊、工厂和农田则是当地的具体例子。"
       }
     ],
     "modules": [
       {
         "id": "north-northeast",
         "title": "华北与东北",
-        "description": "北京西部和北部有山，东南连向平原。天津在海河下游临渤海。两座直辖市周围是河北，太行山、燕山与平原都在这片相邻地区里。顺着山地、平原、海口走，来水由高处向低处汇集，货物也可以从内陆运到海港。",
+        "description": "北京的中轴线、天津的运河、沈阳的工厂和哈尔滨的铁路线，分别记录了都城、商埠与工业城市的成长。跨过这些大城市的边界，河北有连片麦田，内蒙古有牧场和灌区，吉林与黑龙江也有把粮食运向全国的平原。",
         "stops": [
           "beijing",
           "tianjin",
@@ -7219,13 +6792,12 @@
           "liaoning",
           "jilin",
           "heilongjiang"
-        ],
-        "detail": "山西的山地、黄土丘陵与串列盆地，展示另一种高低组合。构造抬升、断陷与黄土堆积留下不同地表，河谷和盆地为农田、城市与道路提供较平缓的空间。向北进入内蒙古，东西跨度与水汽差异使森林、草原、荒漠和部分平原共存；自治区范围包括内蒙古高原之外的地区，也包括东北平原的一部分。东北三省可以沿山地—平原—海岸比较。辽宁东西两侧多山丘，中部平原向南接近海岸，成为内陆与港口之间的通道；吉林东部山地向西过渡为平原和台地，水分条件也随之变化；黑龙江既有三江、松嫩平原，也有广阔山地和台地。寒冷季节影响农业安排，但三省的耕地、水源与土壤并不完全相同，黑土也不是每一块平原土地共有的性质。"
+        ]
       },
       {
         "id": "east",
         "title": "华东",
-        "description": "长江从江苏流向上海一带的河口。附近还有太湖和纵横水网，适合通船、取水和灌溉。低平也意味着排水坡度小，遇到高水位时积水更难排走。上海河口向海的一侧还受潮汐和盐水影响，沿江向上游走，这些海洋影响才逐渐减弱。",
+        "description": "在长三角，一笔订单可以在浙江谈妥，在江苏或安徽的工厂生产，再从上海装船。往南，福建侨乡的家书沿着海路旅行；往西，江西的瓷器顺着河道出山；往北，山东把海港、农田和工业城市连在一起。",
         "stops": [
           "shanghai",
           "jiangsu",
@@ -7234,13 +6806,12 @@
           "fujian",
           "jiangxi",
           "shandong"
-        ],
-        "detail": "沿海向南，浙江与福建的山地比重更为醒目。浙江由西南山地过渡到东北杭嘉湖平原，山间盆地、舟山群岛与沿海港湾穿插其间；福建内陆山地丘陵广布，平地多散布在河谷和海岸，闽江等河流联系山间盆地与沿海城市。两省的港航联系都要向内陆延伸，耕地和交通则需要适应不同起伏。安徽和江西可以沿河湖继续比较。安徽的淮北平原、江淮丘陵、沿江平原、大别山与皖南山地交替，长江、淮河两大流域带来不同汇排水条件；江西总体南高北低，赣江等河流由周边山地汇向鄱阳湖，再经湖口联系长江。行政范围不同，水却沿自身的路径连接上游土地、农田与湖泊。山东的中部山地、东部半岛丘陵与西部冲积平原，进一步说明沿海省份内部也有显著差异。黄河向北部海岸输送泥沙，丘陵坡地、平原灌区、河口湿地与海港各有条件，不能只用一种沿海景观概括。"
+        ]
       },
       {
         "id": "central-south",
         "title": "中南",
-        "description": "河南有黄河，也有淮河水系，南阳盆地又有水流向汉江。同在一省的两滴雨，可能由不同的河道出省。湖北西部的峡谷向东接入江汉平原，长江、汉江等来水汇到低处。湖南许多河流则从周围山地流向北部洞庭湖。三处平原都有农田，它们的灌排和洪水却要分别沿本地河道追溯。",
+        "description": "从郑州的面粉厂到武汉的光纤厂，再到长沙和株洲的机械厂，可以看到中部几座交通枢纽怎样发展出不同产业。越过南岭，珠三角的制造业、广西的边境集市、海南的冬季瓜菜，又把城镇同不同的市场联系起来。",
         "stops": [
           "henan",
           "hubei",
@@ -7248,45 +6819,41 @@
           "guangdong",
           "guangxi",
           "hainan-province"
-        ],
-        "detail": "再向南，广东和广西由珠江水系联系。广东的北部山地、东西沿海与珠江三角洲各有地形和产业条件；广西的峰林、峰丛、山间盆地与地下水系，则突出碳酸盐岩长期溶蚀的影响。西江把内陆与珠江三角洲相连，北部湾又提供海上出口。岩溶地区即使雨水较多，水也可能迅速转入地下，地表取水与薄土保护因此需要特别考虑。海南把视野转向热量丰富的岛屿。山地、河流和海岸共同组成景观，海拔、坡向与降雨季节仍使岛内水热条件不同。多年气候的A组分类概括全年温暖的背景，不能代替每天的天气，也不能直接说明某地今天的植被覆盖。"
+        ]
       },
       {
         "id": "southwest",
         "title": "西南",
-        "description": "重庆的山岭与河流把建设用地分隔在谷地和台地上，桥梁和隧道再把它们连接起来。四川与重庆共享四川盆地的一部分，四川向西还延伸到高山高原。川渝之间穿过的是行政界，离开盆地时跨过的则是地势上的变化，两道界线在不同地方。",
+        "description": "成都平原的水渠、云南的山间坝子和西藏的河谷，是西南人群相对集中的几种地方。跨出一片山地要走很远，集市和交通枢纽因而显得重要。重庆从江边码头长出工业城区，贵州的桥梁则把许多过去隔谷相望的城镇接得更近。",
         "stops": [
           "chongqing",
           "sichuan",
           "guizhou",
           "yunnan",
           "xizang"
-        ],
-        "detail": "贵州和云南都多高地，却不宜用同一种景观概括。贵州广布碳酸盐岩，溶蚀与河流切割形成峰丛、洼地和深谷，耕地较零碎，土层流失后岩石容易裸露。云南的构造与流水切割形成高山深谷，部分地区也有岩溶；水汽通道与海拔共同造成复杂气候，坝子和宽谷为农业、聚落与交通提供相对平缓空间。西藏内部同样有藏北高原、藏南谷地、藏东高山峡谷与喜马拉雅山地。大陆碰撞建立高地，河流、冰川和冻融继续改造地表。较低谷地、高寒草地与东南较湿润河谷，提供不同的耕作、牧业和聚居条件，不能由一个高原平均值代替。"
+        ]
       },
       {
         "id": "northwest",
         "title": "西北",
-        "description": "提到西北，容易先想到沙漠。但从陕北的黄土沟壑到关中平原、陕南山谷，仅陕西一省就跨过明显不同的水热环境。甘肃也横跨几套水系，河西走廊的绿洲依靠山地来水，省内另外一些水则会经黄河或长江流出。",
+        "description": "西安、兰州是跨区域交通枢纽，银川的城镇和农田依靠引黄灌区，西宁连接高原与东部河谷，新疆的商路在绿洲与口岸间延伸。各地都在交易粮食与日用品，但一趟货运所跨的距离、沿途能利用的水源和交通方式很不一样。",
         "stops": [
           "shaanxi",
           "gansu",
           "qinghai",
           "ningxia",
           "xinjiang"
-        ],
-        "detail": "青海与宁夏展示了另外两种水源背景。青海包含长江、黄河、澜沧江源区，也包含柴达木封闭盆地与盐湖，青海湖并不在黄河干流上；宁夏北部依靠黄河水发展灌溉农业，中部干旱带和南部较湿冷山地则有不同条件。水源改变局部土地利用，却没有让整个自治区变成同一种环境。新疆以山地与盆地相间的“三山两盆”为主要框架，山地隆升与盆地下沉建立高差，河流出山后堆积冲积扇并供水给绿洲。帕米尔、阿尔金山及其他山间盆地，又使实际地形比这一概括更丰富。各盆地冬季温度、降水和水资源不同，需要分别看待。"
+        ]
       },
       {
         "id": "islands-sars",
         "title": "台湾与港澳",
-        "description": "台湾主岛中部多山，地形与板块碰撞、断层和侵蚀有关；澎湖群岛的玄武岩则留下了古火山活动的痕迹。查看省级统计时，要留意“台湾省”与来源所列“台湾地区”的范围，例如行政归属福建省的金门、马祖等岛屿。统计范围的说明决定哪些数字可以放在一起比较。",
+        "description": "台湾岛西部有连片农田、城镇和制造业园区；香港、澳门分别位于珠江口东西两岸，港口贸易曾深刻影响两地生活。三地的人口资料各有出处，以下保留原统计范围与口径。",
         "stops": [
           "taiwan-province",
           "hong-kong",
           "macao"
-        ],
-        "detail": "香港的山地、港湾与澳门的半岛、岛屿，提供两种城市与海岸的组合。香港的岩石和长期侵蚀塑造起伏，湿润气流沿山坡抬升，使山地与低地有不同雨量；澳门的填海土地与跨海交通，则显著改变了原有水陆联系。两地的港口、填海和交通建设都在继续影响岸线，比较旧图与新统计时，需要核对时期。"
+        ]
       }
     ],
     "sources": [
@@ -7469,6 +7036,330 @@
       {
         "title": "中国科学院地理资源所 · 中国最大的咸水湖",
         "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html"
+      },
+      {
+        "title": "UNESCO · 北京中轴线",
+        "url": "https://whc.unesco.org/en/list/1714/"
+      },
+      {
+        "title": "UNESCO · 大运河",
+        "url": "https://whc.unesco.org/en/list/1443/"
+      },
+      {
+        "title": "UNESCO · 承德避暑山庄及周围寺庙",
+        "url": "https://whc.unesco.org/en/list/703/"
+      },
+      {
+        "title": "UNESCO · 平遥古城",
+        "url": "https://whc.unesco.org/en/list/812/"
+      },
+      {
+        "title": "UNESCO · 元上都遗址",
+        "url": "https://whc.unesco.org/en/list/1389/"
+      },
+      {
+        "title": "UNESCO · 北京和沈阳的明清皇宫",
+        "url": "https://whc.unesco.org/en/list/439/"
+      },
+      {
+        "title": "UNESCO · 苏州古典园林",
+        "url": "https://whc.unesco.org/en/list/813/"
+      },
+      {
+        "title": "UNESCO · 杭州西湖文化景观",
+        "url": "https://whc.unesco.org/en/list/1334/"
+      },
+      {
+        "title": "UNESCO · 皖南古村落",
+        "url": "https://whc.unesco.org/en/list/1002/"
+      },
+      {
+        "title": "UNESCO · 福建土楼",
+        "url": "https://whc.unesco.org/en/list/1113/"
+      },
+      {
+        "title": "UNESCO · 宋元中国的世界海洋商贸中心泉州",
+        "url": "https://whc.unesco.org/en/list/1561/"
+      },
+      {
+        "title": "UNESCO · 景德镇手工瓷业遗存",
+        "url": "https://whc.unesco.org/en/list/1765/"
+      },
+      {
+        "title": "UNESCO · 泰山",
+        "url": "https://whc.unesco.org/en/list/437/"
+      },
+      {
+        "title": "UNESCO · 曲阜孔庙、孔林和孔府",
+        "url": "https://whc.unesco.org/en/list/704/"
+      },
+      {
+        "title": "UNESCO · 龙门石窟",
+        "url": "https://whc.unesco.org/en/list/1003/"
+      },
+      {
+        "title": "UNESCO · 武当山古建筑群",
+        "url": "https://whc.unesco.org/en/list/705/"
+      },
+      {
+        "title": "UNESCO · 开平碉楼与村落",
+        "url": "https://whc.unesco.org/en/list/1112/"
+      },
+      {
+        "title": "UNESCO · 大足石刻",
+        "url": "https://whc.unesco.org/en/list/912/"
+      },
+      {
+        "title": "UNESCO · 青城山与都江堰",
+        "url": "https://whc.unesco.org/en/list/1001/"
+      },
+      {
+        "title": "UNESCO · 红河哈尼梯田文化景观",
+        "url": "https://whc.unesco.org/en/list/1111/"
+      },
+      {
+        "title": "UNESCO · 拉萨布达拉宫历史建筑群",
+        "url": "https://whc.unesco.org/en/list/707/"
+      },
+      {
+        "title": "UNESCO · 秦始皇陵",
+        "url": "https://whc.unesco.org/en/list/441/"
+      },
+      {
+        "title": "UNESCO · 莫高窟",
+        "url": "https://whc.unesco.org/en/list/440/"
+      },
+      {
+        "title": "UNESCO · 西夏陵",
+        "url": "https://whc.unesco.org/en/list/1736/"
+      },
+      {
+        "title": "UNESCO · 澳门历史城区",
+        "url": "https://whc.unesco.org/en/list/1110/"
+      },
+      {
+        "title": "天津市人民政府 · 杨柳青年画与运河",
+        "url": "https://www.tj.gov.cn/sy/tjxw/202406/t20240617_6653394.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 朝鲜族长鼓舞",
+        "url": "https://www.ihchina.cn/project_details/13040.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 赫哲族鱼皮制作技艺",
+        "url": "https://www.ihchina.cn/Article/Index/detail?id=14425"
+      },
+      {
+        "title": "上海市民政局 · 上海石库门",
+        "url": "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_10574.html"
+      },
+      {
+        "title": "湖南省地方志编纂院 · 岳阳楼志",
+        "url": "https://dfz.hunan.gov.cn/dfz/dqsj/202211/t20221122_29134400.html"
+      },
+      {
+        "title": "生态环境部 · 桂林市灵渠",
+        "url": "https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal3/gx/202510/t20251011_1129181.shtml"
+      },
+      {
+        "title": "UNESCO · 黎族传统纺染织绣",
+        "url": "https://ich.unesco.org/en/RL/traditional-li-textile-techniques-spinning-dyeing-weaving-and-embroidering-02153"
+      },
+      {
+        "title": "UNESCO · 侗族大歌",
+        "url": "https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202"
+      },
+      {
+        "title": "UNESCO · 花儿",
+        "url": "https://ich.unesco.org/en/RL/hua-er-00211"
+      },
+      {
+        "title": "宁夏水利厅 · 青铜峡灌区",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/zdxm/xmgk/202206/t20220624_3586403.html"
+      },
+      {
+        "title": "新疆水利厅 · 坎儿井系统",
+        "url": "https://slt.xinjiang.gov.cn/xjslt/c114428/202508/ba86b42de76746e7b8ffcf2edac4d120.shtml"
+      },
+      {
+        "title": "水利署 · 乌山头水库",
+        "url": "https://www.wra.gov.tw/News_Content.aspx?n=3254&s=19384"
+      },
+      {
+        "title": "台湾宗教文化地图 · 鹿港南靖宫",
+        "url": "https://taiwangods.moi.gov.tw/Religious_Culture/html/cultural/3_0011.aspx?i=303"
+      },
+      {
+        "title": "香港离岛民政事务处 · 大澳棚屋",
+        "url": "https://www.islands.gov.hk/tc/explores-tai-o-tai-o-stilt-houses.php"
+      },
+      {
+        "title": "北京市科委 · 中关村与电子一条街",
+        "url": "https://kw.beijing.gov.cn/ztzl/rdzt/zgcsfq/index.html"
+      },
+      {
+        "title": "天津市政府 · 天津港与海铁联运",
+        "url": "https://www.tj.gov.cn/zwgk/szfwj/tjsrmzfbgt/202306/t20230608_6271501.html"
+      },
+      {
+        "title": "河北省文旅厅 · 石家庄工业遗址",
+        "url": "https://whly.hebei.gov.cn/c/2025-10-23/583022.html"
+      },
+      {
+        "title": "包头市政府 · 包头工业与城市概况",
+        "url": "https://www.baotou.gov.cn/yxbt/yxbt_btgk/btgk/202509/t20250910_491363.html"
+      },
+      {
+        "title": "辽宁省发展改革委 · 辽宁工业布局",
+        "url": "https://fgw.ln.gov.cn/fgw/attachDir/2022/02/2022021517091875160.pdf"
+      },
+      {
+        "title": "吉林省政府 · 长春的汽车与电影工业",
+        "url": "https://www.jl.gov.cn/szfzt/gzlfz/sydt/202410/t20241001_3305055.html"
+      },
+      {
+        "title": "黑龙江省政府 · 哈尔滨铁路与近代建筑",
+        "url": "https://www.hlj.gov.cn/hlj/c107858/202506/c00_31852728.shtml"
+      },
+      {
+        "title": "浦东新区政府 · 浦东功能区及其发展",
+        "url": "https://www.pudong.gov.cn/zwgk/ghjh-fgw/2022/306/263656/7071d37279d640fc98fb90cc07fd1ae6.pdf"
+      },
+      {
+        "title": "江苏省政府 · 苏州制造业与产业分工",
+        "url": "https://www.jiangsu.gov.cn/art/2026/11/22/art_84324_11863239.html"
+      },
+      {
+        "title": "义乌市政府 · 小商品市场与商贸流通",
+        "url": "https://www.yw.gov.cn/art/2025/1/27/art_1229138370_59518545.html"
+      },
+      {
+        "title": "中国科学技术大学档案馆 · 迁校合肥",
+        "url": "https://arch.ustc.edu.cn/2026/0104/c40489a718621/page.htm"
+      },
+      {
+        "title": "福建侨网 · 侨批中的汇款与家书",
+        "url": "https://qb.fujian.gov.cn/mrms/202601/t20260109_7073355.htm"
+      },
+      {
+        "title": "赣州市政府 · 赣南脐橙的生产与流通",
+        "url": "https://www.ganzhou.gov.cn/gzszf/c102789rtufmuummqcsrrgcntfrk/202408/669ac326ca674acd94f8ee424d718837.shtml"
+      },
+      {
+        "title": "山东省大数据局 · 寿光蔬菜生产",
+        "url": "https://bdb.shandong.gov.cn/art/2025/2/14/art_79176_10332826.html"
+      },
+      {
+        "title": "郑州市粮食和物资储备局 · 小麦与速冻食品专用面粉",
+        "url": "https://lsj.zhengzhou.gov.cn/qyzs/7922635.jhtml"
+      },
+      {
+        "title": "中国工程院 · 赵梓森与武汉光通信研究",
+        "url": "https://www.cae.cn/cae/html/main/col44/2022-12/27/20221227124818720465957_1.html"
+      },
+      {
+        "title": "湖南省政府 · 轨道交通与陶瓷等工业项目",
+        "url": "https://www.hunan.gov.cn/zqt/zcsd/202606/t20260612_33999713.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 长沙花鼓戏",
+        "url": "https://www.ihchina.cn/art/detail/id/13504.html"
+      },
+      {
+        "title": "广东省侨务办公室 · 潮汕英歌舞",
+        "url": "https://www.qb.gd.gov.cn/whjy/content/post_1279580.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 柳州螺蛳粉制作技艺",
+        "url": "https://www.ihchina.cn/project_details/23595"
+      },
+      {
+        "title": "商务部 · 南宁与中国—东盟博览会",
+        "url": "https://dzswgf.mofcom.gov.cn/news/phone/183/2026/9/m-1788745930466.html"
+      },
+      {
+        "title": "海南省农业农村厅 · 冬季瓜菜与南繁育种",
+        "url": "https://agri.hainan.gov.cn/hnsnytywdt/tt/202205/t20220524_3200147.html"
+      },
+      {
+        "title": "重庆市地方志办公室 · 抗战时期的工厂内迁",
+        "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202605/t20260512_15669791.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 自贡井盐深钻汲制技艺",
+        "url": "https://www.ihchina.cn/art/detail/id/14374.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 茅台酒酿制技艺",
+        "url": "https://www.ihchina.cn/project_details/14365/"
+      },
+      {
+        "title": "UNESCO · 普洱景迈山古茶林文化景观",
+        "url": "https://whc.unesco.org/en/list/1665/"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 藏戏",
+        "url": "https://www.ihchina.cn/zangxi.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 安塞剪纸",
+        "url": "https://www.ihchina.cn/project_details/13934.html"
+      },
+      {
+        "title": "甘肃政务服务网 · 张掖制种条件",
+        "url": "https://zwfw.gansu.gov.cn/zhangye/tsfw/yshjzq/yszt/zyys/art/2022/art_db3d50959eab466ea6d428c02f444c7c.html"
+      },
+      {
+        "title": "中国科学院青海盐湖研究所 · 察尔汗钾肥生产史",
+        "url": "https://isl.cas.cn/qt/zt/sq60/zwxs/202505/t20250516_7655772.html"
+      },
+      {
+        "title": "国家铁路局 · 青藏铁路客货运输",
+        "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202607/t20260701_351532.shtml"
+      },
+      {
+        "title": "宁夏农业农村厅 · 中宁枸杞",
+        "url": "https://nynct.nx.gov.cn/rdzt/ppny/202310/t20231030_4332075.html"
+      },
+      {
+        "title": "UNESCO · 新疆维吾尔木卡姆艺术",
+        "url": "https://ich.unesco.org/en/RL/uyghur-muqam-of-xinjiang-00109"
+      },
+      {
+        "title": "台湾科学园区主管部门 · 新竹和南部科学园区产业",
+        "url": "https://www.nstc.gov.tw/folksonomy/detail/6551f365-d098-4a73-84bf-750623629dd7%3Fl%3Den"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 歌仔戏",
+        "url": "https://www.ihchina.cn/project_details/13290/"
+      },
+      {
+        "title": "香港特别行政区政府 · 香港便览",
+        "url": "https://www.gov.hk/sc/about/abouthk/factsheets/docs/coming_hk.pdf"
+      },
+      {
+        "title": "香港运输署 · 渡轮",
+        "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/"
+      },
+      {
+        "title": "澳门教育及青年发展局 · 澳门语言与货币",
+        "url": "https://portal.dsedj.gov.mo/webdsejspace/site/studyinmacau/sc/life-information.html"
+      },
+      {
+        "title": "澳门旅游局 · 土生菜及葡国菜",
+        "url": "https://www.macaotourism.gov.mo/zh-hans/dining/taste-of-macao/macanese-and-portuguese-dishes"
+      },
+      {
+        "title": "国家统计局 · 第七次全国人口普查公报（第三号，地区人口）",
+        "url": "https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902003.html"
+      },
+      {
+        "title": "国家统计局 · 第七次全国人口普查公报（第二号，港澳台数据口径）",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901082.html"
+      },
+      {
+        "title": "中国非物质文化遗产网 · 清徐老陈醋酿制技艺",
+        "url": "https://www.ihchina.cn/art/detail/id/14369.html"
       }
     ],
     "geometryNote": "自然区若无范围一致的数据，以参考点定位；已有自然区域面仅为概化标注参考范围。省级行政面不代替自然区，河道不代替流域，地图不表示实时边界或水位。",
@@ -7588,11 +7479,11 @@
         "岸线变化"
       ],
       "highlights": [
-        "从成都平原向西，离开盆地，走入四川西部的高山高原。",
-        "先沿一条河认上下游。",
-        "行政边界并非依据所有气候条件划定，温度和降水通常连续变化，地形与环流更直接影响分布。"
+        "在四川，成都平原的农户要按时分到岷江的灌溉水，自贡的盐工却要从地下提出卤水，川西商旅还得带着货物翻越山口。",
+        "全国许多重要城市可以沿一条江、一条铁路串起来。",
+        "省会是行政和公共服务中心，港口、农区、工业城市和边境集市却常分布在别处。把两三个地方放在一起，才能看出省内怎样分工和往来。"
       ],
-      "minutes": 8,
+      "minutes": 68,
       "relatedTopicIds": [
         "china-city-environment",
         "china-regions",
@@ -7601,43 +7492,206 @@
       "chapters": [
         {
           "id": "section-1",
-          "title": "四川的省界之内，地形变了几次"
+          "title": "一个省名，容得下多少种生活"
         },
         {
           "id": "section-2",
-          "title": "两种记位置的办法"
+          "title": "城市往往沿着来往的路长大"
         },
         {
           "id": "section-3",
-          "title": "越过省界的水路"
+          "title": "江湖相接，地方也彼此往来"
         },
         {
           "id": "section-4",
-          "title": "省会之外还有什么"
+          "title": "省会之外，还有哪些城市"
         },
         {
-          "id": "module-north-northeast",
-          "title": "从华北的山前平原到东北的出海口"
+          "id": "province-beijing",
+          "title": "北京市 · 一座首都的宫城、街坊与大学"
         },
         {
-          "id": "module-east",
-          "title": "沿东部河网走向山地海岸"
+          "id": "province-tianjin",
+          "title": "天津市 · 一条海河两端的码头生活"
         },
         {
-          "id": "module-central-south",
-          "title": "从中原到海南的水往哪里去"
+          "id": "province-hebei",
+          "title": "河北省 · 京津周围，为何长出几种不同的城市"
         },
         {
-          "id": "module-southwest",
-          "title": "在西南，同一省内也能从盆地走上高原"
+          "id": "province-shanxi",
+          "title": "山西省 · 汾河谷地里的麦田、票号和工厂"
         },
         {
-          "id": "module-northwest",
-          "title": "西北的高山怎样接济低地"
+          "id": "province-inner-mongolia",
+          "title": "内蒙古自治区 · 草原、奶站和黄河边的工业城"
         },
         {
-          "id": "module-islands-sars",
-          "title": "台湾与港澳的海陆位置"
+          "id": "province-liaoning",
+          "title": "辽宁省 · 东北的工业腹地和出海门户"
+        },
+        {
+          "id": "province-jilin",
+          "title": "吉林省 · 长春的汽车、延边的稻田和鼓声"
+        },
+        {
+          "id": "province-heilongjiang",
+          "title": "黑龙江省 · 松花江上的哈尔滨，平原上的粮仓"
+        },
+        {
+          "id": "province-shanghai",
+          "title": "上海市 · 从江边的商埠到两岸的城市"
+        },
+        {
+          "id": "province-jiangsu",
+          "title": "江苏省 · 南京、苏州和运河上的市镇"
+        },
+        {
+          "id": "province-zhejiang",
+          "title": "浙江省 · 杭州的湖、义乌的市场与宁波的港"
+        },
+        {
+          "id": "province-anhui",
+          "title": "安徽省 · 徽州村落之外，还有江淮之间的合肥"
+        },
+        {
+          "id": "province-fujian",
+          "title": "福建省 · 港口送人远行，家书把侨乡连在一起"
+        },
+        {
+          "id": "province-jiangxi",
+          "title": "江西省 · 从一只瓷碗到一箱赣南脐橙"
+        },
+        {
+          "id": "province-shandong",
+          "title": "山东省 · 济南的泉、半岛的港和内陆的菜乡"
+        },
+        {
+          "id": "province-henan",
+          "title": "河南省 · 古都之间的铁路枢纽与麦作人家"
+        },
+        {
+          "id": "province-hubei",
+          "title": "湖北省 · 武汉三镇如何会合，光谷又如何长大"
+        },
+        {
+          "id": "province-hunan",
+          "title": "湖南省 · 洞庭湖的稻作与湘江边的城市"
+        },
+        {
+          "id": "province-guangdong",
+          "title": "广东省 · 广州、深圳和珠江口以外的广东"
+        },
+        {
+          "id": "province-guangxi",
+          "title": "广西壮族自治区 · 山水之间的南宁、柳州与边境集市"
+        },
+        {
+          "id": "province-hainan-province",
+          "title": "海南省 · 海口的渡船、三亚的试验田和岛中的黎锦"
+        },
+        {
+          "id": "province-chongqing",
+          "title": "重庆市 · 两江码头怎样长出一座工业城市"
+        },
+        {
+          "id": "province-sichuan",
+          "title": "四川省 · 成都平原的饭碗、川南的盐井和川西的商路"
+        },
+        {
+          "id": "province-guizhou",
+          "title": "贵州省 · 山间的坝子、赤水河的酒坊和侗寨的鼓楼"
+        },
+        {
+          "id": "province-yunnan",
+          "title": "云南省 · 坝子上的城，梯田里的水，茶山上的村寨"
+        },
+        {
+          "id": "province-xizang",
+          "title": "西藏自治区 · 从拉萨河谷的人家到藏北牧场"
+        },
+        {
+          "id": "province-shaanxi",
+          "title": "陕西省 · 三秦大地上的古都、麦田与窑洞"
+        },
+        {
+          "id": "province-gansu",
+          "title": "甘肃省 · 兰州的渡口，河西的种子与敦煌的画工"
+        },
+        {
+          "id": "province-qinghai",
+          "title": "青海省 · 西宁的河谷、牧区的集会和盐湖的工人"
+        },
+        {
+          "id": "province-ningxia",
+          "title": "宁夏回族自治区 · 黄河灌区的生活与山脚下的西夏陵"
+        },
+        {
+          "id": "province-xinjiang",
+          "title": "新疆维吾尔自治区 · 山间牧场、绿洲城市和跨境商路"
+        },
+        {
+          "id": "province-taiwan-province",
+          "title": "台湾省 · 西部的城镇、海峡的往来与山地生活"
+        },
+        {
+          "id": "province-hong-kong",
+          "title": "香港特别行政区 · 维港两岸的人怎样上班、住家和做生意"
+        },
+        {
+          "id": "province-macao",
+          "title": "澳门特别行政区 · 从内港街坊到路氹的新城区"
+        }
+      ],
+      "parts": [
+        {
+          "id": "overview",
+          "title": "怎样认识一个省区",
+          "sectionId": "section-1",
+          "description": "在四川，成都平原的农户要按时分到岷江的灌溉水，自贡的盐工却要从地下提出卤水，川西商旅还得带着货物翻越山口。同一个省名说清了这些地方属于哪一级行政区，却还没有说清人们在哪里相遇、凭什么谋生。省和自治区分别设省会、首府。直辖市也有广阔的郊区、农田甚至山地，比如北京城外的长城和天津北部的蓟州都在各自市域之内。",
+          "keywords": []
+        },
+        {
+          "id": "area-north-northeast",
+          "title": "华北与东北",
+          "sectionId": "module-north-northeast",
+          "description": "北京的中轴线、天津的运河、沈阳的工厂和哈尔滨的铁路线，分别记录了都城、商埠与工业城市的成长。跨过这些大城市的边界，河北有连片麦田，内蒙古有牧场和灌区，吉林与黑龙江也有把粮食运向全国的平原。",
+          "keywords": []
+        },
+        {
+          "id": "area-east",
+          "title": "华东",
+          "sectionId": "module-east",
+          "description": "在长三角，一笔订单可以在浙江谈妥，在江苏或安徽的工厂生产，再从上海装船。往南，福建侨乡的家书沿着海路旅行；往西，江西的瓷器顺着河道出山；往北，山东把海港、农田和工业城市连在一起。",
+          "keywords": []
+        },
+        {
+          "id": "area-central-south",
+          "title": "中南",
+          "sectionId": "module-central-south",
+          "description": "从郑州的面粉厂到武汉的光纤厂，再到长沙和株洲的机械厂，可以看到中部几座交通枢纽怎样发展出不同产业。越过南岭，珠三角的制造业、广西的边境集市、海南的冬季瓜菜，又把城镇同不同的市场联系起来。",
+          "keywords": []
+        },
+        {
+          "id": "area-southwest",
+          "title": "西南",
+          "sectionId": "module-southwest",
+          "description": "成都平原的水渠、云南的山间坝子和西藏的河谷，是西南人群相对集中的几种地方。跨出一片山地要走很远，集市和交通枢纽因而显得重要。重庆从江边码头长出工业城区，贵州的桥梁则把许多过去隔谷相望的城镇接得更近。",
+          "keywords": []
+        },
+        {
+          "id": "area-northwest",
+          "title": "西北",
+          "sectionId": "module-northwest",
+          "description": "西安、兰州是跨区域交通枢纽，银川的城镇和农田依靠引黄灌区，西宁连接高原与东部河谷，新疆的商路在绿洲与口岸间延伸。各地都在交易粮食与日用品，但一趟货运所跨的距离、沿途能利用的水源和交通方式很不一样。",
+          "keywords": []
+        },
+        {
+          "id": "area-islands-sars",
+          "title": "台湾与港澳",
+          "sectionId": "module-islands-sars",
+          "description": "台湾岛西部有连片农田、城镇和制造业园区；香港、澳门分别位于珠江口东西两岸，港口贸易曾深刻影响两地生活。三地的人口资料各有出处，以下保留原统计范围与口径。",
+          "keywords": []
         }
       ]
     },
@@ -7655,7 +7709,7 @@
           "body": "湖南许多河流先汇入洞庭湖，江西许多河流先汇入鄱阳湖，再与长江相通。湖北沿长江干流同这些地区发生水的联系，流域和行政界各有自己的范围。"
         },
         {
-          "sectionId": "module-northwest",
+          "sectionId": "province-gansu",
           "title": "在西北寻找水源",
           "body": "甘肃河西走廊绿洲仰赖山地来水，甘肃其他地方的河水还可进入黄河和长江水系。干旱省区内部同样有高山和河谷，位置相邻的低地也可能有不同的水源。"
         }
@@ -7944,7 +7998,7 @@
         "china-terrain",
         "landform-landscapes",
         "transport-trade",
-        "agriculture-food"
+        "china-regions"
       ],
       "parts": [
         {
@@ -8111,13 +8165,13 @@
       "rivers",
       "lakes"
     ],
-    "description": "亚洲和欧洲之间，步行可以越过洲界。大洋洲的许多岛屿之间，却隔着一望无边的海。世界陆地分成七大洲，依据既有海陆轮廓，也有沿用至今的地理习惯。认识这七片地方，先看它们的大小和方位，再走进各洲内部，看山脉、海岸和河流怎样把同一洲分成面貌不同的地区。",
+    "description": "世界上约一半的陆地集中在亚洲和非洲。亚洲向西与欧洲连成亚欧大陆，向西南经苏伊士地峡接上非洲。大西洋彼岸，北美洲与南美洲在巴拿马地峡相连。余下两洲的模样很不一样。大洋洲包括澳大利亚大陆、新几内亚等大岛和散布在太平洋上的许多小岛，南极洲则是一片被海洋环绕、被冰盖覆盖的大陆。这些陆地之间，有的隔着大洋，有的只隔着一条沿用已久的洲界。",
     "question": "大洲边界为什么不能直接代替板块边界？",
     "takeaway": "大洲主要按陆地位置与地理惯例划分，板块则依据岩石圈结构和运动，两者的定义不同。",
     "sections": [
       {
         "title": "亚洲与大洋洲相差多少",
-        "body": "按同一套遥感岸线统计，亚洲陆地面积接近大洋洲的五倍。地图把球面摊平时会改变形状和面积，看同一单位绘制的面积条，比较大小更直观。"
+        "body": "亚洲与非洲合计约占世界陆地的一半。大洋洲的陆地面积约为亚洲的五分之一，因为计算时加的是大陆和岛屿的面积，辽阔的岛间海面都在统计之外。南极洲在这幅展开的世界地图上横贯底边，按同一研究的岸线统计，面积在七洲中排第五。"
       },
       {
         "title": "同一大洲可以跨越许多环境",
@@ -8227,7 +8281,7 @@
       },
       {
         "title": "全球变化数据学报 · 2015年全球岛礁、陆地面积与海岸线（表7）",
-        "url": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm"
+        "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html"
       },
       {
         "title": "National Geographic Society · Asia: Physical Geography",
@@ -8239,7 +8293,7 @@
         "id": "asia",
         "title": "亚洲：从广阔内陆到季风海岸",
         "description": "在亚洲北部，河流可以向北汇入北冰洋。沿着大陆向南，却能一直到热带海岸，再经岛屿越过赤道。这样广的纬度跨度，把漫长寒冬与全年炎热的地方都放在了同一洲。东西方向也足够宽，海洋气流抵达内陆盆地之前，还要翻越许多高山。",
-        "detail": "如果从亚洲内陆沿河往海边走，有的河从高山冰雪和山地降水得到补给，穿过狭谷后才进入平原。东部和南部又有许多支流接住季风带来的雨水。这样一条大河的水，既有高处来的，也有一路从两侧低地汇进来的。广阔内陆距海遥远，山地又阻挡和重新分配水汽，形成中亚等地的干旱背景；东亚、南亚和东南亚则深受季节环流影响。河流平原、三角洲和沿海地带为农业、聚落与交通提供条件，内陆绿洲依赖稳定来水，寒冷高地又有不同的牧业与生活方式。这些空间差异，是理解亚洲各区域的起点。",
+        "detail": "青藏高原一带是亚洲许多大河的源区。长江从高原向东，经盆地和平原入东海，最终汇入太平洋。雅鲁藏布江起初沿喜马拉雅山北侧向东流，到山脉东端转向南，进入南亚后称布拉马普特拉河，最终汇入印度洋的孟加拉湾。两条河的源头都在高处，下游的去向却取决于沿途的山脊把水分到哪一侧。广阔内陆距海遥远，山地又阻挡和重新分配水汽，形成中亚等地的干旱背景；东亚、南亚和东南亚则深受季节环流影响。河流平原、三角洲和沿海地带为农业、聚落与交通提供条件，内陆绿洲依赖稳定来水，寒冷高地又有不同的牧业与生活方式。这些空间差异，是理解亚洲各区域的起点。",
         "stops": [
           "asia-continent"
         ]
@@ -8350,7 +8404,7 @@
           },
           {
             "title": "全球变化数据学报 · 2015年全球岛礁、陆地面积与海岸线（表7）",
-            "url": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm"
+            "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html"
           }
         ]
       }
@@ -8420,7 +8474,7 @@
         }
       ],
       "highlights": [
-        "按同一套遥感岸线统计，亚洲陆地面积接近大洋洲的五倍。地图把球面摊平时会改变形状和面积，看同一单位绘制的面积条，比较大小更直观。",
+        "亚洲与非洲合计约占世界陆地的一半。大洋洲的陆地面积约为亚洲的五分之一，因为计算时加的是大陆和岛屿的面积，辽阔的岛间海面都在统计之外。南极洲在这幅展开的世界地图上横贯底边，按同一研究的岸线统计，面积在七洲中排第五。",
         "亚洲北临北冰洋，向南延伸到赤道一带。纬度影响日照，内陆和海岸与水汽来源的距离又不同，北方寒地、中央盆地和季风海岸都在同一洲中。",
         "澳大利亚大陆与周围众多岛屿都属于大洋洲。认识这片区域，既要看各块陆地的大小和地形，也要看岛与岛之间隔着多远的海，港口和航路把哪些地方连在一起。"
       ],
@@ -8433,12 +8487,12 @@
       ]
     },
     "mapGuide": {
-      "summary": "七大洲把大陆和岛屿组织成七个地理区域。亚欧大陆连成一体却分属两洲，大洋洲的陆地则散布在广阔海面上。",
+      "summary": "七大洲中，亚洲与欧洲同在一块大陆上，非洲经苏伊士地峡与亚洲相接。北美洲和南美洲在巴拿马地峡相连。南极洲独处南极周围，大洋洲则把澳大利亚大陆与太平洋上的许多岛群合在一起。沿海岸走，有时能从一洲走到另一洲。留在同一洲，有时反倒要渡海。",
       "sections": [
         {
           "sectionId": "continents-overview",
           "title": "亚洲与大洋洲相差多少",
-          "body": "按同一套遥感岸线统计，亚洲陆地面积接近大洋洲的五倍。地图把球面摊平时会改变形状和面积，看同一单位绘制的面积条，比较大小更直观。"
+          "body": "亚洲与非洲合计约占世界陆地的一半。大洋洲的陆地面积约为亚洲的五分之一，因为计算时加的是大陆和岛屿的面积，辽阔的岛间海面都在统计之外。南极洲在这幅展开的世界地图上横贯底边，按同一研究的岸线统计，面积在七洲中排第五。"
         },
         {
           "sectionId": "asia",
@@ -8477,6 +8531,7 @@
     "overlay": null,
     "stops": [
       "pacific-ocean",
+      "peru-upwelling",
       "atlantic-ocean",
       "indian-ocean",
       "southern-ocean",
@@ -8489,7 +8544,7 @@
       "rivers",
       "lakes"
     ],
-    "description": "把地球仪转到太平洋上方，眼前几乎全是海水。再从南极上空看，太平洋、大西洋和印度洋的南端竟连成一圈。地球只有一片彼此相通的海洋，人们给它的不同部分起了五个名字。大陆怎样围合水域、海峡在哪里收窄、海水沿哪条路流动，决定了每个洋区最值得认识的特点。",
+    "description": "从中国东岸向东横渡太平洋，可以到达美洲西岸。美洲另一侧是大西洋，对岸是欧洲和非洲。非洲东岸面向印度洋，向北航行又能回到亚洲南岸。这三个大洋被大陆分隔，却都向南通入环绕南极洲的南大洋。北极的格局恰好倒过来。北冰洋位于中心，欧亚大陆和北美洲围在四周。五大洋就这样连成一片，有的地方海水可以绕地球一周，有的地方两洋之间的水只能穿过一道狭窄的海峡。",
     "question": "四大洋与五大洋的差别在哪里？",
     "takeaway": "是否单列南大洋，以及各资料采用什么界限。IHO已于2023年承认南大洋、以南纬60°为北界，仍保留国家范围意见与不同研究用途。",
     "sections": [
@@ -8498,12 +8553,12 @@
         "body": "按同一份海洋面积表，太平洋约占五洋合计的一半，面积比大西洋与印度洋合起来还大。附属海归到哪一洋、南大洋的北界画在哪里，都会影响比较结果。"
       },
       {
-        "title": "四洋与五洋怎样换算",
-        "body": "传统四洋将南极洲周围的海水分属三洋。IHO在2023年通过决议，以南纬60°为南大洋北界。纬线便于命名和制图，洋流或水温变化的位置仍会随地点与季节改变。"
+        "title": "南极洲周围的海归哪一洋",
+        "body": "传统四洋划分把南极洲周围的水域分归太平洋、大西洋和印度洋。国际水道测量组织在2023年通过决议，把南纬60°以南的水域单列为南大洋。船越过这条纬线，所在洋区的名称便变了。要知道何处遇上性质不同的海水，还得测量沿途的水温和盐度。"
       },
       {
-        "title": "两极的海陆方向相反",
-        "body": "南大洋围绕一整块大陆，海水可环绕南极洲流动。北极点却位于北冰洋上，大陆和岛屿围在四周，只在部分方向有通往其他海域的水道。"
+        "title": "海风怎样给秘鲁沿岸的鱼群送来养分",
+        "body": "秘鲁近海常有沿岸风。在风和地球自转的共同作用下，表层海水向离岸方向移动，较深处的冷水上涌补位。溶在冷水里的养分随之回到有阳光的水层，养活浮游植物，也供养以它们为食的动物。"
       }
     ],
     "sources": [
@@ -8558,6 +8613,22 @@
       {
         "title": "NASA · Ice and Clouds in the Bering Strait",
         "url": "https://science.nasa.gov/earth/earth-observatory/ice-and-clouds-in-the-bering-strait-42464/"
+      },
+      {
+        "title": "NOAA · 赤道太平洋的信风、上升流与厄尔尼诺",
+        "url": "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns"
+      },
+      {
+        "title": "NOAA · What is upwelling?",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+      },
+      {
+        "title": "NOAA · What are El Niño and La Niña?",
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html"
+      },
+      {
+        "title": "Australian Antarctic Program · Antarctic geography",
+        "url": "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/"
       }
     ],
     "modules": [
@@ -8565,9 +8636,18 @@
         "id": "pacific",
         "title": "太平洋：最广阔的洋盆",
         "description": "许多世界地图从太平洋中部切开球面，摊平时，亚洲东边的海水留在图的右侧，美洲西边的海水却到了左侧。在地球仪上沿任一侧继续走，两片蓝色会连在一起，成为夹在亚洲、大洋洲与美洲之间的同一个大洋。",
-        "detail": "太平洋周缘许多地方位于板块边界，深海沟、岛弧、火山和地震带与俯冲等过程密切相关。海洋面积大，并不意味着海底平坦：大陆架、深海平原、海山和海沟共同构成海底地形，海面以下也有巨大的高差。这片海域既储存和输送热量，也通过蒸发与大气交换水汽。热带太平洋海温和环流变化与厄尔尼诺等现象有关，影响会经大气联系传向远方。沿岸气候仍需结合风、山地和纬度解释；同临太平洋的东亚海岸、美洲西岸与大洋洲岛屿，并不会因此具有相同环境。",
+        "detail": "太平洋周缘许多地方位于板块边界，深海沟、岛弧、火山和地震带与俯冲等过程密切相关。海洋面积大，并不意味着海底平坦：大陆架、深海平原、海山和海沟共同构成海底地形，海面以下也有巨大的高差。赤道附近的太平洋两端，海水的冷暖也不一样。通常，信风从东向西吹，把温暖的表层水推向亚洲和大洋洲一侧，东太平洋的海面相对凉一些。厄尔尼诺发生时，信风减弱，暖水向东扩展，热带降雨集中的海域也随之东移。",
         "stops": [
           "pacific-ocean"
+        ]
+      },
+      {
+        "id": "peru-upwelling",
+        "title": "秘鲁沿岸的上升流怎样养活鱼群",
+        "description": "顺着南美洲西岸来到秘鲁，贴岸的风常向赤道吹。风拖动海面，在地球自转的影响下，表层海水整体向离岸一侧移动。岸边流走的水有一部分从下方得到补充，原先藏在表层之下的冷水逐渐上升。这就是秘鲁沿岸的上升流。",
+        "detail": "这些冷水给海面带来的还有养分。浮游生物的残体向下沉，在较深处被分解，一部分养分便留在深处的海水里。上升流把它们送回有阳光的水层，浮游植物得以大量繁殖，沿岸的浮游动物和鱼群也有了丰富的食物。厄尔尼诺期间，东太平洋的暖水层加厚，上升流带回表层的养分可能减少，变化会一直传到沿岸的渔场。",
+        "stops": [
+          "peru-upwelling"
         ]
       },
       {
@@ -8590,9 +8670,9 @@
       },
       {
         "id": "southern",
-        "title": "南大洋：环绕南极洲的海洋联系",
-        "description": "绕南极洲外围向东走，可以依次经过太平洋、大西洋和印度洋以南的水域，中途没有横跨整个通道的大陆。南大洋因而有一条其他几洋没有的水路，海水能沿着这个环绕大陆的方向不断流动。",
-        "detail": "南极绕极流大体向东环绕南极洲，风、海水密度差异与海底地形共同影响它的运动。这种连通使南大洋参与全球海水、热量和物质交换，也为把这片海域作为独立研究对象提供了自然背景。但洋流和海洋锋面的位置，并不处处沿南纬60°排列。冬季海水冻结，南极洲外面好像又多出一圈白色边缘。到了夏季，海冰范围缩小，南大洋的地理边界仍在原处。岸边还有一种冰，来自大陆上的冰川，向海延伸并浮起后形成冰架。海冰、冰架和地图上的洋界三者各有自己的位置。",
+        "title": "南大洋与南极绕极流",
+        "description": "从南美洲最南端与南极半岛之间的德雷克海峡往东走，可以依次进入大西洋、印度洋和太平洋以南的水域，再回到海峡。任何一块大陆都没有横截这条水路。南半球中高纬度盛行的西风持续推着海面，海水便能绕着南极洲自西向东流，形成南极绕极流。",
+        "detail": "洋流实际走过的路有宽有窄，遇到海底隆起还会转弯。海流两侧较暖和较冷的水团在锋面相遇，旋涡能把一部分海水和热量带过锋面。三大洋南部的海水由此相通。南纬60°是给南大洋划界用的纬线，沿着洋流走，船会时而偏北、时而偏南。冬季海水冻结，南极洲外面好像又多出一圈白色边缘。到了夏季，海冰范围缩小，南大洋的地理边界仍在原处。岸边还有一种冰，来自大陆上的冰川，向海延伸并浮起后形成冰架。海冰、冰架和地图上的洋界三者各有自己的位置。",
         "stops": [
           "southern-ocean"
         ]
@@ -8601,7 +8681,7 @@
         "id": "arctic",
         "title": "北冰洋：大陆环绕的极地海洋",
         "description": "北极点下面是海洋。把视野向四周拉开，才能看见包围它的欧亚大陆、格陵兰和北美洲。北冰洋向太平洋的一侧在白令海峡处收窄，向大西洋的一侧也有海水进出。海面上随季节消长的冰漂浮在水上，这与覆盖南极大陆的厚冰盖很不相同。",
-        "detail": "沿岸大河把陆地上的淡水带进北冰洋，海峡又让来自其他大洋的海水进入。淡水、咸水的密度不同，冷热不同的水也会在不同深度相遇。冬季海水结冰时，一部分盐分留在冰下的水里。到了夏天，融化的海冰又给表层补进较淡的水。环绕的陆地、较狭窄的出口与季节海冰，使北冰洋的交换和通达条件不同于南大洋。沿岸居民、生态系统和航行活动都受到这些条件影响。是否能够航行还取决于冰况、天气、船舶与设施，认识北冰洋的地理位置不能直接替代对某次航程条件的判断。",
+        "detail": "沿岸大河把陆地上的淡水带进北冰洋，海峡又让来自其他大洋的海水进入。淡水、咸水的密度不同，冷热不同的水也会在不同深度相遇。冬季海水结冰时，一部分盐分留在冰下的水里。到了夏天，融化的海冰又给表层补进较淡的水。把两极的海水各沿纬线追踪一圈，差别就出来了。在南极洲外围，西风推动的海水可以沿南极绕极流一路向东，依次经过三大洋南端。在北极周边，同样绕行却会遇到大陆。太平洋海水要从白令海峡进入北冰洋，大西洋一侧的海水则经格陵兰附近等通道交换。两极都能结海冰，海冰下面的水能从哪里来、往哪里去，却取决于截然不同的海陆分布。",
         "stops": [
           "arctic-ocean"
         ]
@@ -8650,15 +8730,16 @@
       }
     ],
     "reading": {
-      "coverId": "world-land-ocean-map",
+      "coverId": "world-oceans-map",
       "keywords": [
         "五大洋",
         "同一片海洋中的五个洋区",
         "四大洋与五大洋：分歧与现行约定",
         "太平洋：最广阔的洋盆",
+        "秘鲁沿岸的上升流怎样养活鱼群",
         "大西洋：位于两侧大陆之间",
         "印度洋：北部受大陆围合的季风洋区",
-        "南大洋：环绕南极洲的海洋联系",
+        "南大洋与南极绕极流",
         "北冰洋：大陆环绕的极地海洋",
         "世界海洋",
         "四大洋",
@@ -8666,7 +8747,12 @@
         "IHO",
         "南纬60°",
         "南纬60度",
-        "海陆分布"
+        "海陆分布",
+        "洋流、季风与海陆联系",
+        "洋流",
+        "秘鲁上升流",
+        "厄尔尼诺",
+        "南极绕极流"
       ],
       "chapters": [
         {
@@ -8682,6 +8768,10 @@
           "title": "太平洋：最广阔的洋盆"
         },
         {
+          "id": "peru-upwelling",
+          "title": "秘鲁沿岸的上升流怎样养活鱼群"
+        },
+        {
           "id": "atlantic",
           "title": "大西洋：位于两侧大陆之间"
         },
@@ -8691,7 +8781,7 @@
         },
         {
           "id": "southern",
-          "title": "南大洋：环绕南极洲的海洋联系"
+          "title": "南大洋与南极绕极流"
         },
         {
           "id": "arctic",
@@ -8700,20 +8790,20 @@
       ],
       "highlights": [
         "按同一份海洋面积表，太平洋约占五洋合计的一半，面积比大西洋与印度洋合起来还大。附属海归到哪一洋、南大洋的北界画在哪里，都会影响比较结果。",
-        "传统四洋将南极洲周围的海水分属三洋。IHO在2023年通过决议，以南纬60°为南大洋北界。纬线便于命名和制图，洋流或水温变化的位置仍会随地点与季节改变。",
-        "南大洋围绕一整块大陆，海水可环绕南极洲流动。北极点却位于北冰洋上，大陆和岛屿围在四周，只在部分方向有通往其他海域的水道。"
+        "传统四洋划分把南极洲周围的水域分归太平洋、大西洋和印度洋。国际水道测量组织在2023年通过决议，把南纬60°以南的水域单列为南大洋。船越过这条纬线，所在洋区的名称便变了。要知道何处遇上性质不同的海水，还得测量沿途的水温和盐度。",
+        "秘鲁近海常有沿岸风。在风和地球自转的共同作用下，表层海水向离岸方向移动，较深处的冷水上涌补位。溶在冷水里的养分随之回到有阳光的水层，养活浮游植物，也供养以它们为食的动物。"
       ],
-      "minutes": 7,
+      "minutes": 8,
       "relatedTopicIds": [
         "world-continents",
         "world-regional-comparison",
-        "world-ocean-monsoon",
+        "map-climate",
         "world-polar-comparison",
         "transport-trade"
       ]
     },
     "mapGuide": {
-      "summary": "大陆把全球海洋分隔出形状、大小各异的水域，海水又经海峡和开放海域相通。认识五大洋，先比较面积，再看哪一侧有大陆，哪一侧通向别的大洋。",
+      "summary": "太平洋西临亚洲和大洋洲，东抵美洲，大西洋位于美洲与欧非之间，印度洋伸入非洲、亚洲和澳大利亚大陆之间。这三片海水往南都汇入南大洋。到了北极，海水被大陆与岛屿围在中间，北冰洋只在几处与外洋相通，白令海峡便是它通往太平洋的门户。",
       "sections": [
         {
           "sectionId": "oceans-overview",
@@ -8722,19 +8812,19 @@
         },
         {
           "sectionId": "four-or-five-oceans",
-          "title": "四洋与五洋怎样换算",
-          "body": "传统四洋将南极洲周围的海水分属三洋。IHO在2023年通过决议，以南纬60°为南大洋北界。纬线便于命名和制图，洋流或水温变化的位置仍会随地点与季节改变。"
+          "title": "南极洲周围的海归哪一洋",
+          "body": "传统四洋划分把南极洲周围的水域分归太平洋、大西洋和印度洋。国际水道测量组织在2023年通过决议，把南纬60°以南的水域单列为南大洋。船越过这条纬线，所在洋区的名称便变了。要知道何处遇上性质不同的海水，还得测量沿途的水温和盐度。"
         },
         {
-          "sectionId": "arctic",
-          "title": "两极的海陆方向相反",
-          "body": "南大洋围绕一整块大陆，海水可环绕南极洲流动。北极点却位于北冰洋上，大陆和岛屿围在四周，只在部分方向有通往其他海域的水道。"
+          "sectionId": "peru-upwelling",
+          "title": "海风怎样给秘鲁沿岸的鱼群送来养分",
+          "body": "秘鲁近海常有沿岸风。在风和地球自转的共同作用下，表层海水向离岸方向移动，较深处的冷水上涌补位。溶在冷水里的养分随之回到有阳光的水层，养活浮游植物，也供养以它们为食的动物。"
         }
       ],
       "cases": [
         {
-          "id": "pacific-ocean",
-          "prompt": "观察亚洲、大洋洲与美洲之间的广阔海洋位置。"
+          "id": "peru-upwelling",
+          "prompt": "找到南美洲西岸的秘鲁近海，辨认上升流案例所在的太平洋东侧。"
         },
         {
           "id": "southern-ocean",
@@ -9672,7 +9762,8 @@
       "pampas",
       "okavango-delta",
       "sundarbans-mangroves",
-      "namib-sand-sea"
+      "namib-sand-sea",
+      "kafa-coffee"
     ],
     "layers": [
       "terrain",
@@ -9764,6 +9855,15 @@
           "namib-sand-sea"
         ],
         "partTitle": "森林、草原与湿地"
+      },
+      {
+        "id": "world-ecosystems-forest-coffee",
+        "title": "卡法山地森林里的野生咖啡",
+        "description": "埃塞俄比亚西南部卡法的山地森林里，生长着野生的阿拉比卡咖啡。当地人进林采咖啡，也会用野生植株的种子和幼苗栽种。管理得更密集的地块，为了让咖啡更好采收，人们会清除林下的灌木和杂草。即使从远处望去仍是一片树冠，林下能留下哪些植物也会随之改变。保住原有森林，还能让野生咖啡种群中丰富的遗传差异延续下去。",
+        "stops": [
+          "kafa-coffee"
+        ],
+        "partTitle": "森林、草原与湿地"
       }
     ],
     "sources": [
@@ -9842,6 +9942,18 @@
       {
         "title": "NOAA · What is upwelling?",
         "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+      },
+      {
+        "title": "UNESCO MAB · Kafa",
+        "url": "https://www.unesco.org/en/mab/kafa"
+      },
+      {
+        "title": "NASA Earth Observatory · East Africa",
+        "url": "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/"
+      },
+      {
+        "title": "UNESCO · 卡法生物圈保护区的野生咖啡资源与利用",
+        "url": "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use"
       }
     ],
     "geometryNote": "本专题用已有地理对象和有来源的案例点辅助定位；过程示意图不表示真实分布范围，未推测地貌边界。 主题用已有真实要素和明确的案例参考点定位。未核验到范围一致的图形时保留点位，不由点位连线或国家范围推画自然区、板块、生态、产业或交通边界。",
@@ -9899,17 +10011,19 @@
         "红树林",
         "海岸湿地",
         "沙丘",
-        "雾漠"
+        "雾漠",
+        "经济作物",
+        "生物多样性"
       ],
       "highlights": [
         "把土壤剖开，常能看到有根的表层、颜色和结构不同的下层，再往下是岩石风化物或原来堆积在这里的沉积物。",
         "雨后，有些水很快顺着大孔隙向下排，有些被较细的孔隙留住，植物能在天晴后继续吸收其中的一部分。",
         "不是。颜色只是线索，作物还需要合适的排水、质地、酸碱性、养分和温度条件。"
       ],
-      "minutes": 5,
+      "minutes": 6,
       "relatedTopicIds": [
         "landform-landscapes",
-        "agriculture-food",
+        "china-regions",
         "water-cycle",
         "world-terrain"
       ],
@@ -9954,7 +10068,9 @@
             "红树林",
             "海岸湿地",
             "沙丘",
-            "雾漠"
+            "雾漠",
+            "经济作物",
+            "生物多样性"
           ]
         }
       ],
@@ -10006,6 +10122,10 @@
         {
           "id": "world-ecosystems-section-3",
           "title": "森林与草原都在持续变化"
+        },
+        {
+          "id": "world-ecosystems-module-forest-coffee",
+          "title": "卡法山地森林里的野生咖啡"
         },
         {
           "id": "world-ecosystems-module-grasslands",
@@ -10060,243 +10180,6 @@
         {
           "id": "okavango-delta",
           "prompt": "沿内陆水系寻找来水方向，理解湿地为何不只受当地降雨影响。"
-        }
-      ]
-    }
-  },
-  {
-    "id": "world-ocean-monsoon",
-    "title": "洋流、季风与海陆联系",
-    "region": "world",
-    "group": "climate",
-    "kind": "connections",
-    "shared": false,
-    "overlay": "climate",
-    "stops": [
-      "gulf-stream",
-      "peru-upwelling",
-      "atacama-desert",
-      "indian-monsoon",
-      "deccan-plateau",
-      "southern-ocean"
-    ],
-    "layers": [
-      "terrain",
-      "borders"
-    ],
-    "description": "印度西海岸和南美洲的阿塔卡马都面向大海，一边迎来丰沛的季风雨，另一边许多地方常年干旱。海边有取之不尽的水，怎么会有这样的差别？先要分开看两件事，海里的水流向哪里，海面上的空气又吹向哪里。",
-    "question": "近海空气有水汽，为什么仍可能少雨？",
-    "takeaway": "水汽还需要适当的抬升和冷却条件才能形成降水。稳定或下沉的空气等因素可能抑制降雨。",
-    "sections": [
-      {
-        "title": "海水也有来路和去向",
-        "body": "海面看上去很平静，水体仍能持续向一定方向移动，这就是洋流。近海面的水受风推动，运动又受到地球自转和大陆岸线影响。温度和盐度造成的海水密度差，也参与不同深度之间的水体交换。大洋之间的热量、盐分和养分，就能随海水一起迁移。岸边的水看起来一直都在，构成这片水面的海水却可以一批接一批地换。假如流来的是低纬度受过太阳加热的水，它到达较冷海域后，仍会把一部分热量交给那里的空气和邻近海水。洋流所搬运的热量，正来自这批水在出发地与到达地的温差。"
-      },
-      {
-        "title": "秘鲁海岸，表层的水从哪里补来",
-        "body": "在秘鲁的一些沿岸海域，适当方向的沿岸风持续吹拂，风和地球自转的共同作用能使表层海水向离岸方向移动。岸边表层的水流走了，下面较冷的水就会上升来补充，这种流动叫上升流。表层海水光照充足，有时却缺少浮游植物需要的营养物质。上升流把较深处含有营养物质的水送进有光的水层，浮游植物得到生长条件，吃浮游生物的小型动物和鱼类也由此受益。一个发生在海面以下的过程，就这样影响到沿岸的食物网。为什么营养物质会积存在较深处？有光的表层养活了浮游生物，死亡的生物残体和排泄物有一部分向下沉。在较深的水里，它们被分解，其中的营养元素又进入水中。上升流让先前沉下去的一部分养分重新回到有光的水层。只看表面的一片冷水，容易漏掉这段看不见的循环。"
-      },
-      {
-        "title": "印度夏季的风怎样带来雨季",
-        "body": "海洋的水不停流动，海面上的大气也在换位置。春夏之交，南亚陆地比邻近海洋升温快。陆地上方的空气受热膨胀，海陆间的气压分布发生变化，配合随季节移动的热带雨带和大尺度环流，夏季盛行风得以从海洋输送湿空气。到了冷季，陆地降温又比海洋快，多地盛行风转为从大陆吹来。这样随季节转换的大范围风系，就叫季风。进入暖季以后，雨带也会前进、停留或减弱。气象上说雨季已经开始，描述的是这段时日来风和降水的总体改变。某地今天会不会有暴雨，还要看当天的风和云怎样发展。从印度西海岸向东越过西高止山脉，可以沿一条路线看到这个过程的两面。面海一侧，湿空气上坡时因膨胀而降温。向另一侧下坡时，空气已经失去部分水分，又在下沉中增温，原有的云滴还可能蒸发。越过山地进入德干高原，虽然离雨多的西坡并不特别远，收到的雨却可能少得多。"
-      },
-      {
-        "title": "同样临海，水汽去了哪里",
-        "body": "海洋是水汽来源，水汽要变成落到地面的雨，还需要足够的冷却和抬升。阿塔卡马沿岸附近的冷水有助于保持近地空气层稳定，大范围下沉气流和山地对水汽路径的阻挡也共同限制降水。空气在贴近海面的薄层中凝结成雾，仍可能长不成带来大雨的厚云。"
-      }
-    ],
-    "sources": [
-      {
-        "title": "NOAA · Ocean currents",
-        "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents"
-      },
-      {
-        "title": "NOAA · What is upwelling?",
-        "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
-      },
-      {
-        "title": "NOAA · What are El Niño and La Niña?",
-        "url": "https://oceanservice.noaa.gov/facts/ninonina.html"
-      },
-      {
-        "title": "NOAA NESDIS · What Is a Monsoon?",
-        "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon"
-      },
-      {
-        "title": "NOAA AOML · Antarctic Circumpolar Current",
-        "url": "https://www.aoml.noaa.gov/phod/altimetry/cvar/acc/index.php"
-      },
-      {
-        "title": "NASA Astrobiology · The Driest Place on Earth",
-        "url": "https://astrobiology.nasa.gov/news/the-driest-place-on-earth/"
-      },
-      {
-        "title": "National Geographic Society · South America: Physical Geography",
-        "url": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
-      },
-      {
-        "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
-        "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
-      },
-      {
-        "title": "NASA Earth Observatory · Lonar Crater, India",
-        "url": "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/"
-      },
-      {
-        "title": "NSIDC · How does Antarctic sea ice differ from Arctic sea ice?",
-        "url": "https://nsidc.org/learn/ask-scientist/how-does-antarctic-sea-ice-differ-arctic-sea-ice"
-      }
-    ],
-    "modules": [
-      {
-        "id": "currents",
-        "title": "海水移动",
-        "description": "墨西哥湾流沿北美东岸近海向较高纬度输送暖水。这里突出的是大量海水沿海盆表面的水平位移。在秘鲁沿岸，更值得注意的是补进表层的那部分水来自下面。温度计都能测出海温差别，造成差别的水路却可以有横向、竖向之别。",
-        "stops": [
-          "gulf-stream",
-          "peru-upwelling"
-        ],
-        "detail": "厄尔尼诺发生时，同一片秘鲁近海也可能和平时很不一样。赤道太平洋通常有向西吹的信风，厄尔尼诺期间信风减弱，暖的表层海水向东扩展。当东部海域的暖水层变厚，能补到表层的富营养冷水会减少。海面变暖和浮游生物食物供应改变，原来可以是同一次海洋变化的后果。"
-      },
-      {
-        "id": "coast-land",
-        "title": "海洋与陆地",
-        "description": "回到印度和阿塔卡马，印度季风雨季有持续从海面输来的湿空气，又有山地抬升。阿塔卡马尽管也接近水汽，沿岸近地层容易稳定，水汽不易升高形成深厚雨云。地图上两地都靠海，只有把海温、风向和地形合起来，降水的差别才有了解释。",
-        "stops": [
-          "atacama-desert",
-          "indian-monsoon",
-          "deccan-plateau"
-        ],
-        "detail": "如果只在海岸各放一支温度计和一只雨量筒，就会看到两地一个偏凉干旱，一个暖季多雨。想解释读数，还可以加上三条线索。海面上看海水从哪里来，半空中看风从哪里来，陆地上再看风的前方有没有山。这三条线索能把同样靠海的两处地方区分开。"
-      },
-      {
-        "id": "circumpolar",
-        "title": "连接海盆",
-        "description": "在南极洲周围，大陆没有像一堵墙那样横截整圈洋面。强劲的西风有助于驱动海水自西向东绕行，这股环流连通太平洋、大西洋和印度洋。真实海流会转弯、分支和形成涡旋，暖水与冷水也在锋面附近交换。给五大洋划出的界线方便标位置，水和热量却可以继续穿过它。",
-        "stops": [
-          "southern-ocean"
-        ]
-      }
-    ],
-    "geometryNote": "主题用已有真实要素和明确的案例参考点定位。未核验到范围一致的图形时保留点位，不由点位连线或国家范围推画自然区、板块、生态、产业或交通边界。",
-    "visuals": [
-      {
-        "kind": "comparison",
-        "title": "三种海陆过程",
-        "columns": [
-          "过程",
-          "主要输送",
-          "案例"
-        ],
-        "rows": [
-          [
-            "暖流",
-            "海水与热量",
-            "墨西哥湾流"
-          ],
-          [
-            "上升流",
-            "深层水与营养盐",
-            "秘鲁沿岸"
-          ],
-          [
-            "季风",
-            "季节来风与水汽",
-            "印度季风"
-          ]
-        ],
-        "note": "概念比较；本图未加载实时海流、风场或海温。"
-      }
-    ],
-    "reading": {
-      "coverId": "rain-shadow-landscape-illustration",
-      "keywords": [
-        "洋流",
-        "热量输送",
-        "上升流",
-        "海洋生态",
-        "沿海沙漠",
-        "海陆联系",
-        "季风",
-        "水热季节",
-        "高原",
-        "火山岩",
-        "南大洋",
-        "极地环流"
-      ],
-      "highlights": [
-        "海面看上去很平静，水体仍能持续向一定方向移动，这就是洋流。",
-        "在秘鲁的一些沿岸海域，适当方向的沿岸风持续吹拂，风和地球自转的共同作用能使表层海水向离岸方向移动。",
-        "水汽还需要适当的抬升和冷却条件才能形成降水。稳定或下沉的空气等因素可能抑制降雨。"
-      ],
-      "minutes": 5,
-      "relatedTopicIds": [
-        "map-climate",
-        "weather-systems",
-        "world-terrain"
-      ],
-      "chapters": [
-        {
-          "id": "section-1",
-          "title": "海水也有来路和去向"
-        },
-        {
-          "id": "section-2",
-          "title": "秘鲁海岸，表层的水从哪里补来"
-        },
-        {
-          "id": "module-currents",
-          "title": "墨西哥湾流与秘鲁沿岸：两种海水运动"
-        },
-        {
-          "id": "section-3",
-          "title": "印度夏季的风怎样带来雨季"
-        },
-        {
-          "id": "section-4",
-          "title": "同样临海，水汽去了哪里"
-        },
-        {
-          "id": "module-coast-land",
-          "title": "阿塔卡马与印度：水汽的不同去向"
-        },
-        {
-          "id": "module-circumpolar",
-          "title": "一股绕着南极洲走的海流"
-        }
-      ]
-    },
-    "mapGuide": {
-      "summary": "洋流运送的是海水，季风搬来的是空气和其中的水汽。同一片海能同时影响附近渔场和陆上的降雨，两条路径各有自己的条件。",
-      "sections": [
-        {
-          "sectionId": "section-2",
-          "title": "深处的水进入阳光里",
-          "body": "在秘鲁沿岸，沿岸风配合地球自转，可以使表层海水向离岸方向移动。较深的冷水随之上升，把营养物质送进有光照的水层，为浮游植物和海洋食物网提供条件。"
-        },
-        {
-          "sectionId": "section-3",
-          "title": "一季来风带来水汽",
-          "body": "印度夏季常有湿润空气从海洋抵达陆地。空气沿山地抬升，冷却后形成云雨。山前和山后接到的雨量不同，雨季里也会有若干天少雨。"
-        },
-        {
-          "sectionId": "section-4",
-          "title": "为什么海边也会少雨",
-          "body": "阿塔卡马沿海冷水有助于保持近地空气稳定，区域下沉气流与山地也共同限制降水。近地层能够有雾，水汽却很难升高并发展成深厚的雨云。"
-        }
-      ],
-      "cases": [
-        {
-          "id": "gulf-stream",
-          "prompt": "结合海洋位置阅读热量输送，注意参考点不表示完整流路。"
-        },
-        {
-          "id": "peru-upwelling",
-          "prompt": "从沿岸位置认识上升流，再与水平海流的作用比较。"
-        },
-        {
-          "id": "indian-monsoon",
-          "prompt": "对照海陆与山地，使用季节变化的线索阅读风和降水。"
         }
       ]
     }
@@ -12017,7 +11900,6 @@
       "minutes": 4,
       "relatedTopicIds": [
         "china-provinces",
-        "world-ocean-monsoon",
         "map-climate"
       ],
       "chapters": [
@@ -12323,6 +12205,302 @@
           "id": "yangtze-delta",
           "prompt": "观察低平河口与城市的位置，阅读海平面、沉降和防护条件；这里不显示淹没预测。"
         }
+      ]
+    }
+  },
+  {
+    "id": "china-near-seas",
+    "title": "中国近海、海峡与岛屿",
+    "region": "china",
+    "shared": false,
+    "group": "water",
+    "kind": "collection",
+    "overlay": null,
+    "description": "黄河、长江和珠江都向海里送水，河口外的海却各有模样。黄河流进被两座半岛环抱的渤海，长江口外是东海宽广的大陆架，珠江的几条水道则分别通向南海。把陆上的河流向海上多追一程，就能把近海、海峡和岛屿放回同一张地图。",
+    "question": "东海的平均水深比黄海大得多，为什么长江口外仍有大片浅水？",
+    "takeaway": "平均值包含整个海区。东海西部有宽广的大陆架，靠近琉球群岛一侧还有深海槽；两者共同影响平均水深。",
+    "geometryNote": "四海、台湾海峡和琼州海峡使用 Natural Earth 海洋地理标注参考面。渤海海峡保留地名参考点。岛屿沿用自然地理范围，水深比较取自自然资源部公报。",
+    "stops": [
+      "bohai-sea",
+      "yellow-sea",
+      "east-china-sea",
+      "south-china-sea",
+      "bohai-strait",
+      "yellow-river",
+      "yangtze-delta",
+      "ningbo-zhoushan-port",
+      "taiwan-strait",
+      "taiwan-region",
+      "pearl-delta",
+      "qiongzhou-strait",
+      "hainan-island"
+    ],
+    "layers": [
+      "terrain",
+      "borders",
+      "provinces",
+      "rivers"
+    ],
+    "modules": [
+      {
+        "id": "four-seas",
+        "title": "从渤海到南海，海底怎样变深",
+        "description": "中国大陆东侧和东南侧的海水向太平洋敞开。从北向南，渤海藏在辽东半岛和山东半岛之间，黄海位于中国大陆与朝鲜半岛之间。到了长江口，海岸转向西南，外面是东海。再往南，珠江口和海南岛面向南海，海面一直伸向中南半岛和东南亚的岛屿。",
+        "detail": "海岸以下，陆地常会以缓坡向水下延伸很远，形成大陆架。渤海和黄海都是陆架浅海。东海也有很宽的陆架，靠近琉球群岛的一侧却有深得多的冲绳海槽。南海四周的浅海向中央海盆倾斜，海盆里大片平坦海底上方的水柱厚达四五千米。把整片海摊开来平均，浅海底占多大面积、深海槽或海盆占多大面积，都会影响结果。因此，图中的东海平均水深远大于黄海，长江口外仍有大片浅水。南海的平均值最高，走进海南岛的海湾，同样会遇到滩地和浅水。",
+        "stops": [
+          "bohai-sea",
+          "yellow-sea",
+          "east-china-sea",
+          "south-china-sea"
+        ]
+      },
+      {
+        "id": "bohai-gateway",
+        "title": "两座半岛围出的海，向哪里开口",
+        "description": "渤海的岸线向三个方向凹入陆地。西侧是天津濒临的渤海湾，北面是辽东湾，南面是山东北岸的莱州湾。北面的辽东半岛向西南伸，南面的山东半岛向东伸，两个伸进海里的陆地把渤海与黄海隔开了大半。半岛远端之间还留有水面，渤海海峡便开在这里。来自内陆的黄河水汇入渤海，和海水混合后可以经过这个出口同黄海交换。",
+        "detail": "黄河带来的泥沙有一部分沉在河口，久而久之，陆地便从山东北岸伸入渤海。新陆地也会后退。1996年，黄河下游经人工改道转向东北。对照改道前后的卫星影像，新口门一侧伸出陆地，失去泥沙接济的旧口门却有岸段遭到侵蚀。同一片三角洲，一头在长，另一头可以在退。",
+        "stops": [
+          "bohai-strait",
+          "yellow-river"
+        ]
+      },
+      {
+        "id": "yellow-sea-flats",
+        "title": "黄海西岸，候鸟等潮退",
+        "description": "从山东半岛外侧往南，到江苏盐城一带，海岸铺展成很缓的泥滩。附近和远方的河流把细颗粒送到海里，潮水和沿岸水流又将它们搬运、分选。有些岸段的泥沙逐渐积厚，低潮时大片滩面就会露出来。因而一张影像拍在涨潮时，另一张拍在退潮时，图上看起来的水边可能相距很远。",
+        "detail": "退潮把埋在潮间带里的食物送到鸟喙够得着的地方。迁徙途中的鸻鹬类在裸露的泥滩取食，涨潮后到较高的地面歇息。它们要在这里补足飞往下一站所需的能量。保护一处候鸟停歇地，既要有退潮后能觅食的滩，也要有高潮时仍露出水面的栖息处。",
+        "stops": [
+          "yellow-sea"
+        ]
+      },
+      {
+        "id": "yangtze-zhoushan",
+        "title": "长江口以南，舟山群岛散在杭州湾外",
+        "description": "长江向东穿过三角洲平原，到上海一带分汊入海。江水从狭窄河道进入开阔的东海，淡水开始与海水混合。继续沿岸向南，紧邻长江口的是杭州湾，舟山群岛散布在杭州湾外缘。长江口、杭州湾、舟山群岛在地图上挨得很近，一个是大河出口，一个是海岸向陆地凹入的海湾，还有一个由许多露出海面的岛屿组成。",
+        "detail": "舟山岛是群岛里最大的一座。它的北面还有岱山岛、衢山岛，更远处是嵊泗列岛。水道可以从岛与岛之间穿过，港口也就有机会同时接入顺着大陆海岸南北来往的航线和通往长江流域的水路。要解释宁波舟山港为什么建在这里，既要看岛间的港湾，也要看群岛身后的河口和大陆。",
+        "stops": [
+          "east-china-sea",
+          "yangtze-delta",
+          "ningbo-zhoushan-port"
+        ]
+      },
+      {
+        "id": "taiwan-strait",
+        "title": "台湾岛的两岸，朝向不同的海",
+        "description": "福建沿岸与台湾岛西岸之间，是一道大致沿东北—西南方向延伸的浅海水道。沿台湾海峡往东北可以进入开阔的东海，往西南通向南海北部。对沿海航行的船来说，海峡顺着两岸延伸。若从福建去台湾岛，方向便转为横过海峡。同一道水，对两种行程有不同的意义。",
+        "detail": "再把目光从海峡移到岛的另一侧。台湾岛的山地大致沿岛身伸展，西侧为较宽的平原，隔着海峡与福建沿岸相对。跨过山地到东岸，迎面已经是开阔的太平洋。岛屿在这里构成两种海面之间清楚可见的陆地。",
+        "stops": [
+          "taiwan-strait",
+          "taiwan-region"
+        ]
+      },
+      {
+        "id": "hainan-and-south-china-sea",
+        "title": "从珠江口到海南岛，陆岸转向北部湾",
+        "description": "珠江在三角洲分成多条水道，分别注入南海。沿广东海岸向西，到了向南突出的雷州半岛，大陆和近旁的海南岛看起来几乎可以连上。到了半岛南端的徐闻，陆路却被东西向的琼州海峡截断。向南渡海，北岸的半岛换成了南岸的海南岛。沿海峡向西走，水面则在北部湾展开。",
+        "detail": "海南岛以南，海面向外延伸，水下先是环岛的浅水，远处才是深海盆地。沿岸生活接触到的往往是珠江口的潮水、渡船横过的海峡、渔港边的浅湾。它们都在南海，却与海盆中央相隔很远。从河口、海峡到深海，各处的水深和同陆地的联系都在变化。",
+        "stops": [
+          "south-china-sea",
+          "pearl-delta",
+          "qiongzhou-strait",
+          "hainan-island"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "title": "渤海的出口在哪里",
+        "body": "山东半岛与辽东半岛向海里伸出，隔着渤海海峡相望。开口以西是渤海，向东则进入中国大陆与朝鲜半岛之间的黄海。黄河在渤海岸边落下泥沙，潮流继续搬运其中一部分。"
+      },
+      {
+        "title": "岛外的海能有多深",
+        "body": "渤海和黄海铺展在平缓的大陆架上。到了东海，长江口外的浅水陆架仍很宽，靠琉球群岛一侧却有深海槽。再向南，南海中部有深达数千米的海盆，沿海南岛一带仍能见到浅湾。"
+      },
+      {
+        "title": "顺着海峡走，还是横过海峡",
+        "body": "台湾岛与福建之间的海峡沿东北—西南方向延伸，南端通向南海。海南岛北边的琼州海峡却近乎东西向。船从雷州半岛去海南岛要向南横渡，沿着海峡向西航行才会进入北部湾。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
+      },
+      {
+        "title": "中国海洋大学 · 中国的管辖海域（渤海、黄海、东海地理概况）",
+        "url": "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 渤海",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html"
+      },
+      {
+        "title": "NASA Earth Observatory · World of Change: Yellow River Delta",
+        "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/"
+      },
+      {
+        "title": "UNESCO 世界遗产中心 · 中国黄（渤）海候鸟栖息地",
+        "url": "https://whc.unesco.org/en/list/1606/"
+      },
+      {
+        "title": "盐城市人民政府 · 条子泥湿地迁徙监测",
+        "url": "https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html"
+      },
+      {
+        "title": "舟山市政协 · 舟山简介",
+        "url": "https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html"
+      },
+      {
+        "title": "海南省人民政府 · 海南省概况（地理位置）",
+        "url": "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 中国的海峡",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html"
+      },
+      {
+        "title": "NGA GEOnet Names Server · 渤海海峡（UFI −1899028）",
+        "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028"
+      },
+      {
+        "title": "Natural Earth · 海洋与海峡标注参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+      },
+      {
+        "title": "Natural Earth · 自然地理区域参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      }
+    ],
+    "visuals": [
+      {
+        "kind": "bars",
+        "title": "四个海区的平均水深",
+        "unit": "米",
+        "rows": [
+          {
+            "label": "渤海",
+            "value": 18,
+            "place": "bohai-sea"
+          },
+          {
+            "label": "黄海",
+            "value": 44,
+            "place": "yellow-sea"
+          },
+          {
+            "label": "东海",
+            "value": 370,
+            "place": "east-china-sea"
+          },
+          {
+            "label": "南海",
+            "value": 1212,
+            "place": "south-china-sea"
+          }
+        ],
+        "note": "各海区统一采用自然资源部《2023年中国海洋生态预警监测公报》第一章第3页的平均值。海图上某一处的实际水深要看当地海底地形。",
+        "sources": [
+          {
+            "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+            "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
+          }
+        ]
+      }
+    ],
+    "mapGuide": {
+      "summary": "黄河在山东北岸入渤海，长江到上海一带入东海，珠江沿三角洲水道进入南海。把三处河口连起来，中国大陆东侧的海岸轮廓就有了几个好记的落点。北面两座半岛围出浅海，东南沿岸岛屿渐多，到了海南岛，海岸转向北部湾。",
+      "sections": [
+        {
+          "sectionId": "bohai-gateway",
+          "title": "渤海的出口在哪里",
+          "body": "山东半岛与辽东半岛向海里伸出，隔着渤海海峡相望。开口以西是渤海，向东则进入中国大陆与朝鲜半岛之间的黄海。黄河在渤海岸边落下泥沙，潮流继续搬运其中一部分。"
+        },
+        {
+          "sectionId": "four-seas",
+          "title": "岛外的海能有多深",
+          "body": "渤海和黄海铺展在平缓的大陆架上。到了东海，长江口外的浅水陆架仍很宽，靠琉球群岛一侧却有深海槽。再向南，南海中部有深达数千米的海盆，沿海南岛一带仍能见到浅湾。"
+        },
+        {
+          "sectionId": "hainan-and-south-china-sea",
+          "title": "顺着海峡走，还是横过海峡",
+          "body": "台湾岛与福建之间的海峡沿东北—西南方向延伸，南端通向南海。海南岛北边的琼州海峡却近乎东西向。船从雷州半岛去海南岛要向南横渡，沿着海峡向西航行才会进入北部湾。"
+        }
+      ],
+      "cases": [
+        {
+          "id": "bohai-strait",
+          "prompt": "比较山东半岛、辽东半岛和渤海东侧开口的位置。"
+        },
+        {
+          "id": "taiwan-strait",
+          "prompt": "比较台湾岛的西岸与东岸各自面对的水面。"
+        },
+        {
+          "id": "qiongzhou-strait",
+          "prompt": "观察雷州半岛、海南岛和西侧北部湾怎样相接。"
+        }
+      ]
+    },
+    "reading": {
+      "coverId": "china-near-seas-map",
+      "keywords": [
+        "中国近海",
+        "渤海",
+        "黄海",
+        "东海",
+        "南海",
+        "渤海海峡",
+        "台湾海峡",
+        "琼州海峡",
+        "舟山群岛",
+        "海南岛",
+        "辽东半岛",
+        "山东半岛",
+        "雷州半岛",
+        "大陆架",
+        "长江口",
+        "杭州湾",
+        "珠江口",
+        "北部湾",
+        "黄河三角洲",
+        "潮滩"
+      ],
+      "chapters": [
+        {
+          "id": "four-seas",
+          "title": "从渤海到南海，海底怎样变深"
+        },
+        {
+          "id": "bohai-gateway",
+          "title": "两座半岛围出的海，向哪里开口"
+        },
+        {
+          "id": "yellow-sea-flats",
+          "title": "黄海西岸，候鸟等潮退"
+        },
+        {
+          "id": "yangtze-zhoushan",
+          "title": "长江口以南，舟山群岛散在杭州湾外"
+        },
+        {
+          "id": "taiwan-strait",
+          "title": "台湾岛的两岸，朝向不同的海"
+        },
+        {
+          "id": "hainan-and-south-china-sea",
+          "title": "从珠江口到海南岛，陆岸转向北部湾"
+        }
+      ],
+      "highlights": [
+        "山东半岛与辽东半岛向海里伸出，隔着渤海海峡相望。开口以西是渤海，向东则进入中国大陆与朝鲜半岛之间的黄海。黄河在渤海岸边落下泥沙，潮流继续搬运其中一部分。",
+        "渤海和黄海铺展在平缓的大陆架上。到了东海，长江口外的浅水陆架仍很宽，靠琉球群岛一侧却有深海槽。再向南，南海中部有深达数千米的海盆，沿海南岛一带仍能见到浅湾。",
+        "台湾岛与福建之间的海峡沿东北—西南方向延伸，南端通向南海。海南岛北边的琼州海峡却近乎东西向。船从雷州半岛去海南岛要向南横渡，沿着海峡向西航行才会进入北部湾。"
+      ],
+      "minutes": 5,
+      "relatedTopicIds": [
+        "china-rivers",
+        "world-oceans",
+        "transport-trade"
       ]
     }
   }

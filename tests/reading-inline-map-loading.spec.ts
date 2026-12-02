@@ -1,11 +1,11 @@
 import {expect,test} from '@playwright/test'
-import {studyReady as baseReady,sourceLoaded} from './map-readiness'
+import {studyReady as baseReady} from './map-readiness'
 
 test.use({reducedMotion:'reduce'})
 
 test('figure map: controls wait for the real geometry before accepting a selection',async({page})=>{
   await page.goto('/#read=china-terrain&chapter=part-china-plateaus&topic=china-terrain')
-  await baseReady(page);await sourceLoaded(page,'regions')
+  await baseReady(page)
   let release=()=>{},requests=0
   const loading=new Promise<void>(resolve=>{release=resolve})
   await page.route('**/data/regions.geojson{,.gz}',async route=>{requests++;await loading;await route.continue()})

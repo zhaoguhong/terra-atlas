@@ -27,11 +27,11 @@
     },
     {
       "path": "scripts/build-china-presentation.py",
-      "sha256": "802f2f7778e0e46a03a06994b71c6ea70589ad237e57ad1f7f1c0aa7652bccf5"
+      "sha256": "2ca811489175dfbd8e5c2eec2cae69d353f5f0464998c4adbafaa0ba79559d83"
     },
     {
       "path": "scripts/build-learning-data.py",
-      "sha256": "e32f9985c401451fb08fa13cd6d2474044922260f6bef83af77060dcbefc5cd1"
+      "sha256": "da062600b22e92ac0c9ea1df72d4af8e4310ae03eaafc0841d0151dcf10a8906"
     },
     {
       "path": "public/data/learning-provinces.geojson",
@@ -61,7 +61,7 @@
     },
     {
       "path": "public/data/learning-country-indicators.json",
-      "sha256": "761994cda16c812ae1d8b6e8ea903d662066d601cd3527f19419e244f29106ff"
+      "sha256": "595cc790602aa065b9ddde4b33c3bfb796df46084989beb6630c6a5d697ec0ca"
     },
     {
       "path": "public/data/language-overview.json",

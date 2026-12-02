@@ -1,0 +1,50 @@
+// Source review stays with the reading input. The article and cards publish the short references.
+const reference = (title, url, version, scope, license = '原网页或报告保留原有权利。项目仅引用事实，正文为原创概述。') =>
+  ({title, url, version, scope, license, accessedAt: '2026-12-01'})
+
+export const seaSources = {
+  bulletin: reference('自然资源部 · 2023年中国海洋生态预警监测公报（第一章）',
+    'https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf',
+    '2023年公报，2024年6月发布，印刷页2—3',
+    '核对四个海区的位置、入海河流、滩涂、大陆架和深海盆地，以及同一公报中的四个平均水深。'),
+  coast: reference('中国海洋大学 · 中国的管辖海域（渤海、黄海、东海地理概况）',
+    'https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm', '网页标注日期2024-07-17',
+    '核对渤海两侧半岛、黄海与朝鲜半岛的位置、东海与南北相邻海区的关系。本文按自然地理组织，不使用管辖面积或法定界线。'),
+  bohai: reference('中国科学院地理科学与资源研究所 · 渤海',
+    'https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html', '中国地理科普网页，2020年路径',
+    '核对黄河、海河、辽河等河流入海，三个主要海湾的位置关系及东侧海峡。'),
+  delta: reference('NASA Earth Observatory · World of Change: Yellow River Delta',
+    'https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/', 'Landsat影像比较，1989—2020年',
+    '核对1996年改道以及1999年影像中新口门淤长、旧口门侵蚀的对照。仅使用影像解读事实，不转载图像。'),
+  mudflats: reference('UNESCO 世界遗产中心 · 中国黄（渤）海候鸟栖息地',
+    'https://whc.unesco.org/en/list/1606/', '联合国教科文组织遗产名录项目1606，含2024年扩展',
+    '核对潮间带泥滩的泥沙来源，以及湿地对候鸟停歇、摄食和长距离迁徙的意义。'),
+  yancheng: reference('盐城市人民政府 · 条子泥湿地迁徙监测',
+    'https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html', '2026-07-26版',
+    '核对条子泥湿地高潮位栖息地与潮退后的鸟类观测。'),
+  zhoushan: reference('舟山市政协 · 舟山简介',
+    'https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html', '2021-02-26版',
+    '核对群岛与杭州湾、东海和上海的方位，大小岛屿和港口联系。未沿用港口年度排名。'),
+  hainan: reference('海南省人民政府 · 海南省概况（地理位置）',
+    'https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf', '商务部存档PDF，2020年，第一页',
+    '核对海南岛与雷州半岛的相对位置、琼州海峡东西出入口以及省区和岛屿的范围区别。'),
+  taiwan: reference('中国科学院地理科学与资源研究所 · 中国的海峡',
+    'https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html', '中国地理科普网页，2020年路径',
+    '核对台湾海峡的陆架浅海、两岸位置与沿海通道。'),
+  point: reference('NGA GEOnet Names Server · 渤海海峡（UFI −1899028）',
+    'https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028',
+    '地名标识−1899028，STRT，2026-12-01核对', '取地名记录中的经纬度121.0°E、38.4°N作参考点。', '美国政府公开地名数据；保留机构与记录标识。'),
+  marine: reference('Natural Earth · 海洋与海峡标注参考范围',
+    'https://www.naturalearthdata.com/downloads/10m-physical-vectors/', 'Natural Earth v5.1.2，1:1000万海洋地理标注参考面',
+    '沿用海域输入锁，核对四海及台湾、琼州两海峡对应的六个 NE_ID 和源名称。', 'Public domain'),
+  island: reference('Natural Earth · 自然地理区域参考范围',
+    'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/', 'Natural Earth 1:1000万自然地理区域，本站 regions.geojson',
+    '核对海南岛和台湾岛的自然地理要素；海南岛使用 NE_ID 1159103373。', 'Public domain'),
+}
+export const shortSource = ({title,url}) => ({title,url})
+export const chinaSeasReview = {
+  version: 'china-near-seas-2026-12-01', reviewedAt: '2026-12-01', topicId: 'china-near-seas',
+  processing: '沿中国大陆海岸编写正文和独立导读。平均水深直接取自自然资源部同一公报；地图使用锁定的地理要素，渤海海峡沿用地名参考点。数值和位置不由插图反推。',
+  licenses: '原创正文、比较图表和地图编排采用 CC BY 4.0。地图的 Natural Earth 输入为公共领域。文献与资料保留各自权利，不复制其正文、配图或海图。',
+  sources: Object.values(seaSources),
+}

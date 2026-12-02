@@ -1,12 +1,12 @@
 {
-  "version": "world-geography-2026-11-12",
-  "reviewedAt": "2026-11-12",
+  "version": "world-geography-2026-12-01",
+  "reviewedAt": "2026-12-01",
   "topicIds": [
     "world-continents",
     "world-oceans",
     "world-regional-comparison"
   ],
-  "processing": "将世界海陆与区域比较拆为七大洲、五大洋、世界区域比较。七洲面积图前置并逐洲介绍；新增同口径五洋面积图，逐洋解释位置及自然联系。保留区域章节、旧章节显式转向和所有原案例来源；复用真实海陆位置图，不绘制新地理范围。",
+  "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。",
   "licenses": "新增正文与图表编排采用CC BY 4.0；面积数字保留原始来源和统计口径。IHO文献仅作事实依据，不转载PDF或整段原文；海陆图沿用Natural Earth公共领域几何。",
   "sources": [
     {
@@ -34,11 +34,42 @@
     },
     {
       "title": "全球变化数据学报 · 2015年全球岛礁、陆地面积与海岸线（表7）",
-      "url": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
-      "accessedAt": "2026-11-12",
+      "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
+      "accessedAt": "2026-11-30",
       "version": "2019研究，2015±2年遥感影像；表7",
-      "scope": "检索可核对原始研究表7各洲面积，与现有CAS来源记录一致；页面全文访问失败，未声称重新读取完整论文。",
+      "scope": "按论文七洲统计核对各洲陆地面积约数，含大陆及所属岛礁。",
       "license": "事实数值引用；原研究与其数据许可保留。"
+    },
+    {
+      "title": "NOAA · 赤道太平洋的信风、上升流与厄尔尼诺",
+      "url": "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+      "accessedAt": "2026-11-30",
+      "scope": "赤道太平洋常态与厄尔尼诺时信风、海温和降雨的东西差异。",
+      "license": "参考NOAA公开科普资料，正文为原创概述。"
+    },
+    {
+      "title": "NOAA · What is upwelling?",
+      "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+      "accessedAt": "2026-12-01",
+      "version": "2026-12-01 查阅的机构科普网页",
+      "scope": "核对 NOAA 的沿岸风、离岸输送、冷水与营养物质回到表层及渔场联系。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+    },
+    {
+      "title": "NOAA · What are El Niño and La Niña?",
+      "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+      "accessedAt": "2026-12-01",
+      "version": "2026-12-01 查阅的机构科普网页",
+      "scope": "核对 NOAA 关于厄尔尼诺期间信风、表层暖水及沿岸养分供给变化的说明。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+    },
+    {
+      "title": "Australian Antarctic Program · Antarctic geography",
+      "url": "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/",
+      "accessedAt": "2026-12-01",
+      "version": "2026-12-01 查阅的机构科普网页",
+      "scope": "核对澳大利亚南极计划对南大洋连接三大洋、环流总体自西向东及水团交汇的说明。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
     }
   ],
   "conflictingSources": [
@@ -55,7 +86,7 @@
   ],
   "areaInputs": {
     "continents": {
-      "sourceUrl": "https://geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.htm",
+      "sourceUrl": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
       "period": "2015±2年",
       "unit": "km²",
       "values": [

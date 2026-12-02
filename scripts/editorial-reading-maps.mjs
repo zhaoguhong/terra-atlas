@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
+import {chinaSeasPlaces} from '../data/reading/china-near-seas-places.mjs'
+import {seaSources} from '../data/reading/china-near-seas-sources.mjs'
 
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'))
 const sha=path=>createHash('sha256').update(fs.readFileSync(path)).digest('hex')
@@ -85,6 +87,50 @@ function middleYangtzeMap(bindings){
     })
 }
 
+function chinaNearSeasMap(land, regions){
+  const marinePath='public/data/marine-reference-regions.geojson'
+  const marine=read(marinePath).features
+  const marineIds=[1159117171,1159115999,1159116027,1159115273,1159116947,1159118261].map(id=>'region-marine-ne-'+id)
+  const islandIds=['region-1159103373','region-1159103793']
+  const peninsulaIds=['region-1159103677','region-1159104017','region-1159103681']
+  const coastIds=[...islandIds,...peninsulaIds]
+  const map=projection([99,3,136,43],42,112,1116)
+  const id='china-near-seas-map'
+  // Leader ends are the published feature's representative point; text may be
+  // moved away from a small strait to keep both the coast and label legible.
+  const labels=[
+    [marineIds[0],'渤海',[115.3,39.8]], [marineIds[1],'黄海'], [marineIds[2],'东海'],
+    [marineIds[3],'南海'], [marineIds[4],'台湾海峡',[114.5,25.7]], [marineIds[5],'琼州海峡',[104.8,21.8]],
+    [islandIds[0],'海南岛',[106,17.0]], [islandIds[1],'台湾岛',[124.3,22.0]],
+    [peninsulaIds[0],'辽东半岛',[127.7,41.4]], [peninsulaIds[1],'山东半岛',[114.4,36.1]],
+    [peninsulaIds[2],'雷州半岛',[105.0,24.2]],
+  ]
+  const labelText=labels.map(([featureId,name,offset])=>{
+    const feature=(featureId.startsWith('region-marine-')?marine:regions.features).find(f=>f.properties.id===featureId)
+    assert(feature?.properties.center,'Position for '+name)
+    const [x,y]=map.xy(feature.properties.center)
+    if(!offset)return text(x,y,name,46,'#28677b','middle',halo)
+    const [tx,ty]=map.xy(offset)
+    const color=coastIds.includes(featureId)?'#50644e':'#28677b'
+    return line(x,y,tx,ty-10,color,2.4)+'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/>'+text(tx,ty,name,34,color,'middle',halo)
+  }).join('')
+  const strait=chinaSeasPlaces.find(place=>place.id==='bohai-strait')
+  const [bx,by]=map.xy(strait.coordinates),[lx,ly]=map.xy([128.2,38.1])
+  const bohaiLabel=line(bx,by,lx,ly-10,'#28677b',2.4)+'<circle cx="'+bx+'" cy="'+by+'" r="4" fill="#28677b"/>'+text(lx,ly,strait.name,34,'#28677b','middle',halo)
+  const height=Math.ceil(map.y+map.height+38)
+  const caption='从被半岛环抱的渤海，沿大陆东侧经过黄海和东海，再向南到达南海。台湾岛西侧和海南岛北侧各有一道海峡，海峡的走向和两岸的位置可以直接对照。'
+  const landIds=land.features.map(f=>f.properties.id)
+  return figure(id,'中国近海与两座大岛',caption,height,
+    text(42,69,'中国近海与两座大岛',46,ink)+baseMap(id,land,map,{longitudes:[100,110,120,130],latitudes:[10,20,30,40]})+labelText+bohaiLabel,{
+      sourceUrl:neLand,sourceUrls:[neLand,seaSources.marine.url,neRegions,neTerms,seaSources.point.url],
+      featureIds:[...marineIds,...coastIds], placeIds:['bohai-sea','yellow-sea','east-china-sea','south-china-sea','bohai-strait','taiwan-strait','qiongzhou-strait','hainan-island','taiwan-region'],
+      inputs:[input('public/data/land.geojson',landIds),input(marinePath,marineIds),input('public/data/regions.geojson',coastIds),input('data/reading/china-near-seas-places.mjs')],
+      inputVersions:[{id:'natural-earth-50m-land',version:'ca96624a56bd078437bca8184e78163e5039ad19',license:'Public domain'},
+        {id:'natural-earth-10m-marine-v5.1.2',version:'v5.1.2',license:'Public domain'},{id:'natural-earth-10m-regions',version:'ca96624a56bd078437bca8184e78163e5039ad19',license:'Public domain'}],
+      processing:'以等距圆柱投影裁出东亚沿海与南海。直接使用 Natural Earth 1:5000万陆地几何绘制海岸，海区、海峡与岛名按六个海域、两个岛屿和三个半岛的明确要素 ID 引用中心。渤海海峡另标 NGA 地名参考坐标。比例较小，细小岛礁可能省略。',
+    })
+}
+
 export function editorialReadingMaps(){
   const land=read('public/data/land.geojson'),regions=read('public/data/regions.geojson'),china=read('public/data/china-reference-regions.geojson'),knowledge=read('src/data/knowledge.json'),bindings=read('src/data/feature-bindings.json'),chinaSource=read('public/data/china-reference-region-sources.json')
   validateDateLine(land.features)
@@ -93,18 +139,27 @@ export function editorialReadingMaps(){
   const world=projection([-180,-90,180,90],40,115,1120)
   const continentLabels=[['asia-continent','亚洲'],['africa-continent','非洲'],['europe-continent','欧洲'],['north-america-continent','北美洲'],['south-america-continent','南美洲'],['oceania-region','大洋洲'],['antarctica','南极洲']]
   const oceanLabels=[['pacific-ocean','太平洋'],['atlantic-ocean','大西洋'],['indian-ocean','印度洋'],['arctic-ocean','北冰洋'],['southern-ocean','南大洋']]
-  const continentNames=continentLabels.map(([id,name])=>{const [x,y]=world.xy(card(id).coordinates);return text(x,y+9,name,29,ink,'middle',halo)}).join('')
-  const oceanNames=oceanLabels.map(([id,name])=>{const [x,y]=world.xy(card(id).coordinates);return text(x,y+7,name,23,'#517c87','middle','letter-spacing="3"')}).join('')
-  const worldCaption='七大洲与五大洋的位置概览。陆地海岸取自本站 Natural Earth 数据，名称依据既有地理条目参考点标注；不绘制大洲分界或海洋边界。太平洋在图幅两侧相接，大洋洲包括澳大利亚及太平洋岛屿，不只指一块大陆。'
-  const continents=figure('world-land-ocean-map','七大洲与五大洋',worldCaption,790,
-    heading('七大洲与五大洋','先认海陆位置，再理解区域之间的联系')+baseMap('world-land-ocean-map',land,world)+continentNames+oceanNames+
-    text(44,716,'陆地海岸：Natural Earth · 名称为位置标注，不表示区域边界。',19,muted)+
-    text(44,751,'太平洋在图幅两侧相接；本图不用于比较高纬地区的面积。',19,muted),{
-      sourceUrl:neLand,sourceUrls:[neLand,neTerms],featureIds:landIds,placeIds:[...continentLabels,...oceanLabels].map(([id])=>id),
-      inputs:[input('public/data/land.geojson',landIds),input('src/data/knowledge.json',[...continentLabels,...oceanLabels].map(([id])=>id))],
-      inputVersions:[{id:'natural-earth-50m-land',version:'ca96624a56bd078437bca8184e78163e5039ad19',license:'Public domain'}],
-      processing:'将本站Natural Earth 50m陆地原有多边形直接作等距圆柱投影（中央经线0°、标准纬线0°），保留日期线切分和南极闭合边；不绘制国界、大洲分界或洋界。大洲、大洋名称使用src/data/knowledge.json既有参考坐标标注，名称表示相对位置，不以点扩面。SVG坐标保留0.1像素，未改变输入几何。',
-    })
+  function worldLocationMap(id,title,labels,subtitle,caption,note,labelColor){
+    const placeIds=labels.map(([placeId])=>placeId)
+    const names=labels.map(([placeId,name])=>{
+      const [x,y]=world.xy(card(placeId).coordinates)
+      return text(x,y+9,name,30,labelColor,'middle',halo)
+    }).join('')
+    return figure(id,title,caption,790,
+      heading(title,subtitle)+baseMap(id,land,world)+names+
+      text(44,716,note,20,ink)+text(44,751,'海岸线取自 Natural Earth。名称标示位置，面积比较见正文图表。',19,muted),{
+        sourceUrl:neLand,sourceUrls:[neLand,neTerms],featureIds:landIds,placeIds,
+        inputs:[input('public/data/land.geojson',landIds),input('src/data/knowledge.json',placeIds)],
+        inputVersions:[{id:'natural-earth-50m-land',version:'ca96624a56bd078437bca8184e78163e5039ad19',license:'Public domain'}],
+        processing:'直接投影本站 Natural Earth 50m 陆地多边形，保留日期线切分和南极闭合边。采用等距圆柱投影，中央经线和标准纬线均为0°，SVG坐标保留0.1像素。名称按既有地理条目参考点标注，未描绘洲界或洋界。',
+      })
+  }
+  const continents=worldLocationMap('world-land-ocean-map','七大洲',continentLabels,'从相连的亚欧大陆到散布在太平洋上的岛屿',
+    '七大洲位置图。欧洲和亚洲共处一块大陆，北美洲与南美洲在巴拿马地峡相连。大洋洲的陆地包括澳大利亚大陆和太平洋上的众多岛屿。',
+    '亚欧两洲之间陆地连成一片，大洋洲的许多岛屿之间则隔着海。',ink)
+  const oceans=worldLocationMap('world-oceans-map','五大洋',oceanLabels,'三大洋向南相通，南大洋环绕南极洲',
+    '五大洋位置图。太平洋跨过图幅左右两端，大西洋在美洲与欧非之间，印度洋北靠亚洲。北冰洋居北极，南大洋绕南极洲一周。',
+    '图幅左右边缘沿同一条经线切开，两端相接就是完整的太平洋。','#326473')
 
   const mountainMap=projection([-180,-60,180,85],40,120,1120)
   const chosen=[['rockies','落基山脉','#bb7d49',200,195],['andes','安第斯山脉','#a26954',490,460],['alps','阿尔卑斯山脉','#7c8961',560,298],['urals','乌拉尔山脉','#8b7b99',790,170],['himalayas','喜马拉雅山脉','#9b7451',946,361]]
@@ -144,7 +199,7 @@ export function editorialReadingMaps(){
       inputVersions:[{id:chinaSource.id,version:chinaSource.version,license:'CC BY 4.0'},{id:'natural-earth-50m-land',version:'ca96624a56bd078437bca8184e78163e5039ad19',license:'Public domain'}],
       processing:'直接投影public/data/china-reference-regions.geojson的四个已验证多边形，不新增分界、不按行政省界补面。沿用Jiang等（2023）图2数字化分区的CC BY 4.0署名、配准与局限说明；背景Natural Earth 50m陆地为公有领域。等距圆柱投影（中央经线0°、标准纬线0°）裁剪为70–136°E、17–55°N，坐标四舍五入到0.1像素；分区名称位于该层已记录的参考中心。',
     })
-  return [continents,mountains,chinaRegions,middleYangtzeMap(bindings)]
+  return [continents,oceans,mountains,chinaRegions,middleYangtzeMap(bindings),chinaNearSeasMap(land,regions)]
 }
 
 // Optional standalone regeneration; the main reading build imports the function.

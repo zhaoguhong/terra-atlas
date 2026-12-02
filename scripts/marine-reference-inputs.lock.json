@@ -13,6 +13,12 @@
     {"cardId":"southern-ocean","name":"南大洋","features":[[1159115037,"SOUTHERN OCEAN"]]},
     {"cardId":"mediterranean","name":"地中海","features":[[1159115321,"Mediterranean Sea"]]},
     {"cardId":"malacca-strait","name":"马六甲海峡","features":[[1159116835,"Strait of Malacca"]]},
-    {"cardId":"gibraltar-strait","name":"直布罗陀海峡","features":[[1159117067,"Strait of Gibraltar"]]}
+    {"cardId":"gibraltar-strait","name":"直布罗陀海峡","features":[[1159117067,"Strait of Gibraltar"]]},
+    {"cardId":"bohai-sea","name":"渤海","features":[[1159117171,"Bo Hai"]]},
+    {"cardId":"yellow-sea","name":"黄海","features":[[1159115999,"Yellow Sea"]]},
+    {"cardId":"east-china-sea","name":"东海","features":[[1159116027,"East China Sea"]]},
+    {"cardId":"south-china-sea","name":"南海","features":[[1159115273,"South China Sea"]]},
+    {"cardId":"taiwan-strait","name":"台湾海峡","features":[[1159116947,"Taiwan Strait"]]},
+    {"cardId":"qiongzhou-strait","name":"琼州海峡","features":[[1159118261,"Qiongzhou Strait"]]}
   ]
 }

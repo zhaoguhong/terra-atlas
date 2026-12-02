@@ -41,12 +41,12 @@ for member in lock['members']:
 output_path = 'public/data/marine-reference-regions.geojson'
 (ROOT / output_path).write_text(json.dumps({'type':'FeatureCollection','features':output},ensure_ascii=False,separators=(',',':'))+'\n')
 manifest = {
-    'id':'natural-earth-10m-marine-v5.1.2', 'reviewedAt':'2026-11-13',
+    'id':'natural-earth-10m-marine-v5.1.2', 'reviewedAt':'2026-12-01',
     'title':'Natural Earth · 海洋与海峡概化标注参考范围',
     'homepage':'https://www.naturalearthdata.com/downloads/10m-physical-vectors/',
     'version':lock['version'], 'license':lock['license'], 'licenseUrl':lock['licenseUrl'],
     'inputs':[{'path':lock_path,'sha256':sha(lock_path)}, {k:lock[k] for k in ['path','url','sha256']}],
-    'processing':'按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。',
+    'processing':'按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡，以及渤海、黄海、东海、南海、台湾海峡和琼州海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。',
     'limitations':note,
     'validation':{'features':len(output),'cards':len(lock['members']),'allGeometriesValid':True,'namesAndIdsMatch':True},
     'output':{'path':output_path,'sha256':sha(output_path)},

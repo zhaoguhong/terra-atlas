@@ -2,7 +2,7 @@
   "id": "world-ecosystems",
   "title": "土壤、植被与生态系统",
   "introduction": "一片落叶掉在林地上，先遮住一小块土，后来逐渐破碎、分解，其中一部分养分又被树根吸收。泥土、树和生活在落叶里的生物就这样彼此联系。把目光扩大到草原与湿地，同样可以沿着水和养分的去向，理解一个生态系统怎样维持，又会怎样改变。",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-01",
   "parts": [
     {
       "id": "soil-land",
@@ -44,7 +44,9 @@
         "红树林",
         "海岸湿地",
         "沙丘",
-        "雾漠"
+        "雾漠",
+        "经济作物",
+        "生物多样性"
       ]
     }
   ],
@@ -225,6 +227,18 @@
       "title": "森林与草原都在持续变化",
       "paragraphs": [
         "亚马孙低地温暖湿润，河水季节涨落仍会把部分林地淹没，邻近较高的林地则能露在水面上。加拿大的北方森林要经历漫长寒季，生长集中在较温暖的月份，火和虫害会留下树龄不同的林斑。同是森林，两地更新的时间与方式各有特点。"
+      ],
+      "partId": "world-ecosystems",
+      "continuation": true
+    },
+    {
+      "id": "world-ecosystems-module-forest-coffee",
+      "title": "卡法山地森林里的野生咖啡",
+      "paragraphs": [
+        "埃塞俄比亚西南部卡法的山地森林里，生长着野生的阿拉比卡咖啡。当地人进林采咖啡，也会用野生植株的种子和幼苗栽种。管理得更密集的地块，为了让咖啡更好采收，人们会清除林下的灌木和杂草。即使从远处望去仍是一片树冠，林下能留下哪些植物也会随之改变。保住原有森林，还能让野生咖啡种群中丰富的遗传差异延续下去。"
+      ],
+      "caseIds": [
+        "kafa-coffee"
       ],
       "partId": "world-ecosystems",
       "continuation": true
@@ -411,6 +425,18 @@
     {
       "title": "NOAA · What is upwelling?",
       "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+    },
+    {
+      "title": "UNESCO MAB · Kafa",
+      "url": "https://www.unesco.org/en/mab/kafa"
+    },
+    {
+      "title": "NASA Earth Observatory · East Africa",
+      "url": "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/"
+    },
+    {
+      "title": "UNESCO · 卡法生物圈保护区的野生咖啡资源与利用",
+      "url": "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use"
     },
     {
       "title": "Natural Earth · 自然地理区域参考范围",

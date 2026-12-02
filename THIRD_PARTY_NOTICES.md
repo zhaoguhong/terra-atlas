@@ -60,6 +60,8 @@ HydroATLAS 是汇编数据库，新增的环境属性各有其原许可（CC BY 
 
 珠峰与富士山区域使用 [Mapzen/Tilezen terrain tiles](https://github.com/tilezen/joerd) 的真实Terrarium高程瓦片，源数据包括 **USGS SRTM、GMTED2010与NOAA ETOPO1**（政府公共领域资料）。参考 [Mapzen terrain tiles归属要求](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。没有加入合成地形。主来源SRTM约2000年、名义约90米；瓦片像元间距约62–68米，不等于源数据精度。站点只提供两个局部范围，不覆盖全球；像元采样不是正式山峰海拔或现场测量。原始对象版本、源图像头部、ETag、下载地址与逐文件SHA-256见 `elevation/source.json`。
 
+「走路线」的自选地形剖面直接读取 [Mapzen / Tilezen Terrarium 高程瓦片](https://registry.opendata.aws/terrain-tiles/)并从近邻像元取样。瓦片汇集多种来源，各区域的资料和许可见[来源清单](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。
+
 ## 知识内容与设计参考
 
 精选知识卡片及网站解释文字为基于来源核对的原创中文摘编，并在卡片中提供参考链接。事实来源包括中国科学院、USGS、NASA、UNESCO、NOAA，以及相关流域和科研机构；完整参考清单见 `public/data/content-sources.json`。引用资料的许可不自动等同于本网站代码或数据许可；本项目未复制来源文章、教材或参考项目的代码。
@@ -1375,3 +1377,61 @@ IANA Language Subtag Registry (File-Date: 2026-09-17) supplies factual language 
 The nine JPEG photographs in `public/media/reading/` are attributed individually in `src/data/reading-media.json`, `public/data/reading-sources.json`, and the bundled `licenses/reading-images.txt`. They retain their respective CC0, CC BY, CC BY-SA, or Free Art License terms. Their source authors and licence links appear beside the reading figures. Wikimedia Commons thumbnails or original files are bundled without alteration of the pictured scene. These photographs are not relicensed under the project’s original-content licence.
 
 The 44 SVG teaching diagrams are original Terra Atlas content under CC BY 4.0. They are labelled conceptual illustrations and do not supply measured geographic extents. Reference pages support the explanations; their text and diagrams have not been copied into these assets.
+
+## 省级行政区地形图
+
+34 幅地形图使用 Mapzen / Tilezen Terrain Tiles，底层高程来自 USGS SRTM、GMTED2010 和 NOAA ETOPO1。本站解码高程、分层设色并计算地形阴影；陆地取景与概化河湖来自 Natural Earth 公有领域数据。高程来源的[署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。
+
+上海、香港与澳门的近岸水面来自 ESA WorldCover 2021 v200，© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium。本站提取第 80 类水体并重采样至图幅，按 CC BY 4.0 提供。[数据说明](https://esa-worldcover.org/en/data-access) · [许可](https://creativecommons.org/licenses/by/4.0/)。
+
+## 中国铁路与高速公路
+
+© OpenStreetMap contributors。Geofabrik 提供区域快照。项目筛选既有路段、归并路线名称和编号、概化线形并制作矢量瓦片与检索索引。这两份派生数据库按 Open Database License 1.0 提供，下载文件为 `public/data/transport/network.pmtiles` 与 `public/data/transport/routes.json.gz`。具体版本、各地区覆盖与处理脚本见同目录中的来源清单。
+
+- [OpenStreetMap 署名](https://www.openstreetmap.org/copyright)
+- [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+
+### pmtiles 4.5.0 · BSD-3-Clause
+
+The below license (BSD-3) applies to the reference implementations in this repository.
+
+The PMTiles specification itself is public domain, or CC0 where applicable.
+
+Sample tilesets available in this repository are subject to their own license terms.
+
+---
+
+Copyright 2021 Protomaps LLC
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+### fflate 0.8.3 · MIT
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

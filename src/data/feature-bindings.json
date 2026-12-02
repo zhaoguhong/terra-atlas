@@ -486,5 +486,27 @@
   "shilin-karst": [],
   "wulong-karst": [],
   "danxiashan": [],
-  "langshan-danxia": []
+  "langshan-danxia": [],
+  "bohai-sea": [
+    "region-marine-ne-1159117171"
+  ],
+  "yellow-sea": [
+    "region-marine-ne-1159115999"
+  ],
+  "east-china-sea": [
+    "region-marine-ne-1159116027"
+  ],
+  "south-china-sea": [
+    "region-marine-ne-1159115273"
+  ],
+  "bohai-strait": [],
+  "taiwan-strait": [
+    "region-marine-ne-1159116947"
+  ],
+  "qiongzhou-strait": [
+    "region-marine-ne-1159118261"
+  ],
+  "hainan-island": [
+    "region-1159103373"
+  ]
 }

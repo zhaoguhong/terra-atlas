@@ -28,10 +28,10 @@
     }
   },
   "purpose": "参考中国与世界地理公开课标主题检查知识缺口，继续服务个人自由探索，不强制教材章节或固定学习顺序；逐页主题对照基于已读取的2022官方PDF，2025日常修订另记录版本证据与待核限制。",
-  "scopeNote": "216张精选卡片、30种气候笔记与30个自由主题；只记录实际实现的精选内容，不声称全部教材或课标已覆盖。",
-  "contentCount": 216,
+  "scopeNote": "224张精选卡片、30种气候笔记与29个自由主题；只记录实际实现的精选内容，不声称全部教材或课标已覆盖。",
+  "contentCount": 224,
   "climateNoteCount": 30,
-  "topicCount": 30,
+  "topicCount": 29,
   "statusDefinitions": {
     "selected": "该主题有精选内容，仍不表示标准全部要求覆盖",
     "partial": "已有内容只覆盖主题的一部分，明确列出待补项",
@@ -127,17 +127,32 @@
         "iceland-rift",
         "san-andreas-fault",
         "hawaii-hotspot",
-        "southern-ocean"
+        "southern-ocean",
+        "bohai-sea",
+        "yellow-sea",
+        "east-china-sea",
+        "south-china-sea",
+        "bohai-strait",
+        "yellow-river",
+        "yangtze-delta",
+        "ningbo-zhoushan-port",
+        "taiwan-strait",
+        "taiwan-region",
+        "pearl-delta",
+        "qiongzhou-strait",
+        "hainan-island"
       ],
       "topicIds": [
         "world-terrain",
         "transport-trade",
         "world-continents",
         "world-tectonics",
-        "world-oceans"
+        "world-oceans",
+        "china-near-seas"
       ],
       "implemented": [
-        "七大洲与五大洋分别提供完整介绍及同口径面积图；解释传统四大洋划分、IHO 2023年南大洋决议与国家保留意见。碰撞、俯冲、离散、转换和热点案例区分地震火山机制与实时灾害预报。"
+        "七大洲与五大洋分别提供完整介绍及同口径面积图；解释传统四大洋划分、IHO 2023年南大洋决议与国家保留意见。碰撞、俯冲、离散、转换和热点案例区分地震火山机制与实时灾害预报。",
+        "中国近海篇沿大陆海岸比较四个海区、三个海峡和两座大岛。"
       ],
       "remaining": [
         "未绘制完整板块边界、全球地震点和海底地形专用数据层；案例点不是板块范围。"
@@ -286,10 +301,10 @@
       "topicIds": [
         "map-climate",
         "china-regions",
-        "world-ocean-monsoon",
         "world-ecosystems",
         "weather-systems",
-        "climate-change"
+        "climate-change",
+        "world-oceans"
       ],
       "implemented": [
         "5大组与30细分笔记统一Beck V3；分类格网及1991—2020月温月雨资料支持比较。",
@@ -394,10 +409,12 @@
       "topicIds": [
         "transport-trade",
         "energy-industry",
-        "agriculture-food"
+        "china-regions",
+        "world-terrain",
+        "china-city-environment"
       ],
       "implemented": [
-        "资源开采、能源结构与产业转型、农业生产和粮食系统、港口腹地及越岭交通案例；历史统计标明年份，不视为实时产量或通航情况。"
+        "港口腹地、越岭交通和资源开发解释地区之间的生产联系，农牧业案例归入相关地区与自然环境专题。"
       ],
       "remaining": [
         "统一年份的GDP与发展指标、国际组织、实时贸易及完整交通网络尚未提供。"
@@ -613,9 +630,11 @@
         "tianjin"
       ],
       "topicIds": [
-        "agriculture-food",
+        "china-regions",
         "energy-industry",
-        "transport-trade"
+        "transport-trade",
+        "drylands",
+        "china-rivers"
       ],
       "implemented": [
         "粮食与稻作之外补入东北黑土、灌溉农业和草原牧业；煤气、盐湖、风光水电案例，以及港口、铁路与交通枢纽。"
@@ -680,7 +699,6 @@
       ],
       "topicIds": [
         "china-regions",
-        "agriculture-food",
         "china-provinces"
       ],
       "implemented": [
@@ -852,7 +870,7 @@
     "method": "根据本轮实际精选卡片与主题逐条更新实现范围；此记录描述实现范围，不构成对课标全文逐项达标的认证。"
   },
   "readingExpansion": {
-    "version": "illustrated-science-articles-2026-11-19",
+    "version": "reading-2026-12-01",
     "topicIds": [
       "world-continents",
       "world-oceans",
@@ -862,8 +880,9 @@
       "water-cycle",
       "earth-hazards",
       "weather-systems",
-      "climate-change"
+      "climate-change",
+      "china-near-seas"
     ],
-    "scope": "59个原专题经整合、补充天气与气候变化、重写地貌两篇并拆分七大洲、五大洋与世界区域比较后，当前为30个主题；旧章节与案例保留明确去向，提供章节直达与地图案例。仍为精选学习资料，不声称百科或教材全覆盖。"
+    "scope": "59个原专题经整合、补充天气与气候变化、重写地貌两篇并拆分七大洲、五大洋与世界区域比较后，农业及洋流季风案例归入相关专题，并新增中国近海。当前为29个主题；旧章节与案例保留明确去向，提供章节直达与地图案例。仍为精选学习资料，不声称百科或教材全覆盖。"
   }
 }

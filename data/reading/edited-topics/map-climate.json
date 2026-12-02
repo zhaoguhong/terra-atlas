@@ -2,7 +2,7 @@
   "id": "map-climate",
   "title": "气候分布与成因",
   "introduction": "同在赤道附近，亚马孙低地全年温暖，东非高山的山顶却很冷。两地所得的日照有相似之处，脚下的高度和空气走过的路却不同。要认清地球上的气候分布，可以先弄懂一块地图颜色是怎样从十二个月的温度和雨量得来的，再追问它为什么出现在这里。",
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-01",
   "parts": [
     {
       "id": "map-climate",
@@ -47,7 +47,9 @@
         "海陆联系",
         "季风",
         "水热季节",
-        "热量输送"
+        "热量输送",
+        "高原",
+        "火山岩"
       ]
     },
     {
@@ -233,10 +235,28 @@
       "id": "climate-causes-module-case-indian-monsoon",
       "title": "印度季风：风向、雨季与地形",
       "paragraphs": [
-        "印度暖季的季风把海洋水汽送往陆地。气流遇到西高止山脉等地形抬升，降水在迎风一带集中。背风的内陆，雨季节律和雨量又会改变。判断一个地方多雨，既要知道风从哪儿来，也要看它是否经过能够抬升空气的山坡。"
+        "印度西岸朝向阿拉伯海。春夏之交，南亚陆地比邻近的海水升温快，海陆之间的气压分布随之改变。随着热带雨带向北移动，夏季盛行风把海上的湿空气不断送向印度半岛。到了冷季，陆地降温较快，许多地方的盛行风又转为从大陆吹向海洋。这样随季节转换的风系叫季风。"
       ],
       "caseIds": [
         "indian-monsoon"
+      ],
+      "partId": "climate-causes",
+      "continuation": true,
+      "mediaIds": [
+        "diagram-monsoon"
+      ],
+      "mediaAfterParagraph": {
+        "diagram-monsoon": 0
+      }
+    },
+    {
+      "id": "climate-causes-module-case-deccan-plateau",
+      "title": "从西高止山的迎风坡到德干高原",
+      "paragraphs": [
+        "同一股夏季风，从海岸吹进内陆，沿途落下的雨很不均匀。西高止山脉沿印度半岛西缘延伸，正好挡在阿拉伯海送来的湿气前面。空气沿西坡抬升、冷却，水汽凝结，给西坡带来丰沛的雨。翻过山脊进入德干高原时，气流已经失去部分水汽，又在下沉途中增温，高原背风一侧的雨量便少得多。"
+      ],
+      "caseIds": [
+        "deccan-plateau"
       ],
       "partId": "climate-causes",
       "continuation": true
@@ -468,6 +488,10 @@
     {
       "title": "NOAA · Ocean currents",
       "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents"
+    },
+    {
+      "title": "NASA Earth Observatory · Lonar Crater, India",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/"
     },
     {
       "title": "UNESCO · Mount Kenya National Park/Natural Forest",
