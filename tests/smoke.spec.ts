@@ -3,6 +3,20 @@ import { baseReady, mapSettled, selectedGeometry, sourceLoaded } from './map-rea
 import { chooseTheme } from './theme-controls'
 import { clickHeaderAction } from './header-actions'
 
+test('static topic HTML renders lazy activities without server diagnostics', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  try {
+    const response = await page.goto(new URL('topics/china-regions/', baseURL).href)
+    expect(response?.ok()).toBe(true)
+    const html = await response!.text()
+    expect(html).not.toContain(process.cwd())
+    expect(html).not.toMatch(/<template\b[^>]*\bdata-(?:stck|msg)=/)
+    await expect(page.getByRole('button', { name: '北纬 30° 看海拔' })).toBeVisible()
+  } finally {
+    await page.close()
+  }
+})
+
 test('bundled full articles, local images and case navigation work below the configured base path',async({page,baseURL})=>{
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))

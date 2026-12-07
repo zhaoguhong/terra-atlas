@@ -24,16 +24,16 @@ try {
   async function page(route,title,description,body,article){
     const schema=article?{'@context':'https://schema.org','@type':'Article',headline:article.title,description,inLanguage:'zh-CN',dateModified:article.updatedAt,mainEntityOfPage:absolute(route),author:{'@type':'Organization',name:'山河图'}}:null
     let html=withCanonical(route).replace(/<title>.*?<\/title>/,`<title>${escape(title)} · 山河图</title>`).replace(/(<meta name="description" content=")[^"]*/,`$1${escape(description)}`)
-    html=html.replace('</head>',`${schema?`<script id="topic-structured-data" type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}</head>`).replace('<div id="root"></div>',`<div id="root">${links}${body}</div>`)
+    html=html.replace('</head>',()=>`${schema?`<script id="topic-structured-data" type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}</head>`).replace('<div id="root"></div>',()=>`<div id="root">${links}${body}</div>`)
     // Reuse this response for the first interactive render; no duplicate JSON request.
-    if(article)html=html.replace('</body>',`<script id="initial-article" type="application/json">${JSON.stringify(article).replace(/</g,'\\u003c')}</script></body>`)
+    if(article)html=html.replace('</body>',()=>`<script id="initial-article" type="application/json">${JSON.stringify(article).replace(/</g,'\\u003c')}</script></body>`)
     const output=resolve(outputRoot,route.slice(base.length),'index.html')
     await mkdir(resolve(output,'..'),{recursive:true});await writeFile(output,html)
   }
   for(const topic of topics){
     if(!topic.reading)continue
     const article=JSON.parse(await readFile(`public/reading/topics/${topic.id}.json`,'utf8'))
-    await page(path(topic),topic.title,topic.description,renderArticle(topic.id,article),article);urls.push(path(topic))
+    await page(path(topic),topic.title,topic.description,await renderArticle(topic.id,article),article);urls.push(path(topic))
   }
   // Static hosts need a real file at old reading URLs. The app resolves the
   // fragment to its exact new chapter; the link also works without JavaScript.
