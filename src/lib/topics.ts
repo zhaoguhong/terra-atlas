@@ -1,6 +1,6 @@
 import rawTopics from '../data/topics.json'
 import bindings from '../data/feature-bindings.json'
-import {knowledge} from './catalog'
+import {cardsById} from './catalog'
 import {singleOverlay} from './theme-state'
 import {resolveTopicReference} from './topic-redirects'
 import type {LayerState,Topic,TopicGroup,TopicScope} from '../types'
@@ -27,7 +27,7 @@ export function topicLayers(layers:LayerState,topic:Topic|null):LayerState {
 export function topicMapMembers(topic:Topic):string[] {
   if(topic.kind==='distribution')return []
   return topic.stops.filter(id=>{
-    const card=knowledge.find(card=>card.id===id)
+    const card=cardsById.get(id)
     return !!card&&card.mapRole!=='concept'&&(!['climate','population','religion','language'].includes(card.category)||(bindings as Record<string,string[]>)[id]?.length>0)
   })
 }

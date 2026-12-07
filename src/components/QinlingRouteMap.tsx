@@ -23,11 +23,13 @@ const scaleWidth = 25 / ((east - west) * 111.32 * Math.cos((north + south) / 2 *
 
 type RouteMapProps = {
   progress: number
+  picking:boolean
+  guess?:number
   revealed: boolean
   onSeek: (progress: number) => void
 }
 
-export default function QinlingRouteMap({ progress, revealed, onSeek }: RouteMapProps) {
+export default function QinlingRouteMap({ progress, revealed, picking, guess, onSeek }: RouteMapProps) {
   const description = useId()
   const position = Math.min(1, Math.max(0, progress)) * last
   const before = points[Math.floor(position)]
@@ -70,7 +72,8 @@ export default function QinlingRouteMap({ progress, revealed, onSeek }: RouteMap
     <span className="qr-map-region qr-map-basin">汉中盆地</span>
     <span className="qr-map-river-name qr-map-wei" aria-hidden={!revealed}>渭河</span>
     <span className="qr-map-river-name qr-map-han" aria-hidden={!revealed}>汉江</span>
-    {stops.map(({ index, label, kind }) => <button type="button" key={label}
+    {guess!==undefined&&<span className="qr-guess" style={placement(points[Math.round(guess*last)].x,points[Math.round(guess*last)].y)}>你的落点</span>}
+    {stops.filter(stop=>!picking||stop.kind!=='divide').map(({ index, label, kind }) => <button type="button" key={label}
       className={`qr-map-stop qr-map-${kind}`} data-active={Math.abs(index - position) < .5}
       style={placement(points[index].x, points[index].y)} aria-label={`沿线前往${label}`}
       onClick={() => onSeek(index / last)}><span className="qr-map-station-dot"/><span className="qr-map-stop-label">{label}</span></button>)}

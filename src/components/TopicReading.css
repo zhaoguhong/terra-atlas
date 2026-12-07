@@ -219,3 +219,7 @@
 @media(max-width:370px){
   .app>.header .study-navigation :is(button,a){padding-inline:4px}
 }
+
+.reading-toolbar{position:relative}
+.reading-toolbar>.article-read-progress{position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:var(--accent,#53785d);transform-origin:left;transform:scaleX(0)}
+.topic-last-section{display:block;font-size:12px;line-height:1.5;color:var(--ink-muted,#607161)}

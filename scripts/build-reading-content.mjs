@@ -50,7 +50,7 @@ for(const place of newPlaces){
     connections:sections.map(([,body])=>body.split('。')[0]+'。'),
     facts:[{label:'观察主题',value:source.includes('1248')?'喀斯特地貌':'丹霞地貌'},{label:'定位依据',value:'UNESCO 世界遗产组成地 '+componentId+' 参考坐标'}],
     tags:source.includes('1248')?['岩溶','碳酸盐岩','地下水']:['红层','丹霞','流水侵蚀'],
-    geometryNote:'仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。',
+    geometryNote:'UNESCO 世界遗产组成地参考坐标定位点。',
     sources:[{title:source.includes('1248')?'UNESCO · South China Karst':'UNESCO · China Danxia',url:source},{title:'UNESCO · 组成地地图与参考坐标',url:source+'maps/'}]}
   const index=knowledge.findIndex(k=>k.id===place.id)
   if(index===-1)knowledge.push(card);else knowledge[index]=card
@@ -75,23 +75,25 @@ for(const lesson of [...newLandforms,...foundations,...atmosphere]){
     sections:lesson.sections.slice(0,2).map(([title,body])=>({title,body:body.split('\n\n')[0]})),
     modules:lesson.stops.map(id=>{const card=byId.get(id);if(!card)throw new Error('Missing case '+id);return {id:'case-'+id,title:card.name,description:card.summary,detail:card.formation+' '+card.sections[0].body,stops:[id]}}),
     sources:uniqueSources([...lesson.sources.map(source),...lesson.stops.flatMap(id=>worldGeographyBaselineSources(byId.get(id)))]),
-    geometryNote:'本专题用已有地理对象和有来源的案例点辅助定位；过程示意图不表示真实分布范围，未推测地貌边界。',visuals:[]}
+    geometryNote:'由既有地理要素与有来源的案例点定位；过程示意图用于机制讲解。',visuals:[]}
   const index=topics.findIndex(t=>t.id===lesson.id)
   if(index===-1)topics.push(value);else topics[index]=value
 }
 const photos=read('data/reading/photos.json')
 const captions={
-  'guilin-photo':['桂林漓江岩溶景观','照片拍于广西阳朔的漓江沿岸。留意山峰的基部是否连在一起，再与岩溶剖面图对照。地图标记的是桂林喀斯特漓江组成地的参考点。',['guilin-karst']],
-  'danxia-photo':['丹霞山红层崖壁','广东丹霞山的红层峰体与陡崖。照片帮助看形态，岩性与成因还需结合地质资料。',['danxiashan']],
-  'glacier-photo':['优胜美地谷地','美国优胜美地，从 Glacier Point 观察谷地。宽阔谷底与陡峭谷壁是讨论过去冰川作用的线索。',[]],
-  'coast-photo':['澳大利亚十二使徒岩岸','澳大利亚坎贝尔港国家公园的海蚀柱与崖壁，摄于 2007 年。岩柱形态会随侵蚀继续变化。',[]],
-  'dunes-photo':['纳米布沙丘','纳米比亚纳米布—诺克卢福公园的沙丘，摄于 2011 年。明暗坡面显示沙脊与坡度差别。',['namib-sand-sea']],
-  'river-photo':['长江三峡河谷','长江三峡的水面与两侧山坡。照片显示局部河谷，不能据此推断整条长江的断面。',['yangtze']],
-  'volcano-photo':['河口湖望富士山','日本河口湖附近所见富士山。对称外形提供火山景观的观察入口，内部结构需要地质资料解释。',['fujisan']],
-  'terraces-photo':['广西龙脊梯田','广西龙胜龙脊梯田。台阶状农田使坡地利用和水的管理变得可见，具体灌排仍需现场资料。',[]],
-  'port-photo':['鹿特丹港航拍','荷兰鹿特丹港，摄于 2017 年。港池、码头与陆上设施说明港口如何衔接海陆运输。',['rotterdam-port']],
+  'guilin-photo':['桂林漓江岩溶景观','广西阳朔漓江沿岸的孤峰与峰林，石灰岩溶蚀把平地上的石峰雕成拔地而起的尖塔。',['guilin-karst']],
+  'danxia-photo':['丹霞山红层崖壁','广东丹霞山拔地而起的红层砂砾岩峰体与垂直赤壁，清晰呈现出水平层理与流水切割痕。',['danxiashan']],
+  'glacier-photo':['优胜美地谷地','从美国优胜美地 Glacier Point 俯瞰：第四纪冰川刨出的宽阔 U 形谷底与近乎垂直的花岗岩绝壁一览无余。',[]],
+  'coast-photo':['澳大利亚十二使徒岩岸','澳大利亚坎贝尔港国家公园的海蚀崖与海蚀柱（摄于 2007 年），南大洋涌浪至今仍在不断拍击掏蚀崖基。',[]],
+  'dunes-photo':['纳米布沙丘','纳米比亚纳米布—诺克卢福公园的高大沙丘（摄于 2011 年），锐利的沙脊线分出迎风缓坡与背风陡滑面。',['namib-sand-sea']],
+  'river-photo':['长江三峡河谷','长江切穿巫山褶皱带形成的深邃峡谷，两岸陡坡夹峙出湍急江面与高落差水能。',['yangtze']],
+  'volcano-photo':['河口湖望富士山','从日本河口湖远眺富士山，对称优雅的圆锥轮廓是多次玄武岩喷发与火山灰层层堆叠的杰作。',['fujisan']],
+  'terraces-photo':['广西龙脊梯田','广西龙胜龙脊梯田。原本容易跑水的山坡被修成逐级水平的田面与田埂，把顺坡而下的雨水一层层蓄在稻田里。',[]],
+  'port-photo':['鹿特丹港航拍','荷兰鹿特丹港航拍（摄于 2017 年），深水港池、集装箱码头与莱茵河内河水道紧密衔接。',['rotterdam-port']],
 }
 const media=photos.map(photo=>{const [title,caption,placeIds]=captions[photo.id];return {id:photo.id,path:photo.path,kind:'photo',title,alt:title+'。'+caption,caption,author:photo.author,license:photo.license,licenseUrl:photo.licenseUrl,sourceUrl:photo.page,width:photo.width,height:photo.height,placeIds}})
+const observations=read('data/reading/earth-observations.json')
+media.push(...observations)
 // Generated illustrations are reviewed, versioned assets, never map geometry.
 // Ordinary reading builds reuse them without calling a generation service.
 const illustrations=read('data/reading/ai-illustrations.json')
@@ -207,6 +209,11 @@ for(const note of notes){
   note.mediaIds=['diagram-climate-reading']
   note.readingTopicIds=['map-climate']
 }
+for(const [id,observations] of Object.entries(read('data/reading/place-observations.json'))){
+  const card=knowledge.find(item=>item.id===id)
+  if(!card)throw new Error('Unknown observation place '+id)
+  card.mapObservations=observations
+}
 write('src/data/knowledge.json',knowledge);write('src/data/feature-bindings.json',bindings)
 // Knowledge now has its final reading links. Re-evaluate map provenance against
 // this final input, rather than recording the pre-migration knowledge hash.
@@ -244,11 +251,12 @@ inputs.push('scripts/apply-reading-edits.mjs','scripts/reading-diagrams.mjs','sc
 inputs.push('scripts/editorial-reading-maps.mjs',...new Set(editorialMaps.flatMap(item=>item.inputs.map(input=>input.path)).filter(path=>!inputs.includes(path))))
 inputs.push(...provinceMapInputs.filter(path=>!inputs.includes(path)))
 const outputs=[...articles.map(a=>`public/reading/topics/${a.id}.json`),...media.map(m=>'public/'+m.path),'src/data/reading-media.json']
+inputs.push('data/reading/earth-observations.json','data/reading/place-observations.json')
 inputs.push(landformInput,landformGuideInput,'data/reading/landform-sources.json','scripts/revise-landform-topics.mjs')
 inputs.push(worldGeographyInput,worldGeographyGuideInput,worldGeographySourceInput,'scripts/revise-world-geography.mjs')
 inputs.push('scripts/agriculture-topic-retirement.mjs','scripts/ocean-topic-retirement.mjs',...chinaSeasInputs.filter(path=>!inputs.includes(path)))
 outputs.push('src/data/topic-redirects.json')
-const manifest={version:'reading-2026-12-01',reviewedAt:'2026-12-01',atmosphereSourceReview,inputs:inputs.map(path=>({path,sha256:sha(path)})),license:'原创正文与 SVG 为 CC BY 4.0；第三方照片按各自许可，见 media。',processing:'正文按专题编写，案例引用已有精选卡片的原创解读；图片下载到本地，保留原图来源和署名。概念 SVG 标注非实测；语言地图另由既有真实使用区及语言参考点直接投影，各自记录版本和处理；近海使用锁定的海域及岛屿要素。',
+const manifest={version:'reading-2026-12-03',reviewedAt:'2026-12-03',atmosphereSourceReview,inputs:inputs.map(path=>({path,sha256:sha(path)})),license:'原创正文与 SVG 为 CC BY 4.0；第三方照片按各自许可，见 media。',processing:'正文按专题编写，案例引用已有精选卡片的原创解读；图片下载到本地，保留原图来源和署名。概念 SVG 标注非实测；语言地图另由既有真实使用区及语言参考点直接投影，各自记录版本和处理；近海使用锁定的海域及岛屿要素。',
   mapGuides:{method:'逐主题独立编写简版科普短文，每段链接支持该解释的完整章节；地图案例指向有来源的地理对象或标明依据的观察地点。',topics:topics.map(t=>({id:t.id,sectionIds:t.mapGuide.sections.map(s=>s.sectionId),characters:t.mapGuide.sections.reduce((n,s)=>n+s.body.length,0),caseIds:t.mapGuide.cases.map(c=>c.id)}))},
   topicCount:topics.length,cardCount:knowledge.length,moduleCount:topics.reduce((n,t)=>n+t.modules.length,0),climateNoteCount:notes.length,
   reviewLimits:['本次为编写过程中的来源与一致性自查，不声称外部专家审定。','原有来源保留其原始时期；没有把旧统计更新为实时数据。','照片是特定地点与拍摄时刻的景观记录，不能代替地貌完整范围。'],
@@ -258,6 +266,10 @@ const manifest={version:'reading-2026-12-01',reviewedAt:'2026-12-01',atmosphereS
   outputs:outputs.map(path=>({path,sha256:sha(path)}))}
 manifest.processing+=' 中国地形格局沿用4张位置插图，另增10张跨主题概念插图，类型为 illustration；图像不是实测地图，不进入交互地图几何。生成说明与本次核对范围见 illustrationRevision。'
 manifest.provinceRevision={topicId:'china-provinces',reviewedAt:'2026-12-01',chapterIds:provinceMaps.map(m=>'province-'+m.placeIds[0]),mediaIds:provinceMaps.map(m=>m.id),processing:'34篇地方小传从全域地形、主要城市写到生产、人口往来和地方生活；地区组附第七次全国人口普查资料，台湾地区及港澳沿用公报所列范围、时点和统计口径。地形图使用真实高程，省区轮廓与海岸资料的取舍见逐图记录。'}
+for(const item of manifest.media){
+  const observation=observations.find(figure=>figure.id===item.id)
+  if(observation)Object.assign(item,{accessedAt:'2026-12-03',processing:observation.processing})
+}
 manifest.waterCycleRevision=waterCycleReview
 manifest.landformRevision=read('data/reading/landform-sources.json')
 manifest.worldGeographyRevision=worldGeographyRevision.review
@@ -289,4 +301,4 @@ for(const item of manifest.media)if(item.kind==='illustration'){
   item.processing=mediaById.get(item.id).processing||'原创亲缘概念示意；依据Glottolog 5.3选择分支与语言，不显示年代，省略中间层级。'
 }
 for(const path of ['data/research/reading-sources.json','public/data/reading-sources.json'])write(path,manifest)
-console.log(`Built ${articles.length} full articles, ${media.length} figures (${photos.length} photos / ${media.filter(m=>m.kind==='diagram').length} diagrams / ${media.filter(m=>m.kind==='map').length} maps / ${illustrations.figures.length} illustrations), ${knowledge.length} linked cards and ${notes.length} expanded climate notes.`)
+console.log(`Built ${articles.length} full articles, ${media.length} figures (${photos.length+observations.length} photos / ${media.filter(m=>m.kind==='diagram').length} diagrams / ${media.filter(m=>m.kind==='map').length} maps / ${illustrations.figures.length} illustrations), ${knowledge.length} linked cards and ${notes.length} expanded climate notes.`)

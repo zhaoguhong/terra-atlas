@@ -5,6 +5,7 @@ import {useLocalJson} from '../lib/learning'
 import {sectionMapLinks} from '../lib/reading-map-links'
 import {topics,topicGroups} from '../lib/topics'
 import ReadingFigure from './ReadingFigure'
+import ReadingActivity from './ReadingActivity'
 import TopicVisuals from './TopicVisuals'
 import ReadingMapLinks from './ReadingMapLinks'
 import './TopicReading.css'
@@ -17,6 +18,7 @@ export default function TopicReader({topic,initialArticle,visible,progress,saved
 }){
   const article=useLocalJson<TopicArticle>(`reading/topics/${topic.id}.json`,initialArticle)
   const scroll=useRef<HTMLDivElement>(null)
+  const progressBar=useRef<HTMLDivElement>(null)
   const lastAction=useRef<HTMLElement|null>(null)
   const initial=useRef(progress)
   const restored=useRef(false)
@@ -61,13 +63,21 @@ export default function TopicReader({topic,initialArticle,visible,progress,saved
     const panel=scroll.current
     if(!panel||!article.data||!visible)return
     let timeout:ReturnType<typeof setTimeout>|undefined
-    const handle=()=>{clearTimeout(timeout);timeout=setTimeout(capture,250)}
+    const paintProgress=()=>{
+      const range=panel.scrollHeight-panel.clientHeight
+      if(progressBar.current)progressBar.current.style.transform='scaleX('+(range>0?Math.min(1,Math.max(0,panel.scrollTop/range)):1)+')'
+    }
+    paintProgress()
+    const observer=new ResizeObserver(paintProgress)
+    observer.observe(panel)
+    if(panel.firstElementChild)observer.observe(panel.firstElementChild)
+    const handle=()=>{paintProgress();clearTimeout(timeout);timeout=setTimeout(capture,250)}
     const flush=()=>{clearTimeout(timeout);capture(true)}
     const hidden=()=>{if(document.visibilityState==='hidden')flush()}
     panel.addEventListener('scroll',handle,{passive:true})
     window.addEventListener('pagehide',flush)
     document.addEventListener('visibilitychange',hidden)
-    return()=>{clearTimeout(timeout);panel.removeEventListener('scroll',handle);window.removeEventListener('pagehide',flush);document.removeEventListener('visibilitychange',hidden)}
+    return()=>{observer.disconnect();clearTimeout(timeout);panel.removeEventListener('scroll',handle);window.removeEventListener('pagehide',flush);document.removeEventListener('visibilitychange',hidden)}
   },[article.data,topic.id,visible])
   function goTo(id:string){
     const block=blocks().find(item=>item.dataset.readingSection===id)
@@ -83,7 +93,7 @@ export default function TopicReader({topic,initialArticle,visible,progress,saved
   const category=topicGroups.find(group=>group.id===topic.group)?.name
   const related=(topic.reading?.relatedTopicIds||[]).map(id=>topics.find(t=>t.id===id)).filter((t):t is Topic=>!!t)
   return <section className={'topic-reading-page'+(essay?' reading-essay':'')} hidden={!visible} aria-label="完整专题阅读" data-reading-topic={topic.id} onClickCapture={event=>{lastAction.current=event.target instanceof Element?event.target.closest<HTMLElement>('button,a,select'):null}}>
-    <div className="reading-toolbar"><button onClick={()=>leave(onBack)}><ArrowLeft size={16}/>返回地图</button><span>{topic.title}</span><div><button onClick={onSave} aria-label={saved?'取消收藏专题':'收藏专题'} aria-pressed={saved}><Bookmark size={16} fill={saved?'currentColor':'none'}/><span>{saved?'已收藏':'收藏专题'}</span></button><button onClick={()=>leave(onShare)} aria-label="分享专题阅读"><Share2 size={16}/></button><button onClick={()=>leave(onLibrary)}><BookOpen size={16}/>主题目录</button></div></div>
+    <div className="reading-toolbar"><div aria-hidden="true" className="article-read-progress" ref={progressBar}/><button onClick={()=>leave(onBack)}><ArrowLeft size={16}/>返回地图</button><span>{topic.title}</span><div><button onClick={onSave} aria-label={saved?'取消收藏专题':'收藏专题'} aria-pressed={saved}><Bookmark size={16} fill={saved?'currentColor':'none'}/><span>{saved?'已收藏':'收藏专题'}</span></button><button onClick={()=>leave(onShare)} aria-label="分享专题阅读"><Share2 size={16}/></button><button onClick={()=>leave(onLibrary)}><BookOpen size={16}/>主题目录</button></div></div>
     <div className="reading-layout">
       <nav className={'reading-toc'+(parts?' reading-toc-grouped':'')} aria-label="专题章节"><span>本篇内容 · 可自由选读</span>{parts?<>
         <label className="reading-chapter-select">跳转章节<select aria-label="跳转专题章节" value={currentChapter} onChange={event=>goTo(event.target.value)}><option value="introduction">主题概览</option>{parts.map(part=><optgroup key={part.id} label={part.title}>{chapters.filter(s=>s.partId===part.id).map(s=><option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>)}</select></label>
@@ -100,6 +110,7 @@ export default function TopicReader({topic,initialArticle,visible,progress,saved
             {s.mediaPlacement==='before-text'&&s.mediaIds?.filter(id=>essay||id!==topic.reading?.coverId).map(id=><ReadingFigure key={id} id={id} onExplore={explorePlace}/>)}
             {s.paragraphs.map((p,index)=><Fragment key={index}><p data-reading-anchor={'paragraph-'+index}>{p}</p>{s.mediaIds?.filter(id=>s.mediaAfterParagraph?.[id]===index).map(id=><ReadingFigure key={id} id={id} onExplore={explorePlace}/>)}</Fragment>)}
             {s.mediaPlacement!=='before-text'&&s.mediaIds?.filter(id=>s.mediaAfterParagraph?.[id]===undefined&&(essay||id!==topic.reading?.coverId)).map(id=><ReadingFigure key={id} id={id} onExplore={explorePlace}/>)}
+            {s.activity&&<ReadingActivity kind={s.activity}/>}
             {!!s.visuals?.length&&<TopicVisuals visuals={s.visuals} onPick={explorePlace}/>}
             {s.terms?.map(term=><details className="reading-term" key={term.term}><summary>{term.term}</summary><p>{term.definition}</p></details>)}
             <ReadingMapLinks ids={mapLinks.get(s.id)||[]} labels={s.mapLabels} onPick={explorePlace}/>

@@ -37,6 +37,7 @@ manifest.editorialRevision=reading.editorialRevision
 manifest.sources=[...sources.values()];manifest.sourceCount=sources.size
 manifest.contentCount=knowledge.length;manifest.topicCount=topics.length;manifest.climateNoteCount=notes.length
 manifest.readingSourceManifest='/data/reading-sources.json';manifest.readingArticleCount=reading.topicCount;manifest.readingMediaCount=reading.media.length
+manifest.riverNameManifest='/data/river-names.json'
 manifest.transportSourceManifest='/data/transport/sources.json'
 manifest.mapExtentReview='/data/map-extent-review.json'
 manifest.mapExtentSourceManifests=['marine-reference-sources','china-presentation-sources','landform-reference-region-sources'].filter(name=>fs.existsSync('public/data/'+name+'.json')).map(name=>'/data/'+name+'.json')

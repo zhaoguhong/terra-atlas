@@ -1,12 +1,13 @@
 import type {Map as LibreMap} from 'maplibre-gl'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,useId} from 'react'
-import {ArrowRight,ArrowUpDown,ChevronDown,ChevronUp,ChartNoAxesCombined,Crosshair,Map,MapPin,Mountain,Pause,Play,Plus,RotateCcw,Share2,X} from 'lucide-react'
+import {ArrowRight,ArrowUpDown,ChevronDown,ChevronUp,ChartNoAxesCombined,Download,Crosshair,Map,MapPin,Mountain,Pause,Play,Plus,RotateCcw,Share2,X} from 'lucide-react'
 
 import {createSearchIndex,type SearchIndex,normalize} from './lib/search'
 import {coordinateLabel,formatRouteKm,maxWaypoints,parseRouteCoordinate,readRouteTerrain,sampleRoute,terrainSummary,terrainCredit,terrainSource,validRoutePoint,type RoutePoint,type RouteSample} from './lib/route-profile'
-import {packedPath,unpackJson} from './lib/packed-json'
+import {namedRiver} from './lib/river-names'
+import {readLocalJson} from './lib/learning'
 import {fitPlannerRoute} from './lib/route-camera'
-import {type Coordinate} from './lib/measure'
+import {greatCircleRoute,type Coordinate} from './lib/measure'
 import RoutePlannerProfile from './components/RoutePlannerProfile'
 import RouteDetails,{meters} from './components/RouteDetails'
 
@@ -16,7 +17,7 @@ import './atlas-route.css'
 const RoutePlannerMap=lazy(()=>import('./components/RoutePlannerMap'))
 const base=import.meta.env.BASE_URL
 type Place = RoutePoint & {aliases:string[]}
-type GazetteerEntry = {name:string;nameEn?:string;aliases?:string[];center:Coordinate}
+type GazetteerEntry = {id:string;name:string;nameEn?:string;aliases?:string[];center:Coordinate}
 const emptyPoints=(): (RoutePoint|null)[]=>[null,null]
 function readRoute(embedded:boolean): (RoutePoint|null)[] {
   try{
@@ -26,17 +27,25 @@ function readRoute(embedded:boolean): (RoutePoint|null)[] {
   }catch{/* The empty editor is usable when a link has invalid coordinates. */}
   return emptyPoints()
 }
+type RetainedRoute={points:RoutePoint[];samples:RouteSample[]}
+function readRetained(embedded:boolean):RetainedRoute|null {
+  try{
+    const value=embedded?JSON.parse(sessionStorage.getItem('atlas-route-reference')||'null'):history.state?.routeReference
+    if(!Array.isArray(value?.points)||value.points.length<2||value.points.length>maxWaypoints+2||!value.points.every(validRoutePoint))return null
+    const expected=sampleRoute(value.points.map((point:RoutePoint)=>point.coordinate),value.sampling==='adaptive'?'adaptive':'legacy')
+    if(!expected.length||!Array.isArray(value.elevations)||value.elevations.length!==expected.length||
+      !value.elevations.every((v:unknown)=>v===null||Number.isFinite(v))||!value.elevations.some(Number.isFinite))return null
+    return {points:value.points,samples:expected.map((sample,i)=>({...sample,elevation:value.elevations[i]}))}
+  }catch{return null}
+}
 function loadPlaces(){
-  function read(path:string){
-    return fetch(base+'data/'+path).then(response=>{
-      if(!response.ok)throw Error('地名索引暂不可用')
-      return unpackJson(response)
-    })
-  }
-  return Promise.allSettled([read('gazetteer.json'),read(packedPath('auxiliary-cities.geojson'))]).then(([gazetteer,cities])=>{
+  return Promise.allSettled([
+    readLocalJson<GazetteerEntry[]>('data/gazetteer.json'),
+    readLocalJson<{features:{properties:GazetteerEntry}[]}>('data/auxiliary-cities.geojson'),
+  ]).then(([gazetteer,cities])=>{
     const entries:GazetteerEntry[]=[
       ...(cities.status==='fulfilled'?cities.value.features.map((item:{properties:GazetteerEntry})=>item.properties):[]),
-      ...(gazetteer.status==='fulfilled'?gazetteer.value:[]),
+      ...(gazetteer.status==='fulfilled'?gazetteer.value.map(namedRiver):[]),
     ]
     const seen=new Set<string>()
     const places:Place[]=[]
@@ -103,12 +112,22 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
   const panel=useRef<HTMLElement>(null)
   const embedded=host!==undefined
   const [points,setPoints]=useState(()=>readRoute(embedded))
+  const [reference,setReference]=useState(()=>readRetained(embedded))
+  function retain(value:RetainedRoute|null){
+    setReference(value)
+    const saved=value&&{sampling:'adaptive',points:value.points,elevations:value.samples.map(sample=>sample.elevation)}
+    try{
+      if(!embedded)history.replaceState({...history.state,routeReference:saved},'')
+      else if(saved)sessionStorage.setItem('atlas-route-reference',JSON.stringify(saved))
+      else sessionStorage.removeItem('atlas-route-reference')
+    }catch{/* The comparison remains available in memory. */}
+  }
   const [section,setSection]=useState<'points'|'profile'>(()=>points.every(Boolean)?'profile':'points')
   const [active,setActive]=useState<number|null>(()=>{const missing=points.indexOf(null);return missing===-1?null:missing})
   const [loaded,setLoaded]=useState<{index:SearchIndex<Place>;failed:boolean}>()
   const [profile,setProfile]=useState<{base:RouteSample[];samples:RouteSample[]}>()
   const [position,inspect]=useState(0)
-  const [attempt,retry]=useState(0)
+  const [retry,setRetry]=useState<{base:RouteSample[];previous:RouteSample[]}>()
   const [preview,setPreview]=useState<number|null>(null)
   const [playing,setPlaying]=useState(false)
   useEffect(()=>{
@@ -143,15 +162,19 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
   useEffect(()=>{
     if(!samples.length)return
     const abort=new AbortController()
-    void readRouteTerrain(samples,abort.signal).then(data=>{
+    const input=retry?.base===samples?retry.previous:samples
+    void readRouteTerrain(input,abort.signal).then(data=>{
       if(!abort.signal.aborted)setProfile({base:samples,samples:data})
     }).catch(()=>{
-      if(!abort.signal.aborted)setProfile({base:samples,samples})
+      if(!abort.signal.aborted)setProfile({base:samples,samples:input})
     })
     return ()=>abort.abort()
-  },[samples,attempt])
+  },[samples,retry])
   const terrain=profile?.base===samples?profile.samples:null
-  const summary=useMemo(()=>terrainSummary(terrain||[]),[terrain])
+  function retryMissing(){
+    if(terrain){setRetry({base:samples,previous:terrain});setProfile(undefined)}
+  }
+  const summary=useMemo(()=>terrainSummary(terrain||samples),[terrain,samples])
   const usable=summary.valid>0
   const incomplete=usable&&summary.valid!==terrain!.length
   const distance=samples.at(-1)?.km
@@ -223,6 +246,15 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
     if(position===samples.length-1)inspect(0)
     setPlaying(true)
   }
+  function exportRoute(){
+    if(distance===undefined)return
+    const line={type:'Feature',properties:{name:placed.map(p=>p.name).join(' — '),distanceKm:distance},geometry:{type:'MultiLineString',coordinates:greatCircleRoute(placed.map(p=>p.coordinate))}}
+    const stops=placed.map(({name,coordinate},i)=>({type:'Feature',properties:{name,order:i+1},geometry:{type:'Point',coordinates:coordinate}}))
+    const url=URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features:[line,...stops]})],{type:'application/geo+json'}))
+    const link=document.createElement('a')
+    link.href=url;link.download='terra-atlas-route.geojson';link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
   async function share(){
     const link=new URL(base+'routes/',location.origin)
     link.hash=new URLSearchParams({points:JSON.stringify(points)}).toString()
@@ -264,7 +296,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
           <div className="planner-panel-title"><h2>路线选点</h2>
             <div><a className="planner-example" href={base+'routes/qinling/'}>示例 · 翻过秦岭 <ArrowRight size={13}/></a>
               <button className="planner-icon" aria-label="反向路线" title="反向路线" disabled={!points.every(Boolean)} onClick={()=>changePoints([...points].reverse())}><ArrowUpDown size={17}/></button>
-              <button className="planner-icon" aria-label="清空路线" title="清空路线" disabled={!points.some(Boolean)} onClick={()=>changePoints(emptyPoints())}><RotateCcw size={17}/></button></div>
+              <button className="planner-icon" aria-label="清空路线" title="清空路线" disabled={!points.some(Boolean)} onClick={()=>{retain(null);changePoints(emptyPoints())}}><RotateCcw size={17}/></button></div>
           </div>
           <div className="planner-points">
             {pointEditor(0)}
@@ -286,6 +318,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
             <button className="planner-add" disabled={!points.every(Boolean)||waypoints>=maxWaypoints} onClick={()=>{
               setShowWaypoints(true);changePoints([...points.slice(0,-1),null,points.at(-1)!])
             }}><Plus size={16}/> 添加途经点</button>
+            <button className="planner-add" onClick={exportRoute} disabled={distance===undefined}><Download size={15}/> 导出 GeoJSON</button>
             <button className="planner-add" onClick={share} disabled={distance===undefined}><Share2 size={15}/> {copied?'链接已复制':'分享路线'}</button>
           </div>
           {points.every(Boolean)&&distance===undefined&&<p className="planner-prompt" role="status">请至少选择两个不同的位置。</p>}
@@ -293,7 +326,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
         </section>
         <section className="planner-map-panel" id="planner-map" aria-label="沿线地图">
           <Suspense fallback={<div className="planner-map-status" role="status">正在打开地图…</div>}>
-            <RoutePlannerMap host={host} editing={open} points={points} inspected={open?currentSample?.coordinate||null:null} choosing={activePoint} dark={appearance==='dark'} onPick={mapPick} onEdit={updated=>{setShowWaypoints(true);changePoints(updated)}} onCancel={()=>setActive(null)}/>
+            <RoutePlannerMap host={host} editing={open} reference={reference?.points} points={points} inspected={open?currentSample?.coordinate||null:null} choosing={activePoint} dark={appearance==='dark'} onPick={mapPick} onEdit={updated=>{setShowWaypoints(true);changePoints(updated)}} onCancel={()=>setActive(null)}/>
           </Suspense>
           <div className="planner-map-footer">
             <span><Crosshair size={15}/> {currentSample?coordinateLabel(currentSample.coordinate):'拖动地图查看其他地区'}</span>
@@ -304,19 +337,24 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
         </section>
         <section className="planner-result" id="planner-profile" aria-label="路线地形结果">
           {distance!==undefined&&<dl className="planner-stats">
-            <div><dt>路线总长</dt><dd>{formatRouteKm(distance)} <small>公里</small></dd></div>
+            <div><dt>球面路线长度</dt><dd>{formatRouteKm(distance)} <small>公里</small></dd></div>
             <div><dt>最高样点</dt><dd><button disabled={!usable} title="定位最高样点" onClick={()=>seek(summary.highest)}>{meters(terrain?.[summary.highest]?.elevation)}</button></dd></div>
             <div><dt>最低样点</dt><dd><button disabled={!usable} title="定位最低样点" onClick={()=>seek(summary.lowest)}>{meters(terrain?.[summary.lowest]?.elevation)}</button></dd></div>
           </dl>}
-          {usable&&<RoutePlannerProfile samples={terrain!} index={currentIndex} selectedIndex={position} peakIndices={peaks} onInspect={seek} onPreview={setPreview}/>}
+          {(usable||reference&&samples.length>0)&&<RoutePlannerProfile reference={reference?.samples} samples={terrain??samples} index={currentIndex} selectedIndex={position} peakIndices={usable?peaks:[]} onInspect={seek} onPreview={setPreview}/>}
+          {(usable||reference)&&<div className="planner-reference">
+            {reference?<><p><b>实线</b> 当前路线　<b>虚线</b> 已保留路线 · {formatRouteKm(reference.samples.at(-1)!.km)} 公里</p>
+              <button className="planner-add" onClick={()=>retain(null)}>移除对照</button></>:
+              <button className="planner-add" onClick={()=>retain({points:placed,samples:terrain!})}><Plus size={15}/>保留剖面，再改线对照</button>}
+          </div>}
           {!usable&&<div className="planner-placeholder">
             <h2>沿线地形剖面</h2>
             <p role="status">{distance===undefined?'选好路线后，这里会显示沿途的高程。':!terrain?'正在读取沿线高程…':'沿线高程暂不可用。地图上的路线和距离仍可查看。'}</p>
-            {terrain&&<button onClick={()=>{setProfile(undefined);retry(x=>x+1)}}>重新读取高程</button>}
+            {terrain&&<button onClick={retryMissing}>重新读取高程</button>}
           </div>}
-          {incomplete&&<p className="planner-source">图中空白表示高程缺失。 <button onClick={()=>{setProfile(undefined);retry(x=>x+1)}}>重新读取</button></p>}
+          {incomplete&&<p className="planner-source">图中空白表示高程缺失。 <button onClick={retryMissing}>重新读取</button></p>}
           {distance!==undefined&&<RouteDetails points={placed} samples={terrain||samples} summary={summary} onLocate={seek}/>}
-          <div className="planner-source">各段沿地球表面的最短路径取样，海域可能显示海床高程。 <a href={terrainSource} target="_blank" rel="noreferrer">{terrainCredit}</a></div>
+          <div className="planner-source">选点之间沿球面最短弧取样。实际道路会绕行，也可能穿隧道或经过桥梁。剖面显示沿线地表，海域可能显示海床高程。 <a href={terrainSource} target="_blank" rel="noreferrer">{terrainCredit}</a></div>
         </section>
       </div>
     </Body>

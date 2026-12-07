@@ -63,111 +63,17 @@ const industry: SemanticClass = { id: 'industry', label: '产业转型案例', c
 
 const authoredRules: Record<string, PresentationRule> = {
   'landform-processes': {note:'山地、黄土地区与河流分别提供构造、风尘沉积和流水作用的观察入口。',caseNote:'图面使用原有山系概化范围和真实河道，不表示各类地貌的完整分布。'},
-  'landform-karst': {note:'桂林、石林与武隆以有来源的地点坐标表示，云贵高原提供区域参照。',caseNote:'点位不表示岩溶、洞穴或遗产地的完整范围；地下过程在专题剖面中解释。'},
-  'landform-danxia': {note:'参考点定位丹霞山与崀山，便于比较红层地貌。',caseNote:'没有用景区点推测丹霞分布面，也不把所有红色山体归为丹霞。'},
-  'landform-river-erosion': {note:'河道用线表示，黄土高原用概化范围作为区域背景。',caseNote:'河道数据用于定位，不能表达每处峡谷、凹岸或实际侵蚀速率。'},
-  'landform-river-deposition': {note:'平原范围与三角洲参考点帮助理解沉积环境的位置。',caseNote:'三角洲点位不代替完整冲积区或河口边界。'},
-  'landform-yardang': {note:'荒漠与盆地提供区域观察入口，同类参考范围使用同色。',caseNote:'区域色面不代表全部为雅丹；具体风蚀形态见图文解释。'},
-  'landform-dunes': {note:'沙漠范围与纳米布沙海参考点用于认识风沙环境。',caseNote:'荒漠范围不等于沙丘范围，内部还可有砾石地、裸岩和盐地。'},
-  'landform-loess': {note:'黄土高原概化范围与黄河真实河道联系物源、侵蚀和输沙。',caseNote:'图面不表示黄土厚度、侵蚀强度或实时输沙量。'},
-  'landform-glaciers': {note:'山系与湖群提供过去和现代冰川作用的案例背景。',caseNote:'山系色面不是冰川覆盖范围，湖泊范围也不是过去冰盖边界。'},
-  'landform-coasts': {note:'丘陵、三角洲与红树林参考点提供不同海岸环境的观察入口。',caseNote:'点位不表示海蚀柱、沙嘴或潮滩的完整分布。'},
-  'landform-volcanoes': {note:'山峰点、热点参考点与高原范围帮助比较不同火山背景。',caseNote:'地图不表示当前喷发状态，地形范围不等于熔岩分布或危险区。'},
-  'landform-structures': {note:'山系、裂谷与断层参考点分别联系碰撞、张裂和走滑背景。',caseNote:'概化自然区和定位点不代替局地断层或地质构造图。'},
-  'earth-rocks': {note:'高原、山系与具体景观点提供认识岩石材料的入口。',caseNote:'此图不是岩性分布图，不能根据区域填色判断每处岩石。'},
-  'water-cycle': {note:'河流用线、湖泊用面，岩溶地点以参考点表示。',caseNote:'地下水路径通过概念剖面解释，没有推测含水层边界或地下河线路。'},
-  'climate-causes': {note:'高地、干旱区与海气观察点帮助比较气候成因。',caseNote:'海气点位不是洋流或季风矢量，气候分类按原有长期格网读取。'},
-  'soil-land': {note:'黑土、黄土与稻作地点提供不同土壤过程的案例。',caseNote:'定位与地形参照不表示完整土类分布或耕地边界。'},
-  'earth-hazards': {note:'山地、河流低地与断层案例帮助理解自然过程。',caseNote:'图面不是风险区划，也不表示实时灾害、预警或场地安全。'},
-  'people-migration': {note:'城市与统计概念帮助阅读人口变化和地区联系。',caseNote:'没有绘制未经统计支持的迁移路线；城市行政面不等于建成区。'},
-  'earth-image-reading': {note:'地图阅读观察点与实际景观案例用于比较尺度、形态和影像证据。',caseNote:'专题示意图不伪装成遥感影像，地图点位也不代表拍摄覆盖范围。'},
-  'china-plateaus': {
-    note: '颜色区分四个高原；已核对的概化范围与同色定位点对应。',
-    caseNote: '内蒙古高原依据已发表地貌分区图数字化；四处色面均为有来源的概化参考范围。',
-    named: ['tibetan-plateau', 'loess-plateau', 'inner-mongolian-plateau', 'yunnan-guizhou-plateau'],
-  },
-  'china-plains': {
-    note: '颜色区分主要平原；范围与定位点使用同一颜色。',
-    caseNote: '长江中下游平原目前以参考点定位；已有色面为概化标注参考范围。',
-    named: ['northeast-china-plain', 'north-china-plain', 'yangtze-middle-lower-plain'],
-  },
-  'china-basins': {
-    note: '颜色区分四个盆地；色面显示已核对的概化标注参考范围。',
-    named: ['tarim-basin', 'junggar-basin', 'qaidam-basin', 'sichuan-basin'],
-  },
-  'china-mountain-ranges': {
-    note: '山系使用同一颜色，以名称区分；概化范围帮助观察位置与走向。',
-    caseNote: '山系色面是自然区域标注参考范围，不能视为严格山脉边界。',
-  },
-  'china-rivers': { note: '蓝色线表示真实河道，名称区分各河；一张水系卡可以对应多条支流。' },
-  'world-high-peaks': { note: '三角形表示山峰位置；各峰用名称区分，选中后统一突出。' },
-  'world-mountain-ranges': {
-    note: '山系显示概化范围，山峰使用三角形；同类对象使用同一颜色。',
-    caseNote: '山系范围用于概化标注；富士山以真实山峰位置表示。',
-  },
-  'world-lakes': { note: '蓝色色面表示湖泊数据中的概化水面范围；湖群可以对应多个独立湖体。' },
-  'map-climate': { note: '色面表示1991—2020长期气候类型；颜色与下方气候分类一一对应。' },
-  'map-population': { note: '人口密度用分级色阶表示，颜色越深，单位面积内人口越多。' },
-  'map-religion': { note: '分类颜色表示各国资料中占比最高的宗教类别；比例视图使用深浅色阶。' },
-  'map-language': {
-    note: '语言区域色面表示资料中的语言使用参考范围，也可切换语系范围或语言参考点；图例随视图切换。',
-    caseNote: '语言区域采用2007年地图集参考范围；Glottolog点位是语言记录位置，多语言地区存在重叠。',
-  },
-  'china-water-journey': {
-    note: '河流用线、湖泊用面；地形与行政地区使用各自已核对的范围。',
-    caseNote: '河道与地区范围帮助比较沿途联系；河道范围不等于整个流域。',
-  },
-  'china-dry-water': {
-    note: '气候色面作背景；前景用山系、地形、河流、湖泊和地区范围比较水源。',
-    classes: [{ semantic: { ...landform, id: 'dry-landform', label: '盆地与沙漠参考' }, members: ['tarim-basin', 'taklamakan'] }],
-  },
-  'china-north-south': {
-    note: '气候色面作背景；山系、平原与省区范围提示比较位置。',
-    caseNote: '秦岭范围是概化标注参考，气候与人文差异需要观察连续过渡。',
-  },
-  'china-city-environment': {
-    note: '人口密度作背景，前景显示城市所在行政地区与湖泊，点位帮助定位。',
-    caseNote: '北京、上海的色面采用行政范围；广东、四川为地区比较案例。',
-  },
-  'world-river-contrast': {
-    note: '河道用蓝线，平原、自然区与国家用各自范围或参考点。',
-    caseNote: '恒河平原目前以参考点定位；河道不表示流域边界。',
-  },
-  'world-latitude-height': {
-    note: '气候色面作背景；自然区与国家范围帮助比较纬度和海拔。',
-    caseNote: '这些地区是对照案例，地区内的气候并不处处相同。',
-  },
-  'china-food-water-cities': {
-    note: '人口密度作背景，颜色和符号区分农业、供水与城市地区案例。',
-    caseNote: '农业、三角洲与调水点位是学习入口；没有绘制种植区或调水线路。',
-    classes: [
-      { semantic: crop, members: ['china-grain', 'rice-farming'] },
-      { semantic: { id: 'water-supply', label: '跨流域供水参考点', color: '#287fae', symbol: '◆' }, members: ['south-north-water'] },
-      { semantic: city, members: ['yangtze-delta', 'pearl-delta', 'hong-kong', 'macao'] },
-    ],
-  },
-  'world-sea-connections': {
-    note: '不同符号与颜色区分海域、海峡和人工运河参考点。',
-    caseNote: '海洋、地中海与部分海峡显示概化标注参考面，其余通道保留参考点；色面不表示法定海界或真实航线。',
-    classes: [
-      { semantic: ocean, members: ['pacific-ocean', 'atlantic-ocean', 'indian-ocean', 'arctic-ocean', 'mediterranean'] },
-      { semantic: strait, members: ['malacca-strait', 'gibraltar-strait', 'bering-strait'] },
-      { semantic: canal, members: ['suez-canal', 'panama-canal'] },
-    ],
-  },
-  'earth-seasons': {
-    note: '圆点表示观察位置，经纬网帮助比较纬度与经度。',
-    caseNote: '地图点位是昼夜、季节与地方时的观察入口；底色不表示实时昼夜。',
-    fallback: { id: 'observation', label: '概念观察点', color: TOPIC_MEMBER_COLOR, symbol: '●' },
-  },
-  'earth-map-reading': {
-    note: '圆点表示地图阅读的观察位置，经纬网与地形提供比较背景。',
-    caseNote: '观察点用于读经纬度、比例尺和坡面，不代表现象分布范围。',
-    fallback: { id: 'observation', label: '地图阅读观察点', color: TOPIC_MEMBER_COLOR, symbol: '●' },
-  },
+  'landform-karst': {note:'标出桂林、石林、武隆三处代表点与云贵高原背景，对照地表峰林与地下溶洞。'},
+  'landform-danxia': {note:'标出丹霞山与崀山，对照红层砂砾岩的丹崖赤壁。'},
+  'landform-glaciers': {note:'以高大山系与冰蚀湖群对照现代冰川与冰期遗迹。'},
+  'landform-coasts': {note:'用丘陵岩岸、河口三角洲与红树林潮滩对照不同海岸。'},
+  'water-cycle': {note:'用河流、湖泊与岩溶点位串联地表径流、蓄水与下渗。'},
+  'earth-hazards': {note:'用山地、低地河网与断层带案例对照地质与气象灾害背景。'},
+  'earth-seasons': {note:'圆点标示不同纬度的观察位置，结合经纬网比较昼夜与时差。',fallback:{id:'observation',label:'概念观察点',color:TOPIC_MEMBER_COLOR,symbol:'●'}},
+  'earth-map-reading': {note:'圆点标示读图观察位置，结合经纬网与地形比较坐标、比例尺与坡度。',fallback:{id:'observation',label:'地图阅读观察点',color:TOPIC_MEMBER_COLOR,symbol:'●'}},
   'china-regions': {
-    note: '颜色区分北方、南方、西北与青藏四个地理区；选择区域可查看比较。',
-    caseNote: '色面依据Jiang等（2023）分区图数字化，虚线为概化分界，区域之间存在过渡；适合全国尺度学习，不是行政区界。',
+    note: '颜色区分北方、南方、西北与青藏四大地理区，点选可查看对照。',
+    caseNote: '分区参考 Jiang 等（2023），分界为宽幅过渡带，非行政区界。',
     named: ['northern-china', 'southern-china', 'northwestern-china', 'qinghai-tibet-region'],
     classes: [
       {semantic:landform,members:['qinling']},
@@ -175,8 +81,8 @@ const authoredRules: Record<string, PresentationRule> = {
     ],
   },
   'china-provinces': {
-    note: '省区使用统一色面和边界，名称区分34个行政区；选中省区统一突出。',
-    caseNote: '台湾省、香港和澳门均在中国省级范围内；色面采用概化参考数据，源数据未收录的小岛不另行推绘。',
+    note: '省区统一着色，点选可单独高亮并查看各省小传。',
+    caseNote: '含台湾省与港澳特别行政区；省界为 1:1000 万概化参考范围。',
     fallback: { id: 'province', label: '省级行政区', color: TOPIC_MEMBER_COLOR },
   },
   'china-relief-steps': {
@@ -220,8 +126,7 @@ const authoredRules: Record<string, PresentationRule> = {
     ],
   },
   'world-continents': {
-    note: '颜色区分七大洲；范围和同色参考点帮助定位。',
-    caseNote: '六大洲显示Natural Earth概化标注范围，主要概括大陆；大洋洲包含分散岛群，暂以参考点定位。',
+    note: '颜色区分七大洲，大洋洲含分散岛群以参考点标示。',
     named: ['asia-continent', 'europe-continent', 'africa-continent', 'north-america-continent', 'south-america-continent', 'oceania-region', 'antarctica'],
   },
   'world-plateaus-plains': {
@@ -291,8 +196,8 @@ const authoredRules: Record<string, PresentationRule> = {
     ],
   },
   'world-polar-comparison': {
-    note: '颜色区分北极、南极与北方森林对照案例；范围与参考点对应同色。',
-    caseNote: '南极洲与北冰洋、南大洋显示概化参考范围；北极地区和森林案例保留定位点，色面不表示当前海冰覆盖。',
+    note: '颜色区分北极、南极与北方森林对照案例。',
+    caseNote: '色面标示南极洲、北冰洋与南大洋的概化参考范围。',
     classes: [
       { semantic: { id: 'arctic', label: '北极地区与北冰洋', color: '#5794ad' }, members: ['arctic-region', 'arctic-ocean'] },
       { semantic: { id: 'antarctic', label: '南极洲与南大洋', color: '#8b82b4' }, members: ['antarctica', 'southern-ocean'] },
@@ -311,20 +216,20 @@ const authoredRules: Record<string, PresentationRule> = {
 
 // The published catalogue is authoritative: retired subjects have no runtime aliases.
 const mergedRules:Record<string,PresentationRule>={
-  'china-terrain':{note:'结合山系、地形参考范围与地点，观察中国整体地势；同类对象采用同色。',caseNote:'自然区域采用有来源的概化参考范围；内蒙古高原按已发表地貌分区图数字化，尚无范围一致数据的平原与丘陵保留定位点。',classes:authoredRules['china-relief-steps'].classes!.map(group=>group.semantic.id==='basin'?{...group,members:[...group.members,'tarim-basin','junggar-basin']}:group)},
-  'world-terrain':{note:'山系和地形用已有概化范围，山峰用三角形定位；先比较大陆骨架，再看具体地点。',caseNote:'峰顶点不表示山体范围，地形色面也不是精确地质边界。'},
-  'landform-landscapes':{classes:[{semantic:landform,members:['hawaii-hotspot','mekong-delta-farming','sundarbans-mangroves']}],note:'河流、自然区与景观参考点帮助比较不同地貌的材料和形成过程。',caseNote:'自然区色面不等于岩性或地貌分布范围；新加入的文字案例不推测范围。'},
-  'landform-processes':{note:'山地、河流与岩石景观点连接地表过程、岩石循环和丹霞案例。',caseNote:'地形范围不表示完整岩性或丹霞分布；具体景观保留参考点。'},
-  'world-tectonics':{note:'山系、裂谷、断层与火山参考点提供不同构造背景；可开启真实板块边界辅助观察。',caseNote:'案例不是地震预测或实时火山状态；山系范围不等于断层与危险区边界。'},
-  'landform-rivers':{note:'河道、平原和三角洲参考点连接侵蚀、搬运与堆积。',caseNote:'同一条河上可同时发生多种过程；地形与河道不表达实测侵蚀速率。'},
-  'landform-wind':{note:'荒漠、黄土与河流案例帮助比较风蚀、风积和后续流水切割。',caseNote:'沙漠参考范围不等于沙丘或雅丹分布范围。'},
-  'china-rivers':{note:'河流用线、湖泊用面，沿长江的地形与城市作为上下游联系参照。'},
-  'world-rivers':{note:'河道与湖面分别表示真实水系要素，区域和地点提供环境背景。'},
-  'drylands':{note:'沙漠与盆地参考范围、山地水源和河湖共同构成干旱地区的观察入口。',caseNote:'荒漠不全是沙丘，绿洲范围与地下水路径未作推测。'},
-  'world-ecosystems':{note:'土壤、森林、草原与湿地通过地点案例联系；同类参考使用同色。',caseNote:'案例点和地形范围不表示完整土壤、植被或生态系统分布。'},
+  'china-terrain':{note:'按高原、盆地、平原与丘陵分色，对照中国三级地势骨架。',caseNote:'自然区采用 1:1000 万概化标注参考范围；内蒙古高原依据地貌分区图数字化。',classes:authoredRules['china-relief-steps'].classes!.map(group=>group.semantic.id==='basin'?{...group,members:[...group.members,'tarim-basin','junggar-basin']}:group)},
+  'world-terrain':{note:'用山系参考范围与三角形峰顶对照各大洲的地形骨架。'},
+  'landform-landscapes':{classes:[{semantic:landform,members:['hawaii-hotspot','mekong-delta-farming','sundarbans-mangroves']}],note:'用河流、自然区与典型景观点对照不同地貌的成因与形态。'},
+  'landform-processes':{note:'用山地、河流与岩石景观点串联内外力造貌与岩石循环。'},
+  'world-tectonics':{note:'用山系、裂谷、断层与火山点位对照板块运动；可叠开板块边界图层。'},
+  'landform-rivers':{note:'用河道、平原与三角洲点位串联上游下切、中游摆动与河口堆积。'},
+  'landform-wind':{note:'用荒漠、黄土与黄河河道串联风蚀雅丹、风积沙海与流水切沟。'},
+  'china-rivers':{note:'蓝线标示干流河道，色面标示湖泊，沿线串联地形与城市节点。'},
+  'world-rivers':{note:'蓝线与湖面标示主要水系，配合周边区域对照气候与农耕。'},
+  'drylands':{note:'串联沙漠、盆地、高山冰雪水源与绿洲河湖，观察干旱区的水脉。'},
+  'world-ecosystems':{note:'按森林、草原、湿地与荒漠分色，对照不同水热条件下的景观带。'},
   'china-near-seas':{
-    note:'沿大陆海岸从北向南可辨认渤海、黄海、东海和南海。两道海峡和邻近岛屿可以分别点选。',
-    caseNote:'海域色面取自 Natural Earth 概化标注范围。海图上的法定界线、通航水深和航道需按各自资料阅读。',
+    note:'自北向南标出渤海、黄海、东海、南海，以及两道海峡和主要岛屿。',
+    caseNote:'海域色面采用 Natural Earth 概化标注参考范围。',
     named:['bohai-sea','yellow-sea','east-china-sea','south-china-sea'],
     classes:[
       {semantic:{...strait,label:'海峡参考范围'},members:['taiwan-strait','qiongzhou-strait']},
@@ -332,13 +237,13 @@ const mergedRules:Record<string,PresentationRule>={
       {semantic:{id:'coastal-place',label:'沿岸观察点',color:'#3a736f'},members:['bohai-strait','yangtze-delta','pearl-delta','ningbo-zhoushan-port']},
     ],
   },
-  'energy-industry':{note:'能源、矿产、产业与港口案例连接资源地、加工地和消费地。',caseNote:'地点不表示资源储量或完整产业范围；地形参照不表示矿区范围，当前未绘制输送网络。',classes:[...authoredRules['china-energy-resources'].classes!,...authoredRules['world-energy-industry'].classes!]},
-  'transport-trade':{note:'港口、枢纽和运河使用定位点；已有海峡参考面、河道与区域提供自然背景。',caseNote:'参考点不代表真实航线、铁路线路或贸易流量。',classes:[{semantic:port,members:['rotterdam-port','singapore-port','ningbo-zhoushan-port']},{semantic:transport,members:['gotthard-rail','qinghai-tibet-railway','zhengzhou-transport']},{semantic:canal,members:['suez-canal','panama-canal']}]},
+  'energy-industry':{note:'按煤炭、油气、风光水能、矿产、产业与港口分色，串联资源地与消费区。',caseNote:'柴达木盆地色面仅作地形参照，不表示矿区范围。',classes:[...authoredRules['china-energy-resources'].classes!,...authoredRules['world-energy-industry'].classes!]},
+  'transport-trade':{note:'用港口、陆路枢纽、运河与海峡节点串联海陆交通咽喉。',classes:[{semantic:port,members:['rotterdam-port','singapore-port','ningbo-zhoushan-port']},{semantic:transport,members:['gotthard-rail','qinghai-tibet-railway','zhengzhou-transport']},{semantic:canal,members:['suez-canal','panama-canal']}]},
   'world-continents':{...authoredRules['world-continents']},
-  'world-oceans':{classes:[{semantic:{id:'upwelling',label:'沿岸上升流观察点',color:'#428aae'},members:['peru-upwelling']}],note:'不同颜色的概化参考面帮助辨认五大洋的位置和展布；海洋相互连通。',caseNote:'色面采用Natural Earth海洋标注参考范围，不是完整水面或法定海界。南大洋正文采用IHO 2023年决议的南纬60°北界约定，图面保留各自注明的资料口径。',named:['pacific-ocean','atlantic-ocean','indian-ocean','southern-ocean','arctic-ocean']},
-  'world-regional-comparison':{note:'区域参考点与已绑定的国家范围用于比较位置、自然环境和生产联系。',caseNote:'宽泛区域使用参考点，不以国家范围代替区域边界。'},
-  'weather-systems':{note:'北京、香港与印度季风区提供海陆、地形和季节背景。',caseNote:'地图不显示当前天气、锋面、台风路径或预警，天气过程见专题示意。'},
-  'climate-change':{note:'北极、高原与三角洲案例用于定位不同环境和人类活动。',caseNote:'地图不是变化趋势或淹没预测；1991—2020气候分类仅为长期背景。'},
+  'world-oceans':{classes:[{semantic:{id:'upwelling',label:'沿岸上升流观察点',color:'#428aae'},members:['peru-upwelling']}],note:'分色标示五大洋的位置与展布，配合秘鲁上升流观察海气互动。',caseNote:'色面取自 Natural Earth 海洋概化标注参考范围；南大洋正文沿用 IHO 2023 年南纬 60° 北界约定。',named:['pacific-ocean','atlantic-ocean','indian-ocean','southern-ocean','arctic-ocean']},
+  'world-regional-comparison':{note:'用国家范围与大区参考点对照不同区域的自然本底与产业联系。'},
+  'weather-systems':{note:'用北京、香港与印度季风区对照季风、锋面与台风活动背景。'},
+  'climate-change':{note:'用北极、青藏高原与低平三角洲定位气候变暖最敏感的几类现场。'},
 }
 const rules:Record<string,PresentationRule>=Object.fromEntries((rawTopics as Topic[]).map(topic=>[topic.id,mergedRules[topic.id]||authoredRules[topic.id]||{note:'点、线、面分别表示地点、河道与已核对的参考范围。'}]))
 export const allTopicPresentationIds = Object.keys(rules)

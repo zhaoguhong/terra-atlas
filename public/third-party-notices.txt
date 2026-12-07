@@ -12,6 +12,10 @@
 
 上述两项均直接由浏览器访问提供者的公开服务，未新增运行时软件依赖；在线瓦片不进入源码或静态发布包。地图资源、输入版本说明和处理记录见 `data/online-map-sources.json`。Mapterhorn 在线地形与本地 Mapzen 点查使用不同来源，保留各自说明。
 
+### 汉江与长江沿河追踪
+
+© OpenStreetMap contributors。示范河段采用 Geofabrik 中国 2026-11-30 快照，选取汉江和长江两条 waterway 关系的主水道。本站按相邻原始节点提取有向路径并简化线形，派生河段按 ODbL 1.0 提供。[OpenStreetMap 署名](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · 水道、输入和校验记录见站点 `data/river-trace/sources.json`。
+
 ### Natural Earth
 
 陆地、国家轮廓、河流、湖泊、山峰、自然区域与 Natural Earth I 地形底图来自 [Natural Earth](https://www.naturalearthdata.com/)，属于**公共领域（Public domain）**。归属及使用条件：[Natural Earth terms of use](https://www.naturalearthdata.com/about/terms-of-use/)。
@@ -19,6 +23,12 @@
 陆地和国家轮廓采用 1:5000 万矢量，其他自然地理图层采用 1:1000 万矢量。自然区域通常是制图标注的概化参考范围，山脉多边形不是精确的地貌边界。源文件固定版本、下载地址、SHA-256 与中文译名／概化处理见 `public/data/sources.json`。里海湖面从 Natural Earth 50m 原始陆地的真实内环提取。
 
 地形来自 [Natural Earth I 50m shaded relief](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/)，处理为 EPSG:3857、原生 0–4 级共 341 张本地 JPG 瓦片。它采用土地覆盖配色与地形阴影，不是精确高程色标。来源及原始 TIF 校验值见 `public/terrain/source.json`。
+
+### NASA MODIS 逐月积雪
+
+Hall, D. K. & Riggs, G. A. (2021). *MODIS/Terra Snow Cover Monthly L3 Global 0.05Deg CMG*, Version 61. NASA National Snow and Ice Data Center Distributed Active Archive Center. 使用 2024 年 1–12 月全球资料，访问日期 2026-12-02。[数据集 DOI](https://doi.org/10.5067/MODIS/MOD10CM.061)
+
+NASA GIBS 提供等经纬投影显示图。本站将有积雪的像元按覆盖率分为五档，以 Natural Earth 陆地作为定位底图，输出 0.25° 的学习用图。NSIDC DAAC 开放共享这些数据并要求引用创作者。[数据使用与署名](https://nsidc.org/data/data-programs/nsidc-daac/citing-nsidc-daac) · [逐月输入与校验记录](public/data/season-snow.json)
 
 ### 辅助城市、流域与板块边界
 
@@ -1373,6 +1383,8 @@ IANA Language Subtag Registry (File-Date: 2026-09-17) supplies factual language 
 本项目按原图8个经度刻度和4个纬度刻度配准，数字化已发表的内部分界；图中两处分离的III-C区域分别处理，国界外缘裁剪到本站既有Natural Earth中国陆地轮廓（公共领域），剔除不同概化国界造成的微小离散裁剪碎片。它是全国尺度的图示参考范围，不是作者发布的GIS边界、官方地貌划界或精确面积统计范围。原作者及机构未认可本改编。原图哈希、数字化线迹、配准参数、输出哈希和验证见 `public/data/landform-reference-region-sources.json`；原图缓存不随站点公开，生成脚本代码本身采用MIT。
 
 ## Topic reading photographs and original diagrams
+
+NASA Earth Observatory satellite imagery is credited to the individual teams in the figure captions and `licenses/reading-images.txt`. Observation dates, original downloads, hashes and processing are recorded in `data/reading/earth-observations.json`. [NASA imagery guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) apply.
 
 The nine JPEG photographs in `public/media/reading/` are attributed individually in `src/data/reading-media.json`, `public/data/reading-sources.json`, and the bundled `licenses/reading-images.txt`. They retain their respective CC0, CC BY, CC BY-SA, or Free Art License terms. Their source authors and licence links appear beside the reading figures. Wikimedia Commons thumbnails or original files are bundled without alteration of the pictured scene. These photographs are not relicensed under the project’s original-content licence.
 

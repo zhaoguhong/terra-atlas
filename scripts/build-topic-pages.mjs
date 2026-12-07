@@ -7,7 +7,7 @@ import {createServer} from 'vite'
 const outputRoot=process.argv[2]||'dist'
 const template=await readFile(resolve(outputRoot,'index.html'),'utf8')
 const base=template.match(/src="([^"]*)assets\/[^"/]+\.js"/)?.[1]||'/'
-const server=await createServer({base,server:{middlewareMode:true,watch:null},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'})
+const server=await createServer({base,server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'})
 try {
   const {renderArticle}=await server.ssrLoadModule('/scripts/render-topics.tsx')
   const topics=JSON.parse(await readFile('src/data/topics.json','utf8'))

@@ -41,8 +41,11 @@ Copyright © 2026 Terra Atlas contributors（山河图贡献者）。
 - OpenFreeMap、OpenStreetMap、Mapterhorn 和本地高程数据分别保留各自的数据条件与归属；在线瓦片服务未被重新授权。
 - 引用网页、书籍、图像及原文保留其权利。来源链接或本地核验缓存不代表获得全文再分发权。
 - `data/reading/photos.json` 所列第三方照片存放于 `public/media/reading/`，来自 Wikimedia Commons，分别采用 CC0、CC BY、CC BY-SA 或 Free Art License；不得统一标注为本项目的 CC BY 4.0。逐图作者、原作链接、许可和下载文件哈希见 `data/research/reading-sources.json` 与公开的 `/data/reading-sources.json`，文字署名清单见 `/licenses/reading-images.txt`。
+- NASA Earth Observatory 卫星影像沿用 [NASA 影像使用说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)。原图、拍摄日期、署名、校验值与裁切说明见 `data/reading/earth-observations.json`。
 - 界面截图中的第三方地图和文字保留相应许可和归属。
 
 具体版本、引用、处理方式和许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 `data/research/`、`public/data/` 的来源清单。
 
 软件包元数据中的 `MIT AND CC-BY-4.0` 表示项目自身代码和原创讲解分别适用上述许可，不能任选一种覆盖整个项目，也不能替代第三方数据条件。
+
+汉江与长江追踪的[河段数据](public/data/river-trace/reaches.geojson)取自 OpenStreetMap，按 ODbL 1.0 提供。署名、输入版本、选取与简化方式见[水道追踪来源](public/data/river-trace/sources.json)。

@@ -75,7 +75,7 @@ function middleYangtzeMap(bindings){
   const admin=read('public/data/learning-data-sources.json').sources.find(s=>s.id==='natural-earth-10m-admin1-learning')
   const water=read('public/data/sources.json').sources.filter(s=>['natural-earth-10m-rivers','natural-earth-10m-lakes'].includes(s.id))
   const height=Math.ceil(map.y+map.height+24)
-  const caption='湖南的洞庭湖和江西的鄱阳湖分别与长江相通。沿蓝线从西向东，可以看到长江怎样穿过湖北，又经过几个省相邻的地带。图中只着色这三个省，省界和水体均为概化范围。'
+  const caption='湖南洞庭湖与江西鄱阳湖分别连通长江干流；沿蓝线自西向东，长江穿过湖北并与周边省区水网交汇。'
   return figure('china-middle-yangtze-map','长江中游的三省与两湖',caption,height,
     text(45,65,'长江中游的三省与两湖',52)+`<defs><clipPath id="region"><rect x="${map.x}" y="${map.y}" width="${map.width}" height="${map.height}"/></clipPath></defs><g clip-path="url(#region)">${areas}${lakeShapes}<path d="${riverLine}" fill="none" stroke="#317a8e" stroke-width="5"/>${labels}${namedWater}</g>`,{
       sourceUrl:admin.url,sourceUrls:[admin.url,...water.map(s=>s.url),neTerms],
@@ -169,7 +169,7 @@ export function editorialReadingMaps(){
     return ids.map(featureId=>{const f=regions.features.find(f=>f.properties.id===featureId);assert(f,'Known region '+featureId);assert(f.properties.sourceId==='natural-earth-10m-regions');mountainIds.push(featureId);return `<path d="${geometryPath(f.geometry,mountainMap)}" fill="${color}" fill-opacity="0.8" stroke="${color}" stroke-width="1" fill-rule="evenodd"/>`}).join('')
   }).join('')
   const mountainLabels=chosen.map(([id,name,color,x,y])=>{const [px,py]=mountainMap.xy(card(id).coordinates);return line(px,py,x,y-8,color,1.5)+`<circle cx="${px}" cy="${py}" r="4" fill="${color}" stroke="${paper}" stroke-width="1.5"/>`+text(x,y,name,25,ink,'middle',halo)}).join('')
-  const mountainsCaption='喜马拉雅、安第斯、落基、阿尔卑斯与乌拉尔在大陆上的相对位置。色面严格取自本站明确绑定的 Natural Earth 1:1000万自然地理标注参考范围，不是精确地貌边界；圆点为既有地点条目的导航参考位置，不表示峰顶。'
+  const mountainsCaption='喜马拉雅、安第斯、落基、阿尔卑斯与乌拉尔五大山系在大陆上的位置对照（Natural Earth 1:1000 万标注参考范围）。'
   const mountains=figure('world-mountain-map','大陆上的五组主要山系',mountainsCaption,745,
     heading('大陆上的五组主要山系','比较它们位于大陆内部，还是靠近大陆边缘')+baseMap('world-mountain-map',land,mountainMap)+`<g clip-path="url(#world-mountain-map-clip)">${mountainAreas}</g>`+mountainLabels+
     `<rect x="44" y="610" width="24" height="16" rx="3" fill="#bb7d49" fill-opacity="0.8"/>`+text(80,626,'色面：Natural Earth 山系标注参考范围',19,muted)+
@@ -189,7 +189,7 @@ export function editorialReadingMaps(){
   assert.deepEqual(china.features.map(f=>f.properties.cardId).sort(),supported.slice().sort(),'Exactly the four verified reference regions')
   const colored=china.features.map(f=>`<path d="${geometryPath(f.geometry,chinaMap)}" fill="${regionColors[f.properties.cardId]}" stroke="${paper}" stroke-width="2" fill-rule="evenodd"/>`).join('')
   const chinaLabels=china.features.map(f=>{const [x,y]=chinaMap.xy(f.properties.center);return text(x,y+9,f.properties.name,31,ink,'middle',halo)}).join('')
-  const chinaCaption='中国四大地理区的位置与相邻关系。色面直接使用本站依据 Jiang 等（2023）图2数字化并核验的概化参考分区，保留既有四区共同边界；分界表示过渡带参考，不是行政区界、精确气候线或实测边界。'
+  const chinaCaption='中国北方、南方、西北与青藏四大地理区的位置与相邻关系（据 Jiang 等 2023 分区数字化，分界为宽幅自然过渡带）。'
   const chinaRegions=figure('china-regions-map','中国四大地理区',chinaCaption,865,
     heading('中国四大地理区','北方、南方、西北与青藏：在同一幅图上认识相邻关系')+baseMap('china-regions-map',land,chinaMap,{longitudes:[80,90,100,110,120,130],latitudes:[20,30,40,50]})+`<g clip-path="url(#china-regions-map-clip)">${colored}${chinaLabels}</g>`+
     text(66,773,'分区：Jiang 等（2023）图2数字化参考范围 · 外围陆地：Natural Earth',18,muted)+

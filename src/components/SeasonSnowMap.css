@@ -1,0 +1,23 @@
+.season-snow-dialog{width:min(700px,94vw);max-height:92dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fffdf7);color:var(--ink)}
+.season-snow-dialog::backdrop{background:#16261eb8}
+.season-snow-dialog header,.season-snow-controls,.season-snow-month,.season-snow-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.season-snow-dialog header h2{margin:0;font-size:21px}
+.season-snow-controls{margin:10px 0;font-size:14px}
+.season-snow-controls select{max-width:8em;border:1px solid var(--line);border-radius:5px;background:var(--surface,#fffdf7);color:var(--ink);padding:5px}
+.season-snow-map{margin:0;position:relative;overflow:hidden;isolation:isolate;border-radius:7px;aspect-ratio:2;background:#c1d1d2}
+.season-snow-map img{position:absolute;max-width:none;max-height:none;image-rendering:pixelated}
+.season-snow-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23372b;font-size:13px}
+.season-snow-month input{flex:1;min-width:0;accent-color:var(--green);margin-inline:4px}
+.season-snow-month button{width:40px;height:40px;display:grid;place-items:center;color:var(--green)}
+.season-snow-month button:disabled{opacity:.35}
+.season-snow-dialog p,.season-snow-dialog small,.season-snow-dialog footer{font-size:12px;line-height:1.6}
+.season-snow-key{margin:3px 0;font-weight:bold}
+.season-snow-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px}
+.season-snow-legend i{display:inline-block;width:13px;height:10px;margin-right:4px;border:1px solid #0002}
+.season-snow-dialog footer{justify-content:flex-start;flex-wrap:wrap;margin-top:6px}
+.season-snow-dialog footer a{color:var(--green)}
+@media(max-height:480px) and (orientation:landscape){.season-snow-dialog{width:min(560px,94vw)}.season-snow-map{max-width:82vh;margin-inline:auto}}
+
+.season-snow-city{position:absolute;transform:translate(-50%,-50%);width:5px;height:5px;border:1px solid #fffdf6;border-radius:50%;background:#21362b;pointer-events:none}
+.season-snow-city b{position:absolute;left:6px;top:50%;transform:translateY(-50%);padding:1px 3px;border-radius:3px;background:#fffdf3d9;color:#293b33;white-space:nowrap;font:600 11px/1.4 system-ui,sans-serif}
+.season-snow-city b[data-left=true]{right:6px;left:auto}

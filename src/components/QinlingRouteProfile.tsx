@@ -16,11 +16,14 @@ const terrainArea = `${terrainLine} L1000,100 H0 Z`
 const format = new Intl.NumberFormat('zh-CN')
 
 type Props = {
+  picking:boolean
+  guess?:number
   progress: number
+  onCommit: () => void
   onSeek: (fraction: number) => void
 }
 
-export default function QinlingRouteProfile({ progress, onSeek }: Props) {
+export default function QinlingRouteProfile({ progress, picking, guess, onSeek, onCommit }: Props) {
   const id = useId()
   const [hover,setHover]=useState<number|null>(null)
   const preview=hover===null?null:samples[hover]
@@ -49,7 +52,9 @@ export default function QinlingRouteProfile({ progress, onSeek }: Props) {
           const fraction=Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width))
           setHover(Math.round(fraction*(samples.length-1)))
         }} onPointerDown={()=>setHover(null)} onPointerLeave={()=>setHover(null)}>
-        <span className="qinling-profile-divide" style={{ left: `${dividePercent}%` }}><span>秦岭分水岭附近</span></span><span className="qinling-height-unit">海拔 / 米</span>
+        {!picking&&<span className="qinling-profile-divide" style={{ left: `${dividePercent}%` }}><span>秦岭分水岭附近</span></span>}
+        {guess!==undefined&&<span className="qinling-guess" style={{left:guess*100+'%'}} title="你的落点"/>}
+        <span className="qinling-height-unit">海拔 / 米</span>
         {heightTicks.map(height => <div className="qinling-profile-grid" key={height} style={{ bottom: `${height / ceiling * 100}%` }}>
           <span>{format.format(height)}</span>
         </div>)}
@@ -73,7 +78,8 @@ export default function QinlingRouteProfile({ progress, onSeek }: Props) {
         </i>
         {preview&&<div className="route-profile-preview" aria-hidden="true" style={{left:preview.km/lengthKm*100+'%'}}><span data-end={preview.km>lengthKm*.50}>{preview.km.toFixed(1)} 公里 · 约 {Math.round(preview.elevation/10)*10} 米</span></div>}
         <input className="qinling-profile-scrubber" type="range" min={0} max={1000} step={1} value={Math.round(position * 1000)}
-          aria-label="沿地形剖面移动" aria-valuetext={`距西安 ${distance.toFixed(1)} 公里，海拔约 ${meters} 米`}
+          aria-label={picking?'选择分水岭落点':'沿地形剖面移动'} aria-valuetext={`距西安 ${distance.toFixed(1)} 公里，海拔约 ${meters} 米`}
+          onKeyUp={onCommit} onPointerUp={onCommit} onBlur={onCommit}
           onChange={event => onSeek(Number(event.currentTarget.value) / 1000)} />
       </div>
       <div className="qinling-profile-axis" aria-hidden="true">

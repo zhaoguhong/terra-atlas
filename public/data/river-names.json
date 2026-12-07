@@ -1,0 +1,184 @@
+[
+  {
+    "source": {
+      "title": "国家能源局 · 主要河流名录",
+      "url": "https://www.nea.gov.cn/2012-01/04/c_131260325.htm"
+    },
+    "rivers": [
+      {
+        "id": "river-dadu",
+        "name": "大渡河",
+        "original": "Dadu"
+      },
+      {
+        "id": "river-jialing",
+        "name": "嘉陵江",
+        "original": "Jialing"
+      },
+      {
+        "id": "river-wu",
+        "name": "乌江",
+        "original": "Wu"
+      },
+      {
+        "id": "river-yuan",
+        "name": "沅水",
+        "original": "Yuan"
+      },
+      {
+        "id": "river-ergun",
+        "name": "额尔古纳河",
+        "original": "Ergun"
+      },
+      {
+        "id": "river-yalu",
+        "name": "鸭绿江",
+        "original": "Yalu"
+      },
+      {
+        "id": "river-red-306",
+        "name": "红河",
+        "original": "Red"
+      },
+      {
+        "id": "river-nu",
+        "name": "怒江",
+        "original": "Nu"
+      },
+      {
+        "id": "river-ile",
+        "name": "伊犁河",
+        "original": "Ile"
+      },
+      {
+        "id": "river-ertis",
+        "name": "额尔齐斯河",
+        "original": "Ertis"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "乐山市 · 省管江河",
+      "url": "https://www.leshan.gov.cn/front/wdzsk/detail?columnCode=wdzsk&knowledgeId=764698389856325"
+    },
+    "rivers": [
+      {
+        "id": "river-tuo",
+        "name": "沱江",
+        "original": "Tuo"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "新疆水利厅 · 河流与水文站",
+      "url": "https://slt.xinjiang.gov.cn/xjslt/c114445/202511/04241188966c481e90704fd0e25fcd4b.shtml"
+    },
+    "rivers": [
+      {
+        "id": "river-aksu",
+        "name": "阿克苏河",
+        "original": "Aksu"
+      },
+      {
+        "id": "river-yarkant",
+        "name": "叶尔羌河",
+        "original": "Yarkant"
+      },
+      {
+        "id": "river-yurungkax",
+        "name": "玉龙喀什河",
+        "original": "Yurungkax"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "克州人民政府 · 水系",
+      "url": "https://www.xjkz.gov.cn/xjkz/c124077/202601/fec70286ae864231a66674df10898ba2.shtml"
+    },
+    "rivers": [
+      {
+        "id": "river-toxkan",
+        "name": "托什干河",
+        "original": "Toxkan"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "新疆科技厅 · 塔里木河水系",
+      "url": "https://kjt.xinjiang.gov.cn/kjt/c100261/202409/7241597f84864d40a9291ebe816cdd54.shtml"
+    },
+    "rivers": [
+      {
+        "id": "river-konqi",
+        "name": "孔雀河",
+        "original": "Konqi"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "生态环境部 · 松辽流域河流",
+      "url": "https://www.mee.gov.cn/home/ztbd/2022/rhrhpwkjdgl/xzzqpwk/202301/P020230103391680931837.pdf"
+    },
+    "rivers": [
+      {
+        "id": "river-kerulen",
+        "name": "克鲁伦河",
+        "original": "Kerulen"
+      },
+      {
+        "id": "river-tumen",
+        "name": "图们江",
+        "original": "Tumen"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "益阳市 · 蒙古国布尔干省",
+      "url": "https://www.yiyang.gov.cn/yiyang/1/22/56/content_284.html"
+    },
+    "rivers": [
+      {
+        "id": "river-selenga",
+        "name": "色楞格河",
+        "original": "Selenga"
+      },
+      {
+        "id": "river-orhon",
+        "name": "鄂尔浑河",
+        "original": "Orhon"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "外交部 · 刚果（金）",
+      "url": "https://cs.mfa.gov.cn/zggmcg/ljmdd/fz_648564/ggj_649497/"
+    },
+    "rivers": [
+      {
+        "id": "river-kasai",
+        "name": "开赛河",
+        "original": "Kasai"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "国家民委 · 蒙古族历史沿革",
+      "url": "https://www.neac.gov.cn/seac/ztzl/mgz/lsyg.shtml"
+    },
+    "rivers": [
+      {
+        "id": "river-onon",
+        "name": "鄂嫩河",
+        "original": "Onon"
+      }
+    ]
+  }
+]

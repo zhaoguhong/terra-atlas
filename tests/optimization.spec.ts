@@ -125,7 +125,7 @@ test('optimization: both places and annual climate values are visible together',
 test('optimization: a real country without statistics finishes loading with an honest empty state',async({page},info)=>{
   let release!:()=>void
   const gate=new Promise<void>(resolve=>{release=resolve})
-  await page.route('**/data/learning-country-languages.json',async route=>{await gate;await route.continue()})
+  await page.route('**/data/learning-country-languages.json{,.gz}',async route=>{await gate;await route.continue()})
   try{
     await select(page,'奥兰')
     await page.getByText('展开地点介绍',{exact:true}).click()

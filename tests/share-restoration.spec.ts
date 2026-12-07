@@ -111,7 +111,7 @@ test('shared: a late response cannot replace a newer same-document link',async({
 test('shared: a monthly reference waits for its real data without replaying settings',async({page})=>{
   let release!:()=>void,requested!:()=>void
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
-  await page.route('**/data/learning-climate.json',async route=>{requested();await gate;await route.continue()})
+  await page.route('**/data/learning-climate.json{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
     await page.goto(shared('climate-place-lhasa',{lng:'91.1',lat:'29.65'}));await baseSources(page);await request
     await openLayers(page);await page.getByRole('checkbox',{name:'经纬网图层',exact:true}).check();await closeLayers(page)
@@ -141,7 +141,7 @@ test('shared: failed monthly data can be retried from the warning and restores s
   let attempts=0
   let release!:()=>void
   const gate=new Promise<void>(resolve=>{release=resolve})
-  await page.route('**/data/learning-climate.json',async route=>{
+  await page.route('**/data/learning-climate.json{,.gz}',async route=>{
     if(++attempts===1){await gate;await route.fulfill({status:200,contentType:'application/json',body:'{'})}
     else await route.continue()
   })
@@ -165,11 +165,13 @@ test('shared: failed monthly data can be retried from the warning and restores s
 for(const delayed of ['gazetteer','countries'] as const)test(`shared country and explicit camera survive a delayed ${delayed}`,async({page})=>{
   let release!:()=>void
   const gate=new Promise<void>(resolve=>{release=resolve})
-  const held=delayed==='gazetteer'?'**/data/gazetteer.json':'**/data/countries.geojson{,.gz}'
+  const held=delayed==='gazetteer'?'**/data/gazetteer.json{,.gz}':'**/data/countries.geojson{,.gz}'
   await page.route(held,async route=>{await gate;await route.continue()})
-  const first=page.waitForResponse(response=>delayed==='countries'?response.url().endsWith('/gazetteer.json'):/\/countries\.geojson(?:\.gz)?$/.test(response.url()))
+  const first=page.waitForResponse(response=>delayed==='countries'?/\/gazetteer\.json(?:\.gz)?$/.test(response.url()):/\/countries\.geojson(?:\.gz)?$/.test(response.url()))
   try{
     await page.goto(shared('country-sds',{feature:'country-sds',lng:'29.7079',lat:'7.8799',z:'6'}))
+    // Starting a search while base geometry is pending exercises both load orders.
+    await page.getByRole('combobox',{name:'搜索地理对象'}).focus()
     await first
     if(delayed==='countries')release()
     await expect(page.locator('.knowledge-panel h2')).toHaveText('南苏丹')

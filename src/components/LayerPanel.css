@@ -51,3 +51,7 @@
 .transport-switches>.transport-example{min-height:26px;margin:5px 0 0}
 
 .map-attribution>span.transport-attribution{display:inline}
+
+.distribution-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.distribution-shortcuts button{border:1px solid var(--line);border-radius:.4rem;min-height:40px;color:var(--text)}
+.distribution-shortcuts button[aria-pressed=true]{font-weight:700;background:var(--soft)}

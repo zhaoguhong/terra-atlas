@@ -38,6 +38,6 @@ export default function RouteDetails({points,samples,summary,onLocate}:Props){
         </button>
       </li>)}
     </ol>
-    <p>{summary.valid} / {samples.length} 个样点有数据。累计升降为相邻样点高程差之和，数值随采样间隔变化。</p>
+    <p>{summary.valid} / {samples.length} 个样点有数据，相邻有效样段共 {formatRouteKm(summary.coveredKm)} 公里。全线最大采样间隔 {formatRouteKm(summary.maxStepKm)} 公里。累计升降按相邻样点的高程差求和，间隔内的峰谷可能漏计。</p>
   </details>
 }

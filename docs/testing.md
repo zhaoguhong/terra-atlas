@@ -136,3 +136,5 @@ npm run test:e2e -- tests/records-multitab.spec.ts --repeat-each=5
 `npm run data:check` 核对交通来源、线路索引和 PMTiles 哈希，并解码全国视图及 G30、G0711、京沪高铁、兰新铁路、台湾高铁的局部瓦片，检查索引中的 ID 对应真实线形。
 
 `tests/transport-map.spec.ts` 在桌面、手机竖屏和横屏验证全国干线显示、张掖附近真实 G30 的点击、全线高亮、图层关闭和瓦片加载失败重试。`tests/transport-search.spec.ts` 检查编号与别名检索、线路收藏、刷新、分享链接，以及直接打开河西走廊后搜索张掖并查看附近高速公路。两份用例使用本站实际构建的归档，浏览器按 HTTP Range 读取数据。
+
+自选路线的真实瓦片样本、跨高程产品误差、缺失瓦片重试与重建方法见[自选路线高程核查](route-terrain-audit.md)。

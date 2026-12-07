@@ -120,3 +120,10 @@
 .planner-map-hint{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:95%;width:max-content;pointer-events:none;margin:0;padding:6px 11px;border:1px solid var(--route-line);border-radius:20px;background:var(--route-card);color:var(--route-green);font-size:12px;box-shadow:0 2px 8px #1e31231c}
 .planner-map-hint[data-dragging=true]{background:var(--route-green);color:var(--route-card)}
 @media(max-width:760px){.planner .planner-example{min-height:44px}}
+
+.planner{--route-reference:#3275a1}
+[data-theme=dark] .planner{--route-reference:#87bce2}
+.planner-reference{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-block:8px}
+.planner-reference p{margin:0;font-size:12px}
+.planner-reference b:last-child{color:var(--route-reference)}
+.planner-reference .planner-add{border:1px solid var(--route-line)}

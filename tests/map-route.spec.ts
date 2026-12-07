@@ -1,9 +1,8 @@
 import {test,expect} from '@playwright/test'
-import {readFile} from 'node:fs/promises'
+import {stubInteractionTerrain} from './fixtures/interaction-terrain'
 
 test('draw on the current atlas, inspect the profile, and explore with the line retained',async({page},info)=>{
-  const tile=await readFile('public/elevation/everest/7/94/53.png')
-  await page.route('**/terrarium/**',r=>r.fulfill({contentType:'image/png',headers:{'Access-Control-Allow-Origin':'*'},body:tile}))
+  await stubInteractionTerrain(page)
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto('./')
@@ -83,6 +82,7 @@ test('draw on the current atlas, inspect the profile, and explore with the line 
 })
 
 test('named endpoints fit the exposed map and the line accepts a new waypoint by dragging',async({page,context,hasTouch},info)=>{
+  await stubInteractionTerrain(page)
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('./')
   await page.getByRole('button',{name:'画路线',exact:true}).click()
@@ -93,6 +93,9 @@ test('named endpoints fit the exposed map and the line accepts a new waypoint by
   const end=editor.getByRole('textbox',{name:'终点',exact:true})
   await end.fill('114.94, 34.26')
   await end.press('Enter')
+  await editor.getByRole('button',{name:'保留剖面，再改线对照'}).click()
+  const renderedReference=()=>page.evaluate(()=>window.__terraAtlas!.map.queryRenderedFeatures({layers:['route-reference']}).length)
+  await expect.poll(renderedReference).toBeGreaterThan(0)
   await editor.getByRole('button',{name:'查看全线'}).click()
   async function node(index:number){
     const pin=page.locator('.atlas-map .planner-pin').nth(index)
@@ -123,6 +126,8 @@ test('named endpoints fit the exposed map and the line accepts a new waypoint by
     await page.mouse.up()
   }
   await expect(page.locator('.atlas-map .planner-pin')).toHaveCount(3)
+  await expect.poll(renderedReference).toBeGreaterThan(0)
+  await expect(editor.locator('.planner-profile polyline')).toHaveCount(1)
   const tab=editor.getByRole('button',{name:'路线选点',exact:true})
   if(await tab.isVisible())await tab.click()
   await expect(editor.getByRole('textbox',{name:'途经点 1'})).not.toHaveValue('')
@@ -130,4 +135,5 @@ test('named endpoints fit the exposed map and the line accepts a new waypoint by
   await page.screenshot({path:info.outputPath('editor.png')})
   await editor.getByRole('button',{name:'清空路线'}).click()
   await expect(page.locator('.atlas-map .planner-pin')).toHaveCount(0)
+  await expect.poll(renderedReference).toBe(0)
 })

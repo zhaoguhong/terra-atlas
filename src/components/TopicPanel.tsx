@@ -1,7 +1,9 @@
+import SeasonSnowMap from './SeasonSnowMap'
+import SichuanComparison from './SichuanComparison'
 import {topicPath,followTopicLink} from '../lib/topic-url'
 import {ArrowLeft,ArrowRight,Bookmark,BookOpen,Check,ChevronDown,Globe2,Layers,LocateFixed,MapPin,Search,Share2,X} from 'lucide-react'
 import {useLayoutEffect,useRef,type ReactNode} from 'react'
-import {knowledge} from '../lib/catalog'
+import {cardsById} from '../lib/catalog'
 import {topicGroups,topicKindNames,topicsForScope} from '../lib/topics'
 import {mobileLayoutQuery,useLandscapeLayout} from '../lib/mobile-layout'
 import type {Selection,Topic,TopicGroup,TopicScope} from '../types'
@@ -10,11 +12,10 @@ import ReadingFigure from './ReadingFigure'
 import {mediaById} from '../lib/reading'
 import {topicLibraryLayouts,useTopicLibraryLayout} from '../lib/topic-library-layout'
 
-const cardsById=new Map(knowledge.map(card=>[card.id,card]))
 const scopeOptions=[{id:'all',name:'全部主题'},{id:'china',name:'中国地理'},{id:'world',name:'世界地理'}] as const
 
-export default function TopicPanel({mapMode=false,scope,query,topic,library,group,selection,controls,learningTools,detail,onScope,onQuery,onGroup,onStart,onRead,onLibrary,onExit,onPick,onOverview,onSave,onShare,sheet,onSheet,onBack,canGoBack=false,onShowMap}:{
-  mapMode?:boolean;scope:TopicScope;query:string;topic:Topic|null;library:boolean;group:TopicGroup|'all';selection:Selection|null;controls:ReactNode;learningTools?:ReactNode;detail:ReactNode;
+export default function TopicPanel({mapMode=false,scope,query,topic,library,group,readingProgress,selection,controls,learningTools,detail,onScope,onQuery,onGroup,onStart,onRead,onLibrary,onExit,onPick,onOverview,onSave,onShare,sheet,onSheet,onBack,canGoBack=false,onShowMap}:{
+  readingProgress?:Record<string,{sectionId:string}>;mapMode?:boolean;scope:TopicScope;query:string;topic:Topic|null;library:boolean;group:TopicGroup|'all';selection:Selection|null;controls:ReactNode;learningTools?:ReactNode;detail:ReactNode;
   onScope:(scope:TopicScope)=>void;onQuery:(query:string)=>void;onGroup:(group:TopicGroup|'all')=>void;onStart:(topic:Topic)=>void;onRead:(topic:Topic,sectionId?:string)=>void;onLibrary:()=>void;onExit:()=>void;
   onPick:(id:string)=>void;onOverview:()=>void;onSave:()=>void;onShare:()=>void;sheet:'peek'|'half'|'full';onSheet:(sheet:'peek'|'half'|'full')=>void;
   onBack?:()=>void;canGoBack?:boolean;onShowMap?:()=>void;
@@ -39,10 +40,13 @@ export default function TopicPanel({mapMode=false,scope,query,topic,library,grou
   }
   const entryCard=(entry:Topic)=>{
     const cover=entry.reading&&mediaById.get(entry.reading.coverId)
+    const last=readingProgress?.[entry.id]
+    const chapter=last&&entry.reading?.chapters?.find(c=>c.id===last.sectionId)
     return <div className={'topic-library-card'+(topic?.id===entry.id?' topic-current':'')} key={entry.id}>
       <button className="topic-card-open" aria-label={(mapMode?'选择主题地图：':'打开专题：')+entry.title} aria-current={topic?.id===entry.id?'true':undefined} onClick={()=>mapMode?onStart(entry):onRead(entry)}>
         <span>{entry.shared?'中国与世界':entry.region==='china'?'中国':'世界'} · {mapMode?entry.stops.length+' 个地图案例':entry.reading?.parts?entry.reading.parts.length+' 组章节 · 按需选读':entry.reading?'约 '+entry.reading.minutes+' 分钟':topicKindNames[entry.kind]}</span>
         <strong>{entry.title}</strong>
+        {!mapMode&&chapter&&<small className="topic-last-section">读至 · {chapter.title}</small>}
         {!mapMode&&layout==='cards'&&cover&&<img className="topic-cover-preview" src={import.meta.env.BASE_URL+cover.path} alt={cover.alt} width={480} height={180} loading="lazy"/>}
         {(mapMode||layout!=='directory')&&<p>{entry.description}</p>}
         {topic?.id===entry.id?<span className="topic-current-label"><Check size={13}/>当前主题</span>:<ArrowRight size={15}/>}
@@ -93,6 +97,8 @@ export default function TopicPanel({mapMode=false,scope,query,topic,library,grou
       <div className="topic-reading-footer"><button onClick={onOverview}><ArrowLeft size={14}/>返回主题全览</button>{member&&memberIndex<topic.stops.length-1&&<button onClick={()=>onPick(topic.stops[memberIndex+1])}>继续看 · {cardsById.get(topic.stops[memberIndex+1])?.name}<ArrowRight size={14}/></button>}</div>
     </>:<>
       {controls}
+      {topic.id==='map-population'&&<SichuanComparison/>}
+      {['earth-seasons','world-polar-comparison','world-ecosystems','climate-change','weather-systems'].includes(topic.id)&&<SeasonSnowMap/>}
       <p className="topic-summary">{topic.mapGuide?.summary||topic.description}</p>
       {topic.mapGuide&&<section className="topic-map-guide" aria-label="地图导读">
         <div className="section-label"><BookOpen size={14}/><span>地图导读</span></div>

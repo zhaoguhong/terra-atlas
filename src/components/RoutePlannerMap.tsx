@@ -14,6 +14,7 @@ maplibre.setWorkerUrl(workerUrl)
 
 type Props = {
   host?:maplibre.Map|null
+  reference?:RoutePoint[]
   editing?:boolean
   points:(RoutePoint|null)[]
   inspected:Coordinate|null
@@ -46,7 +47,7 @@ function drawRoute(instance:maplibre.Map,points:(RoutePoint|null)[]){
   ;(instance.getSource('route') as GeoJSONSource).setData(collection(features))
 }
 
-export default function RoutePlannerMap({host, editing=true, points, inspected, choosing, dark, onPick, onEdit, onCancel}:Props){
+export default function RoutePlannerMap({host, editing=true, reference, points, inspected, choosing, dark, onPick, onEdit, onCancel}:Props){
   const container=useRef<HTMLDivElement>(null)
   const map=useRef<maplibre.Map|null>(null)
   const pickRef=useRef(onPick)
@@ -68,6 +69,7 @@ export default function RoutePlannerMap({host, editing=true, points, inspected, 
     const style:StyleSpecification={version:8,sources:{
       relief:{type:'raster',tiles:[new URL(base+'terrain/{z}/{x}/{y}.jpg',location.origin).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:512,maxzoom:4,attribution:'地形 © Natural Earth'},
       borders:{type:'geojson',data:empty},
+      'route-reference':{type:'geojson',data:empty},
       route:{type:'geojson',data:empty},
       cursor:{type:'geojson',data:empty},
     },layers:[
@@ -77,6 +79,7 @@ export default function RoutePlannerMap({host, editing=true, points, inspected, 
       {id:'borders',type:'line',source:'borders',paint:{'line-color':colors.line,'line-opacity':.5,'line-width':.65}},
       {id:'route-back',type:'line',source:'route',filter:['==',['geometry-type'],'LineString'],paint:{'line-width':5,'line-color':colors.outline},layout:{'line-join':'round','line-cap':'round'}},
       {id:'route-line',type:'line',source:'route',filter:['==',['geometry-type'],'LineString'],paint:{'line-width':2.5,'line-color':colors.route},layout:{'line-join':'round','line-cap':'round'}},
+      {id:'route-reference',type:'line',source:'route-reference',paint:{'line-width':2,'line-dasharray':[3,3],'line-color':'#3275a1'}},
       {id:'endpoints',type:'circle',source:'route',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':6,'circle-color':colors.route,'circle-stroke-color':colors.outline,'circle-stroke-width':2}},
       {id:'cursor',type:'circle',source:'cursor',paint:{'circle-radius':6,'circle-color':'#fef8e3','circle-stroke-color':colors.route,'circle-stroke-width':3}},
     ]}
@@ -84,15 +87,15 @@ export default function RoutePlannerMap({host, editing=true, points, inspected, 
       setReady(!!host)
       if(!host)return
       map.current=host
-      for(const name of ['route','cursor'])host.addSource(name,{type:'geojson',data:empty})
-      const routeLayers=style.layers.filter(layer=>'source' in layer&&(layer.source==='route'||layer.source==='cursor'))
+      for(const name of ['route','route-reference','cursor'])host.addSource(name,{type:'geojson',data:empty})
+      const routeLayers=style.layers.filter(layer=>'source' in layer&&['route','route-reference','cursor'].includes(String(layer.source)))
       for(const layer of routeLayers)host.addLayer(layer)
       host.on('click',pick)
       return ()=>{
         host.off('click',pick)
         pins.current.forEach(pin=>pin.remove());pins.current=[]
         for(const layer of [...routeLayers].reverse())if(host.getLayer(layer.id))host.removeLayer(layer.id)
-        for(const name of ['route','cursor'])if(host.getSource(name))host.removeSource(name)
+        for(const name of ['route','route-reference','cursor'])if(host.getSource(name))host.removeSource(name)
         map.current=null
       }
     }
@@ -127,6 +130,14 @@ export default function RoutePlannerMap({host, editing=true, points, inspected, 
 
   useEffect(()=>{
     if(!ready||!map.current)return
+    const source=map.current.getSource('route-reference') as GeoJSONSource
+    source.setData(collection(reference?[{type:'Feature',properties:{},geometry:{
+      type:'MultiLineString',coordinates:greatCircleRoute(reference.map(point=>point.coordinate)),
+    }}]:[]))
+  },[reference,ready,host])
+
+  useEffect(()=>{
+    if(!ready||!map.current)return
     const colors=palette(dark), instance=map.current
     if(host===undefined){
       instance.setPaintProperty('ocean','background-color',colors.ocean)
@@ -134,7 +145,7 @@ export default function RoutePlannerMap({host, editing=true, points, inspected, 
       instance.setPaintProperty('borders','line-color',colors.line)
       instance.setPaintProperty('relief','raster-brightness-max',dark?.65:1)
     }
-    for(const [layer,property,color] of [['route-back','line-color',colors.outline],['route-line','line-color',colors.route],['endpoints','circle-color',colors.route],['endpoints','circle-stroke-color',colors.outline],['cursor','circle-stroke-color',colors.route]] as const){
+    for(const [layer,property,color] of [['route-reference','line-color',dark?'#87bce2':'#3275a1'],['route-back','line-color',colors.outline],['route-line','line-color',colors.route],['endpoints','circle-color',colors.route],['endpoints','circle-stroke-color',colors.outline],['cursor','circle-stroke-color',colors.route]] as const){
       instance.setPaintProperty(layer,property,color)
     }
   },[ready,dark,host])

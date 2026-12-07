@@ -107,3 +107,9 @@
   .compare-overview h3{margin-bottom:5px}
   .compare-overview th,.compare-overview td{padding:4px 5px}
 }
+
+.compare-month{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}
+.compare-month label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px}
+.compare-month input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--green)}
+.month-readings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.month-readings>div{display:grid;gap:3px;font-size:12px;font-variant-numeric:tabular-nums}

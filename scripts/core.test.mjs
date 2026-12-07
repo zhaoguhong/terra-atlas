@@ -7,6 +7,7 @@ const knowledge=read('src/data/knowledge.json')
 const rivers=read('public/data/rivers.geojson').features
 const lakes=read('public/data/lakes.geojson').features
 import {createFeatureCardIndex,createSearchIndex,searchCatalog} from '../src/lib/search.ts'
+import {coordinateMatches} from '../src/lib/exploration-search.ts'
 test('country homonyms remain separate from river names in map and learning data',()=>{
   const countries=read('public/data/countries.geojson').features
   const gazetteer=read('public/data/gazetteer.json')
@@ -18,6 +19,18 @@ test('country homonyms remain separate from river names in map and learning data
     for(const rows of tables)for(const row of rows.filter(r=>r.countryId===id))assert.equal(row.name,name)
   }
   for(const [id,name] of [['river-jordan','约旦河'],['river-niger','尼日尔河'],['river-congo-41','刚果河']])assert.equal(rivers.find(f=>f.id===id)?.properties.name,name)
+})
+test('coordinate search labels both valid axis orders and rejects unplottable coordinates',()=>{
+  const coordinates=query=>coordinateMatches(query).map(hit=>hit.coordinate)
+  assert.deepEqual(coordinates('30.57，104.06'),[[104.06,30.57]])
+  assert.deepEqual(coordinates('-12.5 48'),[[-12.5,48],[48,-12.5]])
+  assert.deepEqual(coordinates('0,0'),[[0,0]])
+  for(const value of ['95,104','181,-4','2,3,4','长江'])assert.deepEqual(coordinates(value),[])
+})
+test('exact romanized initials take precedence over a longer abbreviation',()=>{
+  const places=[{name:'青海湖',terms:['qhh','qinghaihu']},{name:'青海省',terms:['qh','qinghai']}]
+  const index=createSearchIndex(places,place=>[place.name,...place.terms])
+  for(const query of ['qh','Qing Hai'])assert.equal(searchCatalog(query,index,[],[])[0].name,'青海省')
 })
 test('search uses real feature bindings, preserving shared IDs and empty decisions',()=>{
   const cards=createFeatureCardIndex(knowledge,bindings)
@@ -664,5 +677,34 @@ test('record batches survive interruption, roll back cleanly and do not accumula
   }finally{
     if(originalStorage)Object.defineProperty(globalThis,'localStorage',originalStorage);else delete globalThis.localStorage
     if(originalLocks)Object.defineProperty(navigator,'locks',originalLocks);else delete navigator.locks
+  }
+})
+
+test('new saves preserve notebook pages and annotated views at the storage limit',async()=>{
+  const {addSavedView}=await import('../src/lib/storage.ts')
+  const views=Array.from({length:40},(_,index)=>({id:String(index),observation:index===39?'稀有地貌':''}))
+  const book={id:'atlas',name:'观察册',views:['38']}
+  const updated=addSavedView(views,[book],{id:'new'})
+  assert.equal(updated.length,40)
+  assert.deepEqual(updated.slice(-2),views.slice(-2))
+  assert.equal(updated.some(view=>view.id==='37'),false)
+  assert.equal(addSavedView(views,[{...book,views:views.map(view=>view.id)}],{id:'new'}),views)
+})
+
+import {sampleRoute,terrainSummary} from '../src/lib/route-profile.ts'
+test('route gain, loss and covered distance exclude both sides of a terrain gap',()=>{
+  const samples=[-10,0,null,70,50].map((elevation,i)=>({km:i*2,coordinate:[i,0],elevation}))
+  assert.deepEqual(terrainSummary(samples),{highest:3,lowest:0,gain:10,loss:20,valid:4,maxStepKm:2,coveredKm:4})
+})
+test('adaptive and saved legacy profiles retain the same stops on long arcs',()=>{
+  const {chuanzang}=read('tests/fixtures/route-terrain/routes.json')
+  const reference=read('tests/fixtures/route-terrain/expected.json').chuanzang
+  const coords=chuanzang.map(stop=>stop.coordinate)
+  for(const mode of ['adaptive','legacy']){
+    const samples=sampleRoute(coords,mode)
+    assert.equal(samples.length,reference[mode].samples)
+    assert(Math.abs(samples.at(-1).km-reference.km)<.001)
+    for(const point of coords)assert.equal(samples.filter(s=>s.coordinate===point).length,1)
+    assert(samples.slice(1).every((s,i)=>s.km>samples[i].km))
   }
 })

@@ -220,7 +220,7 @@ test('mobile compact search expands, selects a real place, and stays usable afte
   await expect(page.locator('.search-box')).not.toHaveClass(/mobile-search-open/)
 
   await search(page).fill('青海湖')
-  await expect(page.locator('.search-results>button')).toBeVisible()
+  await expect(page.getByRole('option',{name:/^青海湖 区域范围/})).toBeVisible()
   await page.getByRole('button',{name:'关闭搜索',exact:true}).click()
   await expect(page.locator('.search-box')).not.toHaveClass(/mobile-search-open/)
   await expect(page.locator('.search-results')).not.toBeVisible()

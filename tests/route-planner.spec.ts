@@ -1,11 +1,8 @@
 import {test,expect} from '@playwright/test'
-import {readFile} from 'node:fs/promises'
+import {stubInteractionTerrain} from './fixtures/interaction-terrain'
 
 test('a custom route combines place search, map picking and an editable profile',async({page},testInfo)=>{
-  const demoTile=await readFile('public/elevation/everest/7/94/53.png')
-  await page.route('https://elevation-tiles-prod.s3.amazonaws.com/terrarium/**',route=>route.fulfill({
-    contentType:'image/png',headers:{'Access-Control-Allow-Origin':'*'},body:demoTile,
-  }))
+  await stubInteractionTerrain(page)
   await page.goto('./routes/')
   await expect(page.getByRole('heading',{name:'走路线'})).toBeVisible()
   const start=page.getByRole('textbox',{name:'起点',exact:true})
@@ -58,8 +55,7 @@ test('a custom route combines place search, map picking and an editable profile'
 test('dragging a line inserts a waypoint and dragging its node moves it in place',async({page,context,hasTouch})=>{
   const original=[{name:'西端',coordinate:[101,0]},{name:'东端',coordinate:[105,0]}]
   const hash=new URLSearchParams({points:JSON.stringify(original)})
-  const tile=await readFile('public/elevation/everest/7/94/53.png')
-  await page.route('**/terrarium/**',route=>route.fulfill({contentType:'image/png',body:tile,headers:{'Access-Control-Allow-Origin':'*'}}))
+  await stubInteractionTerrain(page)
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('./routes/#'+hash)
   const map=page.locator('.planner-map')

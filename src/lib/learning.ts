@@ -1,4 +1,4 @@
-import {unpackJson} from './packed-json.ts'
+import {packedPath,unpackJson} from './packed-json.ts'
 import { useEffect, useState } from 'react'
 import type { ClimatePlace, ClimateSeries, Knowledge } from '../types'
 
@@ -6,9 +6,9 @@ const cache = new Map<string, Promise<unknown>>()
 export function readLocalJson<T>(path: string): Promise<T> {
   if(cache.has(path)){const recent=cache.get(path)!;cache.delete(path);cache.set(path,recent)}
   if(!cache.has(path)){
-    const request:Promise<unknown>=fetch(`${import.meta.env.BASE_URL}${path}`).then(async response=>{
+    const request:Promise<unknown>=fetch(`${import.meta.env.BASE_URL}${packedPath(path)}`).then(async response=>{
       if(!response.ok)throw new Error('这份资料暂时未能加载，请重试。')
-      return path.endsWith('.gz')?unpackJson(response):response.json()
+      return packedPath(path).endsWith('.gz')?unpackJson(response):response.json()
     }).catch(error=>{if(cache.get(path)===request)cache.delete(path);throw error})
     cache.set(path,request)
   }
@@ -44,8 +44,13 @@ export function distanceKm(a:[number,number],b:[number,number]):number {
 }
 export function nearestClimate(series:ClimateSeries|null,coordinates:[number,number],maxKm=150):ClimatePlace|null {
   if(!series)return null
-  const points=series.places.filter(place=>!place.referenceCardId).sort((a,b)=>distanceKm(a.coordinates,coordinates)-distanceKm(b.coordinates,coordinates))
-  return points[0]&&distanceKm(points[0].coordinates,coordinates)<=maxKm?points[0]:null
+  let nearest:ClimatePlace|null=null,best=maxKm
+  for(const place of series.places){
+    if(place.referenceCardId)continue
+    const distance=distanceKm(place.coordinates,coordinates)
+    if(distance<best||!nearest&&distance===best){best=distance;nearest=place}
+  }
+  return nearest
 }
 export function climateForCard(series:ClimateSeries|null,card:Pick<Knowledge,'id'|'coordinates'>):ClimatePlace|null {
   const direct=series?.places.find(place=>(place.referenceCardId===card.id||place.id===card.id)&&place.coordinates.every((coordinate,index)=>coordinate===card.coordinates[index]))

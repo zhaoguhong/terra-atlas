@@ -36,10 +36,12 @@ export function searchCatalog<C extends {name: string}, G>(query: string, curate
   const curatedNames = new Set(curated.filter(entry=>entry.terms.some(term=>term.includes(q))).map(entry=>entry.value.name))
   // Real map objects with an exact name precede unrelated curated case cards
   // and climate sample points. Do not infer new geometry from a partial name.
-  for (const exact of [true, false]) {
-    append(curated, entry => (entry.name === q) === exact)
-    append(features, entry => (entry.name === q) === exact)
-    append(references, entry => !curatedNames.has(entry.value.name) && (entry.name === q) === exact)
+  const latinQuery = /^[a-z]+$/.test(q)
+  const rank = (entry: SearchEntry<C | G>) => entry.name === q ? 0 : latinQuery && entry.terms.includes(q) ? 1 : 2
+  for (const level of latinQuery ? [0, 1, 2] : [0, 2]) {
+    append(curated, entry => rank(entry) === level)
+    append(features, entry => rank(entry) === level)
+    append(references, entry => !curatedNames.has(entry.value.name) && rank(entry) === level)
   }
   return results
 }

@@ -1,0 +1,22 @@
+.sichuan-comparison{width:min(680px,94vw);max-height:92dvh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fffdf7);color:var(--ink);box-sizing:border-box;margin:auto}
+.sichuan-comparison::backdrop{background:#17231db3}
+.sichuan-comparison header,.sichuan-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sichuan-comparison header h2{font-size:19px;margin:0 0 8px}
+.sichuan-map{position:relative;overflow:hidden;isolation:isolate;border-radius:8px;margin:8px auto;width:100%;max-width:84vh;background:#eee9d9}
+.sichuan-map img{position:absolute;max-width:none;max-height:none;pointer-events:none}
+.sichuan-population{position:absolute;inset:0;background:#fffdf8}
+.sichuan-population img{image-rendering:pixelated}
+.sichuan-label,.sichuan-city,.sichuan-divider b{position:absolute;padding:2px 6px;border-radius:4px;background:#fffdf3ed;color:#233228;font:600 12px/1.5 system-ui,sans-serif}
+.sichuan-label{top:8px;left:8px}.sichuan-label.right{left:auto;right:8px}
+.sichuan-city{transform:translateY(-50%);margin-left:4px}
+.sichuan-city::before{content:'';position:absolute;left:-7px;top:50%;width:6px;height:6px;transform:translateY(-50%);background:#22352d;border:1px solid white;border-radius:50%}
+.sichuan-divider{position:absolute;inset-block:0;border-left:2px solid white;box-shadow:-1px 0 2px #26332a}
+.sichuan-divider b{left:0;top:48%;transform:translateX(-50%);white-space:nowrap}
+.sichuan-map input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.sichuan-map input::-webkit-slider-thumb{appearance:none;width:1px;height:40px}
+.sichuan-map:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.sichuan-actions,.sichuan-comparison small,.sichuan-legend{font-size:12px}
+.sichuan-actions button{touch-action:none;user-select:none;white-space:nowrap}
+.sichuan-comparison p{font-size:13px;margin:10px 0 5px}
+.sichuan-legend{display:flex;gap:4px 10px;flex-wrap:wrap;margin-bottom:7px}
+.sichuan-legend span{white-space:nowrap}.sichuan-legend i{display:inline-block;width:12px;height:10px;margin-right:3px;border:1px solid #0002}

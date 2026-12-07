@@ -4,7 +4,7 @@ function coordinateLabel([longitude,latitude]:[number,number]){
   return `${Math.abs(latitude).toFixed(2)}°${latitude<0?'S':'N'} ${Math.abs(longitude).toFixed(2)}°${longitude<0?'W':'E'}`
 }
 
-export default function ClimateChart({place,compact=false,scale}:{place:ClimatePlace;compact?:boolean;scale?:{lo:number;hi:number;maxP:number}}){
+export default function ClimateChart({place,compact=false,scale,month}:{place:ClimatePlace;compact?:boolean;month?:number;scale?:{lo:number;hi:number;maxP:number}}){
   const {temperature:t,precipitation:p}=place
   if(t.length!==12||p.length!==12||![...t,...p].every(Number.isFinite))return <p>这处月气候资料不完整。</p>
   const w=340,h=190,left=36,right=38,top=20,bottom=30,pw=w-left-right,ph=h-top-bottom
@@ -17,9 +17,10 @@ export default function ClimateChart({place,compact=false,scale}:{place:ClimateP
     <figcaption><strong>{place.name}</strong><span><i className="temperature-key"/>月均温 °C <i className="rain-key"/>月降水 mm</span></figcaption>
     <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${place.name}十二个月平均气温与降水图`}>
       {[0,1,2,3,4].map(i=>{const yy=top+ph*i/4;return <g key={i}><line x1={left} x2={w-right} y1={yy} y2={yy} stroke="var(--line,#d9ded3)"/><text x={left-6} y={yy+4} textAnchor="end">{Math.round(hi-(hi-lo)*i/4)}</text><text x={w-right+6} y={yy+4}>{Math.round(maxP*(1-i/4))}</text></g>})}
+      {month!==undefined&&<line className="climate-month-band" x1={x(month-1)} x2={x(month-1)} y1={top} y2={top+ph} strokeWidth={pw/12} stroke="currentColor" opacity=".13"/>}
       {p.map((v,i)=><rect key={i} x={x(i)-6} y={top+ph-v/maxP*ph} width={12} height={v/maxP*ph} rx={2} fill="#7caabb"><title>{i+1}月降水 {v.toFixed(1)} 毫米</title></rect>)}
       <path d={line} fill="none" stroke="#b36d4c" strokeWidth={2.5}/>
-      {t.map((v,i)=><g key={i}><circle cx={x(i)} cy={y(v)} r={2.5} fill="#b36d4c"><title>{i+1}月气温 {v.toFixed(1)} °C</title></circle><text x={x(i)} y={h-10} textAnchor="middle">{i+1}</text></g>)}
+      {t.map((v,i)=><g key={i}><circle cx={x(i)} cy={y(v)} r={month===i+1?4.5:2.5} fill="#b36d4c"><title>{i+1}月气温 {v.toFixed(1)} °C</title></circle><text x={x(i)} y={h-10} textAnchor="middle">{i+1}</text></g>)}
     </svg>
     <p className="data-caption">1991–2020 长期格网平均 · 0.5°取样 · Beck V3</p>
     <p className="data-caption">参考点 {coordinateLabel(place.coordinates)}，取样格心 {coordinateLabel(place.sampleCoordinates)}，相距约 {place.sampleDistanceKm.toFixed(1)} 千米。{place.referenceCardId?'数值仅描述该格网，区内其他地方的海拔与气候可能不同。':'数值是格网长期平均，不能视为城市气象站观测。'}</p>

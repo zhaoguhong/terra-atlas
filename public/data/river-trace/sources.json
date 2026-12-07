@@ -1,0 +1,21 @@
+{
+  "title": "汉江与长江水道追踪",
+  "input": "https://download.geofabrik.de/asia/china/china-261130.osm.pbf",
+  "snapshot": "2026-11-30",
+  "md5": "e918c08b3f5520499b395dc8612cdd06",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "copyrightUrl": "https://www.openstreetmap.org/copyright",
+  "relations": ["https://www.openstreetmap.org/relation/403702", "https://www.openstreetmap.org/relation/9392345"],
+  "method": "仅取这两个 waterway 关系的 main_stream 或空角色河道成员，按原始 way 的节点顺序连接。选取七个沿河观察点，武汉采用两关系共有的节点 385053908。沿下游有向边提取六段可达路径，简化容差 0.0007 度，坐标保留五位小数。河口示范取关系中的一条主水道。城市观察点均落在河道上。",
+  "output": "reaches.geojson",
+  "sha256": "125503b85613e9d8aa5051d2c2baa60ae4e302e2501148058291dc562b7436ab",
+  "buildScript": "scripts/build-river-trace.py",
+  "references": [
+    {"title":"武汉市地方志工作办公室 · 武汉市情","url":"https://dfz.wuhan.gov.cn/sqgk/whsq/"},
+    {"title":"武汉市水务局 · 南岸嘴","url":"https://swj.wuhan.gov.cn/tzdt/jcss/202109/t20210917_1779604.html"},
+    {"title":"宁夏水利厅 · 亚洲第一长河——长江","url":"https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2719797.html"},
+    {"title":"上海市人民政府 · 崇明区概况","url":"https://www.shanghai.gov.cn/chongming/index.html"}
+  ]
+}

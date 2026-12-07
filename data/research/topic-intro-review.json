@@ -2,7 +2,7 @@
   "reviewedAt": "2026-10-11",
   "version": "topic-intros-2026-10-11-v2",
   "inputSha256": "cf3fcfbcbf4489046a08cccbee1f8013e9ceba7d6f5bba8917cd241bfc2f1b91",
-  "outputSha256": "d0be407122412f04c02f30582f91b40103f3cf7cf9b7a0fc336814c040d9d78e",
+  "outputSha256": "d81d9074cf85881a44189a413771967725eeb1d833bec86ec7a8ceca1f5247dc",
   "license": "说明与图表代码原创；参考文章和源数据分别保留原许可。",
   "processing": "按主题逐项审查摘要、正文、模块和图表，删除操作套话与重复地点列表；详细解释由用户展开，地图阅读保持自由顺序。",
   "topics": [
@@ -907,7 +907,6 @@
         "world-regional-comparison-module-countries"
       ],
       "visuals": [
-        "comparison",
         "comparison"
       ],
       "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
@@ -1322,7 +1321,7 @@
       "id": "china-near-seas",
       "title": "中国近海、海峡与岛屿",
       "summaryReviewed": true,
-      "sectionsReviewed": 3,
+      "sectionsReviewed": 4,
       "modulesReviewed": [
         "four-seas",
         "bohai-gateway",

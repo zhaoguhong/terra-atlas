@@ -1,0 +1,232 @@
+{
+  "yellow-river": [
+    {
+      "label": "沿河套看黄河向北折返",
+      "camera": {
+        "center": [
+          108.3,
+          40.1
+        ],
+        "zoom": 5.3
+      },
+      "layer": "rivers",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "生态环境部 · 黄河流域生态保护规划",
+          "url": "https://www.mee.gov.cn/zcwj/zyygwj/202110/t20211009_955779.shtml"
+        }
+      ]
+    },
+    {
+      "label": "看山东河口与渤海岸线",
+      "camera": {
+        "center": [
+          119.02,
+          37.78
+        ],
+        "zoom": 7.1
+      },
+      "layer": "rivers",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "生态环境部 · 黄河流域生态保护规划",
+          "url": "https://www.mee.gov.cn/zcwj/zyygwj/202110/t20211009_955779.shtml"
+        }
+      ]
+    }
+  ],
+  "tibetan-plateau": [
+    {
+      "label": "沿高原南缘看喜马拉雅山脉",
+      "camera": {
+        "center": [
+          87.1,
+          28.55
+        ],
+        "zoom": 5
+      },
+      "layer": "terrain",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "中国科学院青藏高原研究所 · 从青藏高原到第三极和泛第三极",
+          "url": "https://www.itpcas.cas.cn/kxcb/kpwz/201712/t20171206_4907477.html"
+        }
+      ]
+    }
+  ],
+  "sichuan-basin": [
+    {
+      "label": "看嘉陵江在重庆汇入长江",
+      "camera": {
+        "center": [
+          106.59,
+          29.57
+        ],
+        "zoom": 9
+      },
+      "layer": "rivers",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "中国科学院地理资源所 · 四川盆地",
+          "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html"
+        },
+        {
+          "title": "重庆市水利局 · 嘉陵江",
+          "url": "https://slj.cq.gov.cn/ztzl_250/hzzjsst/tzgg_24017/201707/t20170705_6080710.html"
+        }
+      ]
+    }
+  ],
+  "tarim-basin": [
+    {
+      "label": "沿盆地北缘看塔里木河",
+      "camera": {
+        "center": [
+          84.1,
+          41
+        ],
+        "zoom": 5.4
+      },
+      "layer": "rivers",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "中国科学院地理资源所 · 塔里木盆地",
+          "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692366.html"
+        }
+      ]
+    }
+  ],
+  "nile": [
+    {
+      "label": "看喀土穆两条尼罗河相会",
+      "camera": {
+        "center": [
+          32.51,
+          15.61
+        ],
+        "zoom": 9
+      },
+      "layer": "rivers",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "NASA · Nile River Fluctuations near Khartoum",
+          "url": "https://science.nasa.gov/photojournal/nile-river-fluctuations-near-khartoum-sudan/"
+        }
+      ]
+    },
+    {
+      "label": "从开罗向北看三角洲分汊",
+      "camera": {
+        "center": [
+          31,
+          30.83
+        ],
+        "zoom": 6
+      },
+      "layer": "rivers",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "NASA · Nile River Fluctuations near Khartoum",
+          "url": "https://science.nasa.gov/photojournal/nile-river-fluctuations-near-khartoum-sudan/"
+        }
+      ]
+    }
+  ],
+  "panama-canal": [
+    {
+      "label": "看加通湖与运河两端",
+      "camera": {
+        "center": [
+          -79.79,
+          9.14
+        ],
+        "zoom": 7.4
+      },
+      "layer": "lakes",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "Panama Canal Authority · History and how the canal works",
+          "url": "https://pancanal.com/en/history-of-the-panama-canal/"
+        }
+      ]
+    }
+  ],
+  "malacca-strait": [
+    {
+      "label": "对照马来半岛和苏门答腊岛的海岸",
+      "camera": {
+        "center": [
+          100.7,
+          3.65
+        ],
+        "zoom": 5.2
+      },
+      "layer": "terrain",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "新加坡海事及港务管理局 · 马六甲与新加坡海峡航路资料",
+          "url": "https://www.mpa.gov.sg/who-we-are/newsroom-resources/publications/singapore-port-information"
+        }
+      ]
+    }
+  ],
+  "andes": [
+    {
+      "label": "沿南美西岸看安第斯山脉",
+      "camera": {
+        "center": [
+          -70,
+          -22
+        ],
+        "zoom": 3.6
+      },
+      "layer": "terrain",
+      "sources": [
+        {
+          "title": "Natural Earth · 1:1000万自然地理图层",
+          "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+        },
+        {
+          "title": "USGS · South America seismotectonics",
+          "url": "https://www.usgs.gov/publications/seismicity-earth-1900-2013-seismotectonics-south-america-nazca-plate-region"
+        }
+      ]
+    }
+  ]
+}

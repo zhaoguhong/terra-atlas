@@ -22,7 +22,7 @@ export interface LayerState { terrain: boolean; mountains: boolean; rivers: bool
 export interface MapDisplay { basemap: 'natural' | 'detail'; terrain3d: boolean }
 export interface OnlineMapStatus { detail: 'off' | 'loading' | 'ready' | 'error'; terrain: 'off' | 'loading' | 'ready' | 'error' }
 export interface Camera { center: [number, number]; zoom: number; bearing?: number; pitch?: number }
-export interface SavedView { id: string; name: string; camera: Camera; layers: LayerState; view: View; opacity?: number; thematic?: ThematicState; place?: string; featureId?: string; subtype?: string; placeCoordinates?: [number,number]; display?: MapDisplay; topicId?: string | null }
+export interface SavedView { observation?:string; id: string; name: string; camera: Camera; layers: LayerState; view: View; opacity?: number; thematic?: ThematicState; place?: string; featureId?: string; subtype?: string; placeCoordinates?: [number,number]; display?: MapDisplay; topicId?: string | null }
 export type TransportKind = 'highspeed' | 'rail' | 'expressway'
 export interface TransportRoute {
   id:string; name:string; kind:TransportKind; ref?:string; major:boolean; center:[number,number]; bounds:[number,number,number,number]
@@ -45,15 +45,22 @@ export interface Topic {
 }
 export interface ReadingProgress {sectionId:string; offset:number; updatedAt:number; anchor?:{id:string; offset:number; gap?:number}}
 export interface ReadingPart {id:string;title:string;sectionId:string;description:string;keywords:string[]}
+export type ReadingActivityKind =
+  | 'religion-share' | 'generation' | 'daylight' | 'map-scale'
+  | 'china-climate-compare' | 'qinling-divide' | 'china-season-slice' | 'sichuan-relief-compare'
+  | 'world-climate-compare' | 'drylands-climate-compare' | 'season-snow-callout' | 'china-steps-profile'
+  | 'yangtze-trace-lab' | 'plate-boundary-lab' | 'landform-agent-lab' | 'water-balance-lab'
+  | 'weather-front-lab' | 'population-country-compare' | 'language-family-explorer' | 'maritime-chokepoint-lab'
 export interface TopicArticle {
   id:string; title:string; introduction:string; updatedAt:string; parts?:ReadingPart[]; presentation?:'essay';
-  sections:{id:string; title:string; paragraphs:string[]; continuation?:boolean; partId?:string; mediaIds?:string[]; mediaAfterParagraph?:Record<string,number>; mediaPlacement?:'before-text'; visuals?:TopicVisual[]; caseIds?:string[]; mapLabels?:Record<string,string>; terms?:{term:string;definition:string}[]}[];
+  sections:{id:string; title:string; paragraphs:string[]; continuation?:boolean; partId?:string; mediaIds?:string[]; mediaAfterParagraph?:Record<string,number>; mediaPlacement?:'before-text'; activity?:ReadingActivityKind; visuals?:TopicVisual[]; caseIds?:string[]; mapLabels?:Record<string,string>; terms?:{term:string;definition:string}[]}[];
   questions:{question:string;answer:string}[];
   sources:{title:string;url:string}[];
 }
 export interface ReadingMedia {
   id:string; path:string; kind:'photo'|'diagram'|'map'|'illustration'; title:string; alt:string; caption:string;
   author:string; license:string; sourceUrl:string; width:number; height:number;
+  comparison?:{title:string;prompt:string;labels:[string,string];otherId:string};
   sourceUrls?:string[]; placeIds?:string[]; licenseUrl?:string;
 }
 export interface ClimateNote { code: string; title: string; description: string; seasons: string; landscape: string; examples: string[]; questions: string[]; sources: {title:string;url:string}[]; sections?:{title:string;body:string}[]; mediaIds?:string[]; readingTopicIds?:string[] }

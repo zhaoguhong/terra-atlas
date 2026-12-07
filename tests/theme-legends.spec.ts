@@ -80,7 +80,7 @@ test('theme legends: natural areas and missing geometry have matching colours an
   await sourceLoaded(page,'landform-regions')
   await membersReady(page,['tibetan-plateau','loess-plateau','inner-mongolian-plateau','yunnan-guizhou-plateau'])
   let legend=await expand(page)
-  await expect(legend).toContainText('内蒙古高原按已发表地貌分区图数字化')
+  await expect(legend).toContainText('内蒙古高原依据地貌分区图数字化')
   const features=await sourceFeatures(page,'relations')
   const plateauIds=['tibetan-plateau','loess-plateau','inner-mongolian-plateau','yunnan-guizhou-plateau']
   expect(new Set(features.filter(feature=>plateauIds.includes(String(feature.properties.topicMemberId))).map(feature=>feature.properties.topicColor)).size).toBe(1)
@@ -98,7 +98,7 @@ test('theme legends: natural areas and missing geometry have matching colours an
   await sourceLoaded(page,'study-regions')
   await membersReady(page,['northern-china','southern-china','northwestern-china','qinghai-tibet-region'])
   legend=await expand(page)
-  await expect(legend).toContainText('分区图数字化')
+  await expect(legend).toContainText('Jiang 等（2023）')
   const regions=(await sourceFeatures(page,'relations')).filter(feature=>['northern-china','southern-china','northwestern-china','qinghai-tibet-region'].includes(String(feature.properties.topicMemberId)))
   expect(regions).toHaveLength(4)
   expect(regions.every(feature=>['Polygon','MultiPolygon'].includes(feature.geometry.type))).toBe(true)
@@ -116,7 +116,7 @@ test('theme legends: natural areas and missing geometry have matching colours an
   expect(new Set(provinces.map(feature=>feature.properties.topicColor)).size).toBe(1)
   expect(provinces.find(feature=>feature.properties.topicMemberId==='taiwan-province')?.geometry.type).toMatch(/Polygon/)
   legend=await expand(page)
-  await expect(legend).toContainText('台湾省、香港和澳门均在中国省级范围内')
+  await expect(legend).toContainText('含台湾省与港澳特别行政区')
 })
 
 test('theme legends: energy diamonds and peak triangles agree with the actual map symbols',async({page})=>{

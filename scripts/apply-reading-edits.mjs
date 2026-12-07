@@ -27,7 +27,7 @@ export function applyReadingEdits(topics,articles){
       }
     }
     const articleIdentity=({introduction,sections,parts,questions,presentation,updatedAt,...identity})=>identity
-    const sectionIdentity=({title,paragraphs,mediaIds,mediaPlacement,mediaAfterParagraph,visuals,partId,continuation,...identity})=>original.parts?{...identity,partId}:identity
+    const sectionIdentity=({title,paragraphs,mediaIds,mediaPlacement,mediaAfterParagraph,activity,visuals,partId,continuation,...identity})=>original.parts?{...identity,partId}:identity
     const partIdentity=({description,...identity})=>identity
     assert.deepEqual(articleIdentity(edited),articleIdentity(original),edited.id+' metadata and sources preserved')
     assert.deepEqual(edited.sections.map(sectionIdentity).sort((a,b)=>a.id.localeCompare(b.id)),expectedSections.map(sectionIdentity).sort((a,b)=>a.id.localeCompare(b.id)),edited.id+' chapter addresses and map cases preserved')
@@ -36,7 +36,8 @@ export function applyReadingEdits(topics,articles){
     assert(edited.introduction.trim()&&edited.sections.every(section=>section.title.trim()&&section.paragraphs.length&&section.paragraphs.every(p=>typeof p==='string'&&p.trim().length>=20)),edited.id+' complete authored prose')
     const placedMedia=edited.sections.flatMap(section=>section.mediaIds||[])
     assert.equal(new Set(placedMedia).size,placedMedia.length,edited.id+' each figure appears once')
-    for(const mediaId of new Set(original.sections.flatMap(section=>section.mediaIds||[])))assert(placedMedia.includes(mediaId),edited.id+' existing figure retained '+mediaId)
+    const replacedDiagrams=edited.sections.some(section=>section.activity)?new Set(['diagram-region-method','diagram-climate-gradient']):new Set()
+    for(const mediaId of new Set(original.sections.flatMap(section=>section.mediaIds||[])))if(!replacedDiagrams.has(mediaId))assert(placedMedia.includes(mediaId),edited.id+' existing figure retained '+mediaId)
     assert.equal(edited.presentation,'essay',edited.id+' continuous article presentation')
     topic.sections=edited.sections.filter(section=>!section.id.startsWith('part-')&&!section.caseIds?.length).slice(0,4).map(section=>({title:section.title,body:section.paragraphs.join('')}))
     topic.question=edited.questions[0].question

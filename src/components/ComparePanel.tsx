@@ -7,7 +7,7 @@ import ClimateChart from './ClimateChart'
 import CountryContext from './CountryContext'
 import bindings from '../data/feature-bindings.json'
 
-export default function ComparePanel({ids,additionalPlaces,showingMap,onResume,onChange,onClose,onLocate}:{showingMap:boolean;onResume:()=>void;ids:string[];additionalPlaces:Knowledge[];onChange:(ids:string[])=>void;onClose:()=>void;onLocate:(card:Knowledge)=>void}){
+export default function ComparePanel({ids,additionalPlaces,showingMap,month,setMonth,onResume,onChange,onClose,onLocate,onFindClimate}:{month:number;setMonth:(month:number)=>void;onFindClimate:(id:string)=>void;showingMap:boolean;onResume:()=>void;ids:string[];additionalPlaces:Knowledge[];onChange:(ids:string[])=>void;onClose:()=>void;onLocate:(card:Knowledge)=>void}){
   const monthly=useLocalJson<ClimateSeries>('data/learning-climate.json')
   const [queries,setQueries]=useState(['',''])
   const chooser=useRef<HTMLDetailsElement>(null)
@@ -33,8 +33,10 @@ export default function ComparePanel({ids,additionalPlaces,showingMap,onResume,o
       {(!a||!b)&&<p className="data-caption">选择两个地方，对照位置、专属解释和可用月气候。地图可以在两处之间自由切换。</p>}
       {!ids.some(Boolean)&&<div className="compare-examples" role="group" aria-label="对比示例">
         <button disabled={!monthly.data} onClick={()=>choosePair(['climate-place-chengdu','climate-place-lhasa'])}><strong>成都与拉萨</strong><small>年均温和年降水</small></button>
+        <button disabled={!monthly.data} onClick={()=>choosePair(['climate-place-beijing','climate-place-sydney'])}><strong>北京与悉尼</strong><small>南北半球的季节</small></button>
         <button onClick={()=>choosePair(['yangtze','yellow-river'])}><strong>长江与黄河</strong><small>干流长度和入海海域</small></button>
       </div>}
+      {!ids.every(Boolean)&&<button className="text-button" onClick={()=>onFindClimate(ma?.id??'climate-place-beijing')}>按条件找地方</button>}
       <details ref={chooser} className="compare-chooser" open={!a||!b}><summary>{a&&b?`更换对比地点 · ${a.name} / ${b.name}`:'选择对比地点'}</summary><div className="compare-picker">{[0,1].map(index=><label key={index} className="compare-select">{index?'地点 B':'地点 A'}<input type="search" aria-label={`筛选对比地点 ${index?'B':'A'}`} placeholder="输入名称缩小范围" value={queries[index]} onChange={event=>setQueries(current=>current.map((value,i)=>i===index?event.target.value:value))}/><select aria-label={`对比地点 ${index?'B':'A'}`} value={ids[index]||''} onChange={e=>{const next=[...ids];next[index]=e.target.value;choosePair(next)}}><option value="">选择一个地方</option>{options.filter(k=>k.category!=='climate'&&(k.id===ids[index]||!queries[index].trim()||[k.name,k.englishName,...k.aliases].join(' ').toLocaleLowerCase().includes(queries[index].trim().toLocaleLowerCase()))).sort((left,right)=>Number(right.category===([b,a][index]?.category))-Number(left.category===([b,a][index]?.category))).map(k=><option key={k.id} value={k.id}>{k.name}</option>)}</select></label>)}</div></details>
       {(!a||!b)&&<p className="compare-empty" role="status">{a||b?'再选一个地点；同类地点排在前面，方便比较。':'先选两个想了解的地方，可按中文或英文名称筛选。'}</p>}
       {a&&b&&<section className="compare-overview" aria-label="两地差异摘要"><h3>先看关键差异</h3><table><thead><tr><th scope="col">观察项</th><th scope="col">{a.name}</th><th scope="col">{b.name}</th></tr></thead><tbody>
@@ -44,10 +46,16 @@ export default function ComparePanel({ids,additionalPlaces,showingMap,onResume,o
         {(ma||mb)&&<tr><th scope="row">年均温</th>{[ma,mb].map((place,index)=><td key={index}>{place?annual(place).temperature.toFixed(1)+' °C':'—'}</td>)}</tr>}
         {(ma||mb)&&<tr><th scope="row">年降水</th>{[ma,mb].map((place,index)=><td key={index}>{place?numberText(annual(place).rain)+' mm':'—'}</td>)}</tr>}
       </tbody></table><p className="data-caption">气候数值来自定位点150千米内的月表参考点，采用1991–2020长期格网资料；不代表整个国家、山脉或流域。横线表示缺少月表，不是零值。</p></section>}
-      {ma&&mb&&<p className="data-caption">两图使用相同的温度与降水刻度，便于比较。</p>}
+      {ma&&mb&&<section className="compare-month">
+        <label>逐月对照 <strong>{month} 月</strong>
+          <input type="range" min="1" max="12" value={month} aria-label="对照月份" aria-valuetext={month+'月'} onChange={event=>setMonth(Number(event.target.value))}/>
+        </label>
+        <div className="month-readings">{[ma,mb].map((place,i)=><div key={i}><b>{place.name}</b><span>均温 {place.temperature[month-1].toFixed(1)} °C</span><span>降水 {place.precipitation[month-1].toFixed(1)} mm</span></div>)}</div>
+        <div className="compare-columns month-charts">{[ma,mb].map((place,i)=><ClimateChart key={i} place={place} scale={scale} month={month} compact/>)}</div>
+      </section>}
       <div className="compare-columns">{[a,b].map((card,index)=><section key={index}>
         {card&&<><button className="compare-place" onClick={event=>{lastPlace.current=event.currentTarget;onLocate(card);requestAnimationFrame(()=>resumeButton.current?.focus({preventScroll:true}))}}><span style={{color:categoryInfo[card.category].color}}>{categoryInfo[card.category].name}</span><strong>{card.name}</strong><small>{card.coordinates[1].toFixed(1)}°纬度 · 在地图上看</small></button><p>{card.summary}</p>
-        {[ma,mb][index]?<><ClimateChart place={[ma,mb][index]!} scale={scale} compact/><p className="data-caption">月表参考点：{[ma,mb][index]!.name}，距地点约 {numberText(distanceKm(card.coordinates,[ma,mb][index]!.coordinates),' km')}。</p></>:monthly.data&&<p className="data-caption">定位点150千米内暂无月气候参考点，可以继续比较位置与已有资料。</p>}
+        {[ma,mb][index]?<>{(!ma||!mb)&&<ClimateChart place={[ma,mb][index]!} scale={scale} compact/>}<p className="data-caption">月表参考点：{[ma,mb][index]!.name}，距地点约 {numberText(distanceKm(card.coordinates,[ma,mb][index]!.coordinates),' km')}。</p></>:monthly.data&&<p className="data-caption">定位点150千米内暂无月气候参考点，可以继续比较位置与已有资料。</p>}
         <details className="compare-details"><summary>位置、基本资料与地区解释</summary><dl className="facts">{card.facts.slice(0,4).map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><p>{card.formation}</p>
         {(card.id.startsWith('country-')||(bindings as Record<string,string[]>)[card.id]?.some(id=>id.startsWith('country-')))&&<CountryContext countryId={card.id.startsWith('country-')?card.id:(bindings as Record<string,string[]>)[card.id].find(id=>id.startsWith('country-'))!}/>}</details></>}
       </section>)}</div>

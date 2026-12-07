@@ -1,0 +1,192 @@
+{
+  "layer": "MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct",
+  "year": 2024,
+  "version": "MOD10CM.061",
+  "citation": "Hall, D. K. & Riggs, G. A. (2021). MODIS/Terra Snow Cover Monthly L3 Global 0.05Deg CMG, Version 61. NASA NSIDC DAAC. Global, January–December 2024. Accessed 2026-12-02.",
+  "doi": "https://doi.org/10.5067/MODIS/MOD10CM.061",
+  "license": "NASA Earth Science open data; NSIDC requests attribution to the data creators.",
+  "policy": "https://nsidc.org/data/data-programs/nsidc-daac/citing-nsidc-daac",
+  "processing": "以 EPSG:4326 从 NASA GIBS 获取每月全球 1440×720 显示图。按原色表识别有积雪的像元并分为五档；0% 和无有效观测在 GIBS 渲染中同为透明，叠加 Natural Earth 海陆底图。等经纬投影视图按地区裁切。",
+  "nativeResolutionDegrees": 0.05,
+  "displayResolutionDegrees": 0.25,
+  "palette": [
+    "#c1d1d2",
+    "#eee8d7",
+    "#c1daeb",
+    "#87b9d7",
+    "#5399bd",
+    "#296c99",
+    "#133f72"
+  ],
+  "basemap": {
+    "path": "public/data/land.geojson",
+    "sha256": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524"
+  },
+  "inputs": [
+    {
+      "url": "https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_NDSI_Snow_Cover.xml",
+      "sha256": "4af042d24dffc7dd67b991589157285e7281307c85f74bd0188f46556dbafd7a"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-01-01",
+      "sha256": "c003d2e4b8e06a3efe7712b0a48dcec5660880ae5fbfe98cd17db41968ad62fe"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-02-01",
+      "sha256": "9dddfe3e0483408b47c92b3a0d7cdc83d6b8fe0d69197bb10e1e2f97248294d7"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-03-01",
+      "sha256": "6fb91820a90cb913b3c23fa93af7456f3020896f34fc14c01ec2f7ee6fbd93ed"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-04-01",
+      "sha256": "b570a6748a926cd4e79374bce7f71224f2674a9ec804074effbf816ba440e205"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-05-01",
+      "sha256": "260113d6a929afb7e5b5166192bf5ac7e47d0d67fce24c18bfa48b14d4fad710"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-06-01",
+      "sha256": "984cc499f0cedea078bac765a60f7faaea1d03df3eb1f390bea4f69308a4bec9"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-07-01",
+      "sha256": "cb63c860ae9e985d26f99f4996c8927928a542e9f4ab5c1733da9861e64aa447"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-08-01",
+      "sha256": "9a17e731dbe1396a73bb1995277d134895c1653618e1506f6021de0c9af4c59c"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-09-01",
+      "sha256": "488ce2aa146217fd703de3bf8cc27544b51be34b42af35b3a1a1764a0bc83952"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-10-01",
+      "sha256": "85295c0f8d14ddaa4a64fcb2bf6f2eaf144915f701a74f6bf49653268578869f"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-11-01",
+      "sha256": "770dabba23f777b5e37d9a24f47aa42d052d859c1e5f4e770e34dade870ae2cf"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=1440&HEIGHT=720&TIME=2024-12-01",
+      "sha256": "c75ef3281b20963b9d46f9154bcf0492fdb8341c9ae5f18c2eca4e169daee486"
+    }
+  ],
+  "months": [
+    {
+      "month": 1,
+      "path": "season-snow/2024-01.png",
+      "sha256": "2b0e5246c3ca2586e9386d37d31e4a004a20fe167a04c4d12eb649792aecb93e"
+    },
+    {
+      "month": 2,
+      "path": "season-snow/2024-02.png",
+      "sha256": "baeb92159ab1ef6aa7ef8591227b9d29410bb289deaa098182b33f29fac482de"
+    },
+    {
+      "month": 3,
+      "path": "season-snow/2024-03.png",
+      "sha256": "3d6d25c6d61b03080c5673b6b5978af27cf21d15dbb6062200bcadba4bd76b02"
+    },
+    {
+      "month": 4,
+      "path": "season-snow/2024-04.png",
+      "sha256": "c7effc28d9b5413f184810e35cd8b15a3fe7ee5100bdfb60beaa8460e76aa152"
+    },
+    {
+      "month": 5,
+      "path": "season-snow/2024-05.png",
+      "sha256": "9f88de4fd8b81d88cc50708960b2a3b111239638c8bfa98aaeecfddf4280ac7f"
+    },
+    {
+      "month": 6,
+      "path": "season-snow/2024-06.png",
+      "sha256": "d2b95f9e5de492abeeef24447e05b1a17ca420431bc225af806d468838ea6b28"
+    },
+    {
+      "month": 7,
+      "path": "season-snow/2024-07.png",
+      "sha256": "bdc7ee23bb4e490c9b8f200846a6f4869b514fb0b328d1d129be4d8a7162ace2"
+    },
+    {
+      "month": 8,
+      "path": "season-snow/2024-08.png",
+      "sha256": "72bde7cd2c5abf4029e35376664f391ea252e022d0ff568033a1e38836d18614"
+    },
+    {
+      "month": 9,
+      "path": "season-snow/2024-09.png",
+      "sha256": "cd9bc6731aec0692db2979777a385ab12213fc0adaca836f8ee695ebcec370fe"
+    },
+    {
+      "month": 10,
+      "path": "season-snow/2024-10.png",
+      "sha256": "d02c91c232f72e05f06ad0e9e2856f5386a05fbf71034e787c17467dcd15d219"
+    },
+    {
+      "month": 11,
+      "path": "season-snow/2024-11.png",
+      "sha256": "bf3121b4c3245458771d56b10cc25cfb00912e1abf334a02f6f4862c7fbe9a8e"
+    },
+    {
+      "month": 12,
+      "path": "season-snow/2024-12.png",
+      "sha256": "64bd0a577f9209a396ed4dcacca1dff3ea50fb0b03ced584ca6b950f9b74e008"
+    }
+  ],
+  "cityLabels": [
+    {
+      "name": "拉萨",
+      "coordinates": [
+        91.1322,
+        29.6604
+      ]
+    },
+    {
+      "name": "哈尔滨",
+      "coordinates": [
+        126.6424,
+        45.7569
+      ]
+    },
+    {
+      "name": "东京",
+      "coordinates": [
+        139.6917,
+        35.6895
+      ]
+    },
+    {
+      "name": "芝加哥",
+      "coordinates": [
+        -87.6298,
+        41.8781
+      ]
+    },
+    {
+      "name": "温哥华",
+      "coordinates": [
+        -123.1207,
+        49.2827
+      ]
+    },
+    {
+      "name": "布宜诺斯艾利斯",
+      "coordinates": [
+        -58.3816,
+        -34.6037
+      ]
+    },
+    {
+      "name": "圣地亚哥",
+      "coordinates": [
+        -70.6693,
+        -33.4489
+      ]
+    }
+  ]
+}

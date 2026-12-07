@@ -32,7 +32,7 @@ export function languageReadingFigures(){
     `<rect x="42" y="273" width="185" height="78" rx="8" fill="#dde5d6"/>`+text(134,322,'印欧语系',28,ink,'middle')+
     line(227,312,275,312)+line(275,170,275,470)+branches.map(([branch,languages,y])=>line(275,y,316,y)+`<rect x="316" y="${y-32}" width="250" height="64" rx="7" fill="#e7eadd"/>`+text(441,y+8,branch,24,ink,'middle')+line(566,y,605,y)+text(625,y+8,languages,22)).join('')+
     text(42,552,'概念示意 · 只列部分分支与语言，省略中间层级；线长不表示年代。',18,muted)
-  const family=make('language-family-tree','diagram','语言的亲缘：印欧语系的一部分','英语与德语是较近的亲属，西班牙语、葡萄牙语与法语属于另一支；印地语与波斯语也在这个大家族中。只列部分成员，不表示分化年代。',580,familyBody,'https://glottolog.org/resource/languoid/id/indo1319')
+  const family=make('language-family-tree','diagram','语言的亲缘：印欧语系的一部分','英语与德语同属日耳曼语族，西班牙语、葡萄牙语与法语同属罗曼语族，印地语与波斯语也在印欧大家族之中。',580,familyBody,'https://glottolog.org/resource/languoid/id/indo1319')
 
   const chosen=[['zh','#527ab1'],['en','#b7802e'],['es','#b96650'],['pt','#5a9565'],['fr','#8d70a5'],['ar','#399895'],['ru','#7b8e9d'],['hi','#b46f92'],['bn','#77963d']].map(([id,color])=>({...overview.categories.find(c=>c.id==='group:'+id),color}))
   const plotted=[]
@@ -42,7 +42,7 @@ export function languageReadingFigures(){
     return `<g fill="${category.color}" fill-rule="evenodd" fill-opacity="0.86">${features.map(f=>`<path d="${geometryPath(f.geometry)}"/>`).join('')}</g>`
   }).join('')
   const legend=chosen.map((c,i)=>{const x=45+(i%3)*315,y=540+Math.floor(i/3)*35;return `<rect x="${x}" y="${y-17}" width="22" height="18" rx="3" fill="${c.color}"/>`+text(x+34,y,c.name,22)}).join('')
-  const world=make('language-world-areas','map','几种主要语言，分布在哪里','九组常见语言的使用参考区。色面取自2007年《世界语言地图集》，并非今天的实时分布；汉语和阿拉伯语合并展示其已收录变体。多语地区可能重叠，灰色陆地还使用许多未在本图着色的语言。',680,
+  const world=make('language-world-areas','map','几种主要语言，分布在哪里','九组常见语言在全球的分布参考区（据 2007 年《世界语言地图集》，汉语与阿拉伯语合并展示其主要变体，多语地区存在重叠）。',680,
     text(42,56,'几种主要语言，分布在哪里',30)+text(42,88,'2007 年图集使用区 · 九组语言举例',19,muted)+baseMap(land)+`<g clip-path="url(#map-clip)">${colored}</g>`+legend+text(42,653,'灰色陆地：未在本图着色的区域。颜色不表示人口或官方地位。',18,muted),
     'https://doi.org/10.5281/zenodo.18613195',{
       author:'山河图制图；Glottography / Asher & Moseley；Natural Earth',
@@ -56,7 +56,7 @@ export function languageReadingFigures(){
   // Place names orient the reader; only the actual Glottolog points carry data.
   const labels=[['马达加斯加',[47,-20],555,440],['台湾',[121,24],800,217],['菲律宾',[123,11],890,270],['印度尼西亚',[118,-5],735,405],['夏威夷',[-155,20],60,220],['新西兰',[174,-41],850,478],['拉帕努伊岛',[-109,-27],155,440]]
   const callouts=labels.map(([name,coord,x,y])=>{const [px,py]=xy(coord);return line(px,py,x,y-8,'#71867e')+text(x,y,name,21,ink)}).join('')
-  const ocean=make('language-austronesian-points','map','远隔重洋的南岛语系','绿色圆点是Glottolog 5.3所收录南岛语系语言的参考位置。马达加斯加、东南亚岛屿和太平洋上的语言，在这里显出跨海的亲缘联系。一个点代表一条语言记录，不表示人口、完整使用区或迁徙航线。',580,
+  const ocean=make('language-austronesian-points','map','远隔重洋的南岛语系','每个绿点对应 Glottolog 5.3 收录的一条南岛语系语种记录：从马达加斯加、台湾与东南亚岛屿一路跨过太平洋直抵拉帕努伊岛。',580,
     text(42,56,'远隔重洋的南岛语系',30)+text(42,88,'从印度洋到太平洋 · 语言参考位置',19,muted)+baseMap(land)+`<g clip-path="url(#map-clip)">${dots}</g>`+callouts+
     `<circle cx="52" cy="535" r="5" fill="#258b83"/>`+text(68,542,'语言参考点 · Glottolog 5.3',21)+text(600,542,'位置不代表人数或分布边界',19,muted),
     'https://glottolog.org/resource/languoid/id/aust1307',{

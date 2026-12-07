@@ -17,7 +17,7 @@ const decisions=cards.map(card=>{
   const geometryTypes=[...new Set(bound.map(f=>f.geometry.type))]
   const representation=card.mapRole==='concept'?'concept':geometryTypes.some(type=>/Polygon/.test(type))?'area':geometryTypes.some(type=>/LineString/.test(type))?'line':geometryTypes.length?'point':['climate','population','religion','language'].includes(card.category)?'distribution':'point'
   if(representation==='area'&&featureIds.every(id=>id.startsWith('region-'))&&/^定位点/.test(card.geometryNote||'')){
-    card.geometryNote='地图色面采用Natural Earth的'+card.name.split('：')[0]+'概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。'
+    card.geometryNote='Natural Earth '+card.name.split('：')[0]+'概化标注参考范围。'
   }
   assert(card.geometryNote?.length,card.id+': no scope explanation')
   return {cardId:card.id,name:card.name,representation,featureIds,geometryTypes,

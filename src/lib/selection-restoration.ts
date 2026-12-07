@@ -1,8 +1,8 @@
-import {dataCard,knowledge} from './catalog'
+import {namedRiver,riverNameSource} from './river-names'
+import {dataCard,cardsById} from './catalog'
 import regionalCities from '../data/china-regional-cities.json'
 import type {GeoProperties,Selection,Knowledge} from '../types'
 
-const currentCards=new Map(knowledge.map(card=>[card.id,card]))
 const currentRegionalCities=new Map((regionalCities as unknown as GeoProperties[]).map(city=>[city.id,city]))
 // Only display metadata is needed before the lazily loaded country geometry.
 // Source feature IDs and statistical scopes stay distinct from national bounds.
@@ -33,8 +33,12 @@ export function restorePlaceCoordinates(card:Pick<Knowledge,'id'|'coordinates'>,
 /** History stores navigation identity, never a permanent copy of lesson prose. */
 export function rehydrateSelection(saved:Selection|null|undefined):Selection|null {
   if(!saved?.card||typeof saved.card.id!=='string')return null
-  const current=currentCards.get(saved.card.id)
+  const current=cardsById.get(saved.card.id)
   if(current)return {...saved,card:{...current,coordinates:restorePlaceCoordinates(current,coordinates(saved.card.coordinates)||current.coordinates)}}
+  if(riverNameSource(saved.card.id)){
+    const p=namedRiver({id:saved.card.id,name:saved.card.name,nameEn:saved.card.englishName,aliases:saved.card.aliases})
+    return {...saved,card:dataCard({...p,geometryType:saved.card.geometryType},saved.card.coordinates,'rivers')}
+  }
   const city=currentRegionalCities.get(saved.card.id)
   if(city)return {...saved,card:dataCard({...city,geometryType:'Point'},coordinates(saved.card.coordinates)||city.center!,'cities')}
   const record=Object.hasOwn(chinaRecords,saved.card.id)?chinaRecords[saved.card.id]:undefined

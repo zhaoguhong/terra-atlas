@@ -10,9 +10,9 @@ export const chinaSeasInputs = [
   'data/reading/china-near-seas-sources.mjs', 'scripts/add-china-seas.mjs',
   'scripts/marine-reference-inputs.lock.json', 'scripts/build-marine-references.py',
 ]
-const marineNote = '色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。'
-const islandNote = '色面采用 Natural Earth 海南岛自然地理要素的概化标注范围，只对应主岛。'
-const pointNote = '渤海海峡使用 NGA 地名记录的参考坐标。当前地图保留该点和两岸真实海岸线，不推绘海峡的范围。'
+const marineNote = 'Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。'
+const islandNote = 'Natural Earth 海南岛主岛概化标注参考范围。'
+const pointNote = '渤海海峡 NGA 地名参考坐标定位点，结合两岸海岸线辨认水道。'
 
 export const chinaSeasAreaDecisions = chinaSeasPlaces.map(place => ({
   cardId:place.id, name:place.name, decision:place.featureId?'area':'point',
@@ -48,7 +48,7 @@ export function addChinaSeas(topics, articles, knowledge, bindings) {
   const topic = {
     id:article.id,title:article.title,region:'china',shared:false,group:'water',kind:'collection',overlay:null,
     description:article.introduction,question:article.questions[0].question,takeaway:article.questions[0].answer,
-    geometryNote:'四海、台湾海峡和琼州海峡使用 Natural Earth 海洋地理标注参考面。渤海海峡保留地名参考点。岛屿沿用自然地理范围，水深比较取自自然资源部公报。',
+    geometryNote:'四海与两道海峡采用 Natural Earth 海洋概化参考范围，渤海海峡以地名点标示。',
     stops:[...new Set(article.sections.flatMap(section=>section.caseIds))], layers:['terrain','borders','provinces','rivers'],
     modules:article.sections.map(section=>({id:section.id,title:section.title,description:section.paragraphs[0],detail:section.paragraphs.slice(1).join(''),stops:section.caseIds})),
     sections:guide.sections.map(({title,body})=>({title,body})),

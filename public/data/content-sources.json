@@ -1,5 +1,7 @@
 {
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-03",
+  "seasonSnowSourceManifest": "/data/season-snow.json",
+  "riverTraceSourceManifest": "/data/river-trace/sources.json",
   "onlineMapSourceManifest": "/data/online-map-sources.json",
   "contentCount": 224,
   "scope": "个人自由探索：中国与世界224张精选自然及人文地理卡片、30种气候笔记、29个单选主题；按区域、地形、水系、气候、人口文化、资源交通及地球地图七类组织。",
@@ -318,6 +320,46 @@
         "media:diagram-plates",
         "media:diagram-region-method"
       ]
+    },
+    {
+      "title": "Natural Earth · 海洋与海峡标注参考范围",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "usedBy": [
+        "andes",
+        "tibetan-plateau",
+        "sichuan-basin",
+        "tarim-basin",
+        "yellow-river",
+        "nile",
+        "pacific-ocean",
+        "atlantic-ocean",
+        "indian-ocean",
+        "arctic-ocean",
+        "malacca-strait",
+        "gibraltar-strait",
+        "panama-canal",
+        "mediterranean",
+        "southern-ocean",
+        "bohai-sea",
+        "yellow-sea",
+        "east-china-sea",
+        "south-china-sea",
+        "taiwan-strait",
+        "qiongzhou-strait",
+        "topic:china-near-seas",
+        "reading:transport-trade",
+        "reading:world-polar-comparison",
+        "reading:china-near-seas",
+        "media:china-near-seas-map"
+      ],
+      "inputVersion": "Natural Earth v5.1.2 / 1:10m marine geography label polygons",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "processing": "按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡，以及渤海、黄海、东海、南海、台湾海峡和琼州海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。",
+      "geometrySourceManifest": "/data/marine-reference-sources.json",
+      "accessedAt": "2026-12-01",
+      "version": "Natural Earth v5.1.2，1:1000万海洋地理标注参考面",
+      "scope": "沿用海域输入锁，核对四海及台湾、琼州两海峡对应的六个 NE_ID 和源名称。"
     },
     {
       "title": "美国国家公园局 · Rocky Mountain System Provinces",
@@ -688,6 +730,13 @@
         "media:diagram-steps",
         "media:diagram-river-system",
         "media:diagram-region-method"
+      ]
+    },
+    {
+      "title": "重庆市水利局 · 嘉陵江",
+      "url": "https://slj.cq.gov.cn/ztzl_250/hzzjsst/tzgg_24017/201707/t20170705_6080710.html",
+      "usedBy": [
+        "sichuan-basin"
       ]
     },
     {
@@ -2359,39 +2408,6 @@
       "version": "ETOPO1 World Ocean Volumes, official PDF under NCEI Older Versions",
       "scope": "读取官方表：太平洋161760000、另列南海6963000、大西洋85133000、印度洋70560000、南大洋21960000、北冰洋15558000，单位平方千米；原表南大洋北界60°S。太平洋相加为168723000。",
       "license": "NOAA美国政府公开数据；保留机构、模型与处理说明。"
-    },
-    {
-      "title": "Natural Earth · 海洋与海峡标注参考范围",
-      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
-      "usedBy": [
-        "pacific-ocean",
-        "atlantic-ocean",
-        "indian-ocean",
-        "arctic-ocean",
-        "malacca-strait",
-        "gibraltar-strait",
-        "mediterranean",
-        "southern-ocean",
-        "bohai-sea",
-        "yellow-sea",
-        "east-china-sea",
-        "south-china-sea",
-        "taiwan-strait",
-        "qiongzhou-strait",
-        "topic:china-near-seas",
-        "reading:transport-trade",
-        "reading:world-polar-comparison",
-        "reading:china-near-seas",
-        "media:china-near-seas-map"
-      ],
-      "inputVersion": "Natural Earth v5.1.2 / 1:10m marine geography label polygons",
-      "license": "Public domain",
-      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "processing": "按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡，以及渤海、黄海、东海、南海、台湾海峡和琼州海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。",
-      "geometrySourceManifest": "/data/marine-reference-sources.json",
-      "accessedAt": "2026-12-01",
-      "version": "Natural Earth v5.1.2，1:1000万海洋地理标注参考面",
-      "scope": "沿用海域输入锁，核对四海及台湾、琼州两海峡对应的六个 NE_ID 和源名称。"
     },
     {
       "title": "NOAA · Atlantic Meridional Overturning Circulation",
@@ -6919,6 +6935,64 @@
       ]
     },
     {
+      "title": "一月的塔里木盆地 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/",
+      "usedBy": [
+        "media:tarim-january",
+        "media:tarim-august"
+      ]
+    },
+    {
+      "title": "1985 年的马莫雷河 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+      "usedBy": [
+        "media:mamore-1985",
+        "media:mamore-2014"
+      ]
+    },
+    {
+      "title": "从喜马拉雅山脊到高原湖群 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/tibet-36252/",
+      "usedBy": [
+        "media:tibet-lakes"
+      ]
+    },
+    {
+      "title": "尼罗河谷的夜间灯光 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/city-lights-illuminate-the-nile-79807/",
+      "usedBy": [
+        "media:nile-lights"
+      ]
+    },
+    {
+      "title": "白令海峡以南的海冰 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/sea-ice-in-the-bering-strait-8511/",
+      "usedBy": [
+        "media:bering-ice"
+      ]
+    },
+    {
+      "title": "南极半岛边缘的拉森冰架 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/larsen-ice-shelf-antarctica-1102/",
+      "usedBy": [
+        "media:larsen-shelf"
+      ]
+    },
+    {
+      "title": "从卫星看飓风伊莎贝尔 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/hurricane-isabel-12120/",
+      "usedBy": [
+        "media:isabel-eye"
+      ]
+    },
+    {
+      "title": "长江口外的冬季泥沙 · 配图依据",
+      "url": "https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/",
+      "usedBy": [
+        "media:yangtze-sediment"
+      ]
+    },
+    {
       "title": "水的地上与地下旅程 · 配图依据",
       "url": "https://www.usgs.gov/water-science-school/water-cycle",
       "usedBy": [
@@ -7324,11 +7398,11 @@
     "public/data/learning-data-sources.json",
     "public/data/country-context-sources.json"
   ],
-  "sourceCount": 460,
+  "sourceCount": 469,
   "themeSourceManifest": "/data/theme-sources.json",
   "editorialRevision": {
-    "version": "reading-2026-12-01",
-    "reviewedAt": "2026-12-01",
+    "version": "reading-2026-12-03",
+    "reviewedAt": "2026-12-03",
     "topicIds": [
       "china-terrain",
       "china-rivers",
@@ -7378,7 +7452,7 @@
   "chinaReferenceRegionSourceManifest": "data/research/china-reference-region-sources.json",
   "readingSourceManifest": "/data/reading-sources.json",
   "readingArticleCount": 29,
-  "readingMediaCount": 116,
+  "readingMediaCount": 126,
   "landformRevision": {
     "version": "landforms-two-articles-2026-11-12",
     "reviewedAt": "2026-11-12",
@@ -7808,5 +7882,6 @@
         "accessedAt": "2026-12-01"
       }
     ]
-  }
+  },
+  "riverNameManifest": "/data/river-names.json"
 }

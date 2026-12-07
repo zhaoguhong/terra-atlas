@@ -1,3 +1,5 @@
+import {readLocalJson} from '../lib/learning'
+import {namedRiver} from '../lib/river-names'
 import {packedPath,unpackJson} from '../lib/packed-json'
 import {createBasinRegions} from '../lib/basin-regions'
 import {readBaseGeometry} from '../lib/map-base-cache'
@@ -9,7 +11,7 @@ import { type Map as GLMap, type GeoJSONSource, type ExpressionSpecification } f
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import bindings from '../data/feature-bindings.json'
-import { categoryInfo, dataCard, knowledge, matchCard } from '../lib/catalog'
+import { categoryInfo, dataCard, knowledge, cardsById, matchCard } from '../lib/catalog'
 import { geometryBounds, mapPadding, wrapLongitude, type Bounds } from '../lib/geo'
 import { greatCircleRoute, routeDistance, type Coordinate } from '../lib/measure'
 import {landscapeLayoutQuery} from '../lib/mobile-layout'
@@ -69,7 +71,7 @@ const files: Record<string, string> = {
   land: 'land.geojson', countries: 'countries.geojson', regions: 'regions.geojson', rivers: 'rivers.geojson',
   lakes: 'lakes.geojson', peaks: 'peaks.geojson', summits: 'theme-peaks.geojson', climate: 'climate.geojson',
   provinces: 'learning-provinces.geojson', languages: 'learning-languages.geojson', 'language-areas':'language-areas.geojson',
-  human: 'learning-human.json', gazetteer: 'gazetteer.json',
+  human: 'learning-human.json',
   cities:'auxiliary-cities.geojson',basins:'auxiliary-basins.geojson',plates:'auxiliary-plates.geojson',
   'study-regions':'china-reference-regions.geojson',
   'marine-regions':'marine-reference-regions.geojson',
@@ -102,11 +104,22 @@ function layerSources(layers:LayerState, thematic?:ThematicState) {
 function selectionIds(selection:Selection) {
   return selection.featureId ? [selection.featureId] : featureBindings[selection.card.id] || []
 }
+const featureIndexes=new WeakMap<Collection,Map<string,Feature<Geometry,GeoProperties>>>()
+function indexedFeature(collection:Collection|undefined,id:string){
+  if(!collection)return
+  let index=featureIndexes.get(collection)
+  if(!index){
+    index=new Map(collection.features.map(feature=>[feature.properties.id,feature]))
+    featureIndexes.set(collection,index)
+  }
+  return index.get(id)
+}
 function featuresForSelection(data: Data, selection: Selection): Feature<Geometry, GeoProperties>[] {
-  const ids = selectionIds(selection)
-  return Object.entries(data).filter(([name]) => name !== 'religion').flatMap(([name, collection]) => collection.features
-    .filter(feature => ids.includes(feature.properties.id) && (!selection.source || selection.source === name))
-    .map(feature => ({...feature, properties: {...feature.properties, referenceExtent: name === 'regions' || name === 'study-regions' || name === 'marine-regions' || name === 'landform-regions'}})))
+  return selectionIds(selection).flatMap(id=>{
+    const name=selection.source||sourceForId(id)
+    const feature=name&&indexedFeature(data[name],id)
+    return feature?[{...feature,properties:{...feature.properties,referenceExtent:['regions','study-regions','marine-regions','landform-regions'].includes(name!)}}]:[]
+  })
 }
 function labels(data: Data, members: string[] = []): Collection {
   const curated = knowledge.filter(k => !members.includes(k.id) && !['climate', 'religion', 'population', 'language', 'human'].includes(k.category)).map(k => point(k.coordinates, {
@@ -199,7 +212,8 @@ export default function AtlasMap(props: Props) {
   const transportRef = useRef<ReturnType<typeof createTransportMap> | null>(null)
   useEffect(() => {
     let disposed = false, initialized = false, readyReported = false
-    let human: HumanData | undefined, gazetteer: GeoProperties[] = [], relationIds: string[] = [], measurementPoints: Coordinate[] = []
+    let human: HumanData | undefined, relationIds: string[] = [], measurementPoints: Coordinate[] = []
+    let hoverFrame=0,pointer:maplibre.Point|undefined
     let frameRequest = 0, cameraRequestEpoch = 0, catalogDirty = true
     let pendingLocateEpoch: number | undefined
     let pendingReframeCamera: Camera | undefined
@@ -268,7 +282,6 @@ export default function AtlasMap(props: Props) {
       if (!catalogDirty) return
       const entries = new Map<string, GeoProperties>()
       for(const properties of basins.catalog())entries.set(properties.id,properties)
-      gazetteer.forEach(properties => entries.set(properties.id, properties))
       Object.entries(data).filter(([name]) => !['land', 'climate', 'religion', 'population'].includes(name)).forEach(([name, collection]) => collection.features.forEach(feature => entries.set(feature.properties.id, {...feature.properties, geoSource: name, geometryType: feature.geometry.type})))
       current.current.onCatalog([...entries.values()])
       catalogDirty = false
@@ -292,7 +305,7 @@ export default function AtlasMap(props: Props) {
       const features: Feature<Geometry, GeoProperties>[] = []
       const memberLabels: Feature<Geometry, GeoProperties>[] = []
       for (const id of relationIds) {
-        const card = knowledge.find(card => card.id === id)
+        const card = cardsById.get(id)
         if (card) {
           const presentation=presentationForMember(current.current.topic||null,card)
           const presentationKind=memberLegendSymbol(presentation)
@@ -301,7 +314,7 @@ export default function AtlasMap(props: Props) {
             const canvas=document.createElement('canvas');canvas.width=24;canvas.height=24
             const context=canvas.getContext('2d')!;context.fillStyle=presentation.color;context.strokeStyle='#fffaf0';context.lineWidth=2
             context.beginPath()
-            if(presentationKind==='peak'){context.moveTo(12,3);context.lineTo(22,21);context.lineTo(2,21);context.lineTo(2,21);context.closePath()}
+            if(presentationKind==='peak'){context.moveTo(12,3);context.lineTo(22,21);context.lineTo(2,21);context.closePath()}
             else if(presentationKind==='port'){context.moveTo(12,2);context.lineTo(22,12);context.lineTo(12,22);context.lineTo(2,12);context.closePath()}
             else context.rect(4,4,16,16)
             context.fill();context.stroke();map.addImage(symbolId,context.getImageData(0,0,24,24),{pixelRatio:2})
@@ -402,15 +415,11 @@ export default function AtlasMap(props: Props) {
               if(value.type!=='FeatureCollection' || !Array.isArray(value.features))throw new Error('Invalid '+name)
               return value as Collection
             }) as Collection
-            : await readFile(path)
+            : name==='cities'||name==='human' ? await readLocalJson<any>('data/'+path) : await readFile(path)
           if (disposed) return
           if (name === 'human') {
             if (!value.religion || !Array.isArray(value.religion.countries) || !Array.isArray(value.religion.categories)) throw new Error('Invalid human data')
             human = value as HumanData
-          } else if (name === 'gazetteer') {
-            if (!Array.isArray(value)) throw new Error('Invalid gazetteer')
-            gazetteer = value.filter(entry => entry && typeof entry.id === 'string')
-            catalogDirty = true
           } else {
             if (value.type !== 'FeatureCollection' || !Array.isArray(value.features)) throw new Error(`Invalid ${name}`)
             const collection = value as Collection
@@ -418,7 +427,7 @@ export default function AtlasMap(props: Props) {
             // Carry that point into the searchable catalog and the data-only card.
             data[name] = { ...collection, features: collection.features.map(feature => feature.geometry.type === 'Point' && !feature.properties.center
               ? {...feature, properties: {...feature.properties, center: [feature.geometry.coordinates[0], feature.geometry.coordinates[1]] as Coordinate}}
-              : feature) }
+              : name==='rivers'?{...feature,properties:namedRiver(feature.properties)}:feature) }
             if (!['land', 'climate', 'religion', 'population'].includes(name)) catalogDirty = true
             ;(map.getSource(name) as GeoJSONSource | undefined)?.setData(data[name])
             if(name === 'countries') (map.getSource('country-statistics') as GeoJSONSource | undefined)?.setData({type:'FeatureCollection',features:data[name].features.map(feature=>({...feature,geometry:(feature.properties.statisticsGeometry as Geometry | undefined)||feature.geometry}))})
@@ -517,7 +526,7 @@ export default function AtlasMap(props: Props) {
         await load(source,[id])
         if (disposed) return null
         if (source==='basins'?failedBasinIds.has(id):failed.has(source)) throw new Error('地点资料暂未能加载')
-        const feature = data[source]?.features.find(feature => feature.properties.id === id)
+        const feature = indexedFeature(data[source],id)
         return feature ? {properties: {...feature.properties,geometryType:feature.geometry.type}, source} : null
       },
       locate: (selection, options) => {
@@ -616,7 +625,7 @@ export default function AtlasMap(props: Props) {
         updateRelations()
         ;(map.getSource('places') as GeoJSONSource | undefined)?.setData(labels(data, relationIds))
         const names = relationIds.flatMap(id => {
-          const card = knowledge.find(card => card.id === id)
+          const card = cardsById.get(id)
           return card ? sourcesForSelection({card}) : [sourceForId(id)].filter((name): name is string => !!name)
         })
         await ensure(names,relationIds.flatMap(id=>featureBindings[id]||[id]))
@@ -642,7 +651,7 @@ export default function AtlasMap(props: Props) {
     async function setup() {
       if (!map.isStyleLoaded()) await new Promise<void>(resolve => map.once('load', () => resolve()))
       if (disposed) return
-      for (const name of Object.keys(files).filter(name => !['human', 'gazetteer'].includes(name))) map.addSource(name, {type: 'geojson', data: empty})
+      for (const name of Object.keys(files).filter(name => name!=='human')) map.addSource(name, {type: 'geojson', data: empty})
       for (const name of ['places', 'selection', 'relations', 'relation-labels', 'religion', 'measurement', 'country-statistics']) map.addSource(name, {type: 'geojson', data: empty})
       map.addSource('grid', {type: 'geojson', data: grid()})
       map.addSource('relief', {type: 'raster', tiles: [`${location.origin}${import.meta.env.BASE_URL}terrain/{z}/{x}/{y}.jpg`], tileSize: 512, minzoom: 0, maxzoom: 4})
@@ -732,28 +741,54 @@ export default function AtlasMap(props: Props) {
         if (!feature || feature.source === 'population') { current.current.onProbe?.({coordinates}); return }
         const raw = feature.properties as GeoProperties
         if (typeof raw.topicMemberId === 'string') {
-          const card = knowledge.find(card => card.id === raw.topicMemberId)
+          const card = cardsById.get(raw.topicMemberId)
           if (card) { current.current.onSelect({card}); return }
         }
         const source = feature.source === 'places' ? typeof raw.geoSource === 'string' ? raw.geoSource : sourceForId(raw.id) || 'regions' : feature.source
-        const sourceFeature = data[source]?.features.find(value => value.properties.id === raw.id)
+        const sourceFeature = indexedFeature(data[source],raw.id)
         const properties = {...(sourceFeature?.properties || raw),geometryType:sourceFeature?.geometry.type || feature.geometry.type}
         if (feature.source === 'climate') {
-          const card = knowledge.find(card => card.id === `climate-${String(properties.family).toLowerCase()}`)
+          const card = cardsById.get(`climate-${String(properties.family).toLowerCase()}`)
           if (card) current.current.onSelect({card: {...card, coordinates}, source: 'climate', featureId: properties.id, subtype: `${properties.code} · ${properties.name}`})
         } else {
-          const card = knowledge.find(card => card.id === properties.id) || matchCard(properties)
+          const card = cardsById.get(properties.id) || matchCard(properties)
           current.current.onSelect(card ? {card, ...(feature.source !== 'places' ? {source, featureId: properties.id, geographic: true} : {})}
             : {card: dataCard(properties, properties.center || coordinates, source), source, featureId: properties.id, geographic: true})
         }
       })
-      map.on('mousemove', event => {
-        if(current.current.mode==='route')return
-        if (current.current.mode && current.current.mode !== 'explore') map.getCanvas().style.cursor = 'crosshair'
-        else map.getCanvas().style.cursor = map.queryRenderedFeatures(event.point, {layers: [...pickLayers,...transport.hitLayers()]}).length ? 'pointer' : ''
+      const hover=document.createElement('div')
+      hover.className='atlas-hover-name'
+      hover.hidden=true
+      hover.setAttribute('aria-hidden','true')
+      map.getContainer().append(hover)
+      const hideHover=()=>{
+        cancelAnimationFrame(hoverFrame);hoverFrame=0
+        hover.hidden=true
+        if(current.current.mode!=='route')map.getCanvas().style.cursor=current.current.mode&&current.current.mode!=='explore'?'crosshair':''
+      }
+      map.on('movestart',hideHover)
+      map.getCanvas().addEventListener('mouseleave',hideHover,{signal:abort.signal})
+      map.on('mousemove',event=>{
+        if(current.current.mode&&current.current.mode!=='explore'||map.isMoving()||!matchMedia('(hover:hover)').matches){
+          hideHover();return
+        }
+        pointer=event.point
+        if(hoverFrame)return
+        hoverFrame=requestAnimationFrame(()=>{
+          hoverFrame=0
+          if(disposed||map.isMoving()||!pointer)return
+          const hits=map.queryRenderedFeatures(pointer,{layers:[...pickLayers,...transport.hitLayers()]})
+          const feature=hits.find(hit=>hit.source==='relation-labels'||hit.source==='places'||hit.source==='cities')||hits[0]
+          const name=feature?.properties?.name||feature?.properties?.nameEn
+          map.getCanvas().style.cursor=feature?'pointer':''
+          hover.hidden=!name
+          if(name){
+            hover.textContent=String(name)
+            hover.style.left=Math.max(0,Math.min(pointer.x+12,map.getContainer().clientWidth-hover.offsetWidth-4))+'px'
+            hover.style.top=Math.max(0,Math.min(pointer.y+14,map.getContainer().clientHeight-hover.offsetHeight-4))+'px'
+          }
+        })
       })
-      // The searchable gazetteer and optional thematic datasets never delay the base map.
-      if(!props.embedded)void ensure(['gazetteer'])
       await ensure(['land', 'countries'])
       if (disposed) return
       readyReported = true; current.current.onReady(handle); status(); emitVisible()
@@ -788,7 +823,7 @@ export default function AtlasMap(props: Props) {
     const resize = new ResizeObserver(resizeMap)
     resize.observe(container.current!)
     return () => {
-      disposed = true; cancelAnimationFrame(refreshFrame); abort.abort(); cancelAnimationFrame(frameRequest); resize.disconnect(); onlineRef.current?.destroy(); onlineRef.current = null; transportRef.current = null; map.remove(); mapRef.current = null; ensureRef.current = null; religionRef.current = null
+      disposed = true; cancelAnimationFrame(hoverFrame); cancelAnimationFrame(refreshFrame); abort.abort(); cancelAnimationFrame(frameRequest); resize.disconnect(); onlineRef.current?.destroy(); onlineRef.current = null; transportRef.current = null; map.remove(); mapRef.current = null; ensureRef.current = null; religionRef.current = null
       if (window.__terraAtlas === handle) delete window.__terraAtlas
     }
   }, [])

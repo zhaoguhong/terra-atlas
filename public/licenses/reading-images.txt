@@ -1,6 +1,6 @@
 山河图 · 专题照片署名
 
-照片保留各自许可，不统一采用项目原创内容许可。下载 Wikimedia Commons 提供的缩略图或原文件，未修改画面。
+照片保留各自许可，不统一采用项目原创内容许可。实景照片来自 Wikimedia Commons，卫星影像来自 NASA Earth Observatory。逐图处理方式见公开的 reading-sources.json。
 
 丹霞山红层崖壁
 文件：media/reading/danxia-photo.jpg
@@ -55,3 +55,63 @@
 作者：Huangdan2060
 原作：https://commons.wikimedia.org/wiki/File:Li_River_and_mountains_in_Yangshuo_County,_Guilin56.jpg
 许可：CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+一月的塔里木盆地
+文件：media/reading/tarim-january.webp
+作者：NASA GSFC / MODIS Rapid Response Team
+原作：https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+八月的塔里木盆地
+文件：media/reading/tarim-august.webp
+作者：NASA GSFC / MODIS Rapid Response Team
+原作：https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+1985 年的马莫雷河
+文件：media/reading/mamore-1985.webp
+作者：NASA Earth Observatory / Jesse Allen，USGS Landsat 数据
+原作：https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+2014 年的马莫雷河
+文件：media/reading/mamore-2014.webp
+作者：NASA Earth Observatory / Jesse Allen，USGS Landsat 数据
+原作：https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+从喜马拉雅山脊到高原湖群
+文件：media/reading/tibet-lakes.webp
+作者：NASA GSFC / Jeff Schmaltz，MODIS Rapid Response Team
+原作：https://science.nasa.gov/earth/earth-observatory/tibet-36252/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+尼罗河谷的夜间灯光
+文件：media/reading/nile-lights.webp
+作者：NASA Earth Observatory / Jesse Allen、Robert Simmon，Suomi NPP VIIRS 数据
+原作：https://science.nasa.gov/earth/earth-observatory/city-lights-illuminate-the-nile-79807/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+白令海峡以南的海冰
+文件：media/reading/bering-ice.webp
+作者：NASA GSFC / Jeff Schmaltz，MODIS Rapid Response Team
+原作：https://science.nasa.gov/earth/earth-observatory/sea-ice-in-the-bering-strait-8511/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+南极半岛边缘的拉森冰架
+文件：media/reading/larsen-shelf.webp
+作者：Landsat 7 Science Team / NASA GSFC
+原作：https://science.nasa.gov/earth/earth-observatory/larsen-ice-shelf-antarctica-1102/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+从卫星看飓风伊莎贝尔
+文件：media/reading/isabel-eye.webp
+作者：NASA GSFC / Jacques Descloitres，MODIS Land Rapid Response Team
+原作：https://science.nasa.gov/earth/earth-observatory/hurricane-isabel-12120/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+长江口外的冬季泥沙
+文件：media/reading/yangtze-sediment.webp
+作者：NASA Earth Observatory / Wanmei Liang，NOAA-20 VIIRS 数据
+原作：https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/

@@ -1,4 +1,4 @@
-import {languageOverview,languageCategory} from '../lib/map-presentation'
+import {languageCategory} from '../lib/map-presentation'
 import { numberText,useLocalJson, type CountryIndicators,type CountryLanguages,type HumanData } from '../lib/learning'
 
 export default function CountryContext({countryId}:{countryId:string}){
@@ -6,10 +6,11 @@ export default function CountryContext({countryId}:{countryId:string}){
   const languages=useLocalJson<CountryLanguages>('data/learning-country-languages.json')
   const human=useLocalJson<HumanData>('data/learning-human.json')
   const stat=indicators.data?.countries.find(c=>c.countryId===countryId)
-  const overview=languageOverview.countries.find(country=>country.countryId===countryId)
+  const overviewData=useLocalJson<typeof import('../../public/data/language-overview.json')>('data/language-overview.json')
+  const overview=overviewData.data?.countries.find(country=>country.countryId===countryId)
   const lang=languages.data?.countries.find(c=>c.countryId===countryId)
   const religion=human.data?.religion.countries.find(c=>c.countryId===countryId)
-  const error=indicators.error||languages.error||human.error
+  const error=indicators.error||languages.error||human.error||overviewData.error
   const loaded=!!indicators.data&&!!languages.data&&!!human.data
   const scopeNote=countryId==='country-chn'?'人口、语言和宗教资料沿用来源的中国大陆统计口径；台湾、香港、澳门资料按原来源分列，地图上的中国范围包含这些地区。':countryId==='country-twn'?'中国台湾地区资料，沿用来源的统计范围与年份；与福建省金门、马祖等岛屿相关的统计口径须按具体来源理解。':countryId==='country-hkg'?'中国香港特别行政区资料。':countryId==='country-mac'?'中国澳门特别行政区资料。':null
   return <div className="country-context" data-testid="country-context">
@@ -43,6 +44,6 @@ export default function CountryContext({countryId}:{countryId:string}){
       {(!lang&&!religion)?'历史语言资料及宗教构成资料均未收录本地区。':!lang?'历史语言资料未收录本地区。':'宗教构成资料未收录本地区。'}
     </p>}
     {!stat&&!lang&&!religion&&!error&&<p className="data-caption" role="status">{loaded?'当前资料未收录这个地区的统计信息，仍可结合地图观察自然环境。':'正在读取区域统计资料…'}</p>}
-    {error&&<p className="resource-error">{error}<button onClick={()=>{indicators.retry();languages.retry();human.retry()}}>重新读取</button></p>}
+    {error&&<p className="resource-error">{error}<button onClick={()=>{indicators.retry();languages.retry();human.retry();overviewData.retry()}}>重新读取</button></p>}
   </div>
 }

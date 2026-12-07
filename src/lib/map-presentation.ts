@@ -1,4 +1,4 @@
-import overview from '../../public/data/language-overview.json' with {type:'json'}
+import overview from '../data/language-colors.json' with {type:'json'}
 import type {ThematicState} from '../types'
 
 export const climateGroups = [

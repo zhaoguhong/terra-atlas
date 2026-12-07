@@ -6,9 +6,16 @@ export const defaultLayers: LayerState = { terrain: true, mountains: true, river
 export const defaultThematic: ThematicState = { religion: 'largest', language: 'all', opacity: 0.72, climateMode:'groups', languageMode:'overview', languageId:'all' }
 export const defaultDisplay: MapDisplay = { basemap: 'natural', terrain3d: false }
 export const initialCamera: Camera = {center: [104, 35], zoom: typeof window !== 'undefined' && window.matchMedia('(max-width: 759px), (max-width: 1000px) and (max-height: 540px)').matches ? 2 : 3.3}
+export interface ObservationBook { id:string; name:string; views:string[] }
 export interface Collection { id: string; name: string; places: string[] }
-export interface Preferences { appearance: Appearance; favorites: string[]; placeNames: Record<string,string>; savedViews: SavedView[]; layers: LayerState; camera: Camera; view: View; opacity: number; thematic: ThematicState; display: MapDisplay; notes: Record<string,string>; collections: Collection[]; topicId:string|null; savedTopics:string[]; readingProgress:Record<string,ReadingProgress> }
-const defaults: Preferences = { appearance: 'system', favorites: [], placeNames: {}, savedViews: [], layers: defaultLayers, camera: initialCamera, view: 'china', opacity: 0.48, thematic: defaultThematic, display: defaultDisplay, notes: {}, collections: [],topicId:null,savedTopics:[],readingProgress:{} }
+export interface Preferences { books:ObservationBook[]; appearance: Appearance; favorites: string[]; placeNames: Record<string,string>; savedViews: SavedView[]; layers: LayerState; camera: Camera; view: View; opacity: number; thematic: ThematicState; display: MapDisplay; notes: Record<string,string>; collections: Collection[]; topicId:string|null; savedTopics:string[]; readingProgress:Record<string,ReadingProgress> }
+const defaults: Preferences = { books:[], appearance: 'system', favorites: [], placeNames: {}, savedViews: [], layers: defaultLayers, camera: initialCamera, view: 'china', opacity: 0.48, thematic: defaultThematic, display: defaultDisplay, notes: {}, collections: [],topicId:null,savedTopics:[],readingProgress:{} }
+export function addSavedView(views:SavedView[],books:ObservationBook[],view:SavedView){
+  if(views.length<40)return [view,...views]
+  const inBooks=new Set(books.flatMap(book=>book.views))
+  const replaceable=[...views].reverse().find(item=>!item.observation?.trim()&&!inBooks.has(item.id))
+  return replaceable?[view,...views.filter(item=>item.id!==replaceable.id)]:views
+}
 export function validCamera(c: unknown): c is Camera {
   const v = c as Camera | undefined
   return !!v && Array.isArray(v.center) && v.center.length === 2 && v.center.every(Number.isFinite) && Math.abs(v.center[0]) <= 180 && Math.abs(v.center[1]) <= 85 && Number.isFinite(v.zoom) && v.zoom >= -1.2 && v.zoom <= 11.5 && (v.pitch === undefined || (Number.isFinite(v.pitch) && v.pitch >= 0 && v.pitch <= 60)) && (v.bearing === undefined || Number.isFinite(v.bearing))
@@ -39,11 +46,12 @@ export function parsePreferences(value: unknown): Preferences {
     return destination===id?destination:resolveTopicReference(id,progress[id]?.sectionId).topicId
   })
   return {
+    books:Array.isArray(p.books)?p.books.filter(b=>b&&typeof b.id==='string'&&typeof b.name==='string').slice(0,40).map(b=>({id:b.id,name:b.name.slice(0,80),views:[...new Set(strings(b.views))].slice(0,40)})):[],
     savedTopics:[...new Set(bookmarks)],readingProgress:migrateReadingProgress(progress),
     appearance:p.appearance==='light'||p.appearance==='dark'?p.appearance:'system',
     favorites:strings(p.favorites),
     placeNames:Object.fromEntries(Object.entries(p.placeNames||{}).filter(([id,name])=>id.length<200&&typeof name==='string').slice(0,1000).map(([id,name])=>[id,name.slice(0,120)])),
-    savedViews:Array.isArray(p.savedViews)?p.savedViews.filter(v=>v&&typeof v.id==='string'&&typeof v.name==='string'&&validCamera(v.camera)).slice(0,40).map(v=>{const savedDisplay=validDisplay(v.display),savedLayers=validLayers(v.layers);return {...v,place:typeof v.place==='string'?v.place:undefined,featureId:typeof v.featureId==='string'?v.featureId:undefined,subtype:typeof v.subtype==='string'?v.subtype.slice(0,200):undefined,placeCoordinates:Array.isArray(v.placeCoordinates)&&v.placeCoordinates.length===2&&v.placeCoordinates.every(Number.isFinite)&&Math.abs(v.placeCoordinates[0])<=180&&Math.abs(v.placeCoordinates[1])<=90?v.placeCoordinates:undefined,display:savedDisplay,thematic:validThematic(v.thematic),camera:{...v.camera,pitch:savedDisplay.terrain3d?v.camera.pitch??0:0},layers:savedLayers,topicId:validTopicReference(v.topicId,savedLayers),view:v.view==='world'?'world':'china'}}):[],
+    savedViews:Array.isArray(p.savedViews)?p.savedViews.filter(v=>v&&typeof v.id==='string'&&typeof v.name==='string'&&validCamera(v.camera)).slice(0,40).map(v=>{const savedDisplay=validDisplay(v.display),savedLayers=validLayers(v.layers);return {...v,observation:typeof v.observation==='string'?v.observation.slice(0,1000):undefined,place:typeof v.place==='string'?v.place:undefined,featureId:typeof v.featureId==='string'?v.featureId:undefined,subtype:typeof v.subtype==='string'?v.subtype.slice(0,200):undefined,placeCoordinates:Array.isArray(v.placeCoordinates)&&v.placeCoordinates.length===2&&v.placeCoordinates.every(Number.isFinite)&&Math.abs(v.placeCoordinates[0])<=180&&Math.abs(v.placeCoordinates[1])<=90?v.placeCoordinates:undefined,display:savedDisplay,thematic:validThematic(v.thematic),camera:{...v.camera,pitch:savedDisplay.terrain3d?v.camera.pitch??0:0},layers:savedLayers,topicId:validTopicReference(v.topicId,savedLayers),view:v.view==='world'?'world':'china'}}):[],
     layers,topicId:validTopicReference(p.topicId,layers)??(p.topicId===null?null:legacyTopic(layers)),camera:validCamera(p.camera)?{...p.camera,pitch:display.terrain3d?p.camera.pitch??0:0}:initialCamera,view:p.view==='world'?'world':'china',display,
     opacity:typeof p.opacity==='number'&&p.opacity>=0.15&&p.opacity<=0.85?p.opacity:0.48,
     thematic:validThematic(p.thematic),
@@ -53,7 +61,7 @@ export function parsePreferences(value: unknown): Preferences {
 
 export const preferencesKey = 'terra-atlas-v1'
 const pendingPrefix = 'terra-atlas-pending-v1/'
-const sharedFields = ['favorites','savedTopics','savedViews','collections','placeNames','notes','readingProgress'] as const
+const sharedFields = ['favorites','savedTopics','savedViews','books','collections','placeNames','notes','readingProgress'] as const
 type SharedField = typeof sharedFields[number]
 export type SavedField = Exclude<SharedField,'readingProgress'>
 type Update<K extends SavedField> = Preferences[K]|((current:Preferences[K])=>Preferences[K])
@@ -193,10 +201,23 @@ export function mergeReadingProgress(current:Preferences['readingProgress'],inco
 
 function mergeImport(current:Preferences,incoming:Preferences):Preferences {
   const combine=<T extends {id:string}>(a:T[],b:T[])=>[...a,...b.filter(item=>!a.some(existing=>existing.id===item.id))].slice(0,40)
+  const incomingViews=new Map(incoming.savedViews.map(view=>[view.id,view]))
+  const savedViews=combine(current.savedViews,incoming.savedViews).map(view=>{
+    const observation=incomingViews.get(view.id)?.observation
+    return view.observation||!observation?view:{...view,observation}
+  })
+  const incomingBooks=new Map(incoming.books.map(book=>[book.id,book]))
+  const availableViews=new Set(savedViews.map(view=>view.id))
+  const books=combine(current.books,incoming.books).map(book=>{
+    const imported=incomingBooks.get(book.id)
+    if(!imported)return book
+    const views=[...new Set([...book.views,...imported.views])].filter(id=>availableViews.has(id))
+    return {...book,views}
+  })
   return {...current,favorites:[...new Set([...current.favorites,...incoming.favorites])],
     savedTopics:[...new Set([...current.savedTopics,...incoming.savedTopics])],readingProgress:mergeReadingProgress(current.readingProgress,incoming.readingProgress),
     placeNames:{...current.placeNames,...incoming.placeNames},notes:{...current.notes,...incoming.notes},
-    savedViews:combine(current.savedViews,incoming.savedViews),collections:combine(current.collections,incoming.collections)}
+    books,savedViews,collections:combine(current.collections,incoming.collections)}
 }
 
 export function createPreferenceWriter(initial:Preferences){

@@ -98,3 +98,10 @@
   .route-observations{gap:12px}
 }
 @media(max-width:780px){.route-observations{gap:18px}.route-observations .qinling-profile{padding:14px 12px 7px}}
+
+.qinling-experiment{min-width:0}
+.divide-actions{padding:7px 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.divide-actions p{flex-basis:100%;margin:0;font-size:14px;line-height:1.65}
+.divide-actions button{background:var(--route-tint);color:var(--route-green);border:1px solid var(--route-line);border-radius:7px;padding:8px 12px;font:inherit;font-size:13px}
+.qinling-guess{position:absolute;inset-block:0;border-left:2px dashed var(--route-ink);z-index:2;pointer-events:none}
+.qr-guess{position:absolute;z-index:4;transform:translate(-50%,0);border-top:2px dashed currentColor;background:var(--route-card);color:var(--route-ink);padding:2px 5px;font-size:11px;pointer-events:none}

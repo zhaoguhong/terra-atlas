@@ -1,0 +1,93 @@
+import {test,expect} from '@playwright/test'
+import climate from '../public/data/learning-climate.json' with {type:'json'}
+import {clickHeaderAction} from './header-actions'
+import {baseReady} from './map-readiness'
+
+test('filter real reference sites, sort the month, and compare the selected pair',async({page})=>{
+  await page.goto('/')
+  await baseReady(page)
+  await clickHeaderAction(page,'打开两地对比')
+  await page.getByRole('button',{name:'按条件找地方',exact:true}).filter({visible:true}).last().click()
+  const finder=page.getByRole('dialog',{name:'按条件找地方'})
+  await finder.getByRole('button',{name:'关闭条件查找'}).click()
+  const reopen=page.locator('.compare-panel').getByRole('button',{name:'按条件找地方'})
+  await expect(reopen).toBeFocused()
+  await reopen.click()
+  await finder.getByLabel('筛选',{exact:true}).selectOption('higher')
+  const ref=climate.places.find(p=>p.name==='北京')!
+  const expected=(month:number)=>climate.places.filter(p=>Math.abs(p.coordinates[1]-ref.coordinates[1])<=5&&p.temperature[month]>ref.temperature[month]).sort((a,b)=>b.temperature[month]-a.temperature[month])
+  const buttons=finder.locator('.finder-list button')
+  await expect(buttons).toHaveCount(expected(0).length)
+  await finder.getByLabel('月份',{exact:true}).selectOption('7')
+  await expect(buttons).toHaveCount(expected(6).length)
+  const pick=expected(6)[0]
+  await buttons.first().click()
+  await finder.getByRole('button',{name:'对比北京与'+pick.name}).click()
+  await expect(finder).toHaveCount(0)
+  const headers=page.getByRole('region',{name:'两地差异摘要'}).getByRole('columnheader')
+  await expect(headers).toHaveText(['观察项','北京',pick.name])
+  await expect(page.getByRole('slider',{name:'对照月份'})).toHaveValue('7')
+})
+
+test('edit a map notebook, reorder its pages, restore cameras, and export the observations',async({page},info)=>{
+  await page.addInitScript(()=>{
+    if(localStorage.getItem('terra-atlas-v1'))return
+    const savedViews=[{id:'one',name:'武汉',camera:{center:[114.3,30.6],zoom:6}},{id:'two',name:'成都',camera:{center:[104.1,30.7],zoom:5}}]
+    localStorage.setItem('terra-atlas-v1',JSON.stringify({savedViews}))
+  })
+  await page.goto('/')
+  await baseReady(page)
+  await clickHeaderAction(page,'打开收藏')
+  await page.getByRole('button',{name:'编辑地图观察册'}).click()
+  const editor=page.getByRole('dialog',{name:'地图观察册'})
+  await editor.getByLabel('新观察册').fill('其他观察')
+  await editor.getByRole('button',{name:'创建',exact:true}).click()
+  await editor.getByLabel('新观察册').fill('两座河畔城市')
+  await editor.getByRole('button',{name:'创建',exact:true}).click()
+  await editor.getByLabel('这幅地图上的观察').fill('两江在这里交汇。')
+  await editor.getByRole('button',{name:'添加为一页'}).click()
+  await editor.getByLabel('已保存的视图').selectOption('two')
+  await editor.getByRole('button',{name:'添加为一页'}).click()
+  await editor.getByRole('button',{name:'上移 成都'}).click()
+  await editor.getByRole('button',{name:'在地图上翻阅'}).click()
+  const review=page.getByRole('complementary',{name:'翻阅地图观察册'})
+  await expect(review).toContainText('1 / 2 · 成都')
+  await expect.poll(()=>page.evaluate(()=>window.__terraAtlas!.map.getCenter().lng)).toBeCloseTo(104.1,1)
+  await review.getByRole('button',{name:'下一页'}).click()
+  await expect(review).toContainText('2 / 2 · 武汉')
+  await expect.poll(()=>page.evaluate(()=>window.__terraAtlas!.map.getCenter().lng)).toBeCloseTo(114.3,1)
+  await page.reload()
+  await expect(review).toContainText('2 / 2 · 武汉')
+  await expect(review).not.toContainText('两江在这里交汇。')
+  await review.getByRole('button',{name:'查看批注'}).click()
+  await expect(review).toContainText('两江在这里交汇。')
+  await review.getByRole('button',{name:'结束翻阅'}).click()
+  await expect(editor.getByLabel('当前观察册').locator('option:checked')).toHaveText('两座河畔城市')
+  await expect(editor.getByLabel('已保存的视图')).toHaveValue('one')
+  await editor.getByRole('button',{name:'关闭观察册编辑'}).click()
+  const download=page.waitForEvent('download')
+  await page.getByRole('button',{name:'导出记录',exact:true}).click()
+  const path=info.outputPath('observations.json')
+  await (await download).saveAs(path)
+  const {readFile}=await import('node:fs/promises')
+  const exported=JSON.parse(await readFile(path,'utf8')).preferences
+  expect(exported.books[1].views).toEqual(['two','one'])
+  expect(exported.savedViews[0].observation).toBe('两江在这里交汇。')
+  await page.evaluate(()=>localStorage.clear())
+  await page.reload();await baseReady(page)
+  await clickHeaderAction(page,'打开收藏')
+  await page.getByLabel('导入探索记录文件').setInputFiles(path)
+  await page.getByRole('button',{name:'编辑地图观察册'}).click()
+  await expect(editor.getByLabel('当前观察册')).toContainText('两座河畔城市')
+  await editor.getByLabel('当前观察册').selectOption({label:'两座河畔城市'})
+  await expect(editor.locator('.book-page-title')).toHaveText(['1. 成都','2. 武汉'])
+  await expect(editor.getByLabel('这幅地图上的观察')).toHaveValue('两江在这里交汇。')
+  await editor.getByRole('button',{name:'关闭观察册编辑'}).click()
+  const extended={...exported,books:[{...exported.books[1],views:['one','three']}],
+    savedViews:[...exported.savedViews,{...exported.savedViews[1],id:'three',name:'上海'}]}
+  await page.getByLabel('导入探索记录文件').setInputFiles({name:'extended.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({format:'terra-atlas-records',version:2,preferences:extended}))})
+  await page.getByRole('button',{name:'编辑地图观察册'}).click()
+  await editor.getByLabel('当前观察册').selectOption({label:'两座河畔城市'})
+  await expect(editor.locator('.book-page-title')).toHaveText(['1. 成都','2. 武汉','3. 上海'])
+})

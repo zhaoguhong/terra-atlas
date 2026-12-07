@@ -1,0 +1,34 @@
+.reading-experiment,.reading-lab-disclosure,.reading-time-pair {
+  margin: 1.5rem 0;
+  padding: clamp(16px,3vw,26px);
+  color: var(--ink,#345744);
+  background: var(--surface-raised,#eef1e6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.reading-time-pair {margin:0 0 6px}
+.reading-time-pair h3,.reading-experiment h3 {margin:0;font-size:1.13rem;line-height:1.5}
+.reading-article :is(.reading-time-pair,.reading-experiment) p {margin:8px 0 14px;font-size:.93rem;line-height:1.7}
+.reading-choice {display:flex;gap:6px;flex-wrap:wrap}
+.reading-choice button {min-height:44px;padding:6px 14px;border:1px solid var(--border);border-radius:6px;background:var(--paper);color:var(--ink,#345744);font:inherit;font-size:.88rem}
+.reading-choice button[aria-pressed=true] {background:var(--ink,#345744);border-color:var(--ink,#345744);color:var(--paper)}
+.reading-choice button:focus-visible,.reading-hours input:focus-visible {outline:2px solid var(--ink,#345744);outline-offset:2px}
+.reading-measures {margin-top:18px}
+.reading-measures>div {display:grid;grid-template-columns:2.5em minmax(0,1fr) 5em;align-items:center;gap:8px;margin:8px 0;font-size:.88rem}
+.reading-measures strong {text-align:right}
+.reading-meter {height:12px;background:var(--paper);border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.reading-meter i {display:block;height:100%;background:var(--ink-muted,#668264)}
+.reading-measures small {display:block;margin-top:12px;line-height:1.6}
+.reading-hours {display:block;margin:16px 0 8px}
+.reading-hours span,.reading-generation-result {display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.reading-hours input {width:100%;height:44px;margin:0;accent-color:var(--ink,#345744)}
+.reading-generation-result {border-top:1px solid var(--border);padding-top:12px}
+.reading-generation-result strong {font-size:1.35rem;font-variant-numeric:tabular-nums}
+.reading-generation-result span {font-size:.88rem}
+.reading-lab-disclosure summary {cursor:pointer;font-weight:600}
+.reading-lab-disclosure .earth-lab {margin:12px 0 0}
+
+.reading-power-plot {margin:4px 0 16px;color:var(--ink-muted,#52694f);font-size:.76rem}
+.reading-power-area {height:68px;display:flex;align-items:flex-end;background:var(--paper);border:1px solid var(--border);margin:4px 0}
+.reading-power-area i {display:block;background:var(--ink-muted,#668264)}
+.reading-power-plot small {display:flex;justify-content:space-between;font:inherit}

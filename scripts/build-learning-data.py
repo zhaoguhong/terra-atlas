@@ -251,10 +251,35 @@ def build_climate():
         for s in sources:
             assert s.count == 12 and s.width == 720 and s.height == 360
             assert s.tags()['NETCDF_DIM_time_VALUES'] == '{1,2,3,4,5,6,7,8,9,10,11,12}'
-        card_ids = ['northeast-china-plain', 'north-china-plain', 'yangtze-middle-lower-plain', 'guilin-karst']
-        cards = {card['id']: card for card in json.loads((ROOT/'src/data/knowledge.json').read_text())}
-        cases = [(id, cards[id]['name']+'定位点', *cards[id]['coordinates']) for id in card_ids]
-        for pid, name, lon, lat in [*CLIMATE_PLACES, *cases]:
+        # Pair terrestrial cases with the grid cell at their own locator.
+        # Open water, summit spot heights and global concepts need different scales.
+        cities_path = PUBLIC / 'auxiliary-cities.geojson'
+        cities = {f['properties']['id']: f['properties'] for f in json.loads(cities_path.read_text())['features']}
+        capitals = [1159149907,1159151365,1159151393,1159151387,1159149793,1159151383,
+                    1159151375,1159151369,1159151323,1159151325,1159149085]
+        city_places = list(CLIMATE_PLACES)
+        for ne_id in capitals:
+            city = cities['city-ne-' + str(ne_id)]
+            city_places.append((city['id'], city['name'], *city['center']))
+        existing_ids = {site[0] for site in city_places}
+        knowledge_path = ROOT / 'src/data/knowledge.json'
+        cards = json.loads(knowledge_path.read_text())
+        bindings = json.loads((ROOT/'src/data/feature-bindings.json').read_text())
+        additional = {'amazon-rainforest','serengeti-savanna','canadian-boreal-forest','northeast-blacksoil',
+                      'hexi-renewables','xilingol-pasture','kafa-coffee','great-plains-wheat','hetao-irrigation',
+                      'okavango-delta','qinshui-coal','qarhan-resources','atacama-copper','grand-canal','three-gorges-project',
+                      'guilin-karst','shilin-karst','wulong-karst','danxiashan','langshan-danxia'}
+        cases = []
+        for card in cards:
+            cid = card['id']
+            if cid in existing_ids or cid.startswith('summit-') or card.get('mapRole') == 'concept':
+                continue
+            terrestrial = card['category'] in {'mountains','terrain','rivers'} or cid in additional
+            administrative = any(ref.startswith(('province-', 'country-')) for ref in bindings.get(cid, []))
+            if terrestrial or administrative:
+                cases.append((cid,card['name']+'定位点',*card['coordinates']))
+        card_ids = {site[0] for site in cases}
+        for pid, name, lon, lat in [*city_places, *cases]:
             row, col = sources[0].index(lon,lat)
             sample = list(sources[0].xy(row,col))
             # Coastal cities may fall into an ocean/no-data climate pixel. Choose
@@ -266,6 +291,8 @@ def build_climate():
                     if all(np.all(np.isfinite(v)) and np.all(v != s.nodata) for v,s in zip(vals,sources)):
                         xy = list(sources[0].xy(rr,cc)); d = ((xy[0]-lon)*math.cos(math.radians(lat)))**2 + (xy[1]-lat)**2
                         choices.append((d,rr,cc,xy,vals))
+            if pid in card_ids and not any(c[1:3] == (row,col) for c in choices):
+                continue
             assert choices, (pid, 'no nearby complete land climate cell')
             # For a coordinate exactly on a grid edge, keep rasterio's containing
             # cell when valid. Only displace the sample when that cell is missing.
@@ -282,7 +309,7 @@ def build_climate():
         for s in sources: s.close()
         kg.close()
     out = PUBLIC / 'learning-climate.json'
-    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。采用城市坐标或地貌案例定位点所在的有效格网。海岸缺测时记录附近完整陆地格网的位置与距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
+    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。城市和陆地案例按定位坐标取样，新增地点案例只采用坐标所在的有效格网。海岸缺测时记录附近完整陆地格网的位置与距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
     write(out, {'period':'1991–2020','resolution':0.5,'resolutionDegrees':0.5,'sourceId':'beck-v3-monthly-1991-2020','version':'V3, January 2026 correction','months':list(range(1,13)),'units':{'temperature':'°C','precipitation':'mm/month'},'note':note,'places':places})
     record({'id':'beck-v3-monthly-1991-2020','title':'Beck V3 1991–2020月气温与降水气候平均', 'url':'https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074','downloadUrls':[url],'version':'V3, January 2026 correction; file 61012816','archiveMd5':expected_md5,'period':'1991–2020','license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','attribution':'Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6','processing':note,'coverage':{'places':len(places),'months':12}},[archive,mean,std],[out],{'valid':True,'archiveMd5Verified':True,'places':len(places),'months':12,'monthlyVariablesVerified':True,'coastalSamplesMoved':[p['id'] for p in places if p['sampling']!='containing grid cell'],'allFinite':True})
 

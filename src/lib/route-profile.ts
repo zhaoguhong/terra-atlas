@@ -6,7 +6,9 @@ export const maxRouteLatitude = 85.05112878
 export const maxWaypoints = 8
 const tileSize = 256
 const maxTiles = 32
-const sampleCount = 201
+// Keep short profiles interactive and bound the work for intercontinental arcs.
+const targetSpacingKm = 0.4
+const maxIntervals = 800
 export const terrainCredit = 'Mapzen / Tilezen · USGS · NOAA'
 export const terrainSource = 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md'
 
@@ -27,16 +29,17 @@ export function parseRouteCoordinate(text: string): Coordinate | null {
   return validRoutePoint(point) ? point.coordinate : null
 }
 
-export function sampleRoute(points: Coordinate[]): RouteSample[] {
+export function sampleRoute(points: Coordinate[], sampling: 'adaptive' | 'legacy' = 'adaptive'): RouteSample[] {
   const result: RouteSample[] = []
   const legs = points.slice(1).map((end,index)=>({
     start:points[index],end,km:greatCircleDistance(points[index],end),
   })).filter(leg=>leg.km>1e-7)
   const distance = legs.reduce((sum,leg)=>sum+leg.km,0)
+  const intervals = sampling === 'legacy' ? 200 : Math.min(maxIntervals, Math.max(200, Math.ceil(distance / targetSpacingKm)))
   let km = 0
   for (const {start,end,km:length} of legs) {
     const position = greatCircleSampler(start,end)
-    const steps = Math.max(1,Math.round((sampleCount-1)*length/distance))
+    const steps = Math.max(1,Math.round(intervals*length/distance))
     for(let i=result.length?1:0;i<=steps;i++) {
       result.push({km:km+length*i/steps,coordinate:position(i/steps),elevation:null})
     }
@@ -50,19 +53,22 @@ export function formatRouteKm(km:number) {
 }
 
 export function terrainSummary(samples:RouteSample[]) {
-  let highest=-1,lowest=-1,gain=0,loss=0,valid=0
+  let highest=-1,lowest=-1,gain=0,loss=0,valid=0,maxStepKm=0,coveredKm=0
   for(const [index,sample] of samples.entries()){
+    const step=index>0 ? sample.km-samples[index-1].km : 0
+    maxStepKm=Math.max(maxStepKm,step)
     if(sample.elevation===null)continue
     valid++
     if(highest<0||sample.elevation>samples[highest].elevation!)highest=index
     if(lowest<0||sample.elevation<samples[lowest].elevation!)lowest=index
     const previous=samples[index-1]?.elevation
     if(previous===null||previous===undefined)continue
+    coveredKm+=step
     const change=sample.elevation-previous
     gain+=Math.max(0,change)
     loss+=Math.max(0,-change)
   }
-  return {highest,lowest,gain,loss,valid}
+  return {highest,lowest,gain,loss,valid,maxStepKm,coveredKm}
 }
 
 function pixels([lon,lat]:Coordinate, zoom:number) {
@@ -73,7 +79,16 @@ function pixels([lon,lat]:Coordinate, zoom:number) {
   return {tile:`${zoom}/${Math.floor(x/tileSize)}/${Math.floor(y/tileSize)}`,x:x%tileSize,y:y%tileSize}
 }
 
+// 32 decoded 256×256 RGBA tiles occupy at most 8 MiB. Only successful
+// reads survive an edit. Missing tiles can be fetched again on explicit retry.
+const terrainTiles=new Map<string,Uint8ClampedArray>()
 async function loadTile(tile:string, signal:AbortSignal) {
+  const cached=terrainTiles.get(tile)
+  if(cached){
+    terrainTiles.delete(tile)
+    terrainTiles.set(tile,cached)
+    return cached
+  }
   const response = await fetch(`https://elevation-tiles-prod.s3.amazonaws.com/terrarium/${tile}.png`, {
     signal:AbortSignal.any([signal,AbortSignal.timeout(12000)]),
   })
@@ -85,7 +100,11 @@ async function loadTile(tile:string, signal:AbortSignal) {
     canvas.width=canvas.height=tileSize
     const context=canvas.getContext('2d')!
     context.drawImage(bitmap,0,0)
-    return context.getImageData(0,0,tileSize,tileSize).data
+    const pixels=context.getImageData(0,0,tileSize,tileSize).data
+    signal.throwIfAborted()
+    terrainTiles.set(tile,pixels)
+    if(terrainTiles.size>maxTiles)terrainTiles.delete(terrainTiles.keys().next().value!)
+    return pixels
   } finally {bitmap.close()}
 }
 
@@ -99,6 +118,7 @@ export async function readRouteTerrain(samples:RouteSample[],signal:AbortSignal)
   }
   const groups=new Map<string,number[]>()
   locations.forEach(({tile},i)=>{
+    if(coverage[i].elevation!==null)return
     const group=groups.get(tile)
     if(group)group.push(i)
     else groups.set(tile,[i])
@@ -118,5 +138,5 @@ export async function readRouteTerrain(samples:RouteSample[],signal:AbortSignal)
     }
   }))
   signal.throwIfAborted()
-  return samples.map(sample=>({...sample,elevation:result.get(sample)??null}))
+  return samples.map(sample=>({...sample,elevation:sample.elevation??result.get(sample)??null}))
 }

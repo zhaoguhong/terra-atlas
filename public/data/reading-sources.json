@@ -1,6 +1,6 @@
 {
-  "version": "reading-2026-12-01",
-  "reviewedAt": "2026-12-01",
+  "version": "reading-2026-12-03",
+  "reviewedAt": "2026-12-03",
   "atmosphereSourceReview": {
     "version": "atmosphere-source-review-2026-11-06-v1",
     "reviewedAt": "2026-11-06",
@@ -124,7 +124,7 @@
     },
     {
       "path": "data/reading/new-places.mjs",
-      "sha256": "3f301eb15de802f72c5f20390ef590dc7aef97df3d9b0a9e7af5efdad47adc85"
+      "sha256": "48de38a5657d5ec5ba9408568e7d159c246d1d1025fdd89876522f586e01e46c"
     },
     {
       "path": "data/reading/atmosphere-lessons.mjs",
@@ -148,63 +148,63 @@
     },
     {
       "path": "data/reading/ai-illustrations.json",
-      "sha256": "fcf43fdf03600f3f23e353a787c6ac36ce1487f102924d6c6cd9e9d7ddf8d291"
+      "sha256": "f516e24a1da4515f585e808bb5a84e1a79312022247cd7687de7b7b1f893c660"
     },
     {
       "path": "public/media/reading/china-plateaus-illustration.webp",
-      "sha256": "0cce01305c1ce6a5c96e6896f08be0b0fe7d66f9c9b16a7b48bb8510d4c013c5"
+      "sha256": "a0cebc56883c7dbebd7bac9497d1ce7d366088a9b077b85e4d39f8b6684aeaa3"
     },
     {
       "path": "public/media/reading/china-basins-illustration.webp",
-      "sha256": "7578750ea83ab13d5a225a0ddbe3c615115934bbfbd84406c14772368995ecb8"
+      "sha256": "366f3cc7164a14dc4ae69d91c59015bd576750d4f6dff912966f2992f930a201"
     },
     {
       "path": "public/media/reading/china-plains-illustration.webp",
-      "sha256": "0eedd1dba459453ab5a88212f012b8984dd03182ad3cad13d9876ab29f4a449f"
+      "sha256": "340e9e36b5c32d2044507b87c8f4eae3454fa35fc1f2beb2bbc58fc40229e16c"
     },
     {
       "path": "public/media/reading/china-mountains-illustration.webp",
-      "sha256": "936115650e5e006526d165cebb17b1e36c2856d48b9658fdd99413336c3b5245"
+      "sha256": "5e7b45c737e9306589aa6a239d5a4cfdf61bcd7569d747301da7724bd632f2fd"
     },
     {
       "path": "public/media/reading/polar-worlds-illustration.webp",
-      "sha256": "a2008a98c5757b3aab9ef37b8eef039eb8f3fcf8bf571c262eed6ba81372c267"
+      "sha256": "e694f43e0d7dde2b7a98de292a8c995d5958014ecc1e10424b2a723ce0d250c9"
     },
     {
       "path": "public/media/reading/watershed-landscape-illustration.webp",
-      "sha256": "9931f80de2b08d3d2f19355c3b6ea52c03141ca7adb975f7a179853c44d264e5"
+      "sha256": "86152726a0b28e76afc14ed0489ab8a8aaf6dda0af15402c94b3f0de16aee0d7"
     },
     {
       "path": "public/media/reading/karst-landscape-illustration.webp",
-      "sha256": "2f9a03e2cde304567616ac4e1c07d45efa1f07bbc9f8bce34c9450c4894d7298"
+      "sha256": "e4c1ae96747f5c7c83a33c86b06c82bcd61e7e23856fd16cc0b3f7a8cc1c7df1"
     },
     {
       "path": "public/media/reading/river-landscape-illustration.webp",
-      "sha256": "1b71bb7ade653b3a832a65420c67e803ac98c5d1dba08543a554881541397b94"
+      "sha256": "e60961eb9064ecf57776f1a28454169324356d555d02eec979cebe1a8dc791cb"
     },
     {
       "path": "public/media/reading/ecosystem-landscapes-illustration.webp",
-      "sha256": "f54df7b6fe03c6ce915aee716eafeaa399f30b00df182f668edcd8d0582eebb1"
+      "sha256": "af8927ceb65a87d99bd36e809e75d3a147b47026e9ea574dee897b1a66851aa1"
     },
     {
       "path": "public/media/reading/city-water-landscape-illustration.webp",
-      "sha256": "bf361be97a3cd3c59e101e819cf6a94f193bd336bfe5cc21b697f44c38c50412"
+      "sha256": "5eaa9fc554f42a44ad53ee0b130c60fe5701ff7fcf595a557b2fe957d71b831f"
     },
     {
       "path": "public/media/reading/glacier-valley-illustration.webp",
-      "sha256": "501b7b1b85750035b2f98469a5045dbb16cbc8b98e48a4d448616d5ae6fb630a"
+      "sha256": "ef3039eb778d5988e392558301fbc9fb45066fef8bbc2b26b58f45b4eb509037"
     },
     {
       "path": "public/media/reading/coast-landforms-illustration.webp",
-      "sha256": "3b3489634ea74d1157f0b4e6b99e2543b550ce021f94e65dda1f918fdc470449"
+      "sha256": "7960fec3661e93070bf7231e3436c022691a0c3a77a8bbfb2580a87e735ee49b"
     },
     {
       "path": "public/media/reading/agriculture-landscapes-illustration.webp",
-      "sha256": "02b7974abafbc82f04ecc4205c79e44e57ead952740dbc76570e482443fb78ae"
+      "sha256": "3ac7ecd44d401c9eae3bdc063dbb4b16529ff4eebe7e452fa4ee1e9014e2a9c7"
     },
     {
       "path": "public/media/reading/rain-shadow-landscape-illustration.webp",
-      "sha256": "aa63c74afac9fb045c824b53c1aebe22ef9a9de43bd3c4c9ef0f2379a1930904"
+      "sha256": "36a55302ffbcac47519d09d1acf91f2ccb2f71eb3e11a13f6551a9dfe6ab8ebc"
     },
     {
       "path": "data/reading/language-lesson.mjs",
@@ -212,7 +212,7 @@
     },
     {
       "path": "scripts/language-reading-figures.mjs",
-      "sha256": "3000c28db0eb783b578a29e9bf26166a03076d531ad60c8fa53d8a660330fa1d"
+      "sha256": "f0f15bde295b31e561e87120dcb37aeb02139c61b3fb8263dd49faf221c32524"
     },
     {
       "path": "public/data/land.geojson",
@@ -232,11 +232,11 @@
     },
     {
       "path": "scripts/apply-reading-edits.mjs",
-      "sha256": "f8c6caa223eba8874f75f450ea8820127adb2f156b941623b8d4d2d20083a9eb"
+      "sha256": "6fd447068b7994f3b3e6fdc74831c96db0fa1bc30a7b5252781dc8fc4090ab92"
     },
     {
       "path": "scripts/reading-diagrams.mjs",
-      "sha256": "02088a5025465b02035278c80c31d92c7dc64d3c40a232fa93ee80d28d286668"
+      "sha256": "5609ebb4b6c70b4b4ebe45f8fd1a6e472cc5bc336a8ddb8a6800b5bed9146da5"
     },
     {
       "path": "scripts/reading-process-figures.mjs",
@@ -244,11 +244,11 @@
     },
     {
       "path": "data/reading/map-essays.json",
-      "sha256": "fe1afa411eaa1f03079b2e5fd14a2a4f53eeb90fc54d4eac36a0d9afe42433ce"
+      "sha256": "c9797557dfee8c5d142f31a1d50feb8267b32759c50174b18b063896ea303c97"
     },
     {
       "path": "docs/writing.md",
-      "sha256": "762f841e5a0e63ef589a4e4a6c9ebdf5f4dcb411ce22c8fa0677b0547d97b31d"
+      "sha256": "ca40c0a2319ba3a43a32fc0f09b785dddc311ed23d2346513183cf4217b8beed"
     },
     {
       "path": "data/reading/edited-topics/agriculture-food.json",
@@ -256,47 +256,47 @@
     },
     {
       "path": "data/reading/edited-topics/china-city-environment.json",
-      "sha256": "c4a16e280f7ee7dfbca82cf1f30328020df009701fe9677510761ed3aa750d10"
+      "sha256": "acc804ae4182699ec3145c12cbf517c34136001b976d65518c5219468955b3ce"
     },
     {
       "path": "data/reading/edited-topics/china-provinces.json",
-      "sha256": "f1bed78044bc004a9a7ee7747b798ba111360561cbff09309efa1e367dbb2da3"
+      "sha256": "981bbf090c463f1bcf2e07903eb1a1c2a2286eeb241922af494217ca78ddcc2b"
     },
     {
       "path": "data/reading/edited-topics/china-regions.json",
-      "sha256": "401de05629c2d77d8fb2eb14239cfac98519ee3ca3057a83e4c6541a7d916378"
+      "sha256": "247c37fed9e700620a6ea264b99ec0834dfcb460b1ef9755dd5a2d186be44536"
     },
     {
       "path": "data/reading/edited-topics/china-rivers.json",
-      "sha256": "9f0e838a1843033f4bf5df840982790329b296827ba9889a5edcde485b05e2ee"
+      "sha256": "a9b942ed1191de980c8565feb6724cadfd7f518b508ca2adc4f55cb20cc7f906"
     },
     {
       "path": "data/reading/edited-topics/china-terrain.json",
-      "sha256": "f65fa3f6c807ccc8b4c07018c7c18349b7bb128e760ef4ea85ef02cf80d75ac6"
+      "sha256": "c7080189a2c5165ed2e23ed05bed8b49ef1cd03edbfce0be8f25ab72b363557e"
     },
     {
       "path": "data/reading/edited-topics/climate-change.json",
-      "sha256": "ff10671a1af6542a7f22092c945ae8c50a124bb824e554b11b483721c1d8e532"
+      "sha256": "7b83f880baab485610dae7b9ed13238df041beef3c9c90622b5e4393348c085c"
     },
     {
       "path": "data/reading/edited-topics/drylands.json",
-      "sha256": "e2a83802ce6ec9307cd228cba763067bd8b74caf3c0380be44264491441dd550"
+      "sha256": "35f90d58ed1c343ab031199934c93b5ea6685f36c2274eaa2622e8b4ba532aa7"
     },
     {
       "path": "data/reading/edited-topics/earth-hazards.json",
-      "sha256": "08242f509972893421d2ec4c8c2ca9af31001f1cf5424a4e9a83c137a7da3e59"
+      "sha256": "13d2a794ad7e2e701d5904420c90164e65b64c5204eeb4bf28bea51a3beefa39"
     },
     {
       "path": "data/reading/edited-topics/earth-map-reading.json",
-      "sha256": "2fecf21511536b03de05bca2a11f491e0716d396f03dcebf33f472ae4358dd55"
+      "sha256": "01c924273186a5b665578b2d7a9d0515579dd67a1cad74c5ce169d5c68c97913"
     },
     {
       "path": "data/reading/edited-topics/earth-seasons.json",
-      "sha256": "6a6436a2132f7711357ba4eba1297a848fd2e7e407f3f3fb58f0c7ab9fdd6692"
+      "sha256": "9d761951048060612441b359b6904d677b16e79ba66ee7eb789768fc5d9fdc18"
     },
     {
       "path": "data/reading/edited-topics/energy-industry.json",
-      "sha256": "c2c256a0f3ad7582af8ca40b8d1b26a9904a4381988bcb8133b7f1c2d7446f1b"
+      "sha256": "64963e3aeb4f1f8597a032a3fe452688ba4ccf1ccd0133f3464ede6e959d06f4"
     },
     {
       "path": "data/reading/edited-topics/landform-coasts.json",
@@ -324,31 +324,31 @@
     },
     {
       "path": "data/reading/edited-topics/map-climate.json",
-      "sha256": "cb21d941ff2bce09c6218764371f23e5e62e7d451679e25c059d9aedd2ab783d"
+      "sha256": "fa1f61b9d154dfb61c88cc7d4ae74696d9652f4ddbf4711a4e01b3bc05195e31"
     },
     {
       "path": "data/reading/edited-topics/map-language.json",
-      "sha256": "b28b01cffc9bd5a683246d00b57923aa1484228edef3e299bffa1452ce219650"
+      "sha256": "d3a269beedd400d89b817411d5d32b616e3750cd1afeace9a9882557aecfe9a2"
     },
     {
       "path": "data/reading/edited-topics/map-population.json",
-      "sha256": "6c0acb20026bb97f1953591ecbc74f8d94b84af5845c8ed323ee3b471355718a"
+      "sha256": "97cf890f03d33de2954cc10ea81d2c6bb08bf626bf8e3503b829a9bf1ee3c54f"
     },
     {
       "path": "data/reading/edited-topics/map-religion.json",
-      "sha256": "2335e673493b92c4e57ccc27fd8c6dd02195f2acb07b8621c06e01dc743abddc"
+      "sha256": "9397336b1a1f732494e8578f2f743a415f5702500353316f93792f113e1d5439"
     },
     {
       "path": "data/reading/edited-topics/transport-trade.json",
-      "sha256": "39b98f09b3172abb10e758c44a3d2d233e944fb4dc326110506d1176ced4a4c1"
+      "sha256": "0e39655167567fb310e267d58614b0645f1db3644444c24bd4a0b4a4afafdf48"
     },
     {
       "path": "data/reading/edited-topics/water-cycle.json",
-      "sha256": "74834c12c90b3f6234f3e9969643c1c9c72383666c678dab039c4cbe29b27e1e"
+      "sha256": "19bc38b0a1100fc12493a784aeb4c2e00aa362f1e8a436d97298c8ab538ecd57"
     },
     {
       "path": "data/reading/edited-topics/weather-systems.json",
-      "sha256": "48df4479e6cb5f7e74724e292382f5d1764cba66d4174c53b4233d09c2d3bb5d"
+      "sha256": "4d54432bf54aa6b7b6175ded8ba8dfc26bb94641a30afcc848001d8c347e18c6"
     },
     {
       "path": "data/reading/edited-topics/world-continents.json",
@@ -356,7 +356,7 @@
     },
     {
       "path": "data/reading/edited-topics/world-ecosystems.json",
-      "sha256": "dbe1e279fad9f696048acb4abbe4bff2f6d8d12b9c95e89d578c3cfe312d21a6"
+      "sha256": "3d3d2d4f01eb4765dfab47ae518c30f93509366b118dd7d233c68bb75656c7fd"
     },
     {
       "path": "data/reading/edited-topics/world-ocean-monsoon.json",
@@ -364,27 +364,27 @@
     },
     {
       "path": "data/reading/edited-topics/world-polar-comparison.json",
-      "sha256": "293f7b1f04bce72d7a2f25e3abadf0023b3aca2c2e378f1eb5f77d017a2bab5e"
+      "sha256": "079da33eff5fb24eca98471a116ceb0a8e3f61d510cef5c4fce89c98bb5f8ba9"
     },
     {
       "path": "data/reading/edited-topics/world-rivers.json",
-      "sha256": "148b0eeffa8be03e6e7fdd9e977004deb2bcd9f83ec15111eb6e5da509e4b1b0"
+      "sha256": "b8206e4268373295b1751ea0469602372c9a28a890dc3e15d197c780361bb1b2"
     },
     {
       "path": "data/reading/edited-topics/world-tectonics.json",
-      "sha256": "fd78aa39fa2659e12268d2c1d49fa31a8620ebed69a26262e58afacbc17f00d7"
+      "sha256": "c69dcee559f83412844bd9e3e1f6065469354291d097a458c4a7a56332ddba9b"
     },
     {
       "path": "data/reading/edited-topics/world-terrain.json",
-      "sha256": "c85b1229aaf3bde5595af7d0b1a9ec47643637d8e8b0eb2db6244174c48fad47"
+      "sha256": "adae3f56640c799db9f45d0e76d746a6764e73c534a6f182ab8ce98b2877a5ca"
     },
     {
       "path": "scripts/editorial-reading-maps.mjs",
-      "sha256": "425ff17d8c6bc9ba84b0c8f848a63c60bfbf26cb04024d4855538f3c0def919b"
+      "sha256": "f935b6094d7ac3ee4429675afbade4e76a2086dfda05ace93cb8eeacb96eadaa"
     },
     {
       "path": "src/data/knowledge.json",
-      "sha256": "4b8e8a5321959d5a6816c60907e25beda69fdb51e654a2c9453132fec1b1bcc8"
+      "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c"
     },
     {
       "path": "public/data/regions.geojson",
@@ -416,7 +416,7 @@
     },
     {
       "path": "public/data/learning-data-sources.json",
-      "sha256": "a55ed1b41d6d76d874f4329e825fbd15b0fe7dbdf019032121d97fafd5bee3e8"
+      "sha256": "01f6d7ebd66376fda7d4fea4212a85b8c1ab8a93eea1f824d20c64966afa5be6"
     },
     {
       "path": "public/data/sources.json",
@@ -455,12 +455,20 @@
       "sha256": "c8596222a561c71387ebf0fe6a80dcee97aee60cb65574b0053bc77d409cbeea"
     },
     {
+      "path": "data/reading/earth-observations.json",
+      "sha256": "567b9d854e2f003426accec619935c3be42a8a7ae51cd33ca66c0b8b73c7c784"
+    },
+    {
+      "path": "data/reading/place-observations.json",
+      "sha256": "442ec0364ddbfbd7001ab7d632dd3dff265d49867e6dc1354e4268e61cf4c5b4"
+    },
+    {
       "path": "data/reading/landform-articles.json",
-      "sha256": "8ea3a9d194eaf80f3b20f67b5a4c1696b83174798c1c591c43741bf44aa0f550"
+      "sha256": "2dbfde81b24ed4426db541fdea33db291806530ca94db21a008e36039dd8c694"
     },
     {
       "path": "data/reading/landform-map-guides.json",
-      "sha256": "4fd11bbc5a0d631fc3fee9e8fdcb7beaa2a885e63b8f105422e29f52806cddda"
+      "sha256": "cb8476d7370dfa4f22ec06f6f5c94697a340e561c5e1302fab2eb5e436e3c98b"
     },
     {
       "path": "data/reading/landform-sources.json",
@@ -472,11 +480,11 @@
     },
     {
       "path": "data/reading/world-geography-articles.json",
-      "sha256": "10d3bd2dc34d2cb29a9a9a03da21ce2f67296a12428c84fcf509d14a45c2facf"
+      "sha256": "9ffa2dc30f766fae79ad6d0b444df07477d7ead2c2756dcf59513caf57f945bf"
     },
     {
       "path": "data/reading/world-geography-map-guides.json",
-      "sha256": "43e71ebe93e83d23dda889c69918ff10f9cefcfdc86501171cce396903c19738"
+      "sha256": "26af0c8496dff700816a8cb4528df6707cef2760e23dc9a9e0667b579462efe2"
     },
     {
       "path": "data/reading/world-geography-sources.json",
@@ -496,7 +504,7 @@
     },
     {
       "path": "data/reading/china-near-seas.mjs",
-      "sha256": "067d1c27ab8c2e06775153f89da15b4cf6c53db548b0e1cb091b0b7adeaf2729"
+      "sha256": "6a59425653c1ce0b2487a097568fb683c78fac1b3eaf88ff1f41c117d38d570b"
     },
     {
       "path": "data/reading/china-near-seas-sources.mjs",
@@ -504,7 +512,7 @@
     },
     {
       "path": "scripts/add-china-seas.mjs",
-      "sha256": "274e1c93a3c7ff7b5e7c548152784025bc2df338c2e39833ab82ca9e0ef29a5b"
+      "sha256": "4bb4710819a16280bbb3888dd619ca4e6ad7e912409458d4a65c57d93b5da2e4"
     },
     {
       "path": "scripts/marine-reference-inputs.lock.json",
@@ -523,11 +531,12 @@
       {
         "id": "china-terrain",
         "sectionIds": [
+          "part-china-relief-steps",
           "china-relief-steps-section-2",
           "part-china-plateaus",
           "part-china-basins"
         ],
-        "characters": 205,
+        "characters": 267,
         "caseIds": [
           "tibetan-plateau",
           "qaidam-basin",
@@ -539,10 +548,10 @@
         "sectionIds": [
           "china-rivers-section-1",
           "china-lakes-section-2",
-          "china-water-journey-section-3",
+          "china-lakes-section-3",
           "china-rivers-module-water-transfer"
         ],
-        "characters": 332,
+        "characters": 270,
         "caseIds": [
           "yangtze",
           "tarim-river",
@@ -553,10 +562,11 @@
         "id": "world-terrain",
         "sectionIds": [
           "world-mountain-ranges-section-2",
+          "world-plateaus-plains-section-3",
           "world-plateaus-plains-module-basin",
-          "world-high-peaks-section-2"
+          "world-high-peaks-section-3"
         ],
-        "characters": 206,
+        "characters": 295,
         "caseIds": [
           "andes",
           "amazon-basin",
@@ -568,9 +578,10 @@
         "sectionIds": [
           "world-river-contrast-section-2",
           "world-river-contrast-section-3",
+          "world-lakes-section-3",
           "world-lakes-section-2"
         ],
-        "characters": 196,
+        "characters": 276,
         "caseIds": [
           "nile",
           "amazon-river",
@@ -582,9 +593,10 @@
         "sectionIds": [
           "map-climate-section-1",
           "map-climate-section-3",
-          "climate-causes-module-case-deccan-plateau"
+          "climate-causes-section-4",
+          "world-latitude-height-module-module-1"
         ],
-        "characters": 251,
+        "characters": 298,
         "caseIds": [
           "tibetan-plateau",
           "atacama-desert",
@@ -594,11 +606,12 @@
       {
         "id": "map-population",
         "sectionIds": [
-          "map-population-section-1",
+          "part-map-population",
+          "map-population-module-module-2",
           "map-population-section-3",
           "people-migration-section-1"
         ],
-        "characters": 207,
+        "characters": 278,
         "caseIds": [
           "population-density",
           "china-population",
@@ -610,9 +623,10 @@
         "sectionIds": [
           "section-1",
           "section-4",
+          "module-module-2",
           "module-module-1"
         ],
-        "characters": 203,
+        "characters": 265,
         "caseIds": [
           "religious-diversity",
           "christianity",
@@ -624,9 +638,10 @@
         "sectionIds": [
           "section-1",
           "section-2",
+          "section-4",
           "section-7"
         ],
-        "characters": 207,
+        "characters": 278,
         "caseIds": [
           "language-diversity",
           "official-vs-mother-tongue",
@@ -638,10 +653,10 @@
         "sectionIds": [
           "world-deserts-section-1",
           "world-deserts-section-3",
-          "china-dry-water-section-3",
+          "china-dry-water-section-1",
           "china-dry-water-module-hetao-irrigation"
         ],
-        "characters": 254,
+        "characters": 251,
         "caseIds": [
           "tian-shan",
           "tarim-river",
@@ -652,11 +667,11 @@
         "id": "china-regions",
         "sectionIds": [
           "china-regions-section-1",
-          "china-regions-section-3",
           "china-north-south-section-1",
+          "china-north-south-section-2",
           "china-regions-module-xilingol-pasture"
         ],
-        "characters": 275,
+        "characters": 235,
         "caseIds": [
           "northern-china",
           "southern-china",
@@ -670,7 +685,7 @@
           "section-3",
           "module-lake-region"
         ],
-        "characters": 192,
+        "characters": 205,
         "caseIds": [
           "beijing",
           "shanghai",
@@ -680,11 +695,12 @@
       {
         "id": "transport-trade",
         "sectionIds": [
+          "china-transport-module-land",
           "china-transport-section-4",
-          "world-sea-connections-module-module-3",
-          "world-transport-trade-module-ports"
+          "world-sea-connections-section-3",
+          "world-transport-trade-section-3"
         ],
-        "characters": 194,
+        "characters": 253,
         "caseIds": [
           "qinghai-tibet-railway",
           "malacca-strait",
@@ -696,9 +712,10 @@
         "sectionIds": [
           "section-2",
           "section-3",
+          "module-seasons",
           "section-4"
         ],
-        "characters": 194,
+        "characters": 278,
         "caseIds": [
           "earth-rotation",
           "earth-season-contrast",
@@ -710,9 +727,10 @@
         "sectionIds": [
           "earth-map-reading-section-2",
           "earth-map-reading-section-3",
+          "earth-image-reading-section-2",
           "earth-image-reading-module-case-guilin-karst"
         ],
-        "characters": 216,
+        "characters": 262,
         "caseIds": [
           "earth-coordinates",
           "earth-contours",
@@ -724,9 +742,10 @@
         "sectionIds": [
           "section-1",
           "section-3",
+          "section-4",
           "province-gansu"
         ],
-        "characters": 199,
+        "characters": 271,
         "caseIds": [
           "hebei",
           "sichuan",
@@ -737,10 +756,11 @@
         "id": "energy-industry",
         "sectionIds": [
           "china-energy-resources-module-minerals",
-          "china-energy-resources-module-renewables",
-          "world-energy-industry-module-networks"
+          "china-energy-resources-section-2",
+          "world-energy-industry-module-resources",
+          "world-energy-industry-module-transition"
         ],
-        "characters": 200,
+        "characters": 255,
         "caseIds": [
           "qinshui-coal",
           "hexi-renewables",
@@ -751,10 +771,10 @@
         "id": "world-continents",
         "sectionIds": [
           "continents-overview",
-          "asia",
+          "continents-boundaries",
           "oceania"
         ],
-        "characters": 240,
+        "characters": 233,
         "caseIds": [
           "asia-continent",
           "africa-continent",
@@ -768,7 +788,7 @@
           "four-or-five-oceans",
           "peru-upwelling"
         ],
-        "characters": 266,
+        "characters": 234,
         "caseIds": [
           "peru-upwelling",
           "southern-ocean",
@@ -778,11 +798,11 @@
       {
         "id": "world-regional-comparison",
         "sectionIds": [
-          "world-regional-comparison-section-1",
+          "world-regional-comparison-section-2",
           "world-regional-comparison-module-broad-regions",
           "world-regional-comparison-module-countries"
         ],
-        "characters": 206,
+        "characters": 225,
         "caseIds": [
           "southeast-asia",
           "middle-east",
@@ -793,10 +813,11 @@
         "id": "world-tectonics",
         "sectionIds": [
           "world-tectonics-section-2",
-          "landform-structures-section-1",
+          "landform-structures-section-2",
+          "landform-volcanoes-section-1",
           "landform-volcanoes-module-case-hawaii-hotspot"
         ],
-        "characters": 205,
+        "characters": 274,
         "caseIds": [
           "himalayas",
           "east-african-rift",
@@ -807,10 +828,11 @@
         "id": "world-ecosystems",
         "sectionIds": [
           "soil-land-section-1",
-          "world-ecosystems-section-2",
-          "world-ecosystems-section-1"
+          "soil-land-module-case-northeast-blacksoil",
+          "world-ecosystems-module-forests",
+          "world-ecosystems-module-wetlands"
         ],
-        "characters": 204,
+        "characters": 262,
         "caseIds": [
           "northeast-blacksoil",
           "amazon-rainforest",
@@ -822,9 +844,10 @@
         "sectionIds": [
           "module-north",
           "module-south",
+          "section-1",
           "section-2"
         ],
-        "characters": 200,
+        "characters": 245,
         "caseIds": [
           "arctic-region",
           "antarctica",
@@ -835,10 +858,11 @@
         "id": "landform-processes",
         "sectionIds": [
           "rocks",
+          "uplift",
           "weathering",
           "transport"
         ],
-        "characters": 203,
+        "characters": 306,
         "caseIds": [
           "deccan-plateau",
           "himalayas",
@@ -849,10 +873,11 @@
         "id": "landform-landscapes",
         "sectionIds": [
           "karst",
+          "redbeds-sandstone",
           "wind",
           "glaciers"
         ],
-        "characters": 206,
+        "characters": 296,
         "caseIds": [
           "guilin-karst",
           "danxiashan",
@@ -864,9 +889,10 @@
         "sectionIds": [
           "section-2",
           "section-3",
-          "module-case-qinghai-lake"
+          "module-case-qinghai-lake",
+          "section-4"
         ],
-        "characters": 219,
+        "characters": 255,
         "caseIds": [
           "yangtze",
           "qinghai-lake",
@@ -876,11 +902,12 @@
       {
         "id": "earth-hazards",
         "sectionIds": [
+          "section-1",
           "section-2",
           "section-3",
-          "section-1"
+          "module-case-san-andreas-fault"
         ],
-        "characters": 201,
+        "characters": 268,
         "caseIds": [
           "himalayas",
           "yangtze-delta",
@@ -891,10 +918,11 @@
         "id": "weather-systems",
         "sectionIds": [
           "section-2",
-          "section-3",
-          "section-4"
+          "section-4",
+          "section-5",
+          "module-case-hong-kong"
         ],
-        "characters": 189,
+        "characters": 246,
         "caseIds": [
           "beijing",
           "hong-kong",
@@ -906,9 +934,10 @@
         "sectionIds": [
           "section-1",
           "section-2",
-          "module-case-tibetan-plateau"
+          "module-case-arctic-region",
+          "module-case-yangtze-delta"
         ],
-        "characters": 197,
+        "characters": 248,
         "caseIds": [
           "arctic-region",
           "tibetan-plateau",
@@ -918,11 +947,12 @@
       {
         "id": "china-near-seas",
         "sectionIds": [
-          "bohai-gateway",
           "four-seas",
+          "bohai-gateway",
+          "taiwan-strait",
           "hainan-and-south-china-sea"
         ],
-        "characters": 232,
+        "characters": 255,
         "caseIds": [
           "bohai-strait",
           "taiwan-strait",
@@ -945,7 +975,7 @@
       "id": "china-terrain",
       "path": "public/reading/topics/china-terrain.json",
       "sections": 42,
-      "characters": 5165,
+      "characters": 9327,
       "sourceUrls": [
         "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm",
         "https://www.itpcas.cas.cn/kxcb/kpwz/201712/t20171206_4907477.html",
@@ -991,7 +1021,7 @@
       "id": "china-rivers",
       "path": "public/reading/topics/china-rivers.json",
       "sections": 25,
-      "characters": 2479,
+      "characters": 4738,
       "sourceUrls": [
         "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2719797.html",
         "https://slj.cq.gov.cn/ztzl_250/hzzjsst/tzgg_24017/201707/t20170705_6080714.html",
@@ -1025,7 +1055,7 @@
       "id": "world-terrain",
       "path": "public/reading/topics/world-terrain.json",
       "sections": 23,
-      "characters": 3624,
+      "characters": 6509,
       "sourceUrls": [
         "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
         "https://www.usgs.gov/publications/seismicity-earth-1900-2010-himalaya-and-vicinity",
@@ -1081,7 +1111,7 @@
       "id": "world-rivers",
       "path": "public/reading/topics/world-rivers.json",
       "sections": 17,
-      "characters": 1565,
+      "characters": 3930,
       "sourceUrls": [
         "https://science.nasa.gov/photojournal/nile-river-fluctuations-near-khartoum-sudan/",
         "https://science.nasa.gov/earth/earth-observatory/khartoum-sudan-5514/",
@@ -1118,7 +1148,7 @@
       "id": "map-climate",
       "path": "public/reading/topics/map-climate.json",
       "sections": 24,
-      "characters": 2704,
+      "characters": 5261,
       "sourceUrls": [
         "https://www.nature.com/articles/s41597-023-02549-6",
         "https://www.noaa.gov/jetstream/global/climate-zones/jetstream-max-addition-k-ppen-geiger-climate-subdivisions",
@@ -1156,7 +1186,7 @@
       "id": "map-population",
       "path": "public/reading/topics/map-population.json",
       "sections": 18,
-      "characters": 2173,
+      "characters": 3651,
       "sourceUrls": [
         "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
         "https://blogs.worldbank.org/en/sustainablecities/what-does-urban-mean",
@@ -1175,7 +1205,7 @@
       "id": "map-religion",
       "path": "public/reading/topics/map-religion.json",
       "sections": 7,
-      "characters": 1544,
+      "characters": 2106,
       "sourceUrls": [
         "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
         "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
@@ -1190,7 +1220,7 @@
       "id": "map-language",
       "path": "public/reading/topics/map-language.json",
       "sections": 10,
-      "characters": 2798,
+      "characters": 3524,
       "sourceUrls": [
         "https://www.unesco.org/en/languages-education/need-know?hub=66703",
         "https://glottolog.org/glottolog/glottologinformation",
@@ -1220,7 +1250,7 @@
       "id": "drylands",
       "path": "public/reading/topics/drylands.json",
       "sections": 17,
-      "characters": 1625,
+      "characters": 3437,
       "sourceUrls": [
         "https://science.nasa.gov/earth/earth-observatory/dust-storm-over-the-gobi-desert-79746/",
         "https://whc.unesco.org/en/list/1430/",
@@ -1255,7 +1285,7 @@
       "id": "china-regions",
       "path": "public/reading/topics/china-regions.json",
       "sections": 18,
-      "characters": 2087,
+      "characters": 4822,
       "sourceUrls": [
         "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm",
         "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html",
@@ -1301,7 +1331,7 @@
       "id": "china-city-environment",
       "path": "public/reading/topics/china-city-environment.json",
       "sections": 7,
-      "characters": 1136,
+      "characters": 2193,
       "sourceUrls": [
         "https://www.beijing.gov.cn/renwen/bjgk/",
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
@@ -1319,7 +1349,7 @@
       "id": "transport-trade",
       "path": "public/reading/topics/transport-trade.json",
       "sections": 24,
-      "characters": 2374,
+      "characters": 3928,
       "sourceUrls": [
         "https://www.zhengzhou.gov.cn/2026lh01/9888984.jhtml",
         "https://www.cas.cn/spx/202210/t20221008_4849995.shtml",
@@ -1355,7 +1385,7 @@
       "id": "earth-seasons",
       "path": "public/reading/topics/earth-seasons.json",
       "sections": 7,
-      "characters": 1213,
+      "characters": 2029,
       "sourceUrls": [
         "https://science.nasa.gov/earth/facts/",
         "https://spaceplace.nasa.gov/seasons/en/",
@@ -1367,7 +1397,7 @@
       "id": "earth-map-reading",
       "path": "public/reading/topics/earth-map-reading.json",
       "sections": 17,
-      "characters": 2506,
+      "characters": 3773,
       "sourceUrls": [
         "https://oceanservice.noaa.gov/facts/latitude.html",
         "https://oceanservice.noaa.gov/facts/longitude.html",
@@ -1386,7 +1416,7 @@
       "id": "china-provinces",
       "path": "public/reading/topics/china-provinces.json",
       "sections": 44,
-      "characters": 21744,
+      "characters": 18648,
       "sourceUrls": [
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
         "https://www.gov.cn/guoqing/2020-07/28/content_5530577.htm",
@@ -1520,7 +1550,7 @@
       "id": "energy-industry",
       "path": "public/reading/topics/energy-industry.json",
       "sections": 16,
-      "characters": 1651,
+      "characters": 3053,
       "sourceUrls": [
         "https://www.nea.gov.cn/2006-06/28/c_131215308.htm",
         "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/201705/t20170511_1196755.html",
@@ -1545,7 +1575,7 @@
       "id": "world-continents",
       "path": "public/reading/topics/world-continents.json",
       "sections": 10,
-      "characters": 3193,
+      "characters": 4447,
       "sourceUrls": [
         "https://science.nasa.gov/earth/water-on-earth/the-water-future-of-earths-third-pole/",
         "https://unstats.un.org/unsd/methodology/M49",
@@ -1579,7 +1609,7 @@
       "id": "world-oceans",
       "path": "public/reading/topics/world-oceans.json",
       "sections": 8,
-      "characters": 2483,
+      "characters": 3395,
       "sourceUrls": [
         "https://iho.int/uploads/user/pubs/misc/M3-E-2024_July.pdf",
         "https://www.ncei.noaa.gov/sites/default/files/2023-01/World%20Ocean%20Volumes.pdf",
@@ -1604,7 +1634,7 @@
       "id": "world-regional-comparison",
       "path": "public/reading/topics/world-regional-comparison.json",
       "sections": 7,
-      "characters": 1154,
+      "characters": 2718,
       "sourceUrls": [
         "https://education.nationalgeographic.org/resource/africa-physical-geography/",
         "https://education.nationalgeographic.org/resource/europe-physical-geography/",
@@ -1661,7 +1691,7 @@
       "id": "world-tectonics",
       "path": "public/reading/topics/world-tectonics.json",
       "sections": 25,
-      "characters": 3135,
+      "characters": 6415,
       "sourceUrls": [
         "https://pubs.usgs.gov/gip/dynamic/understanding.html",
         "https://whc.unesco.org/en/list/1152/",
@@ -1687,7 +1717,7 @@
       "id": "world-ecosystems",
       "path": "public/reading/topics/world-ecosystems.json",
       "sections": 18,
-      "characters": 1814,
+      "characters": 3681,
       "sourceUrls": [
         "https://www.nrcs.usda.gov/resources/education-and-teaching-materials/soil-facts",
         "https://www.usgs.gov/publications/soil-formation-chapter-6",
@@ -1718,7 +1748,7 @@
       "id": "world-polar-comparison",
       "path": "public/reading/topics/world-polar-comparison.json",
       "sections": 6,
-      "characters": 1545,
+      "characters": 2238,
       "sourceUrls": [
         "https://nsidc.org/learn/ask-scientist/how-does-antarctic-sea-ice-differ-arctic-sea-ice",
         "https://nsidc.org/learn/cryosphere-glossary/arctic",
@@ -1736,7 +1766,7 @@
       "id": "water-cycle",
       "path": "public/reading/topics/water-cycle.json",
       "sections": 8,
-      "characters": 2281,
+      "characters": 2976,
       "sourceUrls": [
         "https://www.usgs.gov/special-topics/water-science-school/water-cycle",
         "https://www.usgs.gov/water-science-school/science/groundwater-what-groundwater",
@@ -1756,7 +1786,7 @@
       "id": "earth-hazards",
       "path": "public/reading/topics/earth-hazards.json",
       "sections": 8,
-      "characters": 1456,
+      "characters": 2319,
       "sourceUrls": [
         "https://pubs.usgs.gov/fs/2004/3072/fs-2004-3072.html",
         "https://www.undrr.org/terminology/disaster-risk",
@@ -1777,7 +1807,7 @@
       "id": "weather-systems",
       "path": "public/reading/topics/weather-systems.json",
       "sections": 9,
-      "characters": 1165,
+      "characters": 2276,
       "sourceUrls": [
         "https://www.noaa.gov/jetstream/synoptic/origin-of-wind",
         "https://www.noaa.gov/jetstream/synoptic/air-masses",
@@ -1798,7 +1828,7 @@
       "id": "climate-change",
       "path": "public/reading/topics/climate-change.json",
       "sections": 10,
-      "characters": 1858,
+      "characters": 3164,
       "sourceUrls": [
         "https://science.nasa.gov/climate-change/causes/",
         "https://science.nasa.gov/climate-change/evidence/",
@@ -1820,7 +1850,7 @@
       "id": "landform-processes",
       "path": "public/reading/topics/landform-processes.json",
       "sections": 5,
-      "characters": 3084,
+      "characters": 4780,
       "sourceUrls": [
         "https://www.nps.gov/subjects/geology/landforms.htm",
         "https://www.nps.gov/subjects/geology/fluvial-landforms.htm",
@@ -1850,7 +1880,7 @@
       "id": "landform-landscapes",
       "path": "public/reading/topics/landform-landscapes.json",
       "sections": 9,
-      "characters": 6666,
+      "characters": 9156,
       "sourceUrls": [
         "https://www.nps.gov/subjects/geology/landforms.htm",
         "https://www.nps.gov/subjects/geology/fluvial-landforms.htm",
@@ -1930,7 +1960,7 @@
       "id": "china-near-seas",
       "path": "public/reading/topics/china-near-seas.json",
       "sections": 6,
-      "characters": 1511,
+      "characters": 2003,
       "sourceUrls": [
         "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf",
         "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm",
@@ -1953,8 +1983,8 @@
       "path": "media/reading/danxia-photo.jpg",
       "kind": "photo",
       "title": "丹霞山红层崖壁",
-      "alt": "丹霞山红层崖壁。广东丹霞山的红层峰体与陡崖。照片帮助看形态，岩性与成因还需结合地质资料。",
-      "caption": "广东丹霞山的红层峰体与陡崖。照片帮助看形态，岩性与成因还需结合地质资料。",
+      "alt": "丹霞山红层崖壁。广东丹霞山拔地而起的红层砂砾岩峰体与垂直赤壁，清晰呈现出水平层理与流水切割痕。",
+      "caption": "广东丹霞山拔地而起的红层砂砾岩峰体与垂直赤壁，清晰呈现出水平层理与流水切割痕。",
       "author": "xiquinhosilva",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -1973,8 +2003,8 @@
       "path": "media/reading/glacier-photo.jpg",
       "kind": "photo",
       "title": "优胜美地谷地",
-      "alt": "优胜美地谷地。美国优胜美地，从 Glacier Point 观察谷地。宽阔谷底与陡峭谷壁是讨论过去冰川作用的线索。",
-      "caption": "美国优胜美地，从 Glacier Point 观察谷地。宽阔谷底与陡峭谷壁是讨论过去冰川作用的线索。",
+      "alt": "优胜美地谷地。从美国优胜美地 Glacier Point 俯瞰：第四纪冰川刨出的宽阔 U 形谷底与近乎垂直的花岗岩绝壁一览无余。",
+      "caption": "从美国优胜美地 Glacier Point 俯瞰：第四纪冰川刨出的宽阔 U 形谷底与近乎垂直的花岗岩绝壁一览无余。",
       "author": "Tuxyso",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -1991,8 +2021,8 @@
       "path": "media/reading/coast-photo.jpg",
       "kind": "photo",
       "title": "澳大利亚十二使徒岩岸",
-      "alt": "澳大利亚十二使徒岩岸。澳大利亚坎贝尔港国家公园的海蚀柱与崖壁，摄于 2007 年。岩柱形态会随侵蚀继续变化。",
-      "caption": "澳大利亚坎贝尔港国家公园的海蚀柱与崖壁，摄于 2007 年。岩柱形态会随侵蚀继续变化。",
+      "alt": "澳大利亚十二使徒岩岸。澳大利亚坎贝尔港国家公园的海蚀崖与海蚀柱（摄于 2007 年），南大洋涌浪至今仍在不断拍击掏蚀崖基。",
+      "caption": "澳大利亚坎贝尔港国家公园的海蚀崖与海蚀柱（摄于 2007 年），南大洋涌浪至今仍在不断拍击掏蚀崖基。",
       "author": "Brian W. Schaller",
       "license": "FAL",
       "licenseUrl": "http://artlibre.org/licence/lal/en",
@@ -2009,8 +2039,8 @@
       "path": "media/reading/dunes-photo.jpg",
       "kind": "photo",
       "title": "纳米布沙丘",
-      "alt": "纳米布沙丘。纳米比亚纳米布—诺克卢福公园的沙丘，摄于 2011 年。明暗坡面显示沙脊与坡度差别。",
-      "caption": "纳米比亚纳米布—诺克卢福公园的沙丘，摄于 2011 年。明暗坡面显示沙脊与坡度差别。",
+      "alt": "纳米布沙丘。纳米比亚纳米布—诺克卢福公园的高大沙丘（摄于 2011 年），锐利的沙脊线分出迎风缓坡与背风陡滑面。",
+      "caption": "纳米比亚纳米布—诺克卢福公园的高大沙丘（摄于 2011 年），锐利的沙脊线分出迎风缓坡与背风陡滑面。",
       "author": "Yathin S Krishnappa",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -2029,8 +2059,8 @@
       "path": "media/reading/river-photo.jpg",
       "kind": "photo",
       "title": "长江三峡河谷",
-      "alt": "长江三峡河谷。长江三峡的水面与两侧山坡。照片显示局部河谷，不能据此推断整条长江的断面。",
-      "caption": "长江三峡的水面与两侧山坡。照片显示局部河谷，不能据此推断整条长江的断面。",
+      "alt": "长江三峡河谷。长江切穿巫山褶皱带形成的深邃峡谷，两岸陡坡夹峙出湍急江面与高落差水能。",
+      "caption": "长江切穿巫山褶皱带形成的深邃峡谷，两岸陡坡夹峙出湍急江面与高落差水能。",
       "author": "Jan Kranendonk (https://www.jankranendonk.nl)",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -2049,8 +2079,8 @@
       "path": "media/reading/volcano-photo.jpg",
       "kind": "photo",
       "title": "河口湖望富士山",
-      "alt": "河口湖望富士山。日本河口湖附近所见富士山。对称外形提供火山景观的观察入口，内部结构需要地质资料解释。",
-      "caption": "日本河口湖附近所见富士山。对称外形提供火山景观的观察入口，内部结构需要地质资料解释。",
+      "alt": "河口湖望富士山。从日本河口湖远眺富士山，对称优雅的圆锥轮廓是多次玄武岩喷发与火山灰层层堆叠的杰作。",
+      "caption": "从日本河口湖远眺富士山，对称优雅的圆锥轮廓是多次玄武岩喷发与火山灰层层堆叠的杰作。",
       "author": "Midori",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -2069,8 +2099,8 @@
       "path": "media/reading/terraces-photo.jpg",
       "kind": "photo",
       "title": "广西龙脊梯田",
-      "alt": "广西龙脊梯田。广西龙胜龙脊梯田。台阶状农田使坡地利用和水的管理变得可见，具体灌排仍需现场资料。",
-      "caption": "广西龙胜龙脊梯田。台阶状农田使坡地利用和水的管理变得可见，具体灌排仍需现场资料。",
+      "alt": "广西龙脊梯田。广西龙胜龙脊梯田。原本容易跑水的山坡被修成逐级水平的田面与田埂，把顺坡而下的雨水一层层蓄在稻田里。",
+      "caption": "广西龙胜龙脊梯田。原本容易跑水的山坡被修成逐级水平的田面与田埂，把顺坡而下的雨水一层层蓄在稻田里。",
       "author": "Rutger van der Maar",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -2087,8 +2117,8 @@
       "path": "media/reading/port-photo.jpg",
       "kind": "photo",
       "title": "鹿特丹港航拍",
-      "alt": "鹿特丹港航拍。荷兰鹿特丹港，摄于 2017 年。港池、码头与陆上设施说明港口如何衔接海陆运输。",
-      "caption": "荷兰鹿特丹港，摄于 2017 年。港池、码头与陆上设施说明港口如何衔接海陆运输。",
+      "alt": "鹿特丹港航拍。荷兰鹿特丹港航拍（摄于 2017 年），深水港池、集装箱码头与莱茵河内河水道紧密衔接。",
+      "caption": "荷兰鹿特丹港航拍（摄于 2017 年），深水港池、集装箱码头与莱茵河内河水道紧密衔接。",
       "author": "Olivier Cleynen",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -2107,8 +2137,8 @@
       "path": "media/reading/guilin-photo.jpg",
       "kind": "photo",
       "title": "桂林漓江岩溶景观",
-      "alt": "桂林漓江岩溶景观。照片拍于广西阳朔的漓江沿岸。留意山峰的基部是否连在一起，再与岩溶剖面图对照。地图标记的是桂林喀斯特漓江组成地的参考点。",
-      "caption": "照片拍于广西阳朔的漓江沿岸。留意山峰的基部是否连在一起，再与岩溶剖面图对照。地图标记的是桂林喀斯特漓江组成地的参考点。",
+      "alt": "桂林漓江岩溶景观。广西阳朔漓江沿岸的孤峰与峰林，石灰岩溶蚀把平地上的石峰雕成拔地而起的尖塔。",
+      "caption": "广西阳朔漓江沿岸的孤峰与峰林，石灰岩溶蚀把平地上的石峰雕成拔地而起的尖塔。",
       "author": "Huangdan2060",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -2123,12 +2153,251 @@
       "processing": "Wikimedia Commons 提供的缩略图或原文件；未修改画面，照片不合并授予项目原创内容许可。"
     },
     {
+      "id": "tarim-january",
+      "path": "media/reading/tarim-january.webp",
+      "kind": "photo",
+      "title": "一月的塔里木盆地",
+      "alt": "冬季卫星影像中，褐色的塔克拉玛干沙漠夹在两列积雪山地之间。",
+      "caption": "2011 年 1 月 26 日，天山和昆仑山的积雪在盆地两侧连成白带，山间的盆地大部呈沙褐色。",
+      "author": "NASA GSFC / MODIS Rapid Response Team",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/",
+      "width": 1440,
+      "height": 800,
+      "placeIds": [
+        "tarim-basin"
+      ],
+      "comparison": {
+        "otherId": "tarim-august",
+        "title": "到了夏天，沙漠哪里变绿了？",
+        "prompt": "盯住盆地北缘，再切到八月。沿河的绿带与沙漠腹地，各有什么变化？",
+        "labels": [
+          "1 月 26 日",
+          "8 月 6 日"
+        ]
+      },
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011026_lrg.jpg",
+      "originalSha256": "d363ecf2edfbae2c9789b39cc155b456a30ccb86706826cf66a0f6e908f0859a",
+      "observedAt": "2011-01-26",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "15c899125b9215b3125b8787b288ade60361a4a05c6b60254e444fed3b1ae53a",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "tarim-august",
+      "path": "media/reading/tarim-august.webp",
+      "kind": "photo",
+      "title": "八月的塔里木盆地",
+      "alt": "夏季卫星影像中，绿带沿盆地边缘和河道延伸，中央仍是大片沙地。",
+      "caption": "2011 年 8 月 6 日，山上的季节性积雪已经退去许多。盆地边缘和河谷的植被连成绿带，大片沙地仍呈褐色。",
+      "author": "NASA GSFC / MODIS Rapid Response Team",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/",
+      "width": 1440,
+      "height": 800,
+      "placeIds": [
+        "tarim-basin"
+      ],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011218_lrg.jpg",
+      "originalSha256": "b7630eebb902def47d84d66db1a0b70ff16e9055a1be237f6fc34037e5abb443",
+      "observedAt": "2011-08-06",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "c84fe52e6285f90ee5fad87981d90b96c1c9c5d91cd27fc4d6f51744bbc665fc",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "mamore-1985",
+      "path": "media/reading/mamore-1985.webp",
+      "kind": "photo",
+      "title": "1985 年的马莫雷河",
+      "alt": "林地中的马莫雷河在宽阔平原上绕出一连串紧靠的弯道。",
+      "caption": "1985 年 6 月 11 日，Landsat 5 拍下亚马孙流域的马莫雷河。浅色河道在林地间反复转弯，内岸可见裸露的沙洲。",
+      "author": "NASA Earth Observatory / Jesse Allen，USGS Landsat 数据",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+      "width": 1110,
+      "height": 800,
+      "placeIds": [],
+      "comparison": {
+        "otherId": "mamore-2014",
+        "title": "河弯还在原来的位置吗？",
+        "prompt": "先认准左侧浅色湖泊，再切换年份。以湖为参照，看旁边的主河道移到了哪里。",
+        "labels": [
+          "1985 年",
+          "2014 年"
+        ]
+      },
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_tm5_1985162_lrg.jpg",
+      "originalSha256": "9243e82232c091974baac797d199706b70376d4c0af46b3de6db8fa1adb3a78a",
+      "observedAt": "1985-06-11",
+      "processing": "按原图像素框 (410, 800, 1520, 1600) 裁取局部，等比缩小并转为 WebP。",
+      "sha256": "90ec51a338a2a93ca8dce5e4409096210d779635dad45ebd8d94107d43b01dc7",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "mamore-2014",
+      "path": "media/reading/mamore-2014.webp",
+      "kind": "photo",
+      "title": "2014 年的马莫雷河",
+      "alt": "同一片林地里，主河道的弯曲位置已经移动，部分旧弯道留在河旁。",
+      "caption": "2014 年 7 月 13 日，Landsat 8 再次拍下这段河道。对照旧影像，可以认出新河弯和脱离主流的弧形水道。",
+      "author": "NASA Earth Observatory / Jesse Allen，USGS Landsat 数据",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+      "width": 1110,
+      "height": 800,
+      "placeIds": [],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_oli_2014194_lrg.jpg",
+      "originalSha256": "64a6dd380f88cde112d314921d1e1ebd4de3bb3156208673d35bbcf686f206f2",
+      "observedAt": "2014-07-13",
+      "processing": "按原图像素框 (410, 800, 1520, 1600) 裁取局部，等比缩小并转为 WebP。",
+      "sha256": "fb335eaa82c416c956c904ec0d01f5bce527dc8fc0e6b8f3d7778eada8651ed3",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "tibet-lakes",
+      "path": "media/reading/tibet-lakes.webp",
+      "kind": "photo",
+      "title": "从喜马拉雅山脊到高原湖群",
+      "alt": "青藏高原南部的真实影像，深色湖泊散布在山脊以北。",
+      "caption": "2008 年 12 月 18 日，Terra 卫星拍下青藏高原南部。白色山脊沿高原南缘伸展，往北是较为开阔的褐色地面，其间散布着深蓝色的湖泊。",
+      "author": "NASA GSFC / Jeff Schmaltz，MODIS Rapid Response Team",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/tibet-36252/",
+      "width": 1440,
+      "height": 1125,
+      "placeIds": [
+        "tibetan-plateau",
+        "himalayas"
+      ],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/36000/36252/tibet_tmo_2008353_lrg.jpg",
+      "originalSha256": "9cf51a545dce3bf36b6dc46aadad5f00198e455c3e51065dd9bef29597a1a6a7",
+      "observedAt": "2008-12-18",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "433973d0b0ee9258f03fc1e0773c9e931561c4f9f0bae3e46b54234aaccecb5a",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "nile-lights",
+      "path": "media/reading/nile-lights.webp",
+      "kind": "photo",
+      "title": "尼罗河谷的夜间灯光",
+      "alt": "暗色地面上，一条弯曲的亮带在尼罗河三角洲展开。",
+      "caption": "2012 年 10 月 13 日，卫星记录到一线灯光沿尼罗河谷向北延伸，在开罗以北散成扇形。灯光勾勒出聚落的走向，亮度还受照明条件影响，不能直接换算成居民人数。",
+      "author": "NASA Earth Observatory / Jesse Allen、Robert Simmon，Suomi NPP VIIRS 数据",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/city-lights-illuminate-the-nile-79807/",
+      "width": 1238,
+      "height": 1200,
+      "placeIds": [
+        "nile"
+      ],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79807/nile_vir_2012287_lrg.jpg",
+      "originalSha256": "793f78affca737992abc35cfc3fb08dc7ad2b503cae88dab71028fb668c55a42",
+      "observedAt": "2012-10-13",
+      "processing": "按原图像素框 (1060, 1050, 2350, 2300) 裁取局部，等比缩小并转为 WebP。",
+      "sha256": "50596588aefcd9d9cdaadef86abd048c7c337b25ecbc189cadf0c8a0a249e3e4",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "bering-ice",
+      "path": "media/reading/bering-ice.webp",
+      "kind": "photo",
+      "title": "白令海峡以南的海冰",
+      "alt": "白令海北部海面上，不规则冰块聚集在冰缘内侧。",
+      "caption": "2008 年 2 月 5 日，白令海北部的冰块在海面拼接成片。沿冰缘向南看，碎冰逐渐变细，露出开阔的深色海水。",
+      "author": "NASA GSFC / Jeff Schmaltz，MODIS Rapid Response Team",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/sea-ice-in-the-bering-strait-8511/",
+      "width": 1440,
+      "height": 1101,
+      "placeIds": [],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/8000/8511/Alaska_AMO_2008036_lrg.jpg",
+      "originalSha256": "1733c834283800878e1384a770c915e3c9f0c01a851560c69df9cff3f97a458b",
+      "observedAt": "2008-02-05",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "fb437020f56a6b074e8be10cb1e9e600da73cac04f5adff0af57cf450a0d27cb",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "larsen-shelf",
+      "path": "media/reading/larsen-shelf.webp",
+      "kind": "photo",
+      "title": "南极半岛边缘的拉森冰架",
+      "alt": "浅色冰架边缘外，形状和大小各异的冰山散布在深色海面。",
+      "caption": "2000 年 2 月 21 日，Landsat 7 拍到冰架边缘和海面上已经分离的冰山。冰架是陆上冰流延伸到海面的部分，崩出的冰块可以随海水漂移。",
+      "author": "Landsat 7 Science Team / NASA GSFC",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/larsen-ice-shelf-antarctica-1102/",
+      "width": 1210,
+      "height": 1200,
+      "placeIds": [],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/1000/1102/landsat_larsen_feb2000_lrg.jpg",
+      "originalSha256": "db85308c2deefb3c2adb4b16040fcd748205f6cce8d611f961746313b7aa30be",
+      "observedAt": "2000-02-21",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "d3e80bdbda9cfe9dac41baa5fa40f124583a11ca4eddcb111a5b32a779e590a7",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "isabel-eye",
+      "path": "media/reading/isabel-eye.webp",
+      "kind": "photo",
+      "title": "从卫星看飓风伊莎贝尔",
+      "alt": "热带气旋的白色云带呈螺旋状，围绕清晰的小风眼。",
+      "caption": "2003 年 9 月 10 日，Aqua 卫星拍下热带大西洋上的伊莎贝尔。中心一小块较少云的区域是风眼，外围的云带向内盘旋。",
+      "author": "NASA GSFC / Jacques Descloitres，MODIS Land Rapid Response Team",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/hurricane-isabel-12120/",
+      "width": 1440,
+      "height": 1108,
+      "placeIds": [],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/12000/12120/Isabel_amo2003253_lrg.jpg",
+      "originalSha256": "088e795316841097150f964912bc93770140f7dd8d0b76af1c314fc13d3433c2",
+      "observedAt": "2003-09-10",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "7218cb2454f50746b351a78a7bb275784a466f0694e56e462627cfd73c1aae9c",
+      "accessedAt": "2026-12-03"
+    },
+    {
+      "id": "yangtze-sediment",
+      "path": "media/reading/yangtze-sediment.webp",
+      "kind": "photo",
+      "title": "长江口外的冬季泥沙",
+      "alt": "黄褐色浑水从江苏沿海向外呈扇状铺开，与外海的蓝绿色相接。",
+      "caption": "2024 年 2 月 12 日，江苏沿海外的浅褐色浑水向外海展开。河流带来泥沙，潮流也能搅起海床上的沉积物。水色显示的是当日悬浮物的分布，不能据此划定河口边界。",
+      "author": "NASA Earth Observatory / Wanmei Liang，NOAA-20 VIIRS 数据",
+      "license": "NASA 影像使用说明",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/",
+      "width": 1160,
+      "height": 773,
+      "placeIds": [
+        "yangtze-delta"
+      ],
+      "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/152000/152478/yangtzeriversediment_vir2_20240212_lrg.jpg",
+      "originalSha256": "7793543333f0d2b7ce2dd444c34fe3215a0c3e64459080e903e4757cabf40014",
+      "observedAt": "2024-02-12",
+      "processing": "保留完整画幅，等比缩小并转为 WebP。",
+      "sha256": "d24a7db792a1ea544ee98bf54e9b10a359b8c38b325202aca4a891a87941e954",
+      "accessedAt": "2026-12-03"
+    },
+    {
       "id": "china-plateaus-illustration",
       "path": "media/reading/china-plateaus-illustration.webp",
       "kind": "illustration",
       "title": "中国四大高原位置示意",
-      "alt": "中国四大高原位置示意。青藏高原在西南部，内蒙古高原在北部，黄土高原在其南侧，云贵高原在西南地区东部。四色用于辨认相对位置；色块和地形纹理均为示意，不代表精确边界或实测高程。",
-      "caption": "青藏高原在西南部，内蒙古高原在北部，黄土高原在其南侧，云贵高原在西南地区东部。四色用于辨认相对位置；色块和地形纹理均为示意，不代表精确边界或实测高程。",
+      "alt": "中国四大高原位置示意。青藏高原雄踞西南，内蒙古高原绵延北部，黄土高原紧邻其南，云贵高原居西南东部；色块标示大致分布，不代表精确边界。",
+      "caption": "青藏高原雄踞西南，内蒙古高原绵延北部，黄土高原紧邻其南，云贵高原居西南东部；色块标示大致分布，不代表精确边界。",
       "author": "山河图 · AI 辅助制图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2144,8 +2413,8 @@
         "loess-plateau",
         "yunnan-guizhou-plateau"
       ],
-      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "0cce01305c1ce6a5c96e6896f08be0b0fe7d66f9c9b16a7b48bb8510d4c013c5",
+      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "a0cebc56883c7dbebd7bac9497d1ce7d366088a9b077b85e4d39f8b6684aeaa3",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2158,8 +2427,8 @@
       "path": "media/reading/china-basins-illustration.webp",
       "kind": "illustration",
       "title": "中国四大盆地位置示意",
-      "alt": "中国四大盆地位置示意。位置示意：天山南北分别是塔里木、准噶尔盆地；柴达木盆地位于青藏高原东北部，四川盆地位于高原东侧。色块用于辨认相对位置，不代表精确边界。",
-      "caption": "位置示意：天山南北分别是塔里木、准噶尔盆地；柴达木盆地位于青藏高原东北部，四川盆地位于高原东侧。色块用于辨认相对位置，不代表精确边界。",
+      "alt": "中国四大盆地位置示意。位置示意：天山南北分别夹出塔里木与准噶尔两大内陆盆地；柴达木盆地高悬青藏高原东北缘，四川盆地坐落在高原东侧。",
+      "caption": "位置示意：天山南北分别夹出塔里木与准噶尔两大内陆盆地；柴达木盆地高悬青藏高原东北缘，四川盆地坐落在高原东侧。",
       "author": "山河图 · AI 辅助制图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2175,8 +2444,8 @@
         "qaidam-basin",
         "sichuan-basin"
       ],
-      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "7578750ea83ab13d5a225a0ddbe3c615115934bbfbd84406c14772368995ecb8",
+      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "366f3cc7164a14dc4ae69d91c59015bd576750d4f6dff912966f2992f930a201",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2189,8 +2458,8 @@
       "path": "media/reading/china-plains-illustration.webp",
       "kind": "illustration",
       "title": "中国三大平原位置示意",
-      "alt": "中国三大平原位置示意。位置示意：沿东部由北向南辨认东北、华北和长江中下游平原。色块概括位置关系，长江中下游的低地由多片沿江、沿湖平原组成，并非一整块连续平地。",
-      "caption": "位置示意：沿东部由北向南辨认东北、华北和长江中下游平原。色块概括位置关系，长江中下游的低地由多片沿江、沿湖平原组成，并非一整块连续平地。",
+      "alt": "中国三大平原位置示意。位置示意：中国东部由北向南依次铺开东北平原、华北平原与长江中下游沿江沿湖平原。",
+      "caption": "位置示意：中国东部由北向南依次铺开东北平原、华北平原与长江中下游沿江沿湖平原。",
       "author": "山河图 · AI 辅助制图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2205,8 +2474,8 @@
         "north-china-plain",
         "yangtze-middle-lower-plain"
       ],
-      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "0eedd1dba459453ab5a88212f012b8984dd03182ad3cad13d9876ab29f4a449f",
+      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "340e9e36b5c32d2044507b87c8f4eae3454fa35fc1f2beb2bbc58fc40229e16c",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2219,8 +2488,8 @@
       "path": "media/reading/china-mountains-illustration.webp",
       "kind": "illustration",
       "title": "中国主要山脉走向示意",
-      "alt": "中国主要山脉走向示意。本图选择文中讨论的六条山脉，突出它们与相邻高原、盆地和平原的位置关系。虚线仅示主要走向，不代表实测山脊线或山脉完整范围。",
-      "caption": "本图选择文中讨论的六条山脉，突出它们与相邻高原、盆地和平原的位置关系。虚线仅示主要走向，不代表实测山脊线或山脉完整范围。",
+      "alt": "中国主要山脉走向示意。走向示意：天山、昆仑、喜马拉雅、祁连、秦岭与大兴安岭六条主干山脉如何围合出周边的高原、盆地与平原。",
+      "caption": "走向示意：天山、昆仑、喜马拉雅、祁连、秦岭与大兴安岭六条主干山脉如何围合出周边的高原、盆地与平原。",
       "author": "山河图 · AI 辅助制图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2238,8 +2507,8 @@
         "qinling",
         "greater-khingan"
       ],
-      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "936115650e5e006526d165cebb17b1e36c2856d48b9658fdd99413336c3b5245",
+      "processing": "使用 OpenAI 内置 imagegen 生成示意插图；保留原始构图，转为 JPEG 供网页按需加载。依据所列参考资料核对名称、总体方向与相邻关系；未作坐标配准、逐点边界或高程核验，不作为交互地图几何输入。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "5e7b45c737e9306589aa6a239d5a4cfdf61bcd7569d747301da7724bd632f2fd",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2264,8 +2533,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "a2008a98c5757b3aab9ef37b8eef039eb8f3fcf8bf571c262eed6ba81372c267",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "e694f43e0d7dde2b7a98de292a8c995d5958014ecc1e10424b2a723ce0d250c9",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2290,8 +2559,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "9931f80de2b08d3d2f19355c3b6ea52c03141ca7adb975f7a179853c44d264e5",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "86152726a0b28e76afc14ed0489ab8a8aaf6dda0af15402c94b3f0de16aee0d7",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2304,8 +2573,8 @@
       "path": "media/reading/karst-landscape-illustration.webp",
       "kind": "illustration",
       "title": "喀斯特的地表与地下",
-      "alt": "喀斯特的地表与地下。水沿裂隙进入可溶岩层，溶蚀扩大通道，形成落水洞、溶洞和泉等相连的地貌。图为多种形态的组合示意，不能用于推断具体洞穴的大小与水路。",
-      "caption": "水沿裂隙进入可溶岩层，溶蚀扩大通道，形成落水洞、溶洞和泉等相连的地貌。图为多种形态的组合示意，不能用于推断具体洞穴的大小与水路。",
+      "alt": "喀斯特的地表与地下。剖面示意：雨水沿石灰岩裂隙下渗溶蚀，地表发育峰林与落水洞，地下连通溶洞、暗河与出露泉口。",
+      "caption": "剖面示意：雨水沿石灰岩裂隙下渗溶蚀，地表发育峰林与落水洞，地下连通溶洞、暗河与出露泉口。",
       "author": "山河图 · AI 辅助绘图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2316,8 +2585,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "2f9a03e2cde304567616ac4e1c07d45efa1f07bbc9f8bce34c9450c4894d7298",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "e4c1ae96747f5c7c83a33c86b06c82bcd61e7e23856fd16cc0b3f7a8cc1c7df1",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2342,8 +2611,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "1b71bb7ade653b3a832a65420c67e803ac98c5d1dba08543a554881541397b94",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "e60961eb9064ecf57776f1a28454169324356d555d02eec979cebe1a8dc791cb",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2356,8 +2625,8 @@
       "path": "media/reading/ecosystem-landscapes-illustration.webp",
       "kind": "illustration",
       "title": "森林、草原与荒漠景观",
-      "alt": "森林、草原与荒漠景观。森林、草原和荒漠的植被覆盖、根系与地表形态不同。这是三种景观的独立示意，并非真实地理剖面或固定的演替顺序；图中不表示气候分类阈值。",
-      "caption": "森林、草原和荒漠的植被覆盖、根系与地表形态不同。这是三种景观的独立示意，并非真实地理剖面或固定的演替顺序；图中不表示气候分类阈值。",
+      "alt": "森林、草原与荒漠景观。景观示意：从郁闭森林、开阔草原到稀疏荒漠，水热差异直接改写地表植被覆盖、根系深度与外貌。",
+      "caption": "景观示意：从郁闭森林、开阔草原到稀疏荒漠，水热差异直接改写地表植被覆盖、根系深度与外貌。",
       "author": "山河图 · AI 辅助绘图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2368,8 +2637,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "f54df7b6fe03c6ce915aee716eafeaa399f30b00df182f668edcd8d0582eebb1",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "af8927ceb65a87d99bd36e809e75d3a147b47026e9ea574dee897b1a66851aa1",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2382,8 +2651,8 @@
       "path": "media/reading/city-water-landscape-illustration.webp",
       "kind": "illustration",
       "title": "雨水穿过城市的不同路径",
-      "alt": "雨水穿过城市的不同路径。硬化地面使更多雨水形成径流，绿地和雨水花园则可暂存雨水并促进下渗。排水管网与河道共同影响雨水去向。概念示意不对应具体城市，也不是工程设计图。",
-      "caption": "硬化地面使更多雨水形成径流，绿地和雨水花园则可暂存雨水并促进下渗。排水管网与河道共同影响雨水去向。概念示意不对应具体城市，也不是工程设计图。",
+      "alt": "雨水穿过城市的不同路径。过程示意：硬化路面把雨水快速汇成地表径流，绿地与雨水花园则负责滞蓄下渗，与排水管网、河道共同分担城市暴雨。",
+      "caption": "过程示意：硬化路面把雨水快速汇成地表径流，绿地与雨水花园则负责滞蓄下渗，与排水管网、河道共同分担城市暴雨。",
       "author": "山河图 · AI 辅助绘图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2395,8 +2664,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "bf361be97a3cd3c59e101e819cf6a94f193bd336bfe5cc21b697f44c38c50412",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "5eaa9fc554f42a44ad53ee0b130c60fe5701ff7fcf595a557b2fe957d71b831f",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2409,8 +2678,8 @@
       "path": "media/reading/glacier-valley-illustration.webp",
       "kind": "illustration",
       "title": "冰川与它留下的谷地",
-      "alt": "冰川与它留下的谷地。左图表现冰川占据谷地，右图表现退缩后暴露的U形谷和冰碛。两幅是同一谷地的两种概念状态，不是特定冰川的历史复原，也不表示变化所需时间。",
-      "caption": "左图表现冰川占据谷地，右图表现退缩后暴露的U形谷和冰碛。两幅是同一谷地的两种概念状态，不是特定冰川的历史复原，也不表示变化所需时间。",
+      "alt": "冰川与它留下的谷地。左图展示山谷冰川沿谷底刨蚀推进，右图展示冰川退缩后露出的宽阔 U 形谷与冰碛堆积。",
+      "caption": "左图展示山谷冰川沿谷底刨蚀推进，右图展示冰川退缩后露出的宽阔 U 形谷与冰碛堆积。",
       "author": "山河图 · AI 辅助绘图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2421,8 +2690,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "501b7b1b85750035b2f98469a5045dbb16cbc8b98e48a4d448616d5ae6fb630a",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "ef3039eb778d5988e392558301fbc9fb45066fef8bbc2b26b58f45b4eb509037",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2435,8 +2704,8 @@
       "path": "media/reading/coast-landforms-illustration.webp",
       "kind": "illustration",
       "title": "岩岸侵蚀与沙岸堆积",
-      "alt": "岩岸侵蚀与沙岸堆积。岩岸上可见海蚀崖、海蚀拱与海蚀柱；沙质岸段可形成沙嘴及受其遮蔽的潟湖。两幅为独立的地貌情景示意，并非同一岸线先后变化的两个阶段。",
-      "caption": "岩岸上可见海蚀崖、海蚀拱与海蚀柱；沙质岸段可形成沙嘴及受其遮蔽的潟湖。两幅为独立的地貌情景示意，并非同一岸线先后变化的两个阶段。",
+      "alt": "岩岸侵蚀与沙岸堆积。地貌示意：基岩海岸在海浪拍击下雕出海蚀崖、海蚀拱与海蚀柱；沙质海岸则在沿岸输沙作用下堆出沙嘴与潟湖。",
+      "caption": "地貌示意：基岩海岸在海浪拍击下雕出海蚀崖、海蚀拱与海蚀柱；沙质海岸则在沿岸输沙作用下堆出沙嘴与潟湖。",
       "author": "山河图 · AI 辅助绘图",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -2447,8 +2716,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "3b3489634ea74d1157f0b4e6b99e2543b550ce021f94e65dda1f918fdc470449",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "7960fec3661e93070bf7231e3436c022691a0c3a77a8bbfb2580a87e735ee49b",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2474,8 +2743,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "02b7974abafbc82f04ecc4205c79e44e57ead952740dbc76570e482443fb78ae",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "3ac7ecd44d401c9eae3bdc063dbb4b16529ff4eebe7e452fa4ee1e9014e2a9c7",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2500,8 +2769,8 @@
       "width": 1536,
       "height": 1024,
       "placeIds": [],
-      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。；发布图以 WebP quality 90 编码，保留原像素尺寸，未裁切或修改文字。",
-      "sha256": "aa63c74afac9fb045c824b53c1aebe22ef9a9de43bd3c4c9ef0f2379a1930904",
+      "processing": "使用 OpenAI 内置 imagegen 生成概念插图，保留画面并转为 JPEG 供本地按需加载。逐图检查中文标注、关系与流向，结合所列科普资料核对；画中地貌为解释性组合，不对应实测范围、剖面或历史影像。未作外部专家审定。发布图从留存的原尺寸 JPEG 以 WebP quality 76 编码，保留原像素尺寸，未裁切或修改文字。",
+      "sha256": "36a55302ffbcac47519d09d1acf91f2ccb2f71eb3e11a13f6551a9dfe6ab8ebc",
       "accessedAt": "2026-11-12",
       "generation": {
         "tool": "OpenAI imagegen (built-in)",
@@ -2514,8 +2783,8 @@
       "path": "media/reading/plateaus.svg",
       "kind": "diagram",
       "title": "高原与平原：先看区域高差",
-      "caption": "剖面中的高原面仍有谷地，平原也有小幅起伏。图示强调相对关系，不表示实测海拔。",
-      "alt": "高原与平原：先看区域高差。剖面中的高原面仍有谷地，平原也有小幅起伏。图示强调相对关系，不表示实测海拔。",
+      "caption": "剖面对比高原与平原的相对起伏：高原面常被深切河谷打断，平原内部也会有温和起伏。",
+      "alt": "高原与平原：先看区域高差。剖面对比高原与平原的相对起伏：高原面常被深切河谷打断，平原内部也会有温和起伏。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -2554,7 +2823,7 @@
         "https://www.worldbank.org/en/news/feature/2024/05/14/greening-viet-nam-s-rice-bowl-a-mekong-delta-success-story",
         "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
       ],
-      "sha256": "b5d661975cbb8c927eb66a342cf32259c6dbf8631276dbfd577006b284c5e0b7",
+      "sha256": "66c4905bca691dfb699b2090448234ed6d132bb7ad5efaa70488f8fd223886d0",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -2942,8 +3211,8 @@
       "path": "media/reading/sea-passage.svg",
       "kind": "diagram",
       "title": "天然海峡与人工运河",
-      "caption": "两侧陆地之间的天然水道与人工贯通的航道，连接方式不同。平面图为概念示意，不是实际航线。",
-      "alt": "天然海峡与人工运河。两侧陆地之间的天然水道与人工贯通的航道，连接方式不同。平面图为概念示意，不是实际航线。",
+      "caption": "天然海峡夹在两岸陆地之间，人工运河则硬生生切开地峡，把原本被陆地隔开的两片海域直接打通。",
+      "alt": "天然海峡与人工运河。天然海峡夹在两岸陆地之间，人工运河则硬生生切开地峡，把原本被陆地隔开的两片海域直接打通。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -2966,7 +3235,7 @@
         "https://pancanal.com/en/panama-canal-prepares-for-the-impact-of-climate-events/",
         "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/research/applied-science/precis/dissy1808.pdf"
       ],
-      "sha256": "e2b07e66881696306591c4bfcf77e769e0981c4c7edc30e746a84c0169c72443",
+      "sha256": "237f84dfc494732a10a4254161b8d5ac7d263cdefc268d782b77dfe36583cb0a",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -3323,8 +3592,8 @@
       "path": "media/reading/transport.svg",
       "kind": "diagram",
       "title": "港口与枢纽要放回网络中理解",
-      "caption": "节点的作用来自与其他节点的连接及其服务能力。线条表示概念联系，不代表真实路线、运量或航迹。",
-      "alt": "港口与枢纽要放回网络中理解。节点的作用来自与其他节点的连接及其服务能力。线条表示概念联系，不代表真实路线、运量或航迹。",
+      "caption": "港口与陆路枢纽的价值不只在自身位置，更在于它把产地、内陆城市、海上通道与消费市场编织进同一张高效网络。",
+      "alt": "港口与枢纽要放回网络中理解。港口与陆路枢纽的价值不只在自身位置，更在于它把产地、内陆城市、海上通道与消费市场编织进同一张高效网络。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -3351,7 +3620,7 @@
         "https://pancanal.com/en/history-of-the-panama-canal/",
         "https://pancanal.com/en/panama-canal-prepares-for-the-impact-of-climate-events/"
       ],
-      "sha256": "97abd666c342f50a4b2d277e972b493f131a3a47d4c1026456a6e451f6c3ced2",
+      "sha256": "b143c5cdd8ed73db436f62851650d752d54d09a60e273c5fbd6de9a93ea289b1",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -3384,8 +3653,8 @@
       "path": "media/reading/contours.svg",
       "kind": "diagram",
       "title": "同一等高距下，疏密反映坡度",
-      "caption": "闭合等高线需结合数值判断高低。此图为理想山丘平面示意，不能用作实际地形测量。",
-      "alt": "同一等高距下，疏密反映坡度。闭合等高线需结合数值判断高低。此图为理想山丘平面示意，不能用作实际地形测量。",
+      "caption": "等高线越密集坡度越陡，越稀疏坡度越缓；配合数值标注即可一眼判断山顶与洼地。",
+      "alt": "同一等高距下，疏密反映坡度。等高线越密集坡度越陡，越稀疏坡度越缓；配合数值标注即可一眼判断山顶与洼地。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -3397,7 +3666,7 @@
         "https://oceanservice.noaa.gov/facts/longitude.html",
         "https://www.usgs.gov/educational-resources/topographic-mapping"
       ],
-      "sha256": "0e80ef4d163ff6f437f4e9cadd4f3bc9a8532ab463d5023b35e1b99de012cdca",
+      "sha256": "37a8b1ef9a427e063391bae4b15a2e5fd48e3ed29ff8d27c427fadf5325da351",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -3764,8 +4033,8 @@
       "path": "media/reading/danxia.svg",
       "kind": "diagram",
       "title": "红层怎样形成陡崖与岩柱",
-      "caption": "沉积岩层被抬升并受侵蚀，裂隙与层间差异影响崖壁形态。图示强调材料与过程，不是具体景区剖面。",
-      "alt": "红层怎样形成陡崖与岩柱。沉积岩层被抬升并受侵蚀，裂隙与层间差异影响崖壁形态。图示强调材料与过程，不是具体景区剖面。",
+      "caption": "抬升后的红色砂砾岩沿垂直节理被流水切深，软硬岩层差异风化与崖壁崩塌共同雕出赤壁丹崖。",
+      "alt": "红层怎样形成陡崖与岩柱。抬升后的红色砂砾岩沿垂直节理被流水切深，软硬岩层差异风化与崖壁崩塌共同雕出赤壁丹崖。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -3777,7 +4046,7 @@
         "https://www.nps.gov/subjects/geology/landforms.htm",
         "https://whc.unesco.org/en/list/1335/maps/"
       ],
-      "sha256": "e6405596e2dafe02b9a9975223adeb7af8783de120b02aa2f156d09f2e8ef5ee",
+      "sha256": "ad61d3f4fe7e223232bdd5a0e698f7f07bd705c802d8636eb97f3720a9459299",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -3868,8 +4137,8 @@
       "path": "media/reading/loess.svg",
       "kind": "diagram",
       "title": "黄土塬、梁、峁：堆积物被沟谷分割",
-      "caption": "黄土提供物质，流水与坡面过程塑造沟壑及残留高地。此图比较典型形态，不表示固定的演化阶段。",
-      "alt": "黄土塬、梁、峁：堆积物被沟谷分割。黄土提供物质，流水与坡面过程塑造沟壑及残留高地。此图比较典型形态，不表示固定的演化阶段。",
+      "caption": "风积黄土被暴雨沟谷不断切割：顶面宽平的是塬，狭长条状的是梁，孤立圆丘状的是峁。",
+      "alt": "黄土塬、梁、峁：堆积物被沟谷分割。风积黄土被暴雨沟谷不断切割：顶面宽平的是塬，狭长条状的是梁，孤立圆丘状的是峁。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -3884,7 +4153,7 @@
         "https://www.mee.gov.cn/zcwj/zyygwj/202110/t20211009_955779.shtml",
         "https://www.yrcc.gov.cn/zwzc/zcjd/202403/t20240312_426969.html"
       ],
-      "sha256": "3367017424048ea964ac2a707178436496192290a85238dfd5b4ebf18855a31f",
+      "sha256": "edf461d4019f9e23b386c315446387ad31edb4ed6d979bdb6d4b2b8671d3f835",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -3949,8 +4218,8 @@
       "path": "media/reading/volcanoes.svg",
       "kind": "diagram",
       "title": "火山形态与喷出物的堆积",
-      "caption": "盾状火山与复合火山的理想剖面用于比较外形。喷发危险程度不能单凭坡度判断。",
-      "alt": "火山形态与喷出物的堆积。盾状火山与复合火山的理想剖面用于比较外形。喷发危险程度不能单凭坡度判断。",
+      "caption": "流动性强的玄武岩熔岩铺出宽缓盾状火山，黏稠岩浆与火山灰交替堆叠出陡峻复合火山。",
+      "alt": "火山形态与喷出物的堆积。流动性强的玄武岩熔岩铺出宽缓盾状火山，黏稠岩浆与火山灰交替堆叠出陡峻复合火山。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -3968,7 +4237,7 @@
         "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/",
         "https://whc.unesco.org/en/list/1152/"
       ],
-      "sha256": "bd284d8159f532bd0c57494e39ca7eee17d0fc8b34e8347d58ba6e0e7d475f52",
+      "sha256": "24e0991344c1ca0079c0e75b6b854a05cb85d29d593b648ed994223e0750086c",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -3977,8 +4246,8 @@
       "path": "media/reading/rocks.svg",
       "kind": "diagram",
       "title": "岩石循环是一组可能路径",
-      "caption": "箭头说明部分转化方向，并非固定必经顺序。任何出露岩石都可能风化，更多转化需要相应地质条件。",
-      "alt": "岩石循环是一组可能路径。箭头说明部分转化方向，并非固定必经顺序。任何出露岩石都可能风化，更多转化需要相应地质条件。",
+      "caption": "岩浆岩、沉积岩与变质岩在冷却、风化、深埋变质与重熔之间不断相互转化，没有固定起点与终点。",
+      "alt": "岩石循环是一组可能路径。岩浆岩、沉积岩与变质岩在冷却、风化、深埋变质与重熔之间不断相互转化，没有固定起点与终点。",
       "width": 1000,
       "height": 560,
       "author": "山河图",
@@ -4000,7 +4269,7 @@
         "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
         "https://www.usgs.gov/publications/seismicity-earth-1900-2010-himalaya-and-vicinity"
       ],
-      "sha256": "b68ea921c4eb7c40ff7e3b47caab0e4d0959442a4eb4f49f87192d114fad06db",
+      "sha256": "494b17814298d1a66fc9e1d849ea03ca3bc1e7a6bab88d2930b095c80ed2694d",
       "accessedAt": "2026-11-06",
       "processing": "项目内 SVG 代码绘制的概念示意；没有地理坐标或实测数值。"
     },
@@ -4272,12 +4541,12 @@
       "id": "language-family-tree",
       "kind": "diagram",
       "title": "语言的亲缘：印欧语系的一部分",
-      "caption": "英语与德语是较近的亲属，西班牙语、葡萄牙语与法语属于另一支；印地语与波斯语也在这个大家族中。只列部分成员，不表示分化年代。",
-      "alt": "英语与德语是较近的亲属，西班牙语、葡萄牙语与法语属于另一支；印地语与波斯语也在这个大家族中。只列部分成员，不表示分化年代。",
+      "caption": "英语与德语同属日耳曼语族，西班牙语、葡萄牙语与法语同属罗曼语族，印地语与波斯语也在印欧大家族之中。",
+      "alt": "英语与德语同属日耳曼语族，西班牙语、葡萄牙语与法语同属罗曼语族，印地语与波斯语也在印欧大家族之中。",
       "height": 580,
       "path": "media/reading/language-family-tree.svg",
       "sourceUrl": "https://glottolog.org/resource/languoid/id/indo1319",
-      "sha256": "e6d25fc7767490a499d9f8cb055e0e7c8fe52a9a5ad29898e7a3c9c03f3944e7",
+      "sha256": "fccad85a9536fbacd64445e15fbf20bd13e04947f4d715ee66776ccf461c98ed",
       "accessedAt": "2026-11-08",
       "processing": "原创亲缘概念示意；依据Glottolog 5.3选择分支与语言，不显示年代，省略中间层级。"
     },
@@ -4289,8 +4558,8 @@
       "id": "language-world-areas",
       "kind": "map",
       "title": "几种主要语言，分布在哪里",
-      "caption": "九组常见语言的使用参考区。色面取自2007年《世界语言地图集》，并非今天的实时分布；汉语和阿拉伯语合并展示其已收录变体。多语地区可能重叠，灰色陆地还使用许多未在本图着色的语言。",
-      "alt": "九组常见语言的使用参考区。色面取自2007年《世界语言地图集》，并非今天的实时分布；汉语和阿拉伯语合并展示其已收录变体。多语地区可能重叠，灰色陆地还使用许多未在本图着色的语言。",
+      "caption": "九组常见语言在全球的分布参考区（据 2007 年《世界语言地图集》，汉语与阿拉伯语合并展示其主要变体，多语地区存在重叠）。",
+      "alt": "九组常见语言在全球的分布参考区（据 2007 年《世界语言地图集》，汉语与阿拉伯语合并展示其主要变体，多语地区存在重叠）。",
       "height": 680,
       "path": "media/reading/language-world-areas.svg",
       "sourceUrl": "https://doi.org/10.5281/zenodo.18613195",
@@ -4338,7 +4607,7 @@
         "hind1269",
         "beng1280"
       ],
-      "sha256": "1b709c78e8ed5966f82fd36c2565c436b58127d104212db5dfe02ec6513cc181",
+      "sha256": "9d97829ba0ab082044640852f2174b7f1227e4a8e49c05cea482de5593247bf5",
       "accessedAt": "2026-11-08"
     },
     {
@@ -4349,8 +4618,8 @@
       "id": "language-austronesian-points",
       "kind": "map",
       "title": "远隔重洋的南岛语系",
-      "caption": "绿色圆点是Glottolog 5.3所收录南岛语系语言的参考位置。马达加斯加、东南亚岛屿和太平洋上的语言，在这里显出跨海的亲缘联系。一个点代表一条语言记录，不表示人口、完整使用区或迁徙航线。",
-      "alt": "绿色圆点是Glottolog 5.3所收录南岛语系语言的参考位置。马达加斯加、东南亚岛屿和太平洋上的语言，在这里显出跨海的亲缘联系。一个点代表一条语言记录，不表示人口、完整使用区或迁徙航线。",
+      "caption": "每个绿点对应 Glottolog 5.3 收录的一条南岛语系语种记录：从马达加斯加、台湾与东南亚岛屿一路跨过太平洋直抵拉帕努伊岛。",
+      "alt": "每个绿点对应 Glottolog 5.3 收录的一条南岛语系语种记录：从马达加斯加、台湾与东南亚岛屿一路跨过太平洋直抵拉帕努伊岛。",
       "height": 580,
       "path": "media/reading/language-austronesian-points.svg",
       "sourceUrl": "https://glottolog.org/resource/languoid/id/aust1307",
@@ -5637,7 +5906,7 @@
         "zena1237",
         "zire1240"
       ],
-      "sha256": "b4a6b1a804e446f3b429bb12fc30ce84a25d2dd73b927fdebe7b471dde70bcff",
+      "sha256": "1d8182cc60510f3485c166fb1886095f0f7db192f9f03d23d43ed5c8bf7cbd0a",
       "accessedAt": "2026-11-08"
     },
     {
@@ -8517,7 +8786,7 @@
         },
         {
           "path": "src/data/knowledge.json",
-          "sha256": "4b8e8a5321959d5a6816c60907e25beda69fdb51e654a2c9453132fec1b1bcc8",
+          "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
           "featureIds": [
             "asia-continent",
             "africa-continent",
@@ -11415,7 +11684,7 @@
         },
         {
           "path": "src/data/knowledge.json",
-          "sha256": "4b8e8a5321959d5a6816c60907e25beda69fdb51e654a2c9453132fec1b1bcc8",
+          "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
           "featureIds": [
             "pacific-ocean",
             "atlantic-ocean",
@@ -11440,8 +11709,8 @@
       "id": "world-mountain-map",
       "kind": "map",
       "title": "大陆上的五组主要山系",
-      "caption": "喜马拉雅、安第斯、落基、阿尔卑斯与乌拉尔在大陆上的相对位置。色面严格取自本站明确绑定的 Natural Earth 1:1000万自然地理标注参考范围，不是精确地貌边界；圆点为既有地点条目的导航参考位置，不表示峰顶。",
-      "alt": "喜马拉雅、安第斯、落基、阿尔卑斯与乌拉尔在大陆上的相对位置。色面严格取自本站明确绑定的 Natural Earth 1:1000万自然地理标注参考范围，不是精确地貌边界；圆点为既有地点条目的导航参考位置，不表示峰顶。",
+      "caption": "喜马拉雅、安第斯、落基、阿尔卑斯与乌拉尔五大山系在大陆上的位置对照（Natural Earth 1:1000 万标注参考范围）。",
+      "alt": "喜马拉雅、安第斯、落基、阿尔卑斯与乌拉尔五大山系在大陆上的位置对照（Natural Earth 1:1000 万标注参考范围）。",
       "path": "media/reading/world-mountain-map.svg",
       "author": "山河图制图；Natural Earth",
       "license": "CC BY 4.0",
@@ -12919,7 +13188,7 @@
         },
         {
           "path": "src/data/knowledge.json",
-          "sha256": "4b8e8a5321959d5a6816c60907e25beda69fdb51e654a2c9453132fec1b1bcc8",
+          "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
           "featureIds": [
             "rockies",
             "andes",
@@ -12942,15 +13211,15 @@
         }
       ],
       "processing": "按feature-bindings.json的明确要素ID选择五组Natural Earth 10m山系标注参考范围，未经名称模糊匹配、外扩或人工描线，直接等距圆柱投影。底图使用本站Natural Earth 50m陆地；裁去南纬60°以南以突出本文山系。引线终点和圆点使用knowledge.json既有地点导航坐标，非山峰坐标；只作位置教学，不作精确范围或面积分析。",
-      "sha256": "deaa6e95a74db869ae1f2491018ebdf35bf0bba6d26f1e092f51a8c53401b42e",
+      "sha256": "168f9fbaccfc913d881f4bb726578e11f6fa8dcc0eb2bfcdfbb1f62205a21e0f",
       "accessedAt": "2026-11-12"
     },
     {
       "id": "china-regions-map",
       "kind": "map",
       "title": "中国四大地理区",
-      "caption": "中国四大地理区的位置与相邻关系。色面直接使用本站依据 Jiang 等（2023）图2数字化并核验的概化参考分区，保留既有四区共同边界；分界表示过渡带参考，不是行政区界、精确气候线或实测边界。",
-      "alt": "中国四大地理区的位置与相邻关系。色面直接使用本站依据 Jiang 等（2023）图2数字化并核验的概化参考分区，保留既有四区共同边界；分界表示过渡带参考，不是行政区界、精确气候线或实测边界。",
+      "caption": "中国北方、南方、西北与青藏四大地理区的位置与相邻关系（据 Jiang 等 2023 分区数字化，分界为宽幅自然过渡带）。",
+      "alt": "中国北方、南方、西北与青藏四大地理区的位置与相邻关系（据 Jiang 等 2023 分区数字化，分界为宽幅自然过渡带）。",
       "path": "media/reading/china-regions-map.svg",
       "author": "山河图制图；改编自 Jiang 等（2023）图2；Natural Earth",
       "license": "CC BY 4.0",
@@ -14431,15 +14700,15 @@
         }
       ],
       "processing": "直接投影public/data/china-reference-regions.geojson的四个已验证多边形，不新增分界、不按行政省界补面。沿用Jiang等（2023）图2数字化分区的CC BY 4.0署名、配准与局限说明；背景Natural Earth 50m陆地为公有领域。等距圆柱投影（中央经线0°、标准纬线0°）裁剪为70–136°E、17–55°N，坐标四舍五入到0.1像素；分区名称位于该层已记录的参考中心。",
-      "sha256": "7dc95dcc53bc1d94048049ed1a1b7cde9b7b893650112cca0df1479296ef2776",
+      "sha256": "4be033c99f4bcf97e12a18ad16177d188ec84809da9b1ba2522c394c06fa7633",
       "accessedAt": "2026-11-12"
     },
     {
       "id": "china-middle-yangtze-map",
       "kind": "map",
       "title": "长江中游的三省与两湖",
-      "caption": "湖南的洞庭湖和江西的鄱阳湖分别与长江相通。沿蓝线从西向东，可以看到长江怎样穿过湖北，又经过几个省相邻的地带。图中只着色这三个省，省界和水体均为概化范围。",
-      "alt": "湖南的洞庭湖和江西的鄱阳湖分别与长江相通。沿蓝线从西向东，可以看到长江怎样穿过湖北，又经过几个省相邻的地带。图中只着色这三个省，省界和水体均为概化范围。",
+      "caption": "湖南洞庭湖与江西鄱阳湖分别连通长江干流；沿蓝线自西向东，长江穿过湖北并与周边省区水网交汇。",
+      "alt": "湖南洞庭湖与江西鄱阳湖分别连通长江干流；沿蓝线自西向东，长江穿过湖北并与周边省区水网交汇。",
       "path": "media/reading/china-middle-yangtze-map.svg",
       "author": "山河图制图；Natural Earth",
       "license": "CC BY 4.0",
@@ -14500,7 +14769,7 @@
         },
         {
           "path": "public/data/learning-data-sources.json",
-          "sha256": "a55ed1b41d6d76d874f4329e825fbd15b0fe7dbdf019032121d97fafd5bee3e8"
+          "sha256": "01f6d7ebd66376fda7d4fea4212a85b8c1ab8a93eea1f824d20c64966afa5be6"
         },
         {
           "path": "public/data/sources.json",
@@ -14525,7 +14794,7 @@
         }
       ],
       "processing": "复用站内 Natural Earth 1:1000万省级、长江与湖泊几何，以相同等距圆柱投影裁切长江中游。省界使用现有省级学习层，未新增水系或推定流域范围。",
-      "sha256": "d4d9bf83759f09d99ea7302772dbd9fe444fd7c7a0ad9a2d42bbb598fc296af5",
+      "sha256": "ced731895fdb239bea85e24c89af8b3c03830bb61e4ca81b7bbdf5d3b015a903",
       "accessedAt": "2026-11-19"
     },
     {
@@ -18477,119 +18746,119 @@
   "outputs": [
     {
       "path": "public/reading/topics/china-terrain.json",
-      "sha256": "f65fa3f6c807ccc8b4c07018c7c18349b7bb128e760ef4ea85ef02cf80d75ac6"
+      "sha256": "c7080189a2c5165ed2e23ed05bed8b49ef1cd03edbfce0be8f25ab72b363557e"
     },
     {
       "path": "public/reading/topics/china-rivers.json",
-      "sha256": "9f0e838a1843033f4bf5df840982790329b296827ba9889a5edcde485b05e2ee"
+      "sha256": "a9b942ed1191de980c8565feb6724cadfd7f518b508ca2adc4f55cb20cc7f906"
     },
     {
       "path": "public/reading/topics/world-terrain.json",
-      "sha256": "c85b1229aaf3bde5595af7d0b1a9ec47643637d8e8b0eb2db6244174c48fad47"
+      "sha256": "adae3f56640c799db9f45d0e76d746a6764e73c534a6f182ab8ce98b2877a5ca"
     },
     {
       "path": "public/reading/topics/world-rivers.json",
-      "sha256": "148b0eeffa8be03e6e7fdd9e977004deb2bcd9f83ec15111eb6e5da509e4b1b0"
+      "sha256": "b8206e4268373295b1751ea0469602372c9a28a890dc3e15d197c780361bb1b2"
     },
     {
       "path": "public/reading/topics/map-climate.json",
-      "sha256": "cb21d941ff2bce09c6218764371f23e5e62e7d451679e25c059d9aedd2ab783d"
+      "sha256": "fa1f61b9d154dfb61c88cc7d4ae74696d9652f4ddbf4711a4e01b3bc05195e31"
     },
     {
       "path": "public/reading/topics/map-population.json",
-      "sha256": "6c0acb20026bb97f1953591ecbc74f8d94b84af5845c8ed323ee3b471355718a"
+      "sha256": "97cf890f03d33de2954cc10ea81d2c6bb08bf626bf8e3503b829a9bf1ee3c54f"
     },
     {
       "path": "public/reading/topics/map-religion.json",
-      "sha256": "2335e673493b92c4e57ccc27fd8c6dd02195f2acb07b8621c06e01dc743abddc"
+      "sha256": "9397336b1a1f732494e8578f2f743a415f5702500353316f93792f113e1d5439"
     },
     {
       "path": "public/reading/topics/map-language.json",
-      "sha256": "b28b01cffc9bd5a683246d00b57923aa1484228edef3e299bffa1452ce219650"
+      "sha256": "d3a269beedd400d89b817411d5d32b616e3750cd1afeace9a9882557aecfe9a2"
     },
     {
       "path": "public/reading/topics/drylands.json",
-      "sha256": "e2a83802ce6ec9307cd228cba763067bd8b74caf3c0380be44264491441dd550"
+      "sha256": "35f90d58ed1c343ab031199934c93b5ea6685f36c2274eaa2622e8b4ba532aa7"
     },
     {
       "path": "public/reading/topics/china-regions.json",
-      "sha256": "401de05629c2d77d8fb2eb14239cfac98519ee3ca3057a83e4c6541a7d916378"
+      "sha256": "247c37fed9e700620a6ea264b99ec0834dfcb460b1ef9755dd5a2d186be44536"
     },
     {
       "path": "public/reading/topics/china-city-environment.json",
-      "sha256": "c4a16e280f7ee7dfbca82cf1f30328020df009701fe9677510761ed3aa750d10"
+      "sha256": "acc804ae4182699ec3145c12cbf517c34136001b976d65518c5219468955b3ce"
     },
     {
       "path": "public/reading/topics/transport-trade.json",
-      "sha256": "39b98f09b3172abb10e758c44a3d2d233e944fb4dc326110506d1176ced4a4c1"
+      "sha256": "0e39655167567fb310e267d58614b0645f1db3644444c24bd4a0b4a4afafdf48"
     },
     {
       "path": "public/reading/topics/earth-seasons.json",
-      "sha256": "6a6436a2132f7711357ba4eba1297a848fd2e7e407f3f3fb58f0c7ab9fdd6692"
+      "sha256": "9d761951048060612441b359b6904d677b16e79ba66ee7eb789768fc5d9fdc18"
     },
     {
       "path": "public/reading/topics/earth-map-reading.json",
-      "sha256": "2fecf21511536b03de05bca2a11f491e0716d396f03dcebf33f472ae4358dd55"
+      "sha256": "01c924273186a5b665578b2d7a9d0515579dd67a1cad74c5ce169d5c68c97913"
     },
     {
       "path": "public/reading/topics/china-provinces.json",
-      "sha256": "f1bed78044bc004a9a7ee7747b798ba111360561cbff09309efa1e367dbb2da3"
+      "sha256": "981bbf090c463f1bcf2e07903eb1a1c2a2286eeb241922af494217ca78ddcc2b"
     },
     {
       "path": "public/reading/topics/energy-industry.json",
-      "sha256": "c2c256a0f3ad7582af8ca40b8d1b26a9904a4381988bcb8133b7f1c2d7446f1b"
+      "sha256": "64963e3aeb4f1f8597a032a3fe452688ba4ccf1ccd0133f3464ede6e959d06f4"
     },
     {
       "path": "public/reading/topics/world-continents.json",
-      "sha256": "6e70dacac1fb932bd45beeecd72301a2f9c0371fbce4ecab246326b807247151"
+      "sha256": "8fa54c78c1c65f2ebd1dd4d945ad1f58298baae00ee8d56f4963dc8466a813ce"
     },
     {
       "path": "public/reading/topics/world-oceans.json",
-      "sha256": "00085358fd1380c8a99122d9bd13a83bf7548e2447bbc662d2d70cf66f9afe17"
+      "sha256": "761ff711d7ae7defb0992569de5bfb1b9de43afcd89a06852ea7d86c398d2df0"
     },
     {
       "path": "public/reading/topics/world-regional-comparison.json",
-      "sha256": "7c3b55ed9e3bd5e9578e33e31111d362b82691ffecb8f1d219d2101e0375a4c5"
+      "sha256": "d2e6fa1adc673b5c4e94237e35d5b56a31df41edf8a59c78171e685bf56b2bd7"
     },
     {
       "path": "public/reading/topics/world-tectonics.json",
-      "sha256": "fd78aa39fa2659e12268d2c1d49fa31a8620ebed69a26262e58afacbc17f00d7"
+      "sha256": "c69dcee559f83412844bd9e3e1f6065469354291d097a458c4a7a56332ddba9b"
     },
     {
       "path": "public/reading/topics/world-ecosystems.json",
-      "sha256": "dbe1e279fad9f696048acb4abbe4bff2f6d8d12b9c95e89d578c3cfe312d21a6"
+      "sha256": "3d3d2d4f01eb4765dfab47ae518c30f93509366b118dd7d233c68bb75656c7fd"
     },
     {
       "path": "public/reading/topics/world-polar-comparison.json",
-      "sha256": "293f7b1f04bce72d7a2f25e3abadf0023b3aca2c2e378f1eb5f77d017a2bab5e"
+      "sha256": "079da33eff5fb24eca98471a116ceb0a8e3f61d510cef5c4fce89c98bb5f8ba9"
     },
     {
       "path": "public/reading/topics/water-cycle.json",
-      "sha256": "74834c12c90b3f6234f3e9969643c1c9c72383666c678dab039c4cbe29b27e1e"
+      "sha256": "19bc38b0a1100fc12493a784aeb4c2e00aa362f1e8a436d97298c8ab538ecd57"
     },
     {
       "path": "public/reading/topics/earth-hazards.json",
-      "sha256": "08242f509972893421d2ec4c8c2ca9af31001f1cf5424a4e9a83c137a7da3e59"
+      "sha256": "13d2a794ad7e2e701d5904420c90164e65b64c5204eeb4bf28bea51a3beefa39"
     },
     {
       "path": "public/reading/topics/weather-systems.json",
-      "sha256": "48df4479e6cb5f7e74724e292382f5d1764cba66d4174c53b4233d09c2d3bb5d"
+      "sha256": "4d54432bf54aa6b7b6175ded8ba8dfc26bb94641a30afcc848001d8c347e18c6"
     },
     {
       "path": "public/reading/topics/climate-change.json",
-      "sha256": "ff10671a1af6542a7f22092c945ae8c50a124bb824e554b11b483721c1d8e532"
+      "sha256": "7b83f880baab485610dae7b9ed13238df041beef3c9c90622b5e4393348c085c"
     },
     {
       "path": "public/reading/topics/landform-processes.json",
-      "sha256": "1d6c6b1c10b3c62261d6e4a7599bba26c678293fee8d260af8fc8ced110309ee"
+      "sha256": "47ce0267d31316fa309122eea671526c7902db5199115677274091e68a135f2b"
     },
     {
       "path": "public/reading/topics/landform-landscapes.json",
-      "sha256": "8e34f2fa6d3ed23073970a02e2ac33484cb1afde70bdf2740f80663831bef390"
+      "sha256": "95b30fb0f4b929adf0393052326fe5e961563f8be948a8f30cdc6283d167530f"
     },
     {
       "path": "public/reading/topics/china-near-seas.json",
-      "sha256": "28930cb2d9fc8a01fc06d8c48c28f97053a6dee6129b6ce1f283e8660be52c27"
+      "sha256": "499cbd904da10db868657b42aef699106f5cc9cb0cbd94ea7fceee8cd8070ba6"
     },
     {
       "path": "public/media/reading/danxia-photo.jpg",
@@ -18628,64 +18897,104 @@
       "sha256": "2d048be4681271525b5d304d7b2e748d4fb64221da0fc3245d740714acabe2ce"
     },
     {
+      "path": "public/media/reading/tarim-january.webp",
+      "sha256": "15c899125b9215b3125b8787b288ade60361a4a05c6b60254e444fed3b1ae53a"
+    },
+    {
+      "path": "public/media/reading/tarim-august.webp",
+      "sha256": "c84fe52e6285f90ee5fad87981d90b96c1c9c5d91cd27fc4d6f51744bbc665fc"
+    },
+    {
+      "path": "public/media/reading/mamore-1985.webp",
+      "sha256": "90ec51a338a2a93ca8dce5e4409096210d779635dad45ebd8d94107d43b01dc7"
+    },
+    {
+      "path": "public/media/reading/mamore-2014.webp",
+      "sha256": "fb335eaa82c416c956c904ec0d01f5bce527dc8fc0e6b8f3d7778eada8651ed3"
+    },
+    {
+      "path": "public/media/reading/tibet-lakes.webp",
+      "sha256": "433973d0b0ee9258f03fc1e0773c9e931561c4f9f0bae3e46b54234aaccecb5a"
+    },
+    {
+      "path": "public/media/reading/nile-lights.webp",
+      "sha256": "50596588aefcd9d9cdaadef86abd048c7c337b25ecbc189cadf0c8a0a249e3e4"
+    },
+    {
+      "path": "public/media/reading/bering-ice.webp",
+      "sha256": "fb437020f56a6b074e8be10cb1e9e600da73cac04f5adff0af57cf450a0d27cb"
+    },
+    {
+      "path": "public/media/reading/larsen-shelf.webp",
+      "sha256": "d3e80bdbda9cfe9dac41baa5fa40f124583a11ca4eddcb111a5b32a779e590a7"
+    },
+    {
+      "path": "public/media/reading/isabel-eye.webp",
+      "sha256": "7218cb2454f50746b351a78a7bb275784a466f0694e56e462627cfd73c1aae9c"
+    },
+    {
+      "path": "public/media/reading/yangtze-sediment.webp",
+      "sha256": "d24a7db792a1ea544ee98bf54e9b10a359b8c38b325202aca4a891a87941e954"
+    },
+    {
       "path": "public/media/reading/china-plateaus-illustration.webp",
-      "sha256": "0cce01305c1ce6a5c96e6896f08be0b0fe7d66f9c9b16a7b48bb8510d4c013c5"
+      "sha256": "a0cebc56883c7dbebd7bac9497d1ce7d366088a9b077b85e4d39f8b6684aeaa3"
     },
     {
       "path": "public/media/reading/china-basins-illustration.webp",
-      "sha256": "7578750ea83ab13d5a225a0ddbe3c615115934bbfbd84406c14772368995ecb8"
+      "sha256": "366f3cc7164a14dc4ae69d91c59015bd576750d4f6dff912966f2992f930a201"
     },
     {
       "path": "public/media/reading/china-plains-illustration.webp",
-      "sha256": "0eedd1dba459453ab5a88212f012b8984dd03182ad3cad13d9876ab29f4a449f"
+      "sha256": "340e9e36b5c32d2044507b87c8f4eae3454fa35fc1f2beb2bbc58fc40229e16c"
     },
     {
       "path": "public/media/reading/china-mountains-illustration.webp",
-      "sha256": "936115650e5e006526d165cebb17b1e36c2856d48b9658fdd99413336c3b5245"
+      "sha256": "5e7b45c737e9306589aa6a239d5a4cfdf61bcd7569d747301da7724bd632f2fd"
     },
     {
       "path": "public/media/reading/polar-worlds-illustration.webp",
-      "sha256": "a2008a98c5757b3aab9ef37b8eef039eb8f3fcf8bf571c262eed6ba81372c267"
+      "sha256": "e694f43e0d7dde2b7a98de292a8c995d5958014ecc1e10424b2a723ce0d250c9"
     },
     {
       "path": "public/media/reading/watershed-landscape-illustration.webp",
-      "sha256": "9931f80de2b08d3d2f19355c3b6ea52c03141ca7adb975f7a179853c44d264e5"
+      "sha256": "86152726a0b28e76afc14ed0489ab8a8aaf6dda0af15402c94b3f0de16aee0d7"
     },
     {
       "path": "public/media/reading/karst-landscape-illustration.webp",
-      "sha256": "2f9a03e2cde304567616ac4e1c07d45efa1f07bbc9f8bce34c9450c4894d7298"
+      "sha256": "e4c1ae96747f5c7c83a33c86b06c82bcd61e7e23856fd16cc0b3f7a8cc1c7df1"
     },
     {
       "path": "public/media/reading/river-landscape-illustration.webp",
-      "sha256": "1b71bb7ade653b3a832a65420c67e803ac98c5d1dba08543a554881541397b94"
+      "sha256": "e60961eb9064ecf57776f1a28454169324356d555d02eec979cebe1a8dc791cb"
     },
     {
       "path": "public/media/reading/ecosystem-landscapes-illustration.webp",
-      "sha256": "f54df7b6fe03c6ce915aee716eafeaa399f30b00df182f668edcd8d0582eebb1"
+      "sha256": "af8927ceb65a87d99bd36e809e75d3a147b47026e9ea574dee897b1a66851aa1"
     },
     {
       "path": "public/media/reading/city-water-landscape-illustration.webp",
-      "sha256": "bf361be97a3cd3c59e101e819cf6a94f193bd336bfe5cc21b697f44c38c50412"
+      "sha256": "5eaa9fc554f42a44ad53ee0b130c60fe5701ff7fcf595a557b2fe957d71b831f"
     },
     {
       "path": "public/media/reading/glacier-valley-illustration.webp",
-      "sha256": "501b7b1b85750035b2f98469a5045dbb16cbc8b98e48a4d448616d5ae6fb630a"
+      "sha256": "ef3039eb778d5988e392558301fbc9fb45066fef8bbc2b26b58f45b4eb509037"
     },
     {
       "path": "public/media/reading/coast-landforms-illustration.webp",
-      "sha256": "3b3489634ea74d1157f0b4e6b99e2543b550ce021f94e65dda1f918fdc470449"
+      "sha256": "7960fec3661e93070bf7231e3436c022691a0c3a77a8bbfb2580a87e735ee49b"
     },
     {
       "path": "public/media/reading/agriculture-landscapes-illustration.webp",
-      "sha256": "02b7974abafbc82f04ecc4205c79e44e57ead952740dbc76570e482443fb78ae"
+      "sha256": "3ac7ecd44d401c9eae3bdc063dbb4b16529ff4eebe7e452fa4ee1e9014e2a9c7"
     },
     {
       "path": "public/media/reading/rain-shadow-landscape-illustration.webp",
-      "sha256": "aa63c74afac9fb045c824b53c1aebe22ef9a9de43bd3c4c9ef0f2379a1930904"
+      "sha256": "36a55302ffbcac47519d09d1acf91f2ccb2f71eb3e11a13f6551a9dfe6ab8ebc"
     },
     {
       "path": "public/media/reading/plateaus.svg",
-      "sha256": "b5d661975cbb8c927eb66a342cf32259c6dbf8631276dbfd577006b284c5e0b7"
+      "sha256": "66c4905bca691dfb699b2090448234ed6d132bb7ad5efaa70488f8fd223886d0"
     },
     {
       "path": "public/media/reading/river-deposition.svg",
@@ -18725,7 +19034,7 @@
     },
     {
       "path": "public/media/reading/sea-passage.svg",
-      "sha256": "e2b07e66881696306591c4bfcf77e769e0981c4c7edc30e746a84c0169c72443"
+      "sha256": "237f84dfc494732a10a4254161b8d5ac7d263cdefc268d782b77dfe36583cb0a"
     },
     {
       "path": "public/media/reading/climate-reading.svg",
@@ -18773,7 +19082,7 @@
     },
     {
       "path": "public/media/reading/transport.svg",
-      "sha256": "97abd666c342f50a4b2d277e972b493f131a3a47d4c1026456a6e451f6c3ced2"
+      "sha256": "b143c5cdd8ed73db436f62851650d752d54d09a60e273c5fbd6de9a93ea289b1"
     },
     {
       "path": "public/media/reading/seasons.svg",
@@ -18781,7 +19090,7 @@
     },
     {
       "path": "public/media/reading/contours.svg",
-      "sha256": "0e80ef4d163ff6f437f4e9cadd4f3bc9a8532ab463d5023b35e1b99de012cdca"
+      "sha256": "37a8b1ef9a427e063391bae4b15a2e5fd48e3ed29ff8d27c427fadf5325da351"
     },
     {
       "path": "public/media/reading/plates.svg",
@@ -18809,7 +19118,7 @@
     },
     {
       "path": "public/media/reading/danxia.svg",
-      "sha256": "e6405596e2dafe02b9a9975223adeb7af8783de120b02aa2f156d09f2e8ef5ee"
+      "sha256": "ad61d3f4fe7e223232bdd5a0e698f7f07bd705c802d8636eb97f3720a9459299"
     },
     {
       "path": "public/media/reading/river-erosion.svg",
@@ -18825,7 +19134,7 @@
     },
     {
       "path": "public/media/reading/loess.svg",
-      "sha256": "3367017424048ea964ac2a707178436496192290a85238dfd5b4ebf18855a31f"
+      "sha256": "edf461d4019f9e23b386c315446387ad31edb4ed6d979bdb6d4b2b8671d3f835"
     },
     {
       "path": "public/media/reading/glaciers.svg",
@@ -18837,11 +19146,11 @@
     },
     {
       "path": "public/media/reading/volcanoes.svg",
-      "sha256": "bd284d8159f532bd0c57494e39ca7eee17d0fc8b34e8347d58ba6e0e7d475f52"
+      "sha256": "24e0991344c1ca0079c0e75b6b854a05cb85d29d593b648ed994223e0750086c"
     },
     {
       "path": "public/media/reading/rocks.svg",
-      "sha256": "b68ea921c4eb7c40ff7e3b47caab0e4d0959442a4eb4f49f87192d114fad06db"
+      "sha256": "494b17814298d1a66fc9e1d849ea03ca3bc1e7a6bab88d2930b095c80ed2694d"
     },
     {
       "path": "public/media/reading/water-cycle.svg",
@@ -18885,15 +19194,15 @@
     },
     {
       "path": "public/media/reading/language-family-tree.svg",
-      "sha256": "e6d25fc7767490a499d9f8cb055e0e7c8fe52a9a5ad29898e7a3c9c03f3944e7"
+      "sha256": "fccad85a9536fbacd64445e15fbf20bd13e04947f4d715ee66776ccf461c98ed"
     },
     {
       "path": "public/media/reading/language-world-areas.svg",
-      "sha256": "1b709c78e8ed5966f82fd36c2565c436b58127d104212db5dfe02ec6513cc181"
+      "sha256": "9d97829ba0ab082044640852f2174b7f1227e4a8e49c05cea482de5593247bf5"
     },
     {
       "path": "public/media/reading/language-austronesian-points.svg",
-      "sha256": "b4a6b1a804e446f3b429bb12fc30ce84a25d2dd73b927fdebe7b471dde70bcff"
+      "sha256": "1d8182cc60510f3485c166fb1886095f0f7db192f9f03d23d43ed5c8bf7cbd0a"
     },
     {
       "path": "public/media/reading/world-land-ocean-map.svg",
@@ -18905,15 +19214,15 @@
     },
     {
       "path": "public/media/reading/world-mountain-map.svg",
-      "sha256": "deaa6e95a74db869ae1f2491018ebdf35bf0bba6d26f1e092f51a8c53401b42e"
+      "sha256": "168f9fbaccfc913d881f4bb726578e11f6fa8dcc0eb2bfcdfbb1f62205a21e0f"
     },
     {
       "path": "public/media/reading/china-regions-map.svg",
-      "sha256": "7dc95dcc53bc1d94048049ed1a1b7cde9b7b893650112cca0df1479296ef2776"
+      "sha256": "4be033c99f4bcf97e12a18ad16177d188ec84809da9b1ba2522c394c06fa7633"
     },
     {
       "path": "public/media/reading/china-middle-yangtze-map.svg",
-      "sha256": "d4d9bf83759f09d99ea7302772dbd9fe444fd7c7a0ad9a2d42bbb598fc296af5"
+      "sha256": "ced731895fdb239bea85e24c89af8b3c03830bb61e4ca81b7bbdf5d3b015a903"
     },
     {
       "path": "public/media/reading/china-near-seas-map.svg",
@@ -19057,7 +19366,7 @@
     },
     {
       "path": "src/data/reading-media.json",
-      "sha256": "05cccc7e66f13aa71589bae61d7a05ad77b18ac2c9763bc462a24a74c2d49ef6"
+      "sha256": "cca9a1c17e0944f829e62b7bfddf8954bf7b107ffe5121176beacf1a3eb37e76"
     },
     {
       "path": "src/data/topic-redirects.json",
@@ -19614,8 +19923,8 @@
     ]
   },
   "editorialRevision": {
-    "version": "reading-2026-12-01",
-    "reviewedAt": "2026-12-01",
+    "version": "reading-2026-12-03",
+    "reviewedAt": "2026-12-03",
     "topicIds": [
       "china-terrain",
       "china-rivers",

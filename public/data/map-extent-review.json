@@ -13,7 +13,7 @@
   "inputs": [
     {
       "path": "src/data/knowledge.json",
-      "sha256": "4b8e8a5321959d5a6816c60907e25beda69fdb51e654a2c9453132fec1b1bcc8"
+      "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c"
     },
     {
       "path": "src/data/feature-bindings.json",
@@ -21,7 +21,7 @@
     },
     {
       "path": "src/data/topics.json",
-      "sha256": "d0be407122412f04c02f30582f91b40103f3cf7cf9b7a0fc336814c040d9d78e"
+      "sha256": "d81d9074cf85881a44189a413771967725eeb1d833bec86ec7a8ceca1f5247dc"
     }
   ],
   "decisions": [
@@ -37,7 +37,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的喜马拉雅山脉概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "world-terrain",
@@ -59,7 +59,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的天山概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "drylands"
@@ -77,7 +77,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的昆仑山脉概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "drylands"
@@ -95,7 +95,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的秦岭概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "china-regions"
@@ -113,7 +113,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的大兴安岭概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain"
       ]
@@ -130,7 +130,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的祁连山概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain"
       ]
@@ -147,7 +147,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的安第斯山脉概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "world-terrain",
         "world-tectonics"
@@ -165,7 +165,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的落基山脉概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "world-terrain"
       ]
@@ -182,7 +182,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的阿尔卑斯山脉概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "world-terrain",
         "landform-landscapes"
@@ -200,7 +200,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的乌拉尔山脉概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "world-terrain"
       ]
@@ -217,7 +217,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的青藏高原概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "china-rivers",
@@ -238,7 +238,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的黄土高原概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "world-ecosystems",
@@ -259,7 +259,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面依据Zhang等（2025）图2中明确标注的内蒙古高原区数字化，保留原图两个分离部分，用于全国尺度地形学习。分界是过渡带的概化参考，不是精确地貌界线或内蒙古自治区界线，不用于面积测量。",
+      "geometryNote": "依据 Zhang 等（2025）图2数字化的内蒙古高原概化参考范围。",
       "topics": [
         "china-terrain"
       ]
@@ -276,7 +276,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的云贵高原概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "landform-landscapes"
@@ -294,7 +294,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的华北平原概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "china-regions",
@@ -313,7 +313,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的东北平原概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "china-regions"
@@ -331,7 +331,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的四川盆地概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "china-rivers"
@@ -349,7 +349,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的塔里木盆地概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "drylands"
@@ -367,7 +367,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的塔克拉玛干沙漠概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "drylands",
         "landform-landscapes"
@@ -385,7 +385,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的撒哈拉沙漠概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "drylands",
         "landform-landscapes"
@@ -403,7 +403,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "图形来自 Natural Earth 的亚马孙盆地制图标注参考范围，不是精确的汇水区边界，也不等同于只包含低地的亚马孙平原。定位点用于导航。",
+      "geometryNote": "Natural Earth 亚马孙盆地概化标注参考范围，定位点用于导航。",
       "topics": [
         "world-terrain",
         "world-rivers"
@@ -417,7 +417,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "恒河平原是更广泛的印度河—恒河平原的一部分。本卡用恒河流域内的代表点定位，不将更宽的南亚平原图形当作恒河平原边界。",
+      "geometryNote": "恒河平原代表定位点，位于更宽广的印度河—恒河平原东段。",
       "topics": [
         "world-terrain",
         "world-rivers"
@@ -435,7 +435,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "地图色面采用Natural Earth的东非裂谷概化标注参考范围，便于观察位置与展布；自然地理边缘常有过渡，不代表精确地貌界线。",
+      "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "map-climate",
         "world-tectonics"
@@ -453,7 +453,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "高亮线取自 Natural Earth 1∶1000万概化河道，包含沱沱河、通天河、金沙江等干流河段。线条最东到江苏约东经119.6°，真正的河口还在下游。向东看崇明岛两侧的岸线，可以辨认入海水道。宜昌附近的定位点用于查看当地汇水单元。",
+      "geometryNote": "Natural Earth 1:1000万概化河道线东端止于江苏约119.6°E，实际河口在下游崇明岛两侧。",
       "topics": [
         "china-rivers",
         "landform-processes",
@@ -473,7 +473,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers",
         "landform-landscapes",
@@ -495,7 +495,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "图示合并强调西江、北江、东江的主要河道，不代表完整珠江河网或整个流域边界；珠江是这三江与三角洲诸河组成的水系。定位点位于珠江三角洲。",
+      "geometryNote": "图示合并高亮西江、北江、东江主干概化线，定位点在珠三角。",
       "topics": [
         "china-rivers"
       ]
@@ -514,7 +514,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers"
       ]
@@ -531,7 +531,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers"
       ]
@@ -548,7 +548,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers",
         "drylands",
@@ -567,7 +567,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "此处高亮喀土穆汇流后的尼罗河干流；青尼罗河、白尼罗河是联系源区的支流或上游部分，在地图中保留各自对象。定位点位于埃及南部。",
+      "geometryNote": "高亮喀土穆汇流后的尼罗河干流，青、白尼罗河另设独立河段。",
       "topics": [
         "world-rivers"
       ]
@@ -584,7 +584,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -601,7 +601,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -621,7 +621,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": []
     },
     {
@@ -637,7 +637,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": []
     },
     {
@@ -652,7 +652,7 @@
       ],
       "scope": "真实来源线状要素",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -669,7 +669,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers",
         "drylands",
@@ -688,7 +688,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers"
       ]
@@ -705,7 +705,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "Natural Earth 图示轮廓主要概化洞庭湖西南部水域，不代表完整丰水期湖区。洞庭湖面积随水位变化，定位点位于东部湖区附近。",
+      "geometryNote": "Natural Earth 概化轮廓主要覆盖西南部水域，湖面随水位涨落。",
       "topics": [
         "china-rivers"
       ]
@@ -722,7 +722,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "china-rivers",
         "china-city-environment"
@@ -740,7 +740,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -761,7 +761,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点代表五大湖系统；图上各湖单独成面。湖岸是概化轮廓，不表示实时水位。",
+      "geometryNote": "五湖在图上各成独立水面，概化轮廓用于定位与尺度参考。",
       "topics": [
         "world-rivers",
         "landform-landscapes"
@@ -779,7 +779,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -796,7 +796,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -813,7 +813,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "定位点为导航代表点，不能代替对象的范围。地图线条与湖岸按制图比例尺概化，湖面不表示实时水位。",
+      "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
         "world-rivers"
       ]
@@ -831,7 +831,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "图示包含北部天然深水湖与南部水域；南部当前主要为人工盐类蒸发池，应与天然湖泊区分。概化轮廓不表示实时水位。",
+      "geometryNote": "图示含北部天然深水湖与南部人工蒸发池，定位点在主湖区。",
       "topics": [
         "world-rivers"
       ]
@@ -844,7 +844,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "地图保留 Köppen–Geiger 的细分类型，知识卡按 A—E 五大组解读。采用1991–2020、0.5°网格，C/D 使用最冷月0°C阈值，未添加H类。定位点只作例子，分区不代表当日天气。",
+      "geometryNote": "1991–2020年0.5° Köppen–Geiger 格网，按 A–E 五组解读，C/D 界线为0°C。",
       "topics": [
         "map-climate"
       ]
@@ -857,7 +857,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "地图保留 Köppen–Geiger 的细分类型，知识卡按 A—E 五大组解读。采用1991–2020、0.5°网格，C/D 使用最冷月0°C阈值，未添加H类。定位点只作例子，分区不代表当日天气。",
+      "geometryNote": "1991–2020年0.5° Köppen–Geiger 格网，按 A–E 五组解读，C/D 界线为0°C。",
       "topics": [
         "map-climate"
       ]
@@ -870,7 +870,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "地图保留 Köppen–Geiger 的细分类型，知识卡按 A—E 五大组解读。采用1991–2020、0.5°网格，C/D 使用最冷月0°C阈值，未添加H类。定位点只作例子，分区不代表当日天气。",
+      "geometryNote": "1991–2020年0.5° Köppen–Geiger 格网，按 A–E 五组解读，C/D 界线为0°C。",
       "topics": [
         "map-climate"
       ]
@@ -883,7 +883,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "地图保留 Köppen–Geiger 的细分类型，知识卡按 A—E 五大组解读。采用1991–2020、0.5°网格，C/D 使用最冷月0°C阈值，未添加H类。定位点只作例子，分区不代表当日天气。",
+      "geometryNote": "1991–2020年0.5° Köppen–Geiger 格网，按 A–E 五组解读，C/D 界线为0°C。",
       "topics": [
         "map-climate"
       ]
@@ -896,7 +896,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "地图保留 Köppen–Geiger 的细分类型，知识卡按 A—E 五大组解读。采用1991–2020、0.5°网格，C/D 使用最冷月0°C阈值，未添加H类。定位点只作例子，分区不代表当日天气。",
+      "geometryNote": "1991–2020年0.5° Köppen–Geiger 格网，按 A–E 五组解读，C/D 界线为0°C。",
       "topics": [
         "map-climate"
       ]
@@ -913,7 +913,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "中国参考轮廓包含台湾、香港、澳门，复用Natural Earth原有真实几何合并；概化海岸与小岛覆盖用于地理学习，不作为法定边界。统计资料按原来源分别说明范围。",
+      "geometryNote": "中国参考轮廓包含台湾、香港、澳门，由 Natural Earth 几何合并，统计资料按原来源说明范围。",
       "topics": []
     },
     {
@@ -928,7 +928,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 概化国家参考轮廓。",
       "topics": [
         "world-regional-comparison"
       ]
@@ -945,7 +945,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 概化国家参考轮廓。",
       "topics": [
         "world-regional-comparison"
       ]
@@ -962,7 +962,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 概化国家参考轮廓。",
       "topics": [
         "world-rivers"
       ]
@@ -979,7 +979,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 概化国家参考轮廓。",
       "topics": []
     },
     {
@@ -994,7 +994,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 概化国家参考轮廓。",
       "topics": [
         "map-climate",
         "world-regional-comparison"
@@ -1012,7 +1012,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
       "topics": [
         "map-climate",
         "drylands",
@@ -1031,7 +1031,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
       "topics": [
         "world-rivers"
       ]
@@ -1048,7 +1048,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
       "topics": []
     },
     {
@@ -1063,7 +1063,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
       "topics": []
     },
     {
@@ -1078,7 +1078,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化国家要素；内部气候、人口与文化存在差异，边界仅用于地理学习参考。",
+      "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
       "topics": [
         "map-climate"
       ]
@@ -1091,7 +1091,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "此卡用代表性定位点帮助探索；未提供可准确对应的面状或线状范围，定位点不代表完整边界。",
+      "geometryNote": "区域代表定位参考点。",
       "topics": [
         "world-regional-comparison"
       ]
@@ -1104,7 +1104,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "此卡用代表性定位点帮助探索；未提供可准确对应的面状或线状范围，定位点不代表完整边界。",
+      "geometryNote": "区域代表定位参考点。",
       "topics": [
         "world-regional-comparison"
       ]
@@ -1117,7 +1117,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "此卡用代表性定位点帮助探索；未提供可准确对应的面状或线状范围，定位点不代表完整边界。",
+      "geometryNote": "区域代表定位参考点。",
       "topics": [
         "world-regional-comparison"
       ]
@@ -1130,7 +1130,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "此卡用代表性定位点帮助探索；未提供可准确对应的面状或线状范围，定位点不代表完整边界。",
+      "geometryNote": "区域代表定位参考点。",
       "topics": [
         "world-regional-comparison"
       ]
@@ -1147,7 +1147,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "高亮是Natural Earth南极洲概化区域；不表示冰盖当前范围或任何领土主张。",
+      "geometryNote": "Natural Earth 南极洲概化参考范围。",
       "topics": [
         "map-climate",
         "world-continents",
@@ -1166,7 +1166,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "map-population",
         "china-city-environment",
@@ -1186,7 +1186,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-rivers",
         "map-population",
@@ -1206,7 +1206,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-regions",
         "china-city-environment",
@@ -1225,7 +1225,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-regions",
         "china-city-environment",
@@ -1244,7 +1244,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "drylands",
         "china-provinces"
@@ -1262,7 +1262,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -1279,7 +1279,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -1296,7 +1296,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -1313,7 +1313,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth概化省区参考范围；行政范围、自然地形范围与实际建成区不同。",
+      "geometryNote": "Natural Earth 1:1000 万概化省区参考范围。",
       "topics": [
         "china-regions",
         "china-provinces"
@@ -1331,7 +1331,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "高亮为Natural Earth台湾主岛的自然岛屿参考范围；本卡不把主岛形状当作全部行政范围。",
+      "geometryNote": "Natural Earth 台湾主岛自然岛屿参考范围。",
       "topics": [
         "china-near-seas"
       ]
@@ -1348,7 +1348,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "高亮是真实山峰参考点；不表示火山喷发危险范围、山体边界或遗产区边界。",
+      "geometryNote": "富士山峰顶参考坐标定位点。",
       "topics": [
         "world-terrain",
         "world-tectonics",
@@ -1368,7 +1368,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认太平洋的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade",
         "world-oceans"
@@ -1387,7 +1387,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认大西洋的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade",
         "world-oceans"
@@ -1405,7 +1405,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认印度洋的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade",
         "world-oceans"
@@ -1423,7 +1423,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认北冰洋的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade",
         "world-oceans",
@@ -1442,7 +1442,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认马六甲海峡的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade"
       ]
@@ -1459,7 +1459,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认直布罗陀海峡的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade"
       ]
@@ -1472,7 +1472,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "本卡使用海域或通道内的定位点；没有绘制未经核对的海洋分界、海峡范围或运河线，点位也不代表完整航线。",
+      "geometryNote": "海峡代表定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -1485,7 +1485,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "本卡使用海域或通道内的定位点；没有绘制未经核对的海洋分界、海峡范围或运河线，点位也不代表完整航线。",
+      "geometryNote": "运河代表定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -1498,7 +1498,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "本卡使用海域或通道内的定位点；没有绘制未经核对的海洋分界、海峡范围或运河线，点位也不代表完整航线。",
+      "geometryNote": "运河代表定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -1515,7 +1515,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认地中海的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade"
       ]
@@ -1528,7 +1528,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "全球人口概念探索定位参考点。",
       "topics": [
         "map-population"
       ]
@@ -1541,7 +1541,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "人口密度概念探索定位参考点。",
       "topics": [
         "map-population"
       ]
@@ -1554,7 +1554,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "中国人口分布概念探索定位参考点。",
       "topics": [
         "map-population"
       ]
@@ -1567,7 +1567,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "中国城镇化概念探索定位参考点。",
       "topics": [
         "map-population"
       ]
@@ -1580,7 +1580,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "印度人口概念探索定位参考点。",
       "topics": [
         "map-population"
       ]
@@ -1593,7 +1593,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍文化与统计概念，不绘制人群边界。地图宗教层使用CIA历史国别资料，各国时期与分母不同；本卡Pew2020全球估计是另一个来源，不能直接对应地图每个国家或个人。",
+      "geometryNote": "文化概念探索定位点；地图宗教层为 CIA 国别资料。",
       "topics": [
         "map-religion"
       ]
@@ -1606,7 +1606,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍文化与统计概念，不绘制人群边界。地图宗教层使用CIA历史国别资料，各国时期与分母不同；本卡Pew2020全球估计是另一个来源，不能直接对应地图每个国家或个人。",
+      "geometryNote": "文化概念探索定位点；地图宗教层为 CIA 国别资料。",
       "topics": [
         "map-religion"
       ]
@@ -1619,7 +1619,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍文化与统计概念，不绘制人群边界。地图宗教层使用CIA历史国别资料，各国时期与分母不同；本卡Pew2020全球估计是另一个来源，不能直接对应地图每个国家或个人。",
+      "geometryNote": "文化概念探索定位点；地图宗教层为 CIA 国别资料。",
       "topics": [
         "map-religion"
       ]
@@ -1632,7 +1632,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍文化与统计概念，不绘制人群边界。地图宗教层使用CIA历史国别资料，各国时期与分母不同；本卡Pew2020全球估计是另一个来源，不能直接对应地图每个国家或个人。",
+      "geometryNote": "文化概念探索定位点；地图宗教层为 CIA 国别资料。",
       "topics": [
         "map-religion"
       ]
@@ -1645,7 +1645,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍文化与统计概念，不绘制人群边界。地图宗教层使用CIA历史国别资料，各国时期与分母不同；本卡Pew2020全球估计是另一个来源，不能直接对应地图每个国家或个人。",
+      "geometryNote": "文化概念探索定位点；地图宗教层为 CIA 国别资料。",
       "topics": [
         "map-religion"
       ]
@@ -1658,7 +1658,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍文化与统计概念，不绘制人群边界。地图宗教层使用CIA历史国别资料，各国时期与分母不同；本卡Pew2020全球估计是另一个来源，不能直接对应地图每个国家或个人。",
+      "geometryNote": "文化概念探索定位点；地图宗教层为 CIA 国别资料。",
       "topics": [
         "map-religion"
       ]
@@ -1671,7 +1671,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍语言概念，定位点仅为探索起点。Glottolog语言点为参考位置，含濒危或已消亡语言，不代表使用人口、连续分布区、法定地位或个人母语；CIA国别列举也不是局地边界。",
+      "geometryNote": "全球语言概念定位点；语言参考点来自 Glottolog。",
       "topics": [
         "map-language"
       ]
@@ -1684,7 +1684,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍语言概念，定位点仅为探索起点。Glottolog语言点为参考位置，含濒危或已消亡语言，不代表使用人口、连续分布区、法定地位或个人母语；CIA国别列举也不是局地边界。",
+      "geometryNote": "语言概念探索定位点；语言参考点来自 Glottolog。",
       "topics": [
         "map-language"
       ]
@@ -1697,7 +1697,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍语言概念，定位点仅为探索起点。Glottolog语言点为参考位置，含濒危或已消亡语言，不代表使用人口、连续分布区、法定地位或个人母语；CIA国别列举也不是局地边界。",
+      "geometryNote": "语言概念探索定位点；语言参考点来自 Glottolog。",
       "topics": [
         "map-language"
       ]
@@ -1710,7 +1710,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍语言概念，定位点仅为探索起点。Glottolog语言点为参考位置，含濒危或已消亡语言，不代表使用人口、连续分布区、法定地位或个人母语；CIA国别列举也不是局地边界。",
+      "geometryNote": "语言概念探索定位点；语言参考点来自 Glottolog。",
       "topics": [
         "map-language"
       ]
@@ -1723,7 +1723,7 @@
       "geometryTypes": [],
       "scope": "统计或分类分布",
       "needsExtent": false,
-      "geometryNote": "此卡介绍语言概念，定位点仅为探索起点。Glottolog语言点为参考位置，含濒危或已消亡语言，不代表使用人口、连续分布区、法定地位或个人母语；CIA国别列举也不是局地边界。",
+      "geometryNote": "语言概念探索定位点；语言参考点来自 Glottolog。",
       "topics": [
         "map-language"
       ]
@@ -1736,7 +1736,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "全球稻作概念探索定位参考点。",
       "topics": [
         "china-regions",
         "world-ecosystems"
@@ -1750,7 +1750,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "这是全球或区域学习概念，定位点仅是探索起点，不表示概念中心、统计范围或人群实际边界。",
+      "geometryNote": "中国粮食概念探索定位参考点。",
       "topics": [
         "china-regions"
       ]
@@ -1763,7 +1763,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "定位点选埃森关税同盟工业遗产；未绘制未经核对的鲁尔区经济范围或遗产边界。",
+      "geometryNote": "埃森关税同盟煤矿代表定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -1776,7 +1776,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "定位点帮助探索长江下游；未将自然三角洲、三省一市规划区或城市群伪画为同一边界。",
+      "geometryNote": "长江下游代表定位参考点。",
       "topics": [
         "earth-map-reading",
         "landform-landscapes",
@@ -1793,7 +1793,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "代表点位于珠江口区域；未用广东省或珠江主干冒充珠三角自然面与大湾区规划边界。",
+      "geometryNote": "珠江口代表定位参考点。",
       "topics": [
         "china-city-environment",
         "china-near-seas"
@@ -1807,7 +1807,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "代表点仅选丹江口附近；没有将自然河线当作东中西线工程图，也不展示未核对的规划线路。",
+      "geometryNote": "丹江口水库附近代表定位参考点。",
       "topics": [
         "china-rivers"
       ]
@@ -1820,7 +1820,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "定位点选扬州附近；没有绘制未经核对的历史水道或全部遗产边界。",
+      "geometryNote": "扬州附近代表定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -1837,7 +1837,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "依据Jiang等（2023）图2数字化的四大地理区概化分区，适合全国尺度学习；分界为过渡带参考，不是行政区界、精确气候线或实测边界。外围轮廓沿用本站Natural Earth数据。",
+      "geometryNote": "依据 Jiang 等（2023）数字化的四大地理区概化分区参考。",
       "topics": [
         "china-regions"
       ]
@@ -1854,7 +1854,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "依据Jiang等（2023）图2数字化的四大地理区概化分区，适合全国尺度学习；分界为过渡带参考，不是行政区界、精确气候线或实测边界。外围轮廓沿用本站Natural Earth数据。",
+      "geometryNote": "依据 Jiang 等（2023）数字化的四大地理区概化分区参考。",
       "topics": [
         "china-regions"
       ]
@@ -1871,7 +1871,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "依据Jiang等（2023）图2数字化的四大地理区概化分区，适合全国尺度学习；分界为过渡带参考，不是行政区界、精确气候线或实测边界。外围轮廓沿用本站Natural Earth数据。",
+      "geometryNote": "依据 Jiang 等（2023）数字化的四大地理区概化参考范围。",
       "topics": [
         "china-regions"
       ]
@@ -1888,7 +1888,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "依据Jiang等（2023）图2数字化的四大地理区概化分区，适合全国尺度学习；分界为过渡带参考，不是行政区界、精确气候线或实测边界。外围轮廓沿用本站Natural Earth数据。",
+      "geometryNote": "依据 Jiang 等（2023）数字化的四大地理区概化参考范围。",
       "topics": [
         "china-regions"
       ]
@@ -1905,7 +1905,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为概化的香港特别行政区范围；不是连续建成区、港口范围或2026实时岸线。",
+      "geometryNote": "中国香港特别行政区概化参考范围。",
       "topics": [
         "china-provinces",
         "weather-systems"
@@ -1923,7 +1923,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮为概化的澳门特别行政区范围；不声称对应最新每处填海岸线或连续建成区。",
+      "geometryNote": "中国澳门特别行政区概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -1940,7 +1940,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "高亮采用Natural Earth亚洲标注参考范围，不是精确洲界；未用M49国家并集替代自然地理范围。",
+      "geometryNote": "Natural Earth 亚洲概化标注参考范围。",
       "topics": [
         "world-continents"
       ]
@@ -1953,7 +1953,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "本站没有范围一致的整片平原图形，使用长江沿岸代表点定位；未把长江三角洲或沿江省区当作全部平原边界。",
+      "geometryNote": "长江沿岸代表定位参考点。",
       "topics": [
         "china-terrain",
         "china-regions"
@@ -1971,7 +1971,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "图形为 Natural Earth 概化标注参考范围，不是精确地貌边界。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "china-terrain"
       ]
@@ -1988,7 +1988,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "图形为 Natural Earth 概化标注参考范围，不是精确地貌边界。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "china-terrain",
         "energy-industry",
@@ -2007,7 +2007,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2024,7 +2024,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2041,7 +2041,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2058,7 +2058,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2075,7 +2075,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2092,7 +2092,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2109,7 +2109,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2126,7 +2126,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2143,7 +2143,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2160,7 +2160,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2177,7 +2177,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2194,7 +2194,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2211,7 +2211,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2228,7 +2228,7 @@
       ],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "使用带版本记录的 Wikidata 峰顶参考坐标，以点表示；不绘制未经核对的山体、冰川、攀登路线或行政边界。",
+      "geometryNote": "Wikidata 峰顶参考坐标定位点。",
       "topics": [
         "world-terrain"
       ]
@@ -2241,7 +2241,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "点位是帮助理解本节概念的观察位置，不是现象的分布边界；有关关系为教学解释，不是当地实时观测。",
+      "geometryNote": "概念观察参考定位点。",
       "topics": [
         "earth-seasons"
       ]
@@ -2254,7 +2254,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "点位是帮助理解本节概念的观察位置，不是现象的分布边界；有关关系为教学解释，不是当地实时观测。",
+      "geometryNote": "概念观察参考定位点。",
       "topics": [
         "earth-seasons"
       ]
@@ -2267,7 +2267,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "点位是帮助理解本节概念的观察位置，不是现象的分布边界；有关关系为教学解释，不是当地实时观测。",
+      "geometryNote": "概念观察参考定位点。",
       "topics": [
         "earth-seasons"
       ]
@@ -2280,7 +2280,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "点位是帮助理解本节概念的观察位置，不是现象的分布边界；有关关系为教学解释，不是当地实时观测。",
+      "geometryNote": "概念观察参考定位点。",
       "topics": [
         "earth-map-reading"
       ]
@@ -2293,7 +2293,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "点位是帮助理解本节概念的观察位置，不是现象的分布边界；有关关系为教学解释，不是当地实时观测。",
+      "geometryNote": "概念观察参考定位点。",
       "topics": [
         "earth-map-reading"
       ]
@@ -2306,7 +2306,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "点位是帮助理解本节概念的观察位置，不是现象的分布边界；有关关系为教学解释，不是当地实时观测。",
+      "geometryNote": "概念观察参考定位点。",
       "topics": [
         "earth-map-reading"
       ]
@@ -2323,7 +2323,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码12的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "transport-trade",
         "china-provinces"
@@ -2341,7 +2341,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码13的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2358,7 +2358,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码14的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2375,7 +2375,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码21的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2392,7 +2392,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码22的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2409,7 +2409,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码32的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2426,7 +2426,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码33的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2443,7 +2443,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码34的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2460,7 +2460,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码35的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2477,7 +2477,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码36的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2494,7 +2494,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码37的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2511,7 +2511,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码41的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2528,7 +2528,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码42的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2545,7 +2545,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码43的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2562,7 +2562,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码45的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2579,7 +2579,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码50的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "transport-trade",
         "china-provinces"
@@ -2597,7 +2597,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码52的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2614,7 +2614,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码54的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2631,7 +2631,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码61的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2648,7 +2648,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码62的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2665,7 +2665,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码63的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2682,7 +2682,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "高亮使用本地Natural Earth省级学习图层中代码64的概化参考面；行政辖区、自然区域与实际建成区不是同一范围，海岸与小岛按比例尺概化。",
+      "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
         "china-provinces"
       ]
@@ -2699,7 +2699,7 @@
       ],
       "scope": "有来源的概化区域",
       "needsExtent": false,
-      "geometryNote": "中国台湾省概化参考范围：合并Natural Earth中的台湾主岛、澎湖与已收录附属岛屿，金门源单元归入福建省；未收录小岛不推绘。",
+      "geometryNote": "中国台湾省概化参考范围（含台湾主岛、澎湖及已收录附属岛屿，金门归入福建省）。",
       "topics": [
         "china-provinces"
       ]
@@ -2712,7 +2712,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "代表定位参考点。",
       "topics": [
         "world-ecosystems"
       ]
@@ -2725,7 +2725,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "代表定位参考点。",
       "topics": [
         "drylands",
         "china-regions"
@@ -2739,7 +2739,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "代表定位参考点。",
       "topics": [
         "china-regions"
       ]
@@ -2752,7 +2752,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "代表定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -2765,7 +2765,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "代表定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -2778,7 +2778,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "酒泉周边风光能源区定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -2791,7 +2791,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "三峡水利枢纽坝址附近定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -2804,7 +2804,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "宁波北仑港区附近定位参考点。",
       "topics": [
         "transport-trade",
         "china-near-seas"
@@ -2818,7 +2818,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "郑州交通枢纽核心区定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -2831,7 +2831,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "格尔木附近高原铁路入口定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -2844,7 +2844,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "辽东丘陵代表区域定位参考点。",
       "topics": [
         "china-terrain",
         "landform-landscapes"
@@ -2858,7 +2858,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "山东丘陵代表区域定位参考点。",
       "topics": [
         "china-terrain",
         "landform-landscapes"
@@ -2872,7 +2872,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "地图显示地理学习参考点，帮助观察周边地形；点位不表示对象完整范围、工程线路或矿区边界。",
+      "geometryNote": "东南丘陵代表区域定位参考点。",
       "topics": [
         "china-terrain"
       ]
@@ -2889,7 +2889,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。大洲参考范围主要概括大陆，不用于统计岛屿归属或洲界面积。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-continents"
       ]
@@ -2906,7 +2906,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。大洲参考范围主要概括大陆，不用于统计岛屿归属或洲界面积。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-continents"
       ]
@@ -2923,7 +2923,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。大洲参考范围主要概括大陆，不用于统计岛屿归属或洲界面积。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-continents"
       ]
@@ -2940,7 +2940,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。大洲参考范围主要概括大陆，不用于统计岛屿归属或洲界面积。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-continents"
       ]
@@ -2953,7 +2953,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "大洋洲区域定位参考点。",
       "topics": [
         "world-continents"
       ]
@@ -2970,7 +2970,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-terrain"
       ]
@@ -2987,7 +2987,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-terrain",
         "map-climate",
@@ -3008,7 +3008,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-terrain"
       ]
@@ -3025,7 +3025,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-terrain"
       ]
@@ -3042,7 +3042,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "world-terrain",
         "world-ecosystems"
@@ -3060,7 +3060,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "map-climate",
         "drylands"
@@ -3074,7 +3074,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "UNESCO世界遗产1430参考坐标，仅作点位；未导入遗产地边界，也不表示整个纳米布沙漠。",
+      "geometryNote": "UNESCO 世界遗产 1430 公布参考坐标点。",
       "topics": [
         "drylands",
         "world-ecosystems",
@@ -3093,7 +3093,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth同名地理对象的1:1000万概化标注参考范围，用于观察整体位置与延伸；不是精确地貌边界、植被分布或行政范围。",
+      "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "drylands",
         "landform-landscapes"
@@ -3107,7 +3107,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "UNESCO世界遗产1152参考坐标；展示裂谷案例点，不绘制未经导入和核验的板块边界或断层线。",
+      "geometryNote": "UNESCO 世界遗产 1152 公布参考坐标点。",
       "topics": [
         "world-tectonics"
       ]
@@ -3120,7 +3120,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "约略定位帕克菲尔德研究区；不绘制断层精确轨迹、地震概率面或危险区。",
+      "geometryNote": "加州帕克菲尔德断层研究区定位参考点。",
       "topics": [
         "world-tectonics",
         "earth-hazards"
@@ -3134,7 +3134,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "夏威夷大岛热点火山区定位参考点。",
       "topics": [
         "world-tectonics",
         "landform-landscapes"
@@ -3148,7 +3148,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "亚马孙盆地中部雨林定位参考点。",
       "topics": [
         "world-ecosystems"
       ]
@@ -3161,7 +3161,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "塞伦盖蒂国家公园核心区定位参考点。",
       "topics": [
         "world-ecosystems"
       ]
@@ -3174,7 +3174,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "奥卡万戈内陆三角洲定位参考点。",
       "topics": [
         "world-ecosystems"
       ]
@@ -3187,7 +3187,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "孙德尔本斯红树林湿地定位参考点。",
       "topics": [
         "world-ecosystems",
         "landform-landscapes"
@@ -3201,7 +3201,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "加拿大中北部北方森林定位参考点。",
       "topics": [
         "world-ecosystems",
         "world-polar-comparison"
@@ -3215,7 +3215,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "北卡罗来纳近海观察参考点；未加载流轴、流速或时间序列，不绘制固定海流路径。",
+      "geometryNote": "北卡罗来纳外海墨西哥湾流观察定位点。",
       "topics": [
         "map-climate"
       ]
@@ -3228,7 +3228,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "秘鲁中部近海参考点；不是流速场、渔场范围或当前厄尔尼诺监测图。",
+      "geometryNote": "秘鲁中部近海上升流定位参考点。",
       "topics": [
         "world-oceans"
       ]
@@ -3241,7 +3241,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "孟买附近的观察案例点；不绘制风向箭头、季风界线或实时天气图，气候分类继续采用本站Beck V3。",
+      "geometryNote": "印度西岸孟买附近季风定位参考点。",
       "topics": [
         "map-climate",
         "weather-systems"
@@ -3255,7 +3255,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "波斯湾能源联系观察点；不表示油气田范围、海上设施坐标、管道轨迹或当前航路。",
+      "geometryNote": "卡塔尔北侧波斯湾能源区定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -3268,7 +3268,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "矿区约略观察点；不绘制采矿权范围、尾矿坝边界或输送管线。",
+      "geometryNote": "智利埃斯孔迪达铜矿区定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -3281,7 +3281,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "北海案例参考点；不代表油气田、风电场、电缆或专属开发区范围。",
+      "geometryNote": "北海海上能源区定位参考点。",
       "topics": [
         "energy-industry"
       ]
@@ -3294,7 +3294,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "堪萨斯州附近的农业观察参考点，不表示地块、全美小麦带或最新种植面积。",
+      "geometryNote": "美国堪萨斯州小麦带定位参考点。",
       "topics": [
         "world-terrain"
       ]
@@ -3307,7 +3307,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "UNESCO卡法生物圈保护区参考坐标；不绘制保护区、森林或咖啡种植地范围。",
+      "geometryNote": "UNESCO 卡法生物圈保护区公布参考坐标点。",
       "topics": [
         "world-ecosystems"
       ]
@@ -3320,7 +3320,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "以约略参考点定位本卡讨论的区域或案例；没有范围一致且已核验的图形，不绘制边界，也不以国家、省区或相邻自然区替代。",
+      "geometryNote": "越南芹苴附近三角洲农区定位参考点。",
       "topics": [
         "world-terrain",
         "landform-landscapes"
@@ -3334,7 +3334,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "港区约略参考点；不绘制港界、码头范围或实时航线，未提供导航信息。",
+      "geometryNote": "鹿特丹港区附近定位参考点。",
       "topics": [
         "transport-trade",
         "energy-industry"
@@ -3348,7 +3348,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "新加坡西南港区附近参考点；不表示港口法定范围、单一码头或实时航线。",
+      "geometryNote": "新加坡西南港区附近定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -3361,7 +3361,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "阿尔卑斯山中约略案例点；没有导入隧道线路，不绘制直线代替真实轨迹。",
+      "geometryNote": "瑞士阿尔卑斯山圣哥达隧道区定位参考点。",
       "topics": [
         "transport-trade"
       ]
@@ -3374,7 +3374,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "斯瓦尔巴附近的观察参考点，避免极点投影奇异；不表示北极中心、研究边界或海冰范围。",
+      "geometryNote": "斯瓦尔巴附近北极观察定位参考点。",
       "topics": [
         "world-polar-comparison",
         "climate-change"
@@ -3392,7 +3392,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用Natural Earth海洋地理标注参考范围，帮助辨认南大洋的位置和展布；不是完整水面、法定海界、领海或航线。参考面之间的空隙不表示海洋中断。南大洋正文使用南纬60°北界约定，色面沿用独立注明的Natural Earth标注口径。",
+      "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "world-oceans",
         "world-polar-comparison"
@@ -3406,7 +3406,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。",
+      "geometryNote": "UNESCO 世界遗产组成地参考坐标定位点。",
       "topics": [
         "earth-map-reading",
         "landform-processes",
@@ -3422,7 +3422,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。",
+      "geometryNote": "UNESCO 世界遗产组成地参考坐标定位点。",
       "topics": [
         "landform-landscapes"
       ]
@@ -3435,7 +3435,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。",
+      "geometryNote": "UNESCO 世界遗产组成地参考坐标定位点。",
       "topics": [
         "landform-landscapes"
       ]
@@ -3448,7 +3448,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。",
+      "geometryNote": "UNESCO 世界遗产组成地参考坐标定位点。",
       "topics": [
         "landform-processes",
         "landform-landscapes"
@@ -3462,7 +3462,7 @@
       "geometryTypes": [],
       "scope": "地点或观察案例定位",
       "needsExtent": false,
-      "geometryNote": "仅显示有出处的地点坐标，不以景区点推测地貌、洞穴或世界遗产地范围。",
+      "geometryNote": "UNESCO 世界遗产组成地参考坐标定位点。",
       "topics": [
         "landform-landscapes"
       ]
@@ -3479,7 +3479,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
         "china-near-seas"
       ]
@@ -3496,7 +3496,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
         "china-near-seas"
       ]
@@ -3513,7 +3513,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
         "china-near-seas"
       ]
@@ -3530,7 +3530,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
         "china-near-seas"
       ]
@@ -3543,7 +3543,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "渤海海峡使用 NGA 地名记录的参考坐标。当前地图保留该点和两岸真实海岸线，不推绘海峡的范围。",
+      "geometryNote": "渤海海峡 NGA 地名参考坐标定位点，结合两岸海岸线辨认水道。",
       "topics": [
         "china-near-seas"
       ]
@@ -3560,7 +3560,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
         "china-near-seas"
       ]
@@ -3577,7 +3577,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海域地理标注参考范围，用于辨认海面的位置和展布。海域相互连通，参考面的轮廓不表示海水性质分界或法律界线。",
+      "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
         "china-near-seas"
       ]
@@ -3594,7 +3594,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "色面采用 Natural Earth 海南岛自然地理要素的概化标注范围，只对应主岛。",
+      "geometryNote": "Natural Earth 海南岛主岛概化标注参考范围。",
       "topics": [
         "china-near-seas"
       ]

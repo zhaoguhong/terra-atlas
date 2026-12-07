@@ -3,10 +3,11 @@ import {packBasinRegions} from './basin-chunks.mjs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import packedDatasets from '../src/data/packed-datasets.json' with {type:'json'}
 const root=process.argv[2]||'dist'
 const rows=[]
 for(const file of await readdir(root+'/data')){
-  if(!file.endsWith('.geojson'))continue
+  if(!file.endsWith('.geojson') && !packedDatasets.includes(file))continue
   const path=root+'/data/'+file,raw=await readFile(path),packed=gzipSync(raw,{level:9})
   if(file==='auxiliary-basins.geojson')await packBasinRegions(root, raw)
   assert.deepEqual(gunzipSync(packed),raw)

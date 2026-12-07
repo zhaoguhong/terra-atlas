@@ -1,3 +1,4 @@
+import {gunzipSync} from 'node:zlib'
 import {chooseTheme,readerExpandKey} from './theme-controls'
 import {clickHeaderAction} from './header-actions'
 import {test,expect,type Page} from '@playwright/test'
@@ -203,8 +204,9 @@ test('learning: two places expose real twelve-month charts and consistent long-t
 })
 
 test('learning: actual point probes distinguish empty population from missing data and read bounded DEM',async({page},info)=>{
-  const response=await page.request.get('/data/learning-population.json');expect(response.ok()).toBe(true)
-  const grid=await response.json() as {width:number;height:number;west:number;north:number;resolutionDegrees:number;values:(number|null)[][]}
+  const response=await page.request.get('/data/learning-population.json.gz');expect(response.ok()).toBe(true)
+  const bytes=await response.body()
+  const grid=JSON.parse((bytes[0]===0x1f?gunzipSync(bytes):bytes).toString()) as {width:number;height:number;west:number;north:number;resolutionDegrees:number;values:(number|null)[][]}
   let zero:Coordinate|null=null
   for(let row=30;row<grid.height-30&&!zero;row++)for(let col=40;col<grid.width-40;col++)if(grid.values[row][col]===0){zero=[grid.west+(col+.5)*grid.resolutionDegrees,grid.north-(row+.5)*grid.resolutionDegrees];break}
   expect(zero,'the real source includes valid empty land cells').not.toBeNull()
@@ -297,20 +299,21 @@ test('learning: old browser preferences retain favorites and camera while receiv
   expect(saved.camera.zoom).toBeCloseTo(4.7)
 })
 
-test('learning: a card shows its own climate grid class without inventing monthly observations',async({page})=>{
+test('learning: a land card shows its sampled grid and the ocean card preserves missing data',async({page})=>{
   await select(page,'青藏高原')
   await page.getByText('展开地点介绍',{exact:true}).click()
   const classification=page.getByTestId('card-climate')
   await expect(classification).toContainText('ET ·')
   await expect(classification).toContainText('Beck V3 · 1991–2020 · 0.5°')
-  await expect(classification).toContainText('不能代表整片区域')
-  await expect(page.locator('.knowledge-panel .climate-chart')).toHaveCount(0)
+  await expect(classification).toContainText('对应定位点所在网格')
+  await expect(page.locator('.knowledge-panel .climate-chart')).toContainText('青藏高原定位点')
   await classification.getByRole('button').click()
   await expect(page.getByRole('dialog')).toContainText('ET')
   await page.getByRole('button',{name:'关闭对话框',exact:true}).click()
   await expect(page.locator('.knowledge-panel h2')).toHaveText('青藏高原')
   await select(page,'太平洋')
-  await expect(page.getByTestId('card-climate')).toContainText('海洋或缺失位置不作推断')
+  await expect(page.locator('.knowledge-panel .climate-chart')).toHaveCount(0)
+  await expect(page.getByTestId('card-climate')).toContainText('海洋或无资料格网')
   await expect(page.getByTestId('card-climate').getByRole('button')).toHaveCount(0)
 })
 

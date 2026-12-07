@@ -14,6 +14,11 @@ const stops=[
   {name:'秦岭',land:'两大水系的分界',position:divide,note:'一路上已经越过好几道山脊。眼前这道特别在于，落在它两侧的雨水，会沿山谷流向两条不同的大河。'},
   {name:'汉中',land:'汉江河谷',position:1,note:'山脊渐渐退到两侧，剖面在汉中重新摊平。汉江沿盆地向东流，最终在武汉汇入长江。回望来路，两端的城市都坐落在低地，中间的山地却把它们分在了两个流域。'},
 ]
+type DivideTrial={fraction:number; revealed:boolean}
+function restoreTrial():DivideTrial|null {
+  const trial=history.state?.qinling?.trial
+  return Number.isFinite(trial?.fraction)&&trial.fraction>=0&&trial.fraction<=1&&typeof trial.revealed==='boolean'?trial:null
+}
 type Answer='黄河'|'长江'|''
 function readEntry(){
   const entry=history.state?.qinling
@@ -31,6 +36,9 @@ function QinlingJourney(){
   useAppearance(appearance)
   const [position,setPosition]=useState(()=>readEntry().position)
   const [answer,setAnswer]=useState<Answer>(()=>readEntry().answer)
+  const [trial,setTrial]=useState(restoreTrial)
+  const savedTrial=useRef(trial)
+  const picking=!!trial&&!trial.revealed
   const [playing,setPlaying]=useState(false)
   const frame=useRef(0)
   const current=useRef(position)
@@ -39,7 +47,23 @@ function QinlingJourney(){
   const saveTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined)
   function remember(){
     clearTimeout(saveTimer.current)
-    history.replaceState({...history.state,qinling:{position:current.current,answer:savedAnswer.current}},'')
+    history.replaceState({...history.state,qinling:{position:current.current,answer:savedAnswer.current,trial:savedTrial.current}},'')
+  }
+  function updateTrial(value:DivideTrial|null, dragging=false){
+    savedTrial.current=value
+    setTrial(value)
+    clearTimeout(saveTimer.current)
+    if(dragging)saveTimer.current=setTimeout(remember,160)
+    else remember()
+  }
+  function inspectPosition(fraction:number){
+    if(picking)updateTrial({fraction,revealed:false},true)
+    else seek(fraction)
+  }
+  function beginTrial(){
+    pause()
+    updateTrial({fraction:0,revealed:false})
+    requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.qinling-profile-scrubber')?.focus())
   }
   function move(value:number){current.current=value;setPosition(value)}
   function pause(){cancelAnimationFrame(frame.current);setPlaying(false);remember()}
@@ -78,7 +102,7 @@ function QinlingJourney(){
     document.getElementById(id)?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
   function choose(value:Answer){savedAnswer.current=value;setAnswer(value);remember()}
-  function startOrPause(){if(playing){pause();return}if(position>=1){seek(0);choose('');return}travel(stops[next].position,true)}
+  function startOrPause(){if(playing){pause();return}if(position>=1){seek(0);choose('');updateTrial(null);return}travel(stops[next].position,true)}
   return <div className="route-page">
     <header className="route-header"><div className="route-header-in">
       <a className="route-brand" href={base} aria-label="山河图首页"><span><Mountain size={24}/></span><b>山河图<small>TERRA ATLAS</small></b></a>
@@ -89,13 +113,20 @@ function QinlingJourney(){
       <div className="route-heading"><div><div className="route-location"><MapPin size={14}/> 中国 · 陕西</div><h1>翻过秦岭</h1></div>
       <div className="route-endpoints"><div>西安 <ArrowRight size={22}/> 汉中</div><span>地形剖面全长 <strong>221</strong> 公里</span></div></div>
       <div className="route-layout"><section id="route-visual" className="route-visual" aria-label="沿线地图">
-        <div id="route-map-anchor"><QinlingRouteMap progress={position} revealed={answer==='黄河'} onSeek={seek}/></div>
-        <div className="route-playbar"><span className="route-destination"><span className={playing?'route-light moving':'route-light'} />{playing?'行进中':position===1?'已抵达汉中':nearDivide?'已到分水岭':position===0?'起点 · 西安':'沿线停留'}</span><button className="route-play" onClick={startOrPause}>{playing?<Pause size={16}/>:position===1?<RotateCcw size={16}/>:<Play size={16}/>}<span>{playing?'暂停行进':position===1?'再走一次':position===0?'从西安出发':'继续行进'}</span></button>{position<1&&<button className="route-jump" onClick={()=>seek(stops[next].position)}>直达{next===1?'分水岭':'汉中'}<ChevronRight size={15}/></button>}</div>
-        {nearDivide&&<a href="#route-notes" className="route-mobile-note" onClick={e=>{e.preventDefault();scrollToPart('route-question')}}>看分水岭问题 ↓</a>}
+        <div id="route-map-anchor"><QinlingRouteMap progress={picking?trial.fraction:position} revealed={!picking&&(answer==='黄河'||!!trial?.revealed)} picking={picking} guess={trial?.revealed?trial.fraction:undefined} onSeek={fraction=>{inspectPosition(fraction);remember()}}/></div>
+        {!picking&&<div className="route-playbar"><span className="route-destination"><span className={playing?'route-light moving':'route-light'} />{playing?'行进中':position===1?'已抵达汉中':nearDivide?'已到分水岭':position===0?'起点 · 西安':'沿线停留'}</span><button className="route-play" onClick={startOrPause}>{playing?<Pause size={16}/>:position===1?<RotateCcw size={16}/>:<Play size={16}/>}<span>{playing?'暂停行进':position===1?'再走一次':position===0?'从西安出发':'继续行进'}</span></button>{position<1&&<button className="route-jump" onClick={()=>seek(stops[next].position)}>直达{next===1?'分水岭':'汉中'}<ChevronRight size={15}/></button>}</div>}
+        {!picking&&nearDivide&&<a href="#route-notes" className="route-mobile-note" onClick={e=>{e.preventDefault();scrollToPart('route-question')}}>看分水岭问题 ↓</a>}
       </section>
       <div className="route-observations">
-        <QinlingRouteProfile progress={position} onSeek={seek}/>
-      <aside id="route-notes" className="route-notes" aria-label="沿途导读"><div className="route-notes-top"><BookOpen size={17}/><h2>沿途手记</h2></div>
+        <div className="qinling-experiment">
+          <QinlingRouteProfile progress={picking?trial.fraction:position} picking={picking} guess={trial?.revealed?trial.fraction:undefined} onSeek={inspectPosition} onCommit={remember}/>
+          <div className="divide-actions">
+            {trial?<><p>{trial.revealed?`你的落点距西安约 ${Math.round(trial.fraction*data.samples.at(-1)!.km)} 公里。流域数据给出的分界约在 ${Math.round(data.samples[data.divideIndex].km)} 公里处，北侧经渭河入黄河，南侧经汉江入长江。`:'拖动剖面上的标记，选出你认为雨水去向发生变化的山脊。'}</p>
+              {picking?<button onClick={()=>{seek(divide);updateTrial({...trial,revealed:true})}}>揭示分水岭</button>:<button onClick={beginTrial}>再试一次</button>}
+              <button onClick={()=>updateTrial(null)}>结束对照</button></>:<button onClick={beginTrial}>在剖面上找分水岭</button>}
+          </div>
+        </div>
+      <aside hidden={picking} id="route-notes" className="route-notes" aria-label="沿途导读"><div className="route-notes-top"><BookOpen size={17}/><h2>沿途手记</h2></div>
         <nav className="route-stops" aria-label="停靠点">{stops.map((s,i)=><button key={s.name} aria-label={'前往'+s.name} aria-current={selected===i?'step':undefined} onClick={()=>travel(s.position,false)}>
           <span className={'route-stop-dot '+(position>=s.position?'visited':'')}>{i+1}</span><span>{s.name}</span></button>)}</nav>
 

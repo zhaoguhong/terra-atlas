@@ -93,6 +93,18 @@ for(const correction of nameReview.corrections){
     assert.deepEqual(p?.aliases,correction.aliases,correction.featureId+' reviewed aliases')
   }
 }
+const nameReviews=read('public/data/river-names.json')
+const namedRivers=new Set()
+for(const group of nameReviews){
+  assert(group.source.title&&group.source.url.startsWith('https://'))
+  for(const river of group.rivers){
+    assert(!namedRivers.has(river.id)&&river.id.startsWith('river-'))
+    namedRivers.add(river.id)
+    for(const row of [features.get(river.id)?.properties,gazetteer.find(p=>p.id===river.id)]){
+      assert.equal(row?.nameEn,river.original,river.id+' reviewed Natural Earth segment')
+    }
+  }
+}
 const extentReview=read('data/research/map-extent-review.json')
 assert.equal(fs.readFileSync('data/research/map-extent-review.json','utf8'),fs.readFileSync('public/data/map-extent-review.json','utf8'))
 assert.equal(extentReview.decisions.length,knowledge.length)
@@ -215,7 +227,14 @@ for(const id of ['northeast-china-plain','north-china-plain','yangtze-middle-low
 }
 assert.equal(monthly.resolutionDegrees,.5)
 assert.equal(monthly.period,'1991–2020')
+assert.equal(new Set(monthly.places.map(p=>p.id)).size,monthly.places.length)
 for(const p of monthly.places){
+  if(p.referenceCardId){
+    const card=knowledge.find(k=>k.id===p.referenceCardId)
+    assert.deepEqual(p.coordinates,card?.coordinates)
+    assert.equal(p.sampling,'containing grid cell')
+    assert(p.sampleCoordinates.every((v,i)=>Math.abs(v-p.coordinates[i])<=.25))
+  }
   assert.equal(p.temperature.length,12);assert.equal(p.precipitation.length,12)
   assert(p.temperature.every(Number.isFinite)&&p.precipitation.every(v=>Number.isFinite(v)&&v>=0))
   assert(Array.isArray(p.sampleCoordinates)&&typeof p.sampling==='string')
@@ -270,6 +289,18 @@ assert.equal(elevationHashes,87)
 console.log('Verified '+learningHashes+' learning artifact hashes, '+monthly.places.length+' monthly series, 228 religion records, 30 detailed climate notes and '+elevationHashes+' elevation artifacts.')
 
 const content=read('public/data/content-sources.json')
+const snow=read('public'+content.seasonSnowSourceManifest)
+assert.deepEqual(snow.months.map(m=>m.month),Array.from({length:12},(_,i)=>i+1))
+assert.equal(new Set(snow.months.map(m=>m.sha256)).size,12)
+assert.equal(snow.version,'MOD10CM.061')
+assert.equal(createHash('sha256').update(fs.readFileSync(snow.basemap.path)).digest('hex'),snow.basemap.sha256)
+for(const month of snow.months){
+  const image=fs.readFileSync('public/'+month.path)
+  assert.equal(image.readUInt32BE(16),1440)
+  assert.equal(image.readUInt32BE(20),720)
+  assert.equal(createHash('sha256').update(image).digest('hex'),month.sha256,month.path)
+}
+
 assert.equal(content.contentCount,knowledge.length)
 assert.equal(content.climateNoteCount,notes.length)
 assert.equal(content.topicCount,read('src/data/topics.json').length)
@@ -446,6 +477,17 @@ assert.equal(content.readingSourceManifest,'/data/reading-sources.json')
 assert.equal(readingSources.topicCount,readingTopics.length)
 assert.equal(new Set(media.map(m=>m.id)).size,media.length)
 const mediaIds=new Set(media.map(m=>m.id)),topicIds=new Set(readingTopics.map(t=>t.id))
+const observations=read('data/reading/earth-observations.json')
+for(const frame of observations){
+  assert.deepEqual(media.find(item=>item.id===frame.id),frame,frame.id+' observation metadata')
+  assert(/^https:\/\/assets\.science\.nasa\.gov\//.test(frame.originalUrl)&&/^[a-f0-9]{64}$/.test(frame.originalSha256),frame.id+' NASA original and input checksum')
+  assert(frame.placeIds.every(id=>cardIds.has(id)),frame.id+' known map destinations')
+  if(!frame.comparison)continue
+  const other=observations.find(item=>item.id===frame.comparison.otherId)
+  assert(other&&other.observedAt>frame.observedAt&&other.sourceUrl===frame.sourceUrl,frame.id+' chronological observation pair')
+  assert.deepEqual([frame.width,frame.height],[other.width,other.height],frame.id+' same display dimensions')
+  assert.equal(new Set(frame.comparison.labels).size,2,frame.id+' distinct dates')
+}
 const illustrations=read('data/reading/ai-illustrations.json')
 for(const item of media){
   assert(['photo','diagram','map','illustration'].includes(item.kind),item.id+' known media kind')
@@ -571,3 +613,26 @@ for(const output of readingSources.outputs)assert.equal(createHash('sha256').upd
 console.log(`Verified ${readingTopics.length} full reading articles, ${media.length} attributed local figures, every case link, all reading routes and climate-note comparisons.`)
 
 await import('./check-transport.mjs')
+
+const traceSources=read('public/data/river-trace/sources.json')
+assert.equal(content.riverTraceSourceManifest,'/data/river-trace/sources.json')
+assert.equal(traceSources.license,'ODbL 1.0')
+const traceFile='public/data/river-trace/'+traceSources.output
+assert.equal(createHash('sha256').update(fs.readFileSync(traceFile)).digest('hex'),traceSources.sha256)
+const riverTrace=read(traceFile).features
+const stationPoints=new Map()
+for(const reach of riverTrace){
+  assert.equal(reach.geometry.type,'LineString')
+  const line=reach.geometry.coordinates
+  assert(line.length>2&&line.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=104&&x<=123&&y>27&&y<35))
+  for(const [station,point] of [[reach.properties.from,line[0]],[reach.properties.to,line.at(-1)]]){
+    if(stationPoints.has(station))assert.deepEqual(point,stationPoints.get(station),'shared river node at '+station)
+    stationPoints.set(station,point)
+  }
+}
+assert.deepEqual(riverTrace.map(reach=>[reach.properties.from,reach.properties.to]),[
+  ['danjiangkou','xiangyang'],['xiangyang','wuhan'],['yichang','wuhan'],['wuhan','hukou'],['hukou','nanjing'],['nanjing','estuary'],
+])
+assert.deepEqual(stationPoints.get('wuhan'),[114.29454,30.56782])
+assert.deepEqual(stationPoints.get('estuary'),[122.36847,30.9935])
+console.log('Verified six directed river reaches, seven checkpoints and the shared Han–Yangtze confluence.')

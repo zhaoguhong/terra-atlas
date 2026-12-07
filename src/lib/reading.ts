@@ -1,4 +1,4 @@
-import rawMedia from '../data/reading-media.json' with {type:'json'}
+import rawMedia from '../data/reading-figures.json' with {type:'json'}
 import type {ReadingMedia, ReadingProgress} from '../types'
 
 export const readingMedia=rawMedia as ReadingMedia[]
