@@ -1,4 +1,5 @@
-export const normalize = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\s\-_'’().]/g, '')
+export const normalize = (s: string) => s.toLowerCase().normalize('NFKD')
+  .replace(/([a-z])[\u0300-\u036f]+/g,'$1').replace(/[\s\-_'’().,·]/g, '')
 
 type SearchEntry<T> = { value: T; name: string; terms: string[] }
 export type SearchIndex<T> = readonly SearchEntry<T>[]
@@ -23,25 +24,35 @@ export function createFeatureCardIndex<T extends {id: string}>(cards: readonly T
 export function searchCatalog<C extends {name: string}, G>(query: string, curated: SearchIndex<C>, references: SearchIndex<C>, features: SearchIndex<G>, limit = 10): (C | G)[] {
   const q = normalize(query.trim())
   if (!q || limit <= 0) return []
-  const results: (C | G)[] = []
-  const append = <T extends C | G>(index: SearchIndex<T>, accept: (entry: SearchEntry<T>) => boolean) => {
-    if (results.length >= limit) return
-    for (const entry of index) {
-      if (accept(entry) && entry.terms.some(term => term.includes(q))) {
-        results.push(entry.value)
-        if (results.length >= limit) break
-      }
-    }
+  const exact:(C|G)[]=[],aliases:(C|G)[]=[],partial:(C|G)[]=[]
+  const curatedNames=new Set<string>()
+  // Scan a large city or transit index only once. Within each match class
+  // keep source priority, then the source's own ordering for homonyms.
+  const append=(entry:SearchEntry<C|G>)=>{
+    if(entry.name===q)exact.push(entry.value)
+    else if(aliases.length<limit&&entry.terms.includes(q))aliases.push(entry.value)
+    else if(partial.length<limit&&entry.terms.some(term=>term.includes(q)))partial.push(entry.value)
+    else return false
+    return true
   }
-  const curatedNames = new Set(curated.filter(entry=>entry.terms.some(term=>term.includes(q))).map(entry=>entry.value.name))
-  // Real map objects with an exact name precede unrelated curated case cards
-  // and climate sample points. Do not infer new geometry from a partial name.
-  const latinQuery = /^[a-z]+$/.test(q)
-  const rank = (entry: SearchEntry<C | G>) => entry.name === q ? 0 : latinQuery && entry.terms.includes(q) ? 1 : 2
-  for (const level of latinQuery ? [0, 1, 2] : [0, 2]) {
-    append(curated, entry => rank(entry) === level)
-    append(features, entry => rank(entry) === level)
-    append(references, entry => !curatedNames.has(entry.value.name) && rank(entry) === level)
+  for(const entry of curated)if(append(entry))curatedNames.add(entry.value.name)
+  for(const entry of features){
+    if(exact.length>=limit)break
+    append(entry)
   }
-  return results
+  for(const entry of references){
+    if(exact.length>=limit)break
+    if(!curatedNames.has(entry.value.name))append(entry)
+  }
+  return [...exact,...aliases,...partial].slice(0,limit)
+}
+
+// A late index may push the chosen item below the result limit. Keep that
+// object in the list until the user changes the query, dismisses or chooses.
+export function keepSearchChoice<T extends {id:string}>(hits:T[],choice:{item:T;index:number}|null){
+  if(!choice)return {results:hits,index:0}
+  const found=hits.findIndex(hit=>hit.id===choice.item.id)
+  if(found!==-1)return {results:hits,index:found}
+  const index=Math.min(choice.index,hits.length)
+  return {results:[...hits.slice(0,index),choice.item,...hits.slice(index)],index}
 }

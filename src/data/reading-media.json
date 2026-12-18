@@ -6486,7 +6486,7 @@
       },
       {
         "path": "src/data/knowledge.json",
-        "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
+        "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
         "featureIds": [
           "asia-continent",
           "africa-continent",
@@ -9382,7 +9382,7 @@
       },
       {
         "path": "src/data/knowledge.json",
-        "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
+        "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
         "featureIds": [
           "pacific-ocean",
           "atlantic-ocean",
@@ -10862,7 +10862,7 @@
       },
       {
         "path": "public/data/regions.geojson",
-        "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e",
+        "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60",
         "featureIds": [
           "region-1159104311",
           "region-1159104309",
@@ -10873,7 +10873,7 @@
       },
       {
         "path": "src/data/feature-bindings.json",
-        "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4",
+        "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7",
         "featureIds": [
           "rockies",
           "andes",
@@ -10884,7 +10884,7 @@
       },
       {
         "path": "src/data/knowledge.json",
-        "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
+        "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
         "featureIds": [
           "rockies",
           "andes",
@@ -12442,7 +12442,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159114015",
           "lake-1159116351"
@@ -12457,15 +12457,15 @@
       },
       {
         "path": "src/data/feature-bindings.json",
-        "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4"
+        "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7"
       },
       {
         "path": "public/data/learning-data-sources.json",
-        "sha256": "01f6d7ebd66376fda7d4fea4212a85b8c1ab8a93eea1f824d20c64966afa5be6"
+        "sha256": "060097010231486300ff1c88e0f0596449e056cd12ffbc90617ae158c8115b5d"
       },
       {
         "path": "public/data/sources.json",
-        "sha256": "bf523e398c9b1224e520769de3943610dc670d532fb22f131ec882f73864d893"
+        "sha256": "b0c6bf11c1f59354f1dfec3a27b4b56f7201c727b6ab1e6b06ac7019f4b993b1"
       }
     ],
     "inputVersions": [
@@ -13960,7 +13960,7 @@
       },
       {
         "path": "public/data/marine-reference-regions.geojson",
-        "sha256": "bea11ec7f849046d066abfe8b747fff45f006ca042dbf4461c1d95ce1d57b7dd",
+        "sha256": "c2cb091727a0ba97dae68fc0c3f146354df14422991459307ec155984d0f065c",
         "featureIds": [
           "region-marine-ne-1159117171",
           "region-marine-ne-1159115999",
@@ -13972,7 +13972,7 @@
       },
       {
         "path": "public/data/regions.geojson",
-        "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e",
+        "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60",
         "featureIds": [
           "region-1159103373",
           "region-1159103793",
@@ -14039,7 +14039,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14090,7 +14090,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14141,7 +14141,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14201,7 +14201,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14276,7 +14276,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113513",
           "lake-1159114715"
@@ -14284,7 +14284,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14344,7 +14344,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14408,7 +14408,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14472,14 +14472,14 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113423"
         ]
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14531,7 +14531,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14602,7 +14602,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113359",
           "lake-1159113611",
@@ -14613,7 +14613,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14666,14 +14666,14 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113611"
         ]
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14741,7 +14741,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113359",
           "lake-1159114031",
@@ -14754,7 +14754,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14805,7 +14805,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14869,14 +14869,14 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159114015"
         ]
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -14938,14 +14938,14 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159115165"
         ]
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15005,7 +15005,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15078,7 +15078,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113715",
           "lake-1159113731",
@@ -15094,7 +15094,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15156,7 +15156,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15216,7 +15216,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15284,7 +15284,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15335,7 +15335,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15395,7 +15395,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15461,7 +15461,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15525,7 +15525,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15595,7 +15595,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15692,7 +15692,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113637",
           "lake-1159114083",
@@ -15712,7 +15712,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15774,7 +15774,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15834,7 +15834,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15906,7 +15906,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159114305",
           "lake-1159114475",
@@ -15917,7 +15917,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -15977,7 +15977,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -16046,7 +16046,7 @@
       },
       {
         "path": "public/data/lakes.geojson",
-        "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+        "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
         "featureIds": [
           "lake-1159113927",
           "lake-1159114215"
@@ -16054,7 +16054,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -16105,7 +16105,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -16157,7 +16157,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [
@@ -16214,7 +16214,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
       }
     ],
     "inputVersions": [

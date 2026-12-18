@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react'
-import {ArrowRight,Compass,Droplets,Mountain,Thermometer} from 'lucide-react'
+import {ArrowRight,Compass,Droplets,Mountain} from 'lucide-react'
 import type {ClimatePlace,ClimateSeries} from '../types'
 import {useLocalJson} from '../lib/learning'
 import route from '../data/qinling-route.json'
@@ -7,238 +7,7 @@ import QinlingRouteProfile from './QinlingRouteProfile'
 import SichuanComparison from './SichuanComparison'
 import './ChinaRegionsActivities.css'
 
-interface CityOption {
-  id: string
-  label: string
-  region: string
-  lat: string
-}
-
-const CITY_OPTIONS: CityOption[] = [
-  {id:'climate-place-harbin',label:'哈尔滨',region:'北方 · 东北',lat:'45.8°N'},
-  {id:'climate-place-beijing',label:'北京',region:'北方 · 华北',lat:'39.9°N'},
-  {id:'climate-place-jinan',label:'济南',region:'北方 · 华北',lat:'36.7°N'},
-  {id:'climate-place-xian',label:'西安',region:'北方 · 关中',lat:'34.3°N'},
-  {id:'climate-place-wuhan',label:'武汉',region:'南方 · 长江中游',lat:'30.6°N'},
-  {id:'climate-place-shanghai',label:'上海',region:'南方 · 长三角',lat:'31.2°N'},
-  {id:'climate-place-chengdu',label:'成都',region:'南方 · 四川盆地',lat:'30.6°N'},
-  {id:'climate-place-kunming',label:'昆明',region:'南方 · 云贵高原',lat:'24.9°N'},
-  {id:'climate-place-guangzhou',label:'广州',region:'南方 · 珠三角',lat:'23.1°N'},
-  {id:'climate-place-haikou',label:'海口',region:'南方 · 热带沿海',lat:'20.0°N'},
-  {id:'climate-place-xilingol-pasture',label:'锡林郭勒',region:'西北 · 草原牧区',lat:'44.0°N'},
-  {id:'climate-place-hetao-irrigation',label:'河套灌区',region:'西北 · 黄河灌区',lat:'40.9°N'},
-  {id:'climate-place-urumqi',label:'乌鲁木齐',region:'西北 · 天山北麓',lat:'43.8°N'},
-  {id:'climate-place-lhasa',label:'拉萨',region:'青藏 · 雅鲁藏布谷地',lat:'29.7°N'},
-]
-
-const COMPARE_PRESETS = [
-  {
-    id:'lat30',
-    title:'北纬 30° 看海拔',
-    a:'climate-place-wuhan',
-    b:'climate-place-lhasa',
-    note:'武汉与拉萨纬度只差不到 1°，但青藏高原的海拔把 7 月格网均温拉低了 17°C，≥10°C 的暖季从 9 个月压缩到 3 个月。',
-  },
-  {
-    id:'spring-drought',
-    title:'春旱 vs 梅雨',
-    a:'climate-place-beijing',
-    b:'climate-place-wuhan',
-    note:'3–5 月北京只落下 60 毫米雨（占全年 11%），麦田返青急需浇水；7 月又一口气泼下 193 毫米。武汉春季已有 384 毫米，6–7 月梅雨更需排涝。',
-  },
-  {
-    id:'north-pair',
-    title:'东北 vs 华北',
-    a:'climate-place-harbin',
-    b:'climate-place-beijing',
-    note:'哈尔滨 1 月比北京冷近 15°C，7 月却有 23.5°C，并不比华北凉多少；决定熟制差异的关键是暖季长短——哈尔滨 ≥10°C 只有 5 个月。',
-  },
-  {
-    id:'inner-mongolia',
-    title:'等雨 vs 引河',
-    a:'climate-place-xilingol-pasture',
-    b:'climate-place-hetao-irrigation',
-    note:'都在内蒙古，河套年降水仅 151 毫米，比锡林郭勒（301 毫米）还干一半；全靠黄河水引入灌渠，才在干旱带撑起大片粮田。',
-  },
-  {
-    id:'south-pair',
-    title:'云贵高原 vs 岭南',
-    a:'climate-place-kunming',
-    b:'climate-place-guangzhou',
-    note:'昆明与广州纬度只差 1.8°，海拔却把昆明 7 月按在 20.1°C（比广州低 9°C），全年最热与最冷月温差仅 11°C。',
-  },
-] as const
-
-const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
 const warmMonths = (place: ClimatePlace) => place.temperature.filter(temp => temp >= 10).length
-const springShare = (place: ClimatePlace) => {
-  const annual = sum(place.precipitation)
-  return annual > 0 ? Math.round(sum(place.precipitation.slice(2, 5)) / annual * 100) : 0
-}
-
-export function ChinaClimateCompare(){
-  const series = useLocalJson<ClimateSeries>('data/learning-climate.json')
-  const [cityA, setCityA] = useState<string>(COMPARE_PRESETS[0].a)
-  const [cityB, setCityB] = useState<string>(COMPARE_PRESETS[0].b)
-  const [month, setMonth] = useState<number>(6)
-
-  const byId = useMemo(() => new Map((series.data?.places || []).map(place => [place.id, place])), [series.data])
-  const placeA = byId.get(cityA)
-  const placeB = byId.get(cityB)
-  const optA = CITY_OPTIONS.find(option => option.id === cityA)
-  const optB = CITY_OPTIONS.find(option => option.id === cityB)
-  const activePreset = COMPARE_PRESETS.find(preset => preset.a === cityA && preset.b === cityB)
-
-  const chart = useMemo(() => {
-    if (!placeA || !placeB) return null
-    const temps = [...placeA.temperature, ...placeB.temperature]
-    const rains = [...placeA.precipitation, ...placeB.precipitation]
-    const lo = Math.floor((Math.min(...temps, -2) - 2) / 10) * 10
-    const hi = Math.ceil((Math.max(...temps, 30) + 2) / 10) * 10
-    const steps = Math.max(4, Math.round((hi - lo) / 10))
-    const pStep = Math.ceil(Math.max(200, Math.max(...rains)) / (steps * 20)) * 20
-    const maxP = pStep * steps
-    return {lo, hi, steps, maxP}
-  }, [placeA, placeB])
-
-  const width = 620, height = 248, left = 42, right = 44, top = 22, bottom = 32
-  const plotW = width - left - right, plotH = height - top - bottom
-  const x = (index: number) => left + (index + 0.5) * plotW / 12
-  const yT = (value: number) => top + plotH - (value - (chart?.lo ?? -20)) / ((chart?.hi ?? 35) - (chart?.lo ?? -20)) * plotH
-  const yP = (value: number) => top + plotH - value / (chart?.maxP ?? 300) * plotH
-
-  return <section className="reading-experiment cr-widget" aria-label="双城气候同轴对照台">
-    <div className="cr-head">
-      <div>
-        <span className="cr-kicker"><Thermometer size={14} aria-hidden="true"/>互动对照 · 真实格网气候</span>
-        <h3>把两座中国城市放到同一把尺子上</h3>
-      </div>
-      <p>选一组经典对照，或自由切换任意两地。同一套气温和降水坐标下，点击任意月份可以查看当月差值。</p>
-    </div>
-
-    <div className="cr-presets" role="group" aria-label="推荐对照组合">
-      {COMPARE_PRESETS.map(preset => (
-        <button key={preset.id} type="button" aria-pressed={activePreset?.id === preset.id} onClick={() => {setCityA(preset.a); setCityB(preset.b)}}>
-          {preset.title}
-        </button>
-      ))}
-    </div>
-
-    <div className="cr-pickers">
-      <label className="cr-picker cr-picker-a">
-        <span><i className="cr-dot cr-dot-a"/>城市 A</span>
-        <select aria-label="选择城市 A" value={cityA} onChange={event => setCityA(event.target.value)}>
-          {CITY_OPTIONS.map(option => <option key={option.id} value={option.id}>{option.label}（{option.region} · {option.lat}）</option>)}
-        </select>
-      </label>
-      <label className="cr-picker cr-picker-b">
-        <span><i className="cr-dot cr-dot-b"/>城市 B</span>
-        <select aria-label="选择城市 B" value={cityB} onChange={event => setCityB(event.target.value)}>
-          {CITY_OPTIONS.map(option => <option key={option.id} value={option.id}>{option.label}（{option.region} · {option.lat}）</option>)}
-        </select>
-      </label>
-    </div>
-
-    {series.error ? <div className="cr-status" role="alert"><span>气候数据暂未加载成功。</span><button type="button" onClick={series.retry}>重试</button></div> : !placeA || !placeB || !chart ? (
-      <p className="cr-status" role="status">正在加载 1991–2020 格网气候数据…</p>
-    ) : (
-      <>
-        {activePreset && <p className="cr-insight">{activePreset.note}</p>}
-
-        <div className="cr-chart-wrap">
-          <div className="cr-legend">
-            <span><i className="cr-line-key cr-a"/>{optA?.label} 气温 / 降水</span>
-            <span><i className="cr-line-key cr-b"/>{optB?.label} 气温 / 降水</span>
-            <span className="cr-legend-hint">点选月份查看差值</span>
-          </div>
-          <svg className="cr-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${optA?.label}与${optB?.label}十二个月平均气温与降水同轴对比图`}>
-            {Array.from({length: chart.steps + 1}, (_, step) => {
-              const yy = top + plotH * step / chart.steps
-              const tVal = Math.round(chart.hi - (chart.hi - chart.lo) * step / chart.steps)
-              const pVal = Math.round(chart.maxP * (1 - step / chart.steps))
-              const isZero = tVal === 0
-              return <g key={step}>
-                <line x1={left} x2={width - right} y1={yy} y2={yy} className={isZero ? 'cr-zero-line' : 'cr-grid'}/>
-                <text x={left - 7} y={yy + 4} textAnchor="end" className="cr-axis-text">{tVal}°</text>
-                <text x={width - right + 7} y={yy + 4} textAnchor="start" className="cr-axis-text">{pVal}</text>
-                {isZero && <text x={left + 6} y={yy - 5} className="cr-zero-label">0°C 冰点线</text>}
-              </g>
-            })}
-            <text x={left - 7} y={13} textAnchor="end" className="cr-axis-unit">°C</text>
-            <text x={width - right + 7} y={13} textAnchor="start" className="cr-axis-unit">mm</text>
-
-            <rect x={x(month) - plotW / 24} y={top} width={plotW / 12} height={plotH} className="cr-month-focus"/>
-
-            {placeA.precipitation.map((rainA, index) => {
-              const rainB = placeB.precipitation[index]
-              const cx = x(index)
-              const barW = 9
-              const hA = Math.max(0, plotH - (yP(rainA) - top))
-              const hB = Math.max(0, plotH - (yP(rainB) - top))
-              return <g key={index}>
-                <rect x={cx - barW - 1} y={yP(rainA)} width={barW} height={hA} rx={2} className="cr-bar-a"/>
-                <rect x={cx + 1} y={yP(rainB)} width={barW} height={hB} rx={2} className="cr-bar-b"/>
-              </g>
-            })}
-
-            <path d={placeA.temperature.map((temp, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)},${yT(temp).toFixed(1)}`).join(' ')} className="cr-curve-a"/>
-            <path d={placeB.temperature.map((temp, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)},${yT(temp).toFixed(1)}`).join(' ')} className="cr-curve-b"/>
-
-            {placeA.temperature.map((tempA, index) => {
-              const tempB = placeB.temperature[index]
-              const selected = index === month
-              return <g key={index} className="cr-month-hit" onClick={() => setMonth(index)}>
-                <rect x={x(index) - plotW / 24} y={top} width={plotW / 12} height={plotH + bottom} fill="transparent"/>
-                <circle cx={x(index)} cy={yT(tempA)} r={selected ? 5 : 3} className="cr-point-a"/>
-                <circle cx={x(index)} cy={yT(tempB)} r={selected ? 5 : 3} className="cr-point-b"/>
-                <text x={x(index)} y={height - 10} textAnchor="middle" className={selected ? 'cr-month-text is-active' : 'cr-month-text'}>{index + 1}月</text>
-              </g>
-            })}
-          </svg>
-
-          <div className="cr-month-readout" aria-live="polite">
-            <strong>{month + 1} 月实况对比</strong>
-            <span>
-              <i className="cr-dot cr-dot-a"/>{optA?.label}：{placeA.temperature[month].toFixed(1)}°C / {Math.round(placeA.precipitation[month])} mm
-            </span>
-            <span>
-              <i className="cr-dot cr-dot-b"/>{optB?.label}：{placeB.temperature[month].toFixed(1)}°C / {Math.round(placeB.precipitation[month])} mm
-            </span>
-            <span className="cr-delta">
-              温差 {Math.abs(placeA.temperature[month] - placeB.temperature[month]).toFixed(1)}°C · 雨量差 {Math.abs(Math.round(placeA.precipitation[month] - placeB.precipitation[month]))} mm
-            </span>
-          </div>
-        </div>
-
-        <div className="cr-metrics">
-          <div>
-            <span>1 月均温（冬寒）</span>
-            <b><i className="cr-dot cr-dot-a"/>{placeA.temperature[0].toFixed(1)}°C</b>
-            <b><i className="cr-dot cr-dot-b"/>{placeB.temperature[0].toFixed(1)}°C</b>
-          </div>
-          <div>
-            <span>7 月均温（夏热）</span>
-            <b><i className="cr-dot cr-dot-a"/>{placeA.temperature[6].toFixed(1)}°C</b>
-            <b><i className="cr-dot cr-dot-b"/>{placeB.temperature[6].toFixed(1)}°C</b>
-          </div>
-          <div>
-            <span>≥10°C 暖季时长</span>
-            <b><i className="cr-dot cr-dot-a"/>{warmMonths(placeA)} 个月</b>
-            <b><i className="cr-dot cr-dot-b"/>{warmMonths(placeB)} 个月</b>
-          </div>
-          <div>
-            <span>年降水（3–5月占比）</span>
-            <b><i className="cr-dot cr-dot-a"/>{Math.round(sum(placeA.precipitation))} mm ({springShare(placeA)}%)</b>
-            <b><i className="cr-dot cr-dot-b"/>{Math.round(sum(placeB.precipitation))} mm ({springShare(placeB)}%)</b>
-          </div>
-        </div>
-
-        <small className="cr-footnote">数据来源：Beck 等（2023）V3 · 1991–2020 · 0.5° 格网长期平均。格网会平均周围山谷与高地，如拉萨格网包含周边高海拔山地，气温低于河谷城区实测。</small>
-      </>
-    )}
-  </section>
-}
-
 const divideKm = route.samples[route.divideIndex].km
 const totalKm = route.samples[route.samples.length - 1].km
 const divideFraction = route.divideIndex / (route.samples.length - 1)
@@ -383,7 +152,7 @@ export function ChinaSeasonSlice(){
     <div className="cr-head">
       <div>
         <span className="cr-kicker"><Droplets size={14} aria-hidden="true"/>互动时间轴 · 纵贯 23 个纬度</span>
-        <h3>拖动月份，看同一天里东部四城的冷暖与农时</h3>
+        <h3>同一个月，东部四城的冷暖与农时有何不同？</h3>
       </div>
       <p>默认停在 4 月——留意北京与武汉、广州的雨量反差；再滑到 1 月和 7 月，看看“北方冷”究竟冷在什么时候。</p>
     </div>
@@ -414,7 +183,7 @@ export function ChinaSeasonSlice(){
             const tempPct = Math.max(2, Math.min(100, (temp + 22) / 56 * 100))
             const zeroPct = (0 + 22) / 56 * 100
             const tenPct = (10 + 22) / 56 * 100
-            const rainPct = Math.max(2, Math.min(100, rain / 380 * 100))
+            const rainPct = data!.precipitation[month] / 380 * 100
             return <div key={city.id} className="cr-transect-row">
               <div className="cr-transect-city">
                 <strong>{city.name}</strong>
@@ -469,7 +238,7 @@ export function ChinaSeasonSlice(){
           ))}
         </div>
 
-        <small className="cr-footnote">气温与降水取自 Beck 等（2023）V3 1991–2020 0.5° 格网长期平均；温度条标尺范围为 -22°C 至 34°C，竖线依次标出 0°C 与 10°C。</small>
+        <small className="cr-footnote">气温与降水取自 Beck 等（2023）V3 1991–2020 0.5° 格网长期平均；温度条标尺范围为 -22°C 至 34°C，竖线依次标出 0°C 与 10°C。降水条满格为 380 毫米。</small>
       </>
     )}
   </section>

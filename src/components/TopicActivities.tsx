@@ -1,185 +1,9 @@
 import {useMemo,useState} from 'react'
-import {Anchor,CloudRain,Compass,Droplets,Globe,Layers,Mountain,Snowflake,Thermometer,Users,Waves} from 'lucide-react'
-import type {ClimatePlace,ClimateSeries} from '../types'
+import {Anchor,CloudRain,Compass,Droplets,Layers,Mountain,Snowflake,Waves} from 'lucide-react'
 import {useLocalJson} from '../lib/learning'
 import SeasonSnowMap from './SeasonSnowMap'
 import './ChinaRegionsActivities.css'
 import './TopicActivities.css'
-
-/* ==================== 1. World / Drylands Climate Compare ==================== */
-interface WorldCityOption {
-  id: string
-  label: string
-  tag: string
-  lat: string
-}
-
-const WORLD_CITIES: WorldCityOption[] = [
-  {id:'climate-place-singapore',label:'新加坡',tag:'赤道热带雨林',lat:'1.3°N'},
-  {id:'climate-place-nairobi',label:'内罗毕',tag:'赤道高原',lat:'1.3°S'},
-  {id:'climate-place-cairo',label:'开罗',tag:'副热带沙漠',lat:'30.0°N'},
-  {id:'climate-place-lima',label:'利马',tag:'寒流海岸沙漠',lat:'12.0°S'},
-  {id:'climate-place-new-delhi',label:'新德里',tag:'热带季风',lat:'28.6°N'},
-  {id:'climate-place-rome',label:'罗马',tag:'地中海冬雨',lat:'41.9°N'},
-  {id:'climate-place-madrid',label:'马德里',tag:'内陆半干旱',lat:'40.4°N'},
-  {id:'climate-place-london',label:'伦敦',tag:'温带海洋',lat:'51.5°N'},
-  {id:'climate-place-moscow',label:'莫斯科',tag:'温带大陆性',lat:'55.8°N'},
-  {id:'climate-place-reykjavik',label:'雷克雅未克',tag:'高纬暖流海岸',lat:'64.1°N'},
-  {id:'climate-place-tokyo',label:'东京',tag:'亚热带季风',lat:'35.7°N'},
-  {id:'climate-place-shanghai',label:'上海',tag:'亚热带季风',lat:'31.2°N'},
-  {id:'climate-place-wuhan',label:'武汉',tag:'长江中游季风',lat:'30.6°N'},
-  {id:'climate-place-harbin',label:'哈尔滨',tag:'温带季风',lat:'45.8°N'},
-  {id:'climate-place-urumqi',label:'乌鲁木齐',tag:'欧亚内陆干旱',lat:'43.8°N'},
-  {id:'climate-place-hetao-irrigation',label:'河套灌区',tag:'干旱引黄灌区',lat:'40.9°N'},
-  {id:'climate-place-xilingol-pasture',label:'锡林郭勒',tag:'温带半干旱草原',lat:'44.0°N'},
-  {id:'climate-place-new-york',label:'纽约',tag:'北美东岸',lat:'40.7°N'},
-  {id:'climate-place-sydney',label:'悉尼',tag:'南半球东岸',lat:'33.9°S'},
-]
-
-const WORLD_PRESETS = [
-  {id:'med-monsoon',title:'冬雨夏干 vs 雨热同期',a:'climate-place-rome',b:'climate-place-shanghai',note:'罗马和上海都在亚热带，但地中海气候把雨下在冬天、夏天艳阳少雨；东亚季风则把高温和暴雨全部叠在夏季。'},
-  {id:'gulf-stream',title:'高纬暖流奇迹',a:'climate-place-reykjavik',b:'climate-place-harbin',note:'雷克雅未克比哈尔滨偏北整整 18 个纬度，但北大西洋暖流让它 1 月均温保持在 -0.8°C，比哈尔滨暖出 17°C 以上。'},
-  {id:'lat30-desert',title:'同在北纬 30°：荒漠 vs 季风',a:'climate-place-cairo',b:'climate-place-wuhan',note:'开罗与武汉几乎踩在同一条纬线上，开罗受副热带高压笼罩全年仅 25 毫米雨，武汉却在季风吹拂下年降 1278 毫米。'},
-  {id:'hemisphere',title:'南北半球季节反转',a:'climate-place-new-york',b:'climate-place-sydney',note:'把纽约与悉尼叠在同一张图上，两条气温曲线画出一个对称的 X——北半球盛夏 7 月，正是南半球的隆冬。'},
-  {id:'equator-alt',title:'赤道低地 vs 赤道高地',a:'climate-place-singapore',b:'climate-place-nairobi',note:'都在赤道附近，新加坡终年 26–28°C、年雨 2400 毫米；海拔 1700 米左右的内罗毕却常年维持在 17–21°C。'},
-] as const
-
-const DRYLAND_PRESETS = [
-  {id:'subtropical',title:'回归带荒漠：开罗 vs 武汉',a:'climate-place-cairo',b:'climate-place-wuhan',note:'同在北纬 30°，副热带下沉气流让开罗全年只落下 25 毫米雨，连武汉单月降水都远超它一整年。'},
-  {id:'cold-current',title:'寒流海岸沙漠：利马 vs 东京',a:'climate-place-lima',b:'climate-place-tokyo',note:'利马面朝太平洋却年降水仅 104 毫米——秘鲁寒流冷却近岸底层空气，抑制了对流成雨，造出紧贴大海的沙漠。'},
-  {id:'interior',title:'深居内陆：乌鲁木齐 vs 伦敦',a:'climate-place-urumqi',b:'climate-place-london',note:'乌鲁木齐深居欧亚大陆腹地，水汽翻山越岭后全年仅剩 274 毫米，冬夏温差高达 34°C；海风直吹的伦敦则温和湿润。'},
-  {id:'steppe-oasis',title:'草原与灌区：锡林郭勒 vs 河套',a:'climate-place-xilingol-pasture',b:'climate-place-hetao-irrigation',note:'锡林郭勒靠 301 毫米夏雨养活草场，河套年降水跌至 151 毫米却靠黄河水成为塞上粮仓。'},
-] as const
-
-const sum = (v: number[]) => v.reduce((a, b) => a + b, 0)
-
-export function WorldClimateCompare({mode = 'world'}: {mode?: 'world' | 'drylands'}){
-  const presets = mode === 'drylands' ? DRYLAND_PRESETS : WORLD_PRESETS
-  const series = useLocalJson<ClimateSeries>('data/learning-climate.json')
-  const [cityA, setCityA] = useState<string>(presets[0].a)
-  const [cityB, setCityB] = useState<string>(presets[0].b)
-  const [month, setMonth] = useState<number>(6)
-
-  const byId = useMemo(() => new Map((series.data?.places || []).map(p => [p.id, p])), [series.data])
-  const placeA = byId.get(cityA)
-  const placeB = byId.get(cityB)
-  const optA = WORLD_CITIES.find(o => o.id === cityA)
-  const optB = WORLD_CITIES.find(o => o.id === cityB)
-  const activePreset = presets.find(p => p.a === cityA && p.b === cityB)
-
-  const chart = useMemo(() => {
-    if (!placeA || !placeB) return null
-    const temps = [...placeA.temperature, ...placeB.temperature]
-    const rains = [...placeA.precipitation, ...placeB.precipitation]
-    const lo = Math.floor((Math.min(...temps, -2) - 2) / 10) * 10
-    const hi = Math.ceil((Math.max(...temps, 30) + 2) / 10) * 10
-    const steps = Math.max(4, Math.round((hi - lo) / 10))
-    const pStep = Math.ceil(Math.max(200, Math.max(...rains)) / (steps * 20)) * 20
-    return {lo, hi, steps, maxP: pStep * steps}
-  }, [placeA, placeB])
-
-  const width = 620, height = 248, left = 42, right = 44, top = 22, bottom = 32
-  const plotW = width - left - right, plotH = height - top - bottom
-  const x = (i: number) => left + (i + 0.5) * plotW / 12
-  const yT = (v: number) => top + plotH - (v - (chart?.lo ?? -20)) / ((chart?.hi ?? 35) - (chart?.lo ?? -20)) * plotH
-  const yP = (v: number) => top + plotH - v / (chart?.maxP ?? 300) * plotH
-
-  return <section className="reading-experiment cr-widget" aria-label={mode === 'drylands' ? '干旱区与湿润区气候同轴对照台' : '全球双城气候同轴对照台'}>
-    <div className="cr-head">
-      <div>
-        <span className="cr-kicker"><Thermometer size={14} aria-hidden="true"/>互动对照 · 真实格网气候</span>
-        <h3>{mode === 'drylands' ? '同样靠海或同纬度，为什么这里滴雨难求？' : '把全球两座城市放到同一把气候尺子上'}</h3>
-      </div>
-      <p>一键切换典型反差组合，或任选两座城市。点击任意月份，直接读出气温和降水的当月差值。</p>
-    </div>
-
-    <div className="cr-presets" role="group" aria-label="推荐气候对照">
-      {presets.map(p => (
-        <button key={p.id} type="button" aria-pressed={activePreset?.id === p.id} onClick={() => {setCityA(p.a); setCityB(p.b)}}>
-          {p.title}
-        </button>
-      ))}
-    </div>
-
-    <div className="cr-pickers">
-      <label className="cr-picker">
-        <span><i className="cr-dot cr-dot-a"/>城市 A</span>
-        <select aria-label="选择城市 A" value={cityA} onChange={e => setCityA(e.target.value)}>
-          {WORLD_CITIES.map(o => <option key={o.id} value={o.id}>{o.label}（{o.tag} · {o.lat}）</option>)}
-        </select>
-      </label>
-      <label className="cr-picker">
-        <span><i className="cr-dot cr-dot-b"/>城市 B</span>
-        <select aria-label="选择城市 B" value={cityB} onChange={e => setCityB(e.target.value)}>
-          {WORLD_CITIES.map(o => <option key={o.id} value={o.id}>{o.label}（{o.tag} · {o.lat}）</option>)}
-        </select>
-      </label>
-    </div>
-
-    {series.error ? <div className="cr-status" role="alert"><span>气候数据加载失败。</span><button type="button" onClick={series.retry}>重试</button></div> : !placeA || !placeB || !chart ? (
-      <p className="cr-status" role="status">正在加载 1991–2020 格网气候数据…</p>
-    ) : (
-      <>
-        {activePreset && <p className="cr-insight">{activePreset.note}</p>}
-        <div className="cr-chart-wrap">
-          <div className="cr-legend">
-            <span><i className="cr-line-key cr-a"/>{optA?.label} 气温 / 降水</span>
-            <span><i className="cr-line-key cr-b"/>{optB?.label} 气温 / 降水</span>
-            <span className="cr-legend-hint">点选月份查看差值</span>
-          </div>
-          <svg className="cr-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${optA?.label}与${optB?.label}十二个月气候对比图`}>
-            {Array.from({length: chart.steps + 1}, (_, step) => {
-              const yy = top + plotH * step / chart.steps
-              const tVal = Math.round(chart.hi - (chart.hi - chart.lo) * step / chart.steps)
-              const pVal = Math.round(chart.maxP * (1 - step / chart.steps))
-              const isZero = tVal === 0
-              return <g key={step}>
-                <line x1={left} x2={width - right} y1={yy} y2={yy} className={isZero ? 'cr-zero-line' : 'cr-grid'}/>
-                <text x={left - 7} y={yy + 4} textAnchor="end" className="cr-axis-text">{tVal}°</text>
-                <text x={width - right + 7} y={yy + 4} textAnchor="start" className="cr-axis-text">{pVal}</text>
-                {isZero && <text x={left + 6} y={yy - 5} className="cr-zero-label">0°C 冰点线</text>}
-              </g>
-            })}
-            <text x={left - 7} y={13} textAnchor="end" className="cr-axis-unit">°C</text>
-            <text x={width - right + 7} y={13} textAnchor="start" className="cr-axis-unit">mm</text>
-            <rect x={x(month) - plotW / 24} y={top} width={plotW / 12} height={plotH} className="cr-month-focus"/>
-            {placeA.precipitation.map((rA, i) => {
-              const rB = placeB.precipitation[i], cx = x(i), barW = 9
-              return <g key={i}>
-                <rect x={cx - barW - 1} y={yP(rA)} width={barW} height={Math.max(0, plotH - (yP(rA) - top))} rx={2} className="cr-bar-a"/>
-                <rect x={cx + 1} y={yP(rB)} width={barW} height={Math.max(0, plotH - (yP(rB) - top))} rx={2} className="cr-bar-b"/>
-              </g>
-            })}
-            <path d={placeA.temperature.map((t, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${yT(t).toFixed(1)}`).join(' ')} className="cr-curve-a"/>
-            <path d={placeB.temperature.map((t, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${yT(t).toFixed(1)}`).join(' ')} className="cr-curve-b"/>
-            {placeA.temperature.map((tA, i) => {
-              const tB = placeB.temperature[i], active = i === month
-              return <g key={i} className="cr-month-hit" onClick={() => setMonth(i)}>
-                <rect x={x(i) - plotW / 24} y={top} width={plotW / 12} height={plotH + bottom} fill="transparent"/>
-                <circle cx={x(i)} cy={yT(tA)} r={active ? 5 : 3} className="cr-point-a"/>
-                <circle cx={x(i)} cy={yT(tB)} r={active ? 5 : 3} className="cr-point-b"/>
-                <text x={x(i)} y={height - 10} textAnchor="middle" className={active ? 'cr-month-text is-active' : 'cr-month-text'}>{i + 1}月</text>
-              </g>
-            })}
-          </svg>
-          <div className="cr-month-readout" aria-live="polite">
-            <strong>{month + 1} 月对比</strong>
-            <span><i className="cr-dot cr-dot-a"/>{optA?.label}：{placeA.temperature[month].toFixed(1)}°C / {Math.round(placeA.precipitation[month])} mm</span>
-            <span><i className="cr-dot cr-dot-b"/>{optB?.label}：{placeB.temperature[month].toFixed(1)}°C / {Math.round(placeB.precipitation[month])} mm</span>
-            <span className="cr-delta">温差 {Math.abs(placeA.temperature[month] - placeB.temperature[month]).toFixed(1)}°C · 雨量差 {Math.abs(Math.round(placeA.precipitation[month] - placeB.precipitation[month]))} mm</span>
-          </div>
-        </div>
-        <div className="cr-metrics">
-          <div><span>年较差（最热减最冷）</span><b><i className="cr-dot cr-dot-a"/>{(Math.max(...placeA.temperature) - Math.min(...placeA.temperature)).toFixed(1)}°C</b><b><i className="cr-dot cr-dot-b"/>{(Math.max(...placeB.temperature) - Math.min(...placeB.temperature)).toFixed(1)}°C</b></div>
-          <div><span>1 月均温</span><b><i className="cr-dot cr-dot-a"/>{placeA.temperature[0].toFixed(1)}°C</b><b><i className="cr-dot cr-dot-b"/>{placeB.temperature[0].toFixed(1)}°C</b></div>
-          <div><span>7 月均温</span><b><i className="cr-dot cr-dot-a"/>{placeA.temperature[6].toFixed(1)}°C</b><b><i className="cr-dot cr-dot-b"/>{placeB.temperature[6].toFixed(1)}°C</b></div>
-          <div><span>年降水量</span><b><i className="cr-dot cr-dot-a"/>{Math.round(sum(placeA.precipitation))} mm</b><b><i className="cr-dot cr-dot-b"/>{Math.round(sum(placeB.precipitation))} mm</b></div>
-        </div>
-        <small className="cr-footnote">数据来源：Beck 等（2023）V3 · 1991–2020 · 0.5° 格网长期平均。</small>
-      </>
-    )}
-  </section>
-}
 
 /* ==================== 2. Season Snow Satellite Callout ==================== */
 export function SeasonSnowCallout(){
@@ -213,7 +37,7 @@ const CHINA_STEPS = [
     name:'第二级阶梯 · 高原与大盆地',
     alt:'海拔多在 1000–2000 米（四川盆地底部约 500 米）',
     border:'东缘界线：大兴安岭—太行山—巫山—雪峰山',
-    water:'大河从第一级跌落至第二级，再切穿巫山、太行等山脉峡谷（如三峡、壶口），蕴藏巨量水能。',
+    water:'长江从四川盆地向东切穿巫山，流过三峡。在地势阶梯交界处，河流落差大，水能丰富。',
     climate:'山岭围合出塔里木、准噶尔、四川等盆地，内陆盆地极干，四川盆地却背山挡寒潮。',
     places:'内蒙古高原、黄土高原、云贵高原、塔里木盆地、四川盆地',
   },
@@ -343,13 +167,13 @@ export function YangtzeTraceLab(){
 
   const node = RIVER_NODES.find(n => n.id === selected) || RIVER_NODES[0]
 
-  return <section className="reading-experiment cr-widget" aria-label="长江与汉江实测河道节点漫游">
+  return <section className="reading-experiment cr-widget" aria-label="长江与汉江河道节点漫游">
     <div className="cr-head">
       <div>
-        <span className="cr-kicker"><Waves size={14} aria-hidden="true"/>实测河道追踪 · 汉江与长江中下游</span>
+        <span className="cr-kicker"><Waves size={14} aria-hidden="true"/>河道追踪 · 汉江与长江中下游</span>
         <h3>顺着真实河道，从宜昌、丹江口一路走到东海</h3>
       </div>
-      <p>点击河道上的 7 个真实控制节点，看大河怎样在出峡、支流汇入、通江湖泊和入海口不断改换脾气。</p>
+      <p>点击河道上的 7 个观察点，看大河怎样在出峡、支流汇入、通江湖泊和入海口不断改换脾气。</p>
     </div>
 
     <div className="cr-presets" role="group" aria-label="选择长江与汉江节点">
@@ -361,10 +185,10 @@ export function YangtzeTraceLab(){
     </div>
 
     {trace.error ? <div className="cr-status" role="alert"><span>河道数据未能加载。</span><button type="button" onClick={trace.retry}>重试</button></div> : !svgData ? (
-      <p className="cr-status" role="status">正在加载实测河道节点…</p>
+      <p className="cr-status" role="status">正在加载河道节点…</p>
     ) : (
       <div className="cr-chart-wrap">
-        <svg className="ta-diagram-svg" viewBox={`0 0 ${svgData.W} ${svgData.H}`} role="img" aria-label="汉江与长江中下游实测河道节点图">
+        <svg className="ta-diagram-svg" viewBox={`0 0 ${svgData.W} ${svgData.H}`} role="img" aria-label="汉江与长江中下游河道节点图">
           {svgData.paths.map(p => (
             <path key={p.key} d={p.d} fill="none" className={p.river === '汉江' ? 'ta-river-han' : 'ta-river-yangtze'}/>
           ))}
@@ -388,7 +212,7 @@ export function YangtzeTraceLab(){
       </div>
       <p>{node.note}</p>
     </div>
-    <small className="cr-footnote">河道线形直接取自本站核验的 `river-trace` 真实水系数据（ODbL 1.0），呈现汉江与长江在武汉汇合后直抵入海口的实际走向。</small>
+    <small className="cr-footnote"><a href={import.meta.env.BASE_URL+'data/river-trace/sources.json'} target="_blank" rel="noreferrer">© OpenStreetMap 贡献者 · ODbL 1.0</a>。沿汉江和长江的主水道提取并简化线形，河口只画出其中一条水道。</small>
   </section>
 }
 
@@ -685,154 +509,6 @@ export function WeatherFrontLab(){
   </section>
 }
 
-/* ==================== 9. Country Population & Urbanization Compare ==================== */
-interface CountryIndicator {countryId: string; iso3: string; name: string; population: number; urbanPercent: number | null; year: number}
-interface CountryIndicatorFile {year: number; countries: CountryIndicator[]}
-
-const POP_PRESETS = [
-  {id:'giants',title:'两大人口十亿级国家',a:'country-chn',b:'country-ind',note:'中国与印度总人口都在 14 亿量级，但城镇化率拉开明显差距——看总人口的同时，必须看多少人住在城市、多少人仍在乡村。'},
-  {id:'urban-gap',title:'高度城镇化 vs 乡村为主',a:'country-jpn',b:'country-nga',note:'日本超九成人口集中在都市圈，面临老龄与收缩；尼日利亚人口快速增长，城镇化仍在加速追赶。'},
-  {id:'mega-small',title:'国土大国 vs 城邦国家',a:'country-aus',b:'country-sgp',note:'澳大利亚幅员辽阔却只住着约两千多万人且高度集中沿海城市；新加坡弹丸之地却承载着数百万高度城镇化人口。'},
-  {id:'europe-us',title:'美国 vs 德国',a:'country-usa',b:'country-deu',note:'同为发达经济体，美国与德国城镇化率都在八成左右，但人口总量相差四倍。'},
-] as const
-
-const formatPop = (n: number) => n >= 1e8 ? `${(n / 1e8).toFixed(2)} 亿` : `${Math.round(n / 1e4).toLocaleString('zh-CN')} 万`
-
-export function PopulationCountryCompare(){
-  const file = useLocalJson<CountryIndicatorFile>('data/learning-country-indicators.json')
-  const [idA, setIdA] = useState<string>(POP_PRESETS[0].a)
-  const [idB, setIdB] = useState<string>(POP_PRESETS[0].b)
-
-  const list = useMemo(() => (file.data?.countries || []).filter(c => Number.isFinite(c.population) && c.population > 0).sort((a, b) => b.population - a.population), [file.data])
-  const byId = useMemo(() => new Map(list.map(c => [c.countryId, c])), [list])
-  const cA = byId.get(idA), cB = byId.get(idB)
-  const preset = POP_PRESETS.find(p => p.a === idA && p.b === idB)
-
-  return <section className="reading-experiment cr-widget" aria-label="国家人口总量与城镇化率对照台">
-    <div className="cr-head">
-      <div>
-        <span className="cr-kicker"><Users size={14} aria-hidden="true"/>真实统计对照 · 2024 年各国人口与城镇化</span>
-        <h3>人口总量和城镇化率，放在一起看才不失真</h3>
-      </div>
-      <p>选一组对照或任选两个国家，比较总人口规模与居住在城镇的人口比例。</p>
-    </div>
-
-    <div className="cr-presets" role="group" aria-label="推荐国家人口对照">
-      {POP_PRESETS.map(p => (
-        <button key={p.id} type="button" aria-pressed={preset?.id === p.id} onClick={() => {setIdA(p.a); setIdB(p.b)}}>
-          {p.title}
-        </button>
-      ))}
-    </div>
-
-    {file.error ? <div className="cr-status" role="alert"><span>国家人口数据未能加载。</span><button type="button" onClick={file.retry}>重试</button></div> : !cA || !cB ? (
-      <p className="cr-status" role="status">正在加载国家人口统计数据…</p>
-    ) : (
-      <>
-        <div className="cr-pickers">
-          <label className="cr-picker">
-            <span><i className="cr-dot cr-dot-a"/>国家 A</span>
-            <select aria-label="选择国家 A" value={idA} onChange={e => setIdA(e.target.value)}>
-              {list.map(c => <option key={c.countryId} value={c.countryId}>{c.name}（{formatPop(c.population)}）</option>)}
-            </select>
-          </label>
-          <label className="cr-picker">
-            <span><i className="cr-dot cr-dot-b"/>国家 B</span>
-            <select aria-label="选择国家 B" value={idB} onChange={e => setIdB(e.target.value)}>
-              {list.map(c => <option key={c.countryId} value={c.countryId}>{c.name}（{formatPop(c.population)}）</option>)}
-            </select>
-          </label>
-        </div>
-
-        {preset && <p className="cr-insight">{preset.note}</p>}
-
-        <div className="ta-bars-card" aria-live="polite">
-          <div className="ta-pop-group">
-            <span>总人口规模对比（同一比例尺）</span>
-            {[cA, cB].map((c, idx) => {
-              const max = Math.max(cA.population, cB.population)
-              return <div key={c.countryId} className="ta-bar-row">
-                <span><i className={`cr-dot ${idx === 0 ? 'cr-dot-a' : 'cr-dot-b'}`}/>{c.name}</span>
-                <div className="cr-rain-track"><i className={idx === 0 ? 'ta-fill-a' : 'ta-fill-b'} style={{width:`${Math.max(3, c.population / max * 100)}%`}}/></div>
-                <strong>{formatPop(c.population)}</strong>
-              </div>
-            })}
-          </div>
-          <div className="ta-pop-group">
-            <span>城镇人口占比（满分 100%）</span>
-            {[cA, cB].map((c, idx) => (
-              <div key={c.countryId} className="ta-bar-row">
-                <span><i className={`cr-dot ${idx === 0 ? 'cr-dot-a' : 'cr-dot-b'}`}/>{c.name}</span>
-                <div className="cr-rain-track"><i className={idx === 0 ? 'ta-fill-a' : 'ta-fill-b'} style={{width:`${c.urbanPercent ?? 0}%`}}/></div>
-                <strong>{c.urbanPercent != null ? `${c.urbanPercent.toFixed(1)}%` : '暂无'}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-        <small className="cr-footnote">数据来源：本站整理的 {file.data?.year} 年各国人口与城镇化统计口径。</small>
-      </>
-    )}
-  </section>
-}
-
-/* ==================== 10. Language Family Explorer ==================== */
-interface LangFamily {id: string; name: string; nameEn: string; color: string; count: number}
-interface LangFamilyFile {version: string; families: LangFamily[]}
-
-const FAMILY_NOTES: Record<string, string> = {
-  atla1278:'覆盖撒哈拉以南非洲大部分区域，包含庞大的班图语支，是全球语言数量最多的语系。',
-  aust1307:'靠古代航海扩散横跨太平洋与印度洋，从台湾原住民语言、东南亚群岛一路延伸至马达加斯加与复活节岛。',
-  indo1319:'起源于欧亚草原一带，如今借历史上的人口迁移与海洋扩张覆盖欧洲、南亚、伊朗高原及美洲和大洋洲，使用人口最多。',
-  sino1245:'集中分布在东亚、喜马拉雅南麓与东南亚山地，包括汉语诸语与藏缅语族，使用人数居世界前列。',
-  afro1255:'横跨北非、非洲之角与西亚，涵盖阿拉伯语、希伯来语、阿姆哈拉语及柏柏尔语族。',
-  nucl1709:'集中分布在新几内亚岛的高山深谷里——陡峭地形把群落彼此隔开，催生出惊人的语言密度。',
-}
-
-export function LanguageFamilyExplorer(){
-  const file = useLocalJson<LangFamilyFile>('data/learning-language-families.json')
-  const [picked, setPicked] = useState<string>('atla1278')
-
-  const top = useMemo(() => (file.data?.families || []).slice(0, 8), [file.data])
-  const total = useMemo(() => (file.data?.families || []).reduce((n, f) => n + f.count, 0), [file.data])
-  const current = top.find(f => f.id === picked) || top[0]
-
-  return <section className="reading-experiment cr-widget" aria-label="全球主要语系语言数量探索器">
-    <div className="cr-head">
-      <div>
-        <span className="cr-kicker"><Globe size={14} aria-hidden="true"/>真实谱系统计 · Glottolog 5.3</span>
-        <h3>语言“种数”最多的语系，不一定是“人数”最多的语系</h3>
-      </div>
-      <p>点击下方前八大语系条柱，对比各语系收录的语言数量与地理分布。记住：这里的计数是“语言种数”，不是母语人口。</p>
-    </div>
-
-    {file.error ? <div className="cr-status" role="alert"><span>语系数据未能加载。</span><button type="button" onClick={file.retry}>重试</button></div> : !top.length || !current ? (
-      <p className="cr-status" role="status">正在加载 Glottolog 语系统计…</p>
-    ) : (
-      <>
-        <div className="ta-bars-card">
-          {top.map(f => {
-            const pct = f.count / top[0].count * 100
-            const active = f.id === current.id
-            return <button key={f.id} type="button" className={`ta-fam-row${active ? ' is-on' : ''}`} aria-pressed={active} onClick={() => setPicked(f.id)}>
-              <span>{f.name}</span>
-              <div className="cr-rain-track"><i style={{width:`${pct}%`, background:f.color}}/></div>
-              <strong>{f.count} 种</strong>
-            </button>
-          })}
-        </div>
-        <div className="ta-detail-card" aria-live="polite">
-          <div className="ta-detail-top">
-            <strong>{current.name}（{current.nameEn}）</strong>
-            <span>占本库收录语言约 {(current.count / Math.max(1, total) * 100).toFixed(1)}%</span>
-          </div>
-          <p>{FAMILY_NOTES[current.id] || '该语系在特定地理廊道或岛屿山地中分化出多种亲属语言，可在地图语言图层中查看具体语言参考点。'}</p>
-        </div>
-        <small className="cr-footnote">数据来源：Glottolog {file.data?.version}，共 {file.data?.families.length} 个语系、{total.toLocaleString('zh-CN')} 种已收录语言。</small>
-      </>
-    )}
-  </section>
-}
-
 /* ==================== 11. Maritime Chokepoints Lab ==================== */
 const CHOKEPOINTS = [
   {id:'suez',name:'苏伊士运河',link:'红海 ↔ 地中海（亚欧主干线）',detour:'若停航须绕行非洲南端好望角，亚欧航程猛增约 6000–9000 公里、多耗十余天。',limit:'无船闸海平面运河，但宽度与吃水深度仍限制超大型油轮满载通行。'},
@@ -851,7 +527,7 @@ export function MaritimeChokepointLab(){
         <span className="cr-kicker"><Anchor size={14} aria-hidden="true"/>航运咽喉 · 地理通道与绕行代价</span>
         <h3>如果这四处海峡或运河堵住了，货轮要付出多大代价？</h3>
       </div>
-      <p>全球贸易九成靠海运，而几条宽不过数公里到数十公里的水道，锁住了大洋之间最省力的捷径。</p>
+      <p>运河穿过陆地，海峡从两片陆地之间通过。对照两端连接的海域，就能看出停航时货轮要往哪里绕。</p>
     </div>
 
     <div className="cr-presets" role="group" aria-label="选择海运通道">

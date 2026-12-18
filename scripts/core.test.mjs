@@ -63,6 +63,63 @@ test('search preserves group priority and reference deduplication across the ful
   assert.deepEqual(searchCatalog('约旦河',[],[],features).map(p=>p.id),['river-jordan'])
   assert(searchCatalog('约旦',[],[],features).some(p=>p.id==='country-jor'))
 })
+test('city search covers province seats and source capitals, distinguishes homonyms and keeps province cards',async()=>{
+  const {cityPlaces,cityNames}=await import('../src/lib/city-search.ts')
+  const rows=cityPlaces(read('public/data/auxiliary-cities.geojson'))
+  const cities=createSearchIndex(rows,cityNames)
+  const provinces=read('src/data/province-names.json')
+  const cards=createFeatureCardIndex(knowledge,bindings)
+  const curated=createSearchIndex(knowledge,p=>[p.name.split('：')[0],p.englishName,...p.aliases,...(bindings[p.id]||[]).map(id=>provinces[id])])
+  const climate=createSearchIndex(read('public/data/learning-climate.json').places,p=>[p.name])
+  const results=query=>searchCatalog(query,curated,climate,cities)
+  for(const [id,name] of Object.entries(provinces))assert.equal(results(name)[0].id,cards.get(id).id,name)
+  const seats='北京 天津 上海 重庆 石家庄 太原 呼和浩特 沈阳 长春 哈尔滨 南京 杭州 合肥 福州 南昌 济南 郑州 武汉 长沙 广州 南宁 海口 成都 贵阳 昆明 拉萨 西安 兰州 西宁 银川 乌鲁木齐 台北 香港 澳门'.split(' ')
+  for(const name of seats){
+    const city=results(name).find(p=>p.kind==='city')
+    assert(city&&['China','中国'].includes(city.country),name)
+  }
+  const capitals=rows.filter(p=>p.capital)
+  assert.equal(capitals.length,199)
+  for(const p of capitals)assert(results(p.name).some(item=>item.id===p.id),p.id)
+  for(const [query,name] of [['扬州市','扬州'],['成都市','成都'],['Urumqi','乌鲁木齐'],['Wulumuqi','乌鲁木齐'],['Sao Paulo','圣保罗'],['华盛顿','华盛顿哥伦比亚特区'],['努尔苏丹','阿斯塔纳'],['臺北','台北'],['大荔','大荔县']]){
+    assert.equal(results(query)[0]?.name,name,query)
+  }
+  assert.equal(results('大理').filter(p=>p.name==='大理').length,1)
+  assert.equal(results('Sydney')[0].country,'Australia')
+  assert.equal(results('伦敦')[0].country,'United Kingdom')
+  assert(results('伦敦').some(p=>p.id==='climate-place-london'))
+})
+test('reviewed cities keep the real point and reject misplaced aliases',async()=>{
+  const {cityPlaces,cityNames}=await import('../src/lib/city-search.ts')
+  const index=createSearchIndex(cityPlaces(read('public/data/auxiliary-cities.geojson')),cityNames)
+  for(const [id,center,valid,wrong] of [
+    [1159149783,[106.61333,23.89972],['百色','百色市','Baise','Bose'],['白城','白城市','Baicheng']],
+    [1159146993,[113.15806,30.652],['天门','天門市','Tianmen'],['荆门','荊門市','Jingmen City','Jianmen']],
+    [1159139161,[126.38664,38.33669],['平山','平山邑','Pyongsan'],['平壤','Pyongyang']],
+    [1159139827,[115.18412,-8.71511],['库塔','Kuta'],['登巴萨','Denpasar']],
+  ]){
+    const city=index.find(e=>e.value.id==='city-ne-'+id)
+    assert.deepEqual(city.value.center,center)
+    for(const query of valid)assert(searchCatalog(query,[],[],index).includes(city.value),query)
+    for(const query of wrong)assert(!searchCatalog(query,[],[],index).includes(city.value),query)
+  }
+  for(const [query,id] of [['白城市',1159147121],['荆门',1159140765],['平壤',1159151303],['登巴萨',1159146905]]){
+    assert.equal(searchCatalog(query,[],[],index)[0].id,'city-ne-'+id,query)
+  }
+})
+test('same-country homonyms have distinct locations without changing shared city records',async()=>{
+  const {cityPlaces,cityResultLabel}=await import('../src/lib/city-search.ts')
+  const raw=read('public/data/auxiliary-cities.geojson')
+  const rows=cityPlaces(raw)
+  const groups=Object.values(Object.groupBy(rows,p=>[p.country==='China'?'中国':p.country,p.name].join('/'))).filter(g=>g.length>1)
+  assert.equal(groups.length,50)
+  assert.equal(groups.flat().length,107)
+  for(const group of groups){
+    assert.equal(new Set(group.map(cityResultLabel)).size,group.length)
+    for(const p of group)assert.match(cityResultLabel(p),/\d+\.\d{2}°[NS] \d+\.\d{2}°[EW]$/)
+  }
+  assert.equal(raw.features.some(f=>'searchPosition' in f.properties),false)
+})
 test('ambiguous names never bind to the wrong geography',()=>{
   assert.deepEqual(bindings['poyang-lake'],['lake-1159114015'])
   assert(!bindings['pearl-river'].some(id=>id.includes('pearl')))
@@ -632,6 +689,15 @@ test('record batches survive interruption, roll back cleanly and do not accumula
     const progress=n=>({sectionId:'karst',offset:.4,updatedAt:n})
     const incoming=parsePreferences({savedTopics:['world-oceans'],favorites:['yangtze'],notes:{lake:'湖'},collections:[{id:'r',name:'河流',places:['yangtze']}],readingProgress:{'landform-landscapes':progress(200)}})
     assert(writer.importRecords(incoming))
+    const {parseRecordBackup}=await import('../src/lib/record-backup.ts')
+    const backup=preferences=>parseRecordBackup(JSON.stringify({format:'terra-atlas-records',version:2,preferences}))
+    const topics=Array.from({length:1000},(_,index)=>'t'+index)
+    const oldProgress=Object.fromEntries(topics.slice(0,200).map(id=>[id,progress(1)]))
+    assert.throws(()=>writer.importRecords(backup({readingProgress:oldProgress,notes:{lake:'被覆盖'}})),/阅读进度超过/)
+    assert.throws(()=>writer.importRecords(backup({savedTopics:topics})),/专题超过/)
+    assert.throws(()=>backup({placeNames:Object.fromEntries([...topics,'extra'].map(id=>[id,'名称']))}),/超出记录上限/)
+    assert.deepEqual(writer.current().readingProgress,incoming.readingProgress)
+    assert.deepEqual(writer.current().notes,incoming.notes)
     assert.equal(pending().length,1,'all imported fields use one durable append')
     failSnapshot=true;drain()
     assert.deepEqual(loadPreferences().collections,incoming.collections,'reload replays even after interrupted compaction')
@@ -707,4 +773,81 @@ test('adaptive and saved legacy profiles retain the same stops on long arcs',()=
     for(const point of coords)assert.equal(samples.filter(s=>s.coordinate===point).length,1)
     assert(samples.slice(1).every((s,i)=>s.km>samples[i].km))
   }
+})
+
+import {rankDiscoveries,discoveryPage} from '../src/lib/discovery.ts'
+test('discoveries respect date-line copies, exclude the current selection, and do not map concepts as points',()=>{
+  const card=(id,lon,category='terrain')=>({id,coordinates:[lon,0],category})
+  const places=[card('a',179),card('b',178),card('c',-179,'lakes'),card('d',178,'human'),card('far',80),
+    {...card('concept',179),mapRole:'concept'}]
+  const ranked=rankDiscoveries(places,undefined,[179,0],[172,-5,-170,5],true)
+  assert.deepEqual(discoveryPage(ranked,0).map(place=>place.id),['a','d','c'])
+  assert.deepEqual(discoveryPage(ranked,1).map(place=>place.id),['b','a','d'])
+  assert(!rankDiscoveries(places,places[0],[179,0],[172,-5,190,5],true).some(p=>p.id==='a'))
+  assert.deepEqual(discoveryPage([],2),[])
+})
+
+test('all curated cards have searchable syllables, including readings specific to geographic names', () => {
+  const syllables = read('src/data/place-pinyin.json')
+  assert.deepEqual(new Set(Object.keys(syllables)), new Set(knowledge.map(item => item.id)))
+  for (const value of Object.values(syllables)) assert.match(value, /^[a-z]+( [a-z]+)*$/)
+  const index = createSearchIndex(knowledge, card => [card.name, syllables[card.id]])
+  for (const [query, id] of [
+    ['tài háng shān', 'taihang'], ['yǎ lǔ zàng bù jiāng', 'brahmaputra'],
+    ['changjiangzhongxiayoupingyuan', 'yangtze-middle-lower-plain'], ['chao hu', 'chao-lake'],
+  ]) assert.equal(searchCatalog(query, index, [], [])[0].id, id)
+})
+
+test('new river cards point at real vertices and the historical Liao channel stays unbound', () => {
+  const hasVertex = (id, [x,y]) => {
+    const {geometry} = rivers.find(item => item.properties.id === id)
+    const points = geometry.type === 'LineString' ? geometry.coordinates : geometry.coordinates.flat()
+    return points.some(point => point[0] === x && point[1] === y)
+  }
+  const ids = read('data/research/reading-sources.json').naturalRevision.placeIds
+  assert.equal(ids.length, 24)
+  for (const id of ids) {
+    const card = knowledge.find(item => item.id === id)
+    if (id === 'liao-river') {
+      assert.deepEqual(bindings[id], [])
+      assert(hasVertex('river-liao', card.coordinates))
+    } else if (card.category === 'rivers') {
+      assert(bindings[id].some(feature => hasVertex(feature, card.coordinates)), id)
+    } else {
+      const areas = card.category === 'lakes' ? lakes : read('public/data/regions.geojson').features
+      assert(areas.some(({properties}) => bindings[id].includes(properties.id) &&
+        properties.center.every((value, index) => value === card.coordinates[index])), id)
+    }
+  }
+  assert.deepEqual(bindings.brahmaputra, ['river-damqogkanbab','river-brahmaputra','river-dihang'])
+  assert.deepEqual(bindings.salween, ['river-salween-134','river-nu','river-salween-153'])
+  assert.deepEqual(bindings.indus, ['river-shiquan','river-indus'])
+  assert.deepEqual(bindings['aral-sea'], ['lake-1729982865','lake-1159126555'])
+})
+
+test('reviewed river names agree in search and on the map without changing physical bindings',async()=>{
+  const {namedRiver,riverNameNote}=await import('../src/lib/river-names.ts')
+  const places=read('public/data/gazetteer.json').filter(p=>p.id.startsWith('river-')).map(namedRiver)
+  const map=new Map(rivers.map(f=>[f.properties.id,namedRiver(f.properties)]))
+  const index=createSearchIndex(places,p=>[p.name,p.nameEn,...p.aliases])
+  const find=term=>searchCatalog(term,[],[],index).map(p=>p.id)
+  for(const row of read('public/data/river-names.json').flatMap(group=>group.rivers)){
+    assert.equal(map.get(row.id)?.name,row.name,row.id)
+    assert.equal(places.find(p=>p.id===row.id)?.name,row.name,row.id)
+    assert.equal(namedRiver({id:row.id,name:'old',nameEn:'mismatch'}).name,'old')
+  }
+  assert.deepEqual(find('瓯江'),['river-ou-886'])
+  assert.equal(map.get('river-ou-486').name,'Ou')
+  assert.deepEqual(find('第二松花江'),['river-dier-songhua-646'])
+  assert.deepEqual(find('嫩江'),['river-nen','river-dier-songhua-967'])
+  const line=id=>rivers.find(f=>f.properties.id===id).geometry.coordinates
+  assert.deepEqual(line('river-nen').at(-1),line('river-dier-songhua-967')[0])
+  assert.match(riverNameNote('river-yi'),/沭河/)
+  assert.deepEqual(find('沂河'),[])
+  for(const [query,id] of [['富春江','river-fuchun'],['滦河','river-luan'],['永定河','river-yongding'],['马泉河','river-damqogkanbab'],['狮泉河','river-shiquan']]){
+    assert(find(query).includes(id),query)
+  }
+  const cards=createFeatureCardIndex(knowledge,bindings)
+  assert.equal(cards.get('river-damqogkanbab')?.id,'brahmaputra')
+  assert.equal(cards.get('river-shiquan')?.id,'indus')
 })

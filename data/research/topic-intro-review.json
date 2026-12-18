@@ -2,7 +2,7 @@
   "reviewedAt": "2026-10-11",
   "version": "topic-intros-2026-10-11-v2",
   "inputSha256": "cf3fcfbcbf4489046a08cccbee1f8013e9ceba7d6f5bba8917cd241bfc2f1b91",
-  "outputSha256": "d81d9074cf85881a44189a413771967725eeb1d833bec86ec7a8ceca1f5247dc",
+  "outputSha256": "2174ea5d3a59615af1e5bf3ed037be55ab73f1bd1fcbb3073f13e13b6352d3a9",
   "license": "说明与图表代码原创；参考文章和源数据分别保留原许可。",
   "processing": "按主题逐项审查摘要、正文、模块和图表，删除操作套话与重复地点列表；详细解释由用户展开，地图阅读保持自由顺序。",
   "topics": [
@@ -17,7 +17,9 @@
         "china-relief-steps-eastern-lowlands",
         "china-mountain-ranges-plateau-edge",
         "china-mountain-ranges-inland",
+        "china-mountain-ranges-altai",
         "china-mountain-ranges-transition",
+        "china-mountain-ranges-divides",
         "china-plateaus-qinghai-tibet",
         "china-plateaus-loess",
         "china-plateaus-inner-mongolia",
@@ -86,11 +88,15 @@
       "modulesReviewed": [
         "china-rivers-large-rivers",
         "china-rivers-southern",
+        "china-rivers-gorges",
         "china-rivers-northeast-inland",
+        "china-rivers-plains",
         "china-rivers-water-transfer",
         "china-lakes-closed",
+        "china-lakes-sediments",
         "china-lakes-river-connected",
         "china-lakes-shallow-network",
+        "china-lakes-chao",
         "china-water-journey-headwaters",
         "china-water-journey-basin-lakes",
         "china-water-journey-estuary"
@@ -138,7 +144,9 @@
       "modulesReviewed": [
         "world-mountain-ranges-asia",
         "world-mountain-ranges-americas",
+        "world-mountain-ranges-ridges",
         "world-mountain-ranges-europe",
+        "world-mountain-ranges-divide",
         "world-plateaus-plains-highlands",
         "world-plateaus-plains-plains",
         "world-plateaus-plains-basin",
@@ -208,12 +216,17 @@
       "sectionsReviewed": 4,
       "modulesReviewed": [
         "world-river-contrast-module-1",
+        "world-river-contrast-inland-delta",
         "world-river-contrast-module-2",
+        "world-river-contrast-equator",
         "world-river-contrast-module-3",
+        "world-river-contrast-irrigation",
         "world-river-contrast-module-4",
+        "world-river-contrast-arctic",
         "world-lakes-rift",
         "world-lakes-glacial",
-        "world-lakes-closed"
+        "world-lakes-closed",
+        "world-lakes-inland-water"
       ],
       "visuals": [
         "comparison",

@@ -87,5 +87,14 @@ def city_properties(p):
     p['parentCountryId'] = 'country-chn'
     p['regionName'] = source_regions[source_country]
     p['capital'] = False
-    p['minZoom'] = 2.5 if p.get('rank', 10) <= 2 else 3.5 if p.get('rank', 10) <= 4 else 5
+    p['minZoom'] = 2.5 if p.get('rank', 10) <= 2 else 3.5 if p.get('rank', 10) <= 4 else p.get('minZoom', 5)
     return p
+
+
+def regional_city_metadata(cities):
+    fields = ['id', 'name', 'nameEn', 'center', 'rank', 'country', 'regionName', 'capital', 'parentCountryId', 'sourceCountry']
+    return [
+        {key: f['properties'][key] for key in fields if key in f['properties']}
+        for f in sorted(cities, key=lambda feature: feature['properties']['id'])
+        if f['properties'].get('parentCountryId') == 'country-chn' and f['properties'].get('regionName')
+    ]

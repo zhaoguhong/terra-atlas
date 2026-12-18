@@ -1,6 +1,42 @@
 {
-  "version": "reading-2026-12-03",
-  "reviewedAt": "2026-12-03",
+  "version": "reading-2026-12-12",
+  "reviewedAt": "2026-12-12",
+  "naturalRevision": {
+    "version": "natural-cases-2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "placeIds": [
+      "brahmaputra",
+      "huai-river",
+      "hai-river",
+      "liao-river",
+      "songhua-river",
+      "salween",
+      "congo-river",
+      "niger-river",
+      "indus",
+      "murray-river",
+      "volga",
+      "ob-river",
+      "yenisei",
+      "lena",
+      "hongze-lake",
+      "chao-lake",
+      "namtso",
+      "aral-sea",
+      "taihang",
+      "nanling",
+      "wuyi-mountains",
+      "altai",
+      "appalachians",
+      "great-dividing-range"
+    ],
+    "geometrySources": [
+      "public/data/rivers.geojson",
+      "public/data/lakes.geojson",
+      "public/data/regions.geojson"
+    ],
+    "processing": "原创中文讲解与问题按 CC BY 4.0 发布。所引资料仅用于核实事实，原文权利归各自作者。定位点取自 Natural Earth 河线顶点或水面与山地参考面内点，底图版本与公共领域声明见地理数据来源清单。辽河旧道与现河口不符，只保留上游定位点。山地面仅作概化标注参考。"
+  },
   "atmosphereSourceReview": {
     "version": "atmosphere-source-review-2026-11-06-v1",
     "reviewedAt": "2026-11-06",
@@ -268,11 +304,11 @@
     },
     {
       "path": "data/reading/edited-topics/china-rivers.json",
-      "sha256": "a9b942ed1191de980c8565feb6724cadfd7f518b508ca2adc4f55cb20cc7f906"
+      "sha256": "8a810ea63fb1feba2658f979bacd8299d2322009c62396fd9e7d621a8386f08f"
     },
     {
       "path": "data/reading/edited-topics/china-terrain.json",
-      "sha256": "c7080189a2c5165ed2e23ed05bed8b49ef1cd03edbfce0be8f25ab72b363557e"
+      "sha256": "e3e0782f5e62e804dd8bbbcce00cdaef883f0cc09b170160d7f40b85f7286be0"
     },
     {
       "path": "data/reading/edited-topics/climate-change.json",
@@ -368,7 +404,7 @@
     },
     {
       "path": "data/reading/edited-topics/world-rivers.json",
-      "sha256": "b8206e4268373295b1751ea0469602372c9a28a890dc3e15d197c780361bb1b2"
+      "sha256": "609837a13121ac493d309762539aa4c742667196be9f9651128f5c3149cc7410"
     },
     {
       "path": "data/reading/edited-topics/world-tectonics.json",
@@ -376,7 +412,7 @@
     },
     {
       "path": "data/reading/edited-topics/world-terrain.json",
-      "sha256": "adae3f56640c799db9f45d0e76d746a6764e73c534a6f182ab8ce98b2877a5ca"
+      "sha256": "dd5c49f61657e24d63ea6bf23b3003da33cfc427fff865053c151d116ffaf84e"
     },
     {
       "path": "scripts/editorial-reading-maps.mjs",
@@ -384,15 +420,15 @@
     },
     {
       "path": "src/data/knowledge.json",
-      "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c"
+      "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c"
     },
     {
       "path": "public/data/regions.geojson",
-      "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e"
+      "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60"
     },
     {
       "path": "src/data/feature-bindings.json",
-      "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4"
+      "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7"
     },
     {
       "path": "public/data/china-reference-regions.geojson",
@@ -408,7 +444,7 @@
     },
     {
       "path": "public/data/lakes.geojson",
-      "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009"
+      "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a"
     },
     {
       "path": "public/data/rivers.geojson",
@@ -416,15 +452,15 @@
     },
     {
       "path": "public/data/learning-data-sources.json",
-      "sha256": "01f6d7ebd66376fda7d4fea4212a85b8c1ab8a93eea1f824d20c64966afa5be6"
+      "sha256": "060097010231486300ff1c88e0f0596449e056cd12ffbc90617ae158c8115b5d"
     },
     {
       "path": "public/data/sources.json",
-      "sha256": "bf523e398c9b1224e520769de3943610dc670d532fb22f131ec882f73864d893"
+      "sha256": "b0c6bf11c1f59354f1dfec3a27b4b56f7201c727b6ab1e6b06ac7019f4b993b1"
     },
     {
       "path": "public/data/marine-reference-regions.geojson",
-      "sha256": "bea11ec7f849046d066abfe8b747fff45f006ca042dbf4461c1d95ce1d57b7dd"
+      "sha256": "c2cb091727a0ba97dae68fc0c3f146354df14422991459307ec155984d0f065c"
     },
     {
       "path": "data/reading/china-near-seas-places.mjs",
@@ -432,7 +468,7 @@
     },
     {
       "path": "data/reading/province-relief-build.json",
-      "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+      "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
     },
     {
       "path": "data/reading/province-relief-captions.json",
@@ -516,11 +552,39 @@
     },
     {
       "path": "scripts/marine-reference-inputs.lock.json",
-      "sha256": "7f30c993e9c413492539cc4467e096bbbf0f528a0abd789bf8b59c2f3a3ebe7c"
+      "sha256": "0239431f44693aad4d243efd51e7b5b25ffca500dda2097e3b7674b7b1017a8a"
     },
     {
       "path": "scripts/build-marine-references.py",
-      "sha256": "1db0b2e046f033701a243854fee6f08ab5dd986513b9c92e9b9a1c945340bfa7"
+      "sha256": "07edc287806531602869c3e8bbd800f74fecf599b4092b16ff6fc3be5cdd8741"
+    },
+    {
+      "path": "scripts/add-natural-cases.mjs",
+      "sha256": "722b0c2e455fd3bdcd85ba0164eac31090e95da08daa0e17f602aee181c099cb"
+    },
+    {
+      "path": "data/reading/place-card.mjs",
+      "sha256": "2558e7cbe2312e64b38f687a96ac9454c884f95c02b4b8e5b237e1b442b79e31"
+    },
+    {
+      "path": "data/reading/natural-cases.mjs",
+      "sha256": "e06595680e74718c439077ac965295ed8b9f21c91dbabd5ae8acbdeb90e46158"
+    },
+    {
+      "path": "data/reading/china-river-cards.mjs",
+      "sha256": "fc8ea3e6e7d3e336a62e938888507003b7cf84a3a6bcffe7916325f43ed4d7ef"
+    },
+    {
+      "path": "data/reading/world-river-cards.mjs",
+      "sha256": "eef65cc4126757fd943f9b2c202b87396a8a644fdc8b6695b1244d1da1fcf251"
+    },
+    {
+      "path": "data/reading/lake-cards.mjs",
+      "sha256": "a0db75bc096d3f1358d91c47e82ff538c0636de25923ae64231c79f0cd9bc7ff"
+    },
+    {
+      "path": "data/reading/mountain-cards.mjs",
+      "sha256": "4722e6788997ae57228cc2f33eab64ba62035c3465ca03e06f324ab43789415e"
     }
   ],
   "license": "原创正文、SVG 与项目 AI 辅助插图按 CC BY 4.0 提供；第三方照片与地图输入保留各自许可，见 media。",
@@ -962,8 +1026,8 @@
     ]
   },
   "topicCount": 29,
-  "cardCount": 224,
-  "moduleCount": 180,
+  "cardCount": 248,
+  "moduleCount": 193,
   "climateNoteCount": 30,
   "reviewLimits": [
     "本次为编写过程中的来源与一致性自查，不声称外部专家审定。",
@@ -974,8 +1038,8 @@
     {
       "id": "china-terrain",
       "path": "public/reading/topics/china-terrain.json",
-      "sections": 42,
-      "characters": 9327,
+      "sections": 44,
+      "characters": 9640,
       "sourceUrls": [
         "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm",
         "https://www.itpcas.cas.cn/kxcb/kpwz/201712/t20171206_4907477.html",
@@ -1014,14 +1078,21 @@
         "https://science.nasa.gov/earth/earth-observatory/a-wall-of-dust-in-the-tarim-basin-152076/",
         "https://ieexa.cas.cn/kp/kpwz/202203/t20220311_6388467.html",
         "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692365.html",
-        "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
+        "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html",
+        "https://www.forestry.gov.cn/c/www/gkjyfw/133880.jhtml",
+        "https://wenwu.hebei.gov.cn/system/2025/05/26/030344164.shtml",
+        "https://zrzyj.huainan.gov.cn/gtyw/dzhj/dzzl/96972082.html",
+        "https://www.gov.cn/zhengce/zhengceku/2022-01/16/5668537/files/4bf60bd301d2442c866f684af33533c9.pdf#page=7",
+        "https://wysgjgy.fj.gov.cn/zwgk/jcgh/202609/P020260903344711631793.pdf#page=7",
+        "https://wysgjgy.fujian.gov.cn/zwgk/jcgh/202609/P020260903344713941139.pdf#page=41"
       ]
     },
     {
       "id": "china-rivers",
       "path": "public/reading/topics/china-rivers.json",
-      "sections": 25,
-      "characters": 4738,
+      "sections": 29,
+      "characters": 5269,
       "sourceUrls": [
         "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2719797.html",
         "https://slj.cq.gov.cn/ztzl_250/hzzjsst/tzgg_24017/201707/t20170705_6080714.html",
@@ -1048,14 +1119,41 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html",
         "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
-        "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html"
+        "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html",
+        "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201701/W020170106548130557442.pdf#page=94",
+        "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qswj/fdzdgknr/zczxwdk/art/2025/art_3c9badea4a444a55979641ef27eee9c0.html",
+        "https://slt.hlj.gov.cn/slt/zywj/202603/c00_31920946.shtml",
+        "https://sthj.ln.gov.cn/sthj/hjgl/stbh/6E59EA0CB2E5447C80A7E7D651575730/index.shtml",
+        "https://wlgdj.panjin.gov.cn/2021_04/01_09/content-315702.html",
+        "https://mzj.panjin.gov.cn/2024_08/26_16/content-488253.html",
+        "https://www.ahjd.gov.cn/Jczwgk/show/2689795.html",
+        "https://www.jcgov.gov.cn/mljc/lswh/whys/whhd/202105/t20210514_1406154.shtml",
+        "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201609/W020160926494546299038.pdf#page=32",
+        "https://www.tj.gov.cn/zwgk/szfgb/xqk/2019/8/szfbgtwj/202005/t20200519_2370612.html",
+        "https://www.tongbai.gov.cn/2026/03-03/1388348.html",
+        "https://zx.huaian.gov.cn/col/14169_262675/art/17013600/17024315120470p93OQNX.html",
+        "https://zx.huaian.gov.cn/col/14069_277241/art/m/17119008/1714288500494dlZ5lWhk.html",
+        "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201703/W020210318391131563655.pdf#page=546",
+        "https://zrzyt.fujian.gov.cn/ztzl/dejdtjs/dxxzs/202002/t20200228_5205207.htm",
+        "https://sthjj.huaian.gov.cn/upload/2017-01/0f131e63-e67e-4238-8a1e-ac285c752876.pdf#page=10",
+        "https://whc.unesco.org/zh/list/1083/",
+        "https://slj.xianning.gov.cn/slwh/201604/t20160413_1056925.shtml",
+        "https://www.fao.org/fileadmin/user_upload/faowater/docs/WR_37_web.pdf#page=181",
+        "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634693379266.pdf#page=78",
+        "https://science.nasa.gov/earth/earth-observatory/the-braided-brahmaputra-147591/",
+        "https://science.nasa.gov/earth/earth-observatory/braided-river-in-tibet-redraws-its-channels-154747/",
+        "https://www.cas.cn/yx/202407/t20240715_5025385.shtml",
+        "https://itpcas.cas.cn/kycg/yjcg/201908/t20190830_5374124.html",
+        "https://swj.chaoyang.gov.cn/html/CYSLJ/202307/0168956061400374.html",
+        "https://www.mee.gov.cn/gkml/hbb/bgt/201012/W020101206595119451462.pdf#page=26",
+        "https://www.mem.gov.cn/xw/gdyj/202406/t20240624_492529.shtml"
       ]
     },
     {
       "id": "world-terrain",
       "path": "public/reading/topics/world-terrain.json",
-      "sections": 23,
-      "characters": 6509,
+      "sections": 25,
+      "characters": 6741,
       "sourceUrls": [
         "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
         "https://www.usgs.gov/publications/seismicity-earth-1900-2010-himalaya-and-vicinity",
@@ -1104,14 +1202,17 @@
         "https://www.wikidata.org/wiki/Q187138",
         "https://www.wikidata.org/wiki/Q180996",
         "https://www.wikidata.org/wiki/Q186853",
-        "https://www.wikidata.org/wiki/Q105124"
+        "https://www.wikidata.org/wiki/Q105124",
+        "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+        "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml",
+        "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/rfa/regions/vic-gippsland/enviroment/national-estate/vic_natest_gipps.pdf#page=39"
       ]
     },
     {
       "id": "world-rivers",
       "path": "public/reading/topics/world-rivers.json",
-      "sections": 17,
-      "characters": 3930,
+      "sections": 22,
+      "characters": 4671,
       "sourceUrls": [
         "https://science.nasa.gov/photojournal/nile-river-fluctuations-near-khartoum-sudan/",
         "https://science.nasa.gov/earth/earth-observatory/khartoum-sudan-5514/",
@@ -1141,7 +1242,28 @@
         "https://science.nasa.gov/earth/earth-observatory/nalubaale-dam-uganda-6371/",
         "https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/",
         "https://science.nasa.gov/earth/earth-observatory/dead-sea-6136/",
-        "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+        "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "https://science.nasa.gov/earth/earth-observatory/a-seasonal-emerald-in-the-sahel-149117/",
+        "https://science.nasa.gov/earth/earth-observatory/niger-river-in-mali-4588/",
+        "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-01/010036266.pdf",
+        "https://www.mdpi.com/2076-3263/10/9/341",
+        "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2017JD027422",
+        "https://science.nasa.gov/earth/earth-observatory/world-of-change/indus-river/",
+        "https://science.nasa.gov/earth/earth-observatory/indus-river-pakistan-43890/",
+        "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml",
+        "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray",
+        "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray/coorong-lower-lakes-and-murray-mouth",
+        "https://science.nasa.gov/earth/earth-observatory/ice-jams-the-ob-river-7854/",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html",
+        "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/",
+        "https://unece.org/fileadmin/DAM/env/water/blanks/assessment/assessmentweb_full.pdf#page=52",
+        "https://science.nasa.gov/earth/earth-observatory/tawny-swirls-in-the-kara-sea-145468/",
+        "https://science.nasa.gov/earth/earth-observatory/lena-delta-shakes-off-winter-145170/",
+        "https://science.nasa.gov/earth/earth-observatory/lena-river-sedimentation-150076/",
+        "https://science.nasa.gov/earth/earth-observatory/volga-river-delta-7047/",
+        "https://science.nasa.gov/photojournal/volga-delta-and-the-caspian-sea/",
+        "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+        "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/"
       ]
     },
     {
@@ -8786,7 +8908,7 @@
         },
         {
           "path": "src/data/knowledge.json",
-          "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
+          "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
           "featureIds": [
             "asia-continent",
             "africa-continent",
@@ -11684,7 +11806,7 @@
         },
         {
           "path": "src/data/knowledge.json",
-          "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
+          "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
           "featureIds": [
             "pacific-ocean",
             "atlantic-ocean",
@@ -13166,7 +13288,7 @@
         },
         {
           "path": "public/data/regions.geojson",
-          "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e",
+          "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60",
           "featureIds": [
             "region-1159104311",
             "region-1159104309",
@@ -13177,7 +13299,7 @@
         },
         {
           "path": "src/data/feature-bindings.json",
-          "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4",
+          "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7",
           "featureIds": [
             "rockies",
             "andes",
@@ -13188,7 +13310,7 @@
         },
         {
           "path": "src/data/knowledge.json",
-          "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c",
+          "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
           "featureIds": [
             "rockies",
             "andes",
@@ -14750,7 +14872,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159114015",
             "lake-1159116351"
@@ -14765,15 +14887,15 @@
         },
         {
           "path": "src/data/feature-bindings.json",
-          "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4"
+          "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7"
         },
         {
           "path": "public/data/learning-data-sources.json",
-          "sha256": "01f6d7ebd66376fda7d4fea4212a85b8c1ab8a93eea1f824d20c64966afa5be6"
+          "sha256": "060097010231486300ff1c88e0f0596449e056cd12ffbc90617ae158c8115b5d"
         },
         {
           "path": "public/data/sources.json",
-          "sha256": "bf523e398c9b1224e520769de3943610dc670d532fb22f131ec882f73864d893"
+          "sha256": "b0c6bf11c1f59354f1dfec3a27b4b56f7201c727b6ab1e6b06ac7019f4b993b1"
         }
       ],
       "inputVersions": [
@@ -16270,7 +16392,7 @@
         },
         {
           "path": "public/data/marine-reference-regions.geojson",
-          "sha256": "bea11ec7f849046d066abfe8b747fff45f006ca042dbf4461c1d95ce1d57b7dd",
+          "sha256": "c2cb091727a0ba97dae68fc0c3f146354df14422991459307ec155984d0f065c",
           "featureIds": [
             "region-marine-ne-1159117171",
             "region-marine-ne-1159115999",
@@ -16282,7 +16404,7 @@
         },
         {
           "path": "public/data/regions.geojson",
-          "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e",
+          "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60",
           "featureIds": [
             "region-1159103373",
             "region-1159103793",
@@ -16351,7 +16473,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16404,7 +16526,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16457,7 +16579,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16519,7 +16641,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16596,7 +16718,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113513",
             "lake-1159114715"
@@ -16604,7 +16726,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16666,7 +16788,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16732,7 +16854,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16798,14 +16920,14 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113423"
           ]
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16859,7 +16981,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16932,7 +17054,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113359",
             "lake-1159113611",
@@ -16943,7 +17065,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -16998,14 +17120,14 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113611"
           ]
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17075,7 +17197,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113359",
             "lake-1159114031",
@@ -17088,7 +17210,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17141,7 +17263,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17207,14 +17329,14 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159114015"
           ]
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17278,14 +17400,14 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159115165"
           ]
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17347,7 +17469,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17422,7 +17544,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113715",
             "lake-1159113731",
@@ -17438,7 +17560,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17502,7 +17624,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17564,7 +17686,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17634,7 +17756,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17687,7 +17809,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17749,7 +17871,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17817,7 +17939,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17883,7 +18005,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -17955,7 +18077,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18054,7 +18176,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113637",
             "lake-1159114083",
@@ -18074,7 +18196,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18138,7 +18260,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18200,7 +18322,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18274,7 +18396,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159114305",
             "lake-1159114475",
@@ -18285,7 +18407,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18347,7 +18469,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18418,7 +18540,7 @@
         },
         {
           "path": "public/data/lakes.geojson",
-          "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009",
+          "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
           "featureIds": [
             "lake-1159113927",
             "lake-1159114215"
@@ -18426,7 +18548,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18479,7 +18601,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18533,7 +18655,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18592,7 +18714,7 @@
         },
         {
           "path": "data/reading/province-relief-build.json",
-          "sha256": "dbd4020168df76a0e32192aff328db4c085f879e71fcc861c3f3c7ae15c6530a"
+          "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
         }
       ],
       "inputVersions": [
@@ -18746,19 +18868,19 @@
   "outputs": [
     {
       "path": "public/reading/topics/china-terrain.json",
-      "sha256": "c7080189a2c5165ed2e23ed05bed8b49ef1cd03edbfce0be8f25ab72b363557e"
+      "sha256": "e3e0782f5e62e804dd8bbbcce00cdaef883f0cc09b170160d7f40b85f7286be0"
     },
     {
       "path": "public/reading/topics/china-rivers.json",
-      "sha256": "a9b942ed1191de980c8565feb6724cadfd7f518b508ca2adc4f55cb20cc7f906"
+      "sha256": "8a810ea63fb1feba2658f979bacd8299d2322009c62396fd9e7d621a8386f08f"
     },
     {
       "path": "public/reading/topics/world-terrain.json",
-      "sha256": "adae3f56640c799db9f45d0e76d746a6764e73c534a6f182ab8ce98b2877a5ca"
+      "sha256": "dd5c49f61657e24d63ea6bf23b3003da33cfc427fff865053c151d116ffaf84e"
     },
     {
       "path": "public/reading/topics/world-rivers.json",
-      "sha256": "b8206e4268373295b1751ea0469602372c9a28a890dc3e15d197c780361bb1b2"
+      "sha256": "609837a13121ac493d309762539aa4c742667196be9f9651128f5c3149cc7410"
     },
     {
       "path": "public/reading/topics/map-climate.json",
@@ -19366,7 +19488,7 @@
     },
     {
       "path": "src/data/reading-media.json",
-      "sha256": "cca9a1c17e0944f829e62b7bfddf8954bf7b107ffe5121176beacf1a3eb37e76"
+      "sha256": "7bd0e5e5279a82c3344a1f309695e80531201b1669c3f8e94633ee1191b2f597"
     },
     {
       "path": "src/data/topic-redirects.json",
@@ -19923,8 +20045,8 @@
     ]
   },
   "editorialRevision": {
-    "version": "reading-2026-12-03",
-    "reviewedAt": "2026-12-03",
+    "version": "reading-2026-12-12",
+    "reviewedAt": "2026-12-12",
     "topicIds": [
       "china-terrain",
       "china-rivers",

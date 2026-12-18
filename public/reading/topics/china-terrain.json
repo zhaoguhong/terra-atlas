@@ -2,7 +2,7 @@
   "id": "china-terrain",
   "title": "中国地形格局",
   "introduction": "在柴达木盆地中央抬头望去，昆仑山和祁连山的雪峰高高围在天边，可你脚下这块“凹下去”的盐碱盆底，其实仍悬在两千六百米以上的高空——比泰山极顶还要高出整整一千米。沿着北纬 32° 从青藏高原一路向东滑向长江口，中国大陆像三层巨型台阶逐级跌入东海；而走近任何一级台阶内部，高山、裂谷、风吹来的黄土与暗河掏空的灰岩，又把同一层高度雕刻成截然不同的山河。",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-12",
   "parts": [
     {
       "id": "china-relief-steps",
@@ -372,6 +372,18 @@
       "continuation": true
     },
     {
+      "id": "china-mountain-ranges-module-altai",
+      "title": "阿尔泰山的两种河流去向",
+      "paragraphs": [
+        "从天山向北越过准噶尔盆地，还有一座接住西风水汽的山系。阿尔泰山上的雪融化后，向西北流的一部分水沿额尔齐斯河汇入鄂毕河，最终抵达北冰洋。另一边，乌伦古河流出山地，水却留在了干旱的内陆。两条河都从雪山接水，去向取决于出山以后还有没有一条通往海洋的低地。"
+      ],
+      "caseIds": [
+        "altai"
+      ],
+      "partId": "china-mountain-ranges",
+      "continuation": true
+    },
+    {
       "id": "china-mountain-ranges-module-transition",
       "title": "东部的两条生态界墙：秦岭与大兴安岭",
       "paragraphs": [
@@ -381,6 +393,21 @@
       "caseIds": [
         "qinling",
         "greater-khingan"
+      ],
+      "partId": "china-mountain-ranges",
+      "continuation": true
+    },
+    {
+      "id": "china-mountain-ranges-module-divides",
+      "title": "太行山、南岭与武夷山",
+      "paragraphs": [
+        "山岭有时把地势分成两级，有时把河水分向两边。太行山东麓紧靠华北平原，从平原向西进山，短短一程就得连续爬坡。南岭把湘江与漓江的源头隔开，山里却留出兴安这样的低地，古人沿低处开凿灵渠，让船能从长江水系驶进珠江水系。",
+        "武夷山的溪水也有两条出路。山脊西侧的水先汇进鄱阳湖，再跟随长江向东。东侧的水有一部分直接进入闽江水系，穿过福建的峡谷流向海岸。两条溪流的源头相隔很近，入海口却相距很远。"
+      ],
+      "caseIds": [
+        "taihang",
+        "nanling",
+        "wuyi-mountains"
       ],
       "partId": "china-mountain-ranges",
       "continuation": true
@@ -959,6 +986,34 @@
     {
       "title": "农业农村部 · 粮食作物区域大配方与施肥建议",
       "url": "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
+    },
+    {
+      "title": "中国科学院地理资源所 · 阿尔泰山脉",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html"
+    },
+    {
+      "title": "国家林草局 · 太行山的地理分界与地质遗迹",
+      "url": "https://www.forestry.gov.cn/c/www/gkjyfw/133880.jhtml"
+    },
+    {
+      "title": "河北省文物局 · 太行古陉与井陉驿道",
+      "url": "https://wenwu.hebei.gov.cn/system/2025/05/26/030344164.shtml"
+    },
+    {
+      "title": "淮南市自然资源和规划局 · 中国地形地貌概况",
+      "url": "https://zrzyj.huainan.gov.cn/gtyw/dzhj/dzzl/96972082.html"
+    },
+    {
+      "title": "国家林草局等 · 南岭山地水系与源区",
+      "url": "https://www.gov.cn/zhengce/zhengceku/2022-01/16/5668537/files/4bf60bd301d2442c866f684af33533c9.pdf#page=7"
+    },
+    {
+      "title": "武夷山国家公园管理局 · 山脉与三大水系",
+      "url": "https://wysgjgy.fj.gov.cn/zwgk/jcgh/202609/P020260903344711631793.pdf#page=7"
+    },
+    {
+      "title": "武夷山国家公园管理局 · 九曲溪与水系",
+      "url": "https://wysgjgy.fujian.gov.cn/zwgk/jcgh/202609/P020260903344713941139.pdf#page=41"
     }
   ],
   "presentation": "essay"

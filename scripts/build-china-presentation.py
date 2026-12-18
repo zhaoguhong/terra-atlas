@@ -8,7 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from china_presentation import CHINA_IDS, PRESENTATION_NOTE, city_properties, country_features, country_properties
+from china_presentation import regional_city_metadata, CHINA_IDS, PRESENTATION_NOTE, city_properties, country_features, country_properties
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public/data'
@@ -77,14 +77,9 @@ for f in cities['features']:
     city_properties(f['properties'])
 write(PUBLIC / 'auxiliary-cities.geojson', cities)
 changed.append('auxiliary-cities.geojson')
-regional_city_metadata = [
-    {key: f['properties'][key] for key in ['id', 'name', 'nameEn', 'center', 'rank', 'country', 'regionName', 'capital', 'parentCountryId', 'sourceCountry'] if key in f['properties']}
-    for f in sorted(cities['features'], key=lambda feature: feature['properties']['id'])
-    if f['properties'].get('parentCountryId') == 'country-chn' and f['properties'].get('regionName')
-]
 regional_city_path = ROOT / 'src/data/china-regional-cities.json'
 regional_city_path.parent.mkdir(parents=True, exist_ok=True)
-write(regional_city_path, regional_city_metadata, pretty=True)
+write(regional_city_path, regional_city_metadata(cities['features']), pretty=True)
 
 # Refresh only affected output records in their original source manifests.
 # This is an explicit processing step, never a new license or source dataset.

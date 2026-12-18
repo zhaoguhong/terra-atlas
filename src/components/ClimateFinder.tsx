@@ -31,6 +31,7 @@ export default function ClimateFinder({initialId,onClose,onCompare}:{initialId:s
   const choice=candidates.find(p=>p.id===selected)
   const north=anchor?mapY(Math.min(85,anchor.coordinates[1]+span)):0
   const south=anchor?mapY(Math.max(-85,anchor.coordinates[1]-span)):0
+  const top=Math.max(0,Math.min(160,north-12)),bottom=Math.min(1000,Math.max(800,south+12))
   return <dialog ref={dialog} className="field-dialog climate-finder" aria-labelledby="finder-title" onClose={onClose}>
     <header><h2 id="finder-title">按条件找地方</h2><button className="icon-button" aria-label="关闭条件查找" onClick={()=>dialog.current?.close()}><X size={18}/></button></header>
     {anchor?<><div className="finder-controls">
@@ -40,7 +41,7 @@ export default function ClimateFinder({initialId,onClose,onCompare}:{initialId:s
       <label>筛选<select aria-label="筛选" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">全部</option><option value="higher">高于参照地点</option><option value="lower">低于参照地点</option></select></label>
     </div>
     <label className="finder-range">与{anchor.name}的纬度相差不超过 <b>{span}°</b><input type="range" aria-label="纬度差范围" min="1" max="30" value={span} onChange={e=>setSpan(Number(e.target.value))}/></label>
-    <svg viewBox="0 160 1000 640" className="finder-map" role="img" aria-label={`纬度带内符合条件的地点共 ${candidates.length} 处`}>
+    <svg viewBox={`0 ${top} 1000 ${bottom-top}`} className="finder-map" role="img" aria-label={`纬度带内符合条件的地点共 ${candidates.length} 处`}>
       <image href={import.meta.env.BASE_URL+'terrain/0/0/0.jpg'} width="1000" height="1000"/>
       <rect y={north} width="1000" height={south-north} fill="#f9d57b" fillOpacity=".42" stroke="#69552e" strokeWidth="2"/>
       {candidates.map(p=><circle key={p.id} cx={mapX(p.coordinates[0])} cy={mapY(p.coordinates[1])} r={choice===p?10:6} fill={choice===p?'#bc422b':'#184b52'} stroke="white" strokeWidth="2" onClick={()=>setSelected(p.id)}><title>{p.name}</title></circle>)}

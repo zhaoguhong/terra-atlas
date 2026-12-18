@@ -157,8 +157,12 @@ test('shared: failed monthly data can be retried from the warning and restores s
     expect(attempts).toBe(2)
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
     await page.getByRole('combobox',{name:'搜索地理对象'}).fill('拉萨')
-    // Roads containing 拉萨 may also match the query after the place reference.
-    await expect(page.locator('.search-results>button strong').filter({hasText:/^拉萨$/})).toHaveCount(1)
+    // Wait for the separate city index too. A city alone must not mask a failed
+    // monthly retry, and a second climate entry would mean we merged it twice.
+    const exact=page.getByRole('option').filter({has:page.locator('strong').filter({hasText:/^拉萨$/})})
+    await expect(exact.filter({hasText:'城市定位点'})).toHaveCount(1)
+    await expect(exact.filter({hasText:'月气候参考点'})).toHaveCount(1)
+    await expect(exact).toHaveCount(2)
   }finally{release()}
 })
 

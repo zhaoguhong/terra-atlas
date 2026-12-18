@@ -1,5 +1,6 @@
 import {packedPath,unpackJson} from './packed-json.ts'
 import { useEffect, useState } from 'react'
+import bindings from '../data/feature-bindings.json' with {type:'json'}
 import type { ClimatePlace, ClimateSeries, Knowledge } from '../types'
 
 const cache = new Map<string, Promise<unknown>>()
@@ -55,6 +56,15 @@ export function nearestClimate(series:ClimateSeries|null,coordinates:[number,num
 export function climateForCard(series:ClimateSeries|null,card:Pick<Knowledge,'id'|'coordinates'>):ClimatePlace|null {
   const direct=series?.places.find(place=>(place.referenceCardId===card.id||place.id===card.id)&&place.coordinates.every((coordinate,index)=>coordinate===card.coordinates[index]))
   return direct||nearestClimate(series,card.coordinates)
+}
+export function isPeakLocation(id:string):boolean {
+  return id.startsWith('peak-')||!!(bindings as Record<string,string[]>)[id]?.some(feature=>feature.startsWith('peak-'))
+}
+export function climateReferenceNote(card:Pick<Knowledge,'id'|'coordinates'>,place:ClimatePlace):string {
+  const distance=distanceKm(card.coordinates,place.coordinates)
+  const offset=distance===0?'':distance<.1?'参考点距定位点不足 100 米。':`参考点距定位点约 ${distance.toFixed(1)} 千米。`
+  const peak=isPeakLocation(card.id)||!!place.referenceCardId&&isPeakLocation(place.referenceCardId)
+  return offset+(peak?'山地的气温和降水随海拔、坡向而变。参考格网的月均值不能代表峰顶气候。':'')
 }
 export function numberText(value:number|null|undefined,unit=''):string {
   if(value==null||!Number.isFinite(value))return '暂无资料'

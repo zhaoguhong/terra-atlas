@@ -1,7 +1,7 @@
 {
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-12",
   "policy": "按对象的地理含义优先显示已核验区域，河流显示河道线，山峰和地点案例显示点；缺少范围一致的数据时保留点，不使用父区域或行政区替代。",
-  "changedCards": 38,
+  "changedCards": 62,
   "decisions": [
     {
       "cardId": "himalayas",
@@ -2085,6 +2085,254 @@
       ],
       "changed": true,
       "reason": "Natural Earth 海南岛主岛概化标注参考范围。"
+    },
+    {
+      "cardId": "brahmaputra",
+      "name": "雅鲁藏布江—布拉马普特拉河",
+      "decision": "line",
+      "featureIds": [
+        "river-damqogkanbab",
+        "river-brahmaputra",
+        "river-dihang"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化河线包括马泉河、雅鲁藏布江大拐弯和布拉马普特拉河至孟加拉国的河段。下游只画出部分分汊，未延伸到孟加拉湾。"
+    },
+    {
+      "cardId": "huai-river",
+      "name": "淮河",
+      "decision": "line",
+      "featureIds": [
+        "river-huai"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 标为淮河的河线覆盖河南和安徽西部的部分河段，东端约在 116.5°E。向东至洪泽湖及湖下各条出水通道未纳入高亮。"
+    },
+    {
+      "cardId": "hai-river",
+      "name": "海河",
+      "decision": "line",
+      "featureIds": [
+        "river-hai"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 的海河概化线从天津城区西北侧延伸到滨海新区，西北端越过三岔河口。干流长度按水利资料的起讫点计算，图线未包括整个扇状水系。"
+    },
+    {
+      "cardId": "liao-river",
+      "name": "辽河",
+      "decision": "point",
+      "featureIds": [],
+      "changed": true,
+      "reason": "定位点在辽河干流。Natural Earth 所标辽河下游沿旧道通向营口，与现代干流经盘锦入海的走向不符，因此本卡只标点位。"
+    },
+    {
+      "cardId": "songhua-river",
+      "name": "松花江",
+      "decision": "line",
+      "featureIds": [
+        "river-sungari"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化线覆盖嫩江和第二松花江汇合后至同江附近的干流，佳木斯附近分作两段。高亮不含南北两条源流。"
+    },
+    {
+      "cardId": "salween",
+      "name": "怒江—萨尔温江",
+      "decision": "line",
+      "featureIds": [
+        "river-salween-134",
+        "river-nu",
+        "river-salween-153"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 的三条概化线首尾相接，覆盖西藏、云南和境外干流至缅甸毛淡棉附近。高亮表示河道走向，不表示三江并流保护地的边界。"
+    },
+    {
+      "cardId": "congo-river",
+      "name": "刚果河",
+      "decision": "line",
+      "featureIds": [
+        "river-congo-41",
+        "river-congo-43",
+        "river-congo-45"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 中归并为 Congo 的三段概化河线，包括上游卢阿拉巴河的一段，西端止于约东经 13.2°，未画到大西洋岸。"
+    },
+    {
+      "cardId": "niger-river",
+      "name": "尼日尔河",
+      "decision": "line",
+      "featureIds": [
+        "river-niger"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 尼日尔河概化河线，仅示主要通道，两处三角洲的汊道和季节水面未完整表示。"
+    },
+    {
+      "cardId": "indus",
+      "name": "印度河",
+      "decision": "line",
+      "featureIds": [
+        "river-shiquan",
+        "river-indus"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 狮泉河与印度河概化干流，源头细流、灌渠与河口分汊未完整表示。"
+    },
+    {
+      "cardId": "murray-river",
+      "name": "墨累河",
+      "decision": "line",
+      "featureIds": [
+        "river-murray-97",
+        "river-murray-54"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 墨累河两段概化干流，止于下游湖区附近。达令河、入海口和水闸未并入高亮。"
+    },
+    {
+      "cardId": "volga",
+      "name": "伏尔加河",
+      "decision": "line",
+      "featureIds": [
+        "river-volga"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 伏尔加河概化河线，湖库段与三角洲分汊未完整表示。"
+    },
+    {
+      "cardId": "ob-river",
+      "name": "鄂毕河",
+      "decision": "line",
+      "featureIds": [
+        "river-ob-114",
+        "river-ob-24"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 鄂毕河两段概化河线，未把额尔齐斯河等支流并入干流。"
+    },
+    {
+      "cardId": "yenisei",
+      "name": "叶尼塞河",
+      "decision": "line",
+      "featureIds": [
+        "river-yenisey"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 标为 Yenisey 的河线从约北纬 58.1° 起，展示中下游一段。安加拉河及上游未合入。"
+    },
+    {
+      "cardId": "lena",
+      "name": "勒拿河",
+      "decision": "line",
+      "featureIds": [
+        "river-lena"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 勒拿河概化干流，北端到三角洲上缘附近，未用主河线代替三角洲水网。"
+    },
+    {
+      "cardId": "hongze-lake",
+      "name": "洪泽湖",
+      "decision": "area",
+      "featureIds": [
+        "lake-1159113359"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化湖面，水岸随季节和年份变化。"
+    },
+    {
+      "cardId": "chao-lake",
+      "name": "巢湖",
+      "decision": "area",
+      "featureIds": [
+        "lake-1159115069"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化湖面，水岸随季节和年份变化。"
+    },
+    {
+      "cardId": "namtso",
+      "name": "纳木错",
+      "decision": "area",
+      "featureIds": [
+        "lake-1159113637"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化湖面，水岸随季节和年份变化。"
+    },
+    {
+      "cardId": "aral-sea",
+      "name": "咸海",
+      "decision": "area",
+      "featureIds": [
+        "lake-1729982865",
+        "lake-1159126555"
+      ],
+      "changed": true,
+      "reason": "高亮 Natural Earth 的北咸海与南咸海两个概化水面。湖岸逐年变化，图形不能用来量取历史或当日水域面积。"
+    },
+    {
+      "cardId": "taihang",
+      "name": "太行山脉",
+      "decision": "area",
+      "featureIds": [
+        "region-1159103569"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
+    },
+    {
+      "cardId": "nanling",
+      "name": "南岭",
+      "decision": "area",
+      "featureIds": [
+        "region-1159103913"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
+    },
+    {
+      "cardId": "wuyi-mountains",
+      "name": "武夷山脉",
+      "decision": "area",
+      "featureIds": [
+        "region-1159103921"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
+    },
+    {
+      "cardId": "altai",
+      "name": "阿尔泰山脉",
+      "decision": "area",
+      "featureIds": [
+        "region-1159104169"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
+    },
+    {
+      "cardId": "appalachians",
+      "name": "阿巴拉契亚山脉",
+      "decision": "area",
+      "featureIds": [
+        "region-1159104191"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
+    },
+    {
+      "cardId": "great-dividing-range",
+      "name": "大分水岭",
+      "decision": "area",
+      "featureIds": [
+        "region-1159104295"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
     }
   ],
   "rejectedCandidates": [

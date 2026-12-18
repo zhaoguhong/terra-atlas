@@ -26,5 +26,8 @@ export async function chooseTheme(page:Page,title:string,expandMembers=true){
 
 export async function expandThemeMembers(page:Page){
   const details=page.locator('.topic-preview-members').filter({has:page.locator('summary').filter({hasText:'地点与学习模块'})})
-  if(await details.count()&&!await details.evaluate(element=>(element as HTMLDetailsElement).open))await details.locator('summary').first().click()
+  // The guide loads after the map title. Wait for its real disclosure before
+  // opening it so a slow response cannot accidentally skip this action.
+  await expect(details).toHaveCount(1)
+  if(!await details.evaluate(element=>(element as HTMLDetailsElement).open))await details.locator('summary').first().click()
 }

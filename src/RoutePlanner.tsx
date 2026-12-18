@@ -3,11 +3,13 @@ import {lazy,Suspense,useEffect,useMemo,useRef,useState,useId} from 'react'
 import {ArrowRight,ArrowUpDown,ChevronDown,ChevronUp,ChartNoAxesCombined,Download,Crosshair,Map,MapPin,Mountain,Pause,Play,Plus,RotateCcw,Share2,X} from 'lucide-react'
 
 import {createSearchIndex,type SearchIndex,normalize} from './lib/search'
-import {coordinateLabel,formatRouteKm,maxWaypoints,parseRouteCoordinate,readRouteTerrain,sampleRoute,terrainSummary,terrainCredit,terrainSource,validRoutePoint,type RoutePoint,type RouteSample} from './lib/route-profile'
+import {coordinateLabel,formatRouteKm,maxRouteLatitude,maxWaypoints,parseRouteCoordinate,readRouteTerrain,sampleRoute,terrainSummary,terrainCredit,terrainSource,validRoutePoint,type RoutePoint,type RouteSample} from './lib/route-profile'
+import {cityNames,cityPath,cityPlaces,type CityData} from './lib/city-search'
 import {namedRiver} from './lib/river-names'
 import {readLocalJson} from './lib/learning'
 import {fitPlannerRoute} from './lib/route-camera'
 import {greatCircleRoute,type Coordinate} from './lib/measure'
+import LoadBoundary from './components/LoadBoundary'
 import RoutePlannerProfile from './components/RoutePlannerProfile'
 import RouteDetails,{meters} from './components/RouteDetails'
 
@@ -23,7 +25,7 @@ function readRoute(embedded:boolean): (RoutePoint|null)[] {
   try{
     const value=JSON.parse((embedded?sessionStorage.getItem('atlas-map-route'):new URLSearchParams(location.hash.slice(1)).get('points'))||'null')
     if(Array.isArray(value)&&value.length>=2&&value.length<=maxWaypoints+2&&value.every(item=>item===null||validRoutePoint(item)))
-      return value
+      return value.map((p:RoutePoint|null)=>p&&({name:p.name,coordinate:p.coordinate}))
   }catch{/* The empty editor is usable when a link has invalid coordinates. */}
   return emptyPoints()
 }
@@ -41,10 +43,10 @@ function readRetained(embedded:boolean):RetainedRoute|null {
 function loadPlaces(){
   return Promise.allSettled([
     readLocalJson<GazetteerEntry[]>('data/gazetteer.json'),
-    readLocalJson<{features:{properties:GazetteerEntry}[]}>('data/auxiliary-cities.geojson'),
+    readLocalJson<CityData>(cityPath),
   ]).then(([gazetteer,cities])=>{
     const entries:GazetteerEntry[]=[
-      ...(cities.status==='fulfilled'?cities.value.features.map((item:{properties:GazetteerEntry})=>item.properties):[]),
+      ...(cities.status==='fulfilled'?cityPlaces(cities.value).flatMap(p=>p.center?[{id:p.id,name:p.name,aliases:cityNames(p),center:p.center}]:[]):[]),
       ...(gazetteer.status==='fulfilled'?gazetteer.value.map(namedRiver):[]),
     ]
     const seen=new Set<string>()
@@ -76,9 +78,12 @@ function PointEditor({label,point,index,active,loading,failed,onSelect,onMap,onR
   const [editing,setEditing]=useState(false)
   const [highlight,setHighlight]=useState(-1)
   const text=editing?query:point?.name||''
-  const results=editing?suggestions(index,query):[]
+  const results=useMemo(()=>editing?suggestions(index,query):[],[editing,index,query])
   const coordinate=editing?parseRouteCoordinate(query):null
   const options:RoutePoint[]=coordinate?[{name:coordinateLabel(coordinate),coordinate}]:results
+  useEffect(()=>{
+    if(editing&&highlight>=0)document.getElementById(suggestionId)?.children[highlight]?.scrollIntoView({block:'nearest'})
+  },[editing,highlight,suggestionId])
   function choose(place:RoutePoint){
     // Persist the place and its coordinates, independently of the place index.
     onSelect({name:place.name,coordinate:place.coordinate});setEditing(false)
@@ -99,6 +104,7 @@ function PointEditor({label,point,index,active,loading,failed,onSelect,onMap,onR
     </label>
     <button className="planner-icon" aria-label={'在地图选'+label} aria-pressed={active} title={'在地图选'+label} onClick={onMap}><MapPin size={17}/></button>
     {onRemove&&<button className="planner-icon" aria-label={'删除'+label} onClick={onRemove}><X size={16}/></button>}
+    <span className="planner-sr" role="status">{editing&&highlight>=0&&options[highlight]?options[highlight].name+'，'+coordinateLabel(options[highlight].coordinate):''}</span>
     {editing&&query.trim()&&<div className="planner-results" id={suggestionId}>
       {options.length?options.map((option,i)=><button type="button" key={option.name+option.coordinate.join(',')} data-highlight={i===highlight} onClick={()=>choose(option)}>
         <span>{coordinate?'使用此坐标':option.name}</span><small>{coordinateLabel(option.coordinate)}</small>
@@ -125,6 +131,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
   const [section,setSection]=useState<'points'|'profile'>(()=>points.every(Boolean)?'profile':'points')
   const [active,setActive]=useState<number|null>(()=>{const missing=points.indexOf(null);return missing===-1?null:missing})
   const [loaded,setLoaded]=useState<{index:SearchIndex<Place>;failed:boolean}>()
+  const [placesAttempt,reloadPlaces]=useState(0)
   const [profile,setProfile]=useState<{base:RouteSample[];samples:RouteSample[]}>()
   const [position,inspect]=useState(0)
   const [retry,setRetry]=useState<{base:RouteSample[];previous:RouteSample[]}>()
@@ -144,7 +151,13 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
     return ()=>window.clearTimeout(timer)
   },[copied])
 
-  useEffect(()=>{let live=true;void loadPlaces().then(value=>{if(live)setLoaded(value)});return()=>{live=false}},[])
+  useEffect(()=>{
+    let live=true
+    void loadPlaces().then(value=>{if(live)setLoaded(value)}).catch(()=>{
+      if(live)setLoaded({index:[],failed:true})
+    })
+    return()=>{live=false}
+  },[placesAttempt])
   useEffect(()=>{
     if(embedded){
       try{
@@ -175,6 +188,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
     if(terrain){setRetry({base:samples,previous:terrain});setProfile(undefined)}
   }
   const summary=useMemo(()=>terrainSummary(terrain||samples),[terrain,samples])
+  const outsideCoverage=useMemo(()=>samples.filter(s=>Math.abs(s.coordinate[1])>maxRouteLatitude).length,[samples])
   const usable=summary.valid>0
   const incomplete=usable&&summary.valid!==terrain!.length
   const distance=samples.at(-1)?.km
@@ -182,7 +196,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
   const currentIndex=preview??position
   const currentSample=(terrain||samples)[currentIndex]
   const peaks=summary.highest===summary.lowest?[summary.highest]:[summary.highest,summary.lowest]
-  const placed=points.filter((point):point is RoutePoint=>!!point)
+  const placed=useMemo(()=>points.filter((point):point is RoutePoint=>!!point),[points])
   const waypoints=points.length-2
   const smallScreen=()=>matchMedia('(max-width: 760px)').matches
 
@@ -275,14 +289,14 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
 
   const Wrapper=embedded?'aside':'div'
   const Body=embedded?'div':'main'
-  return <Wrapper ref={element=>{panel.current=element}} tabIndex={embedded?-1:undefined} className={embedded?'atlas-route-panel planner panel':'route-page planner'} hidden={embedded&&!open} aria-label={embedded?'地图路线编辑器':undefined} data-section={section}>
+  return <Wrapper ref={element=>{panel.current=element}} tabIndex={embedded?-1:undefined} className={embedded?'atlas-route-panel planner panel':'route-page planner'} hidden={embedded&&!open} aria-label={embedded?'地图路线编辑器':undefined} data-section={distance===undefined?'points':section}>
     {embedded&&<div className="atlas-route-heading">
       <div><Mountain size={19}/><h2>画路线</h2></div>
       <button aria-label="收起路线，继续探索地图" onClick={onCollapse}><ChevronDown size={16}/> 收起</button>
     </div>}
     {embedded&&<div className="atlas-route-tabs">
-      <button aria-pressed={section==='points'} onClick={()=>setSection('points')}><MapPin size={15}/>路线选点</button>
-      <button disabled={distance===undefined} aria-pressed={section==='profile'} onClick={()=>setSection('profile')}><ChartNoAxesCombined size={15}/>地形剖面</button>
+      <button aria-pressed={section==='points'||distance===undefined} onClick={()=>setSection('points')}><MapPin size={15}/>路线选点</button>
+      <button disabled={distance===undefined} aria-pressed={section==='profile'&&distance!==undefined} onClick={()=>setSection('profile')}><ChartNoAxesCombined size={15}/>地形剖面</button>
     </div>}
     {!embedded&&<>
     <header className="route-header"><div className="route-header-in">
@@ -298,6 +312,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
               <button className="planner-icon" aria-label="反向路线" title="反向路线" disabled={!points.every(Boolean)} onClick={()=>changePoints([...points].reverse())}><ArrowUpDown size={17}/></button>
               <button className="planner-icon" aria-label="清空路线" title="清空路线" disabled={!points.some(Boolean)} onClick={()=>{retain(null);changePoints(emptyPoints())}}><RotateCcw size={17}/></button></div>
           </div>
+          {loaded?.failed&&<p className="planner-prompt" role="status">部分地名未加载，可用坐标或地图选点。<button onClick={()=>{setLoaded(undefined);reloadPlaces(n=>n+1)}}>重试地名</button></p>}
           <div className="planner-points">
             {pointEditor(0)}
             {waypoints>0&&<div className="planner-waypoints">
@@ -325,9 +340,9 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
           <span className="planner-sr" role="status">{copied?'路线链接已复制。':''}</span>
         </section>
         <section className="planner-map-panel" id="planner-map" aria-label="沿线地图">
-          <Suspense fallback={<div className="planner-map-status" role="status">正在打开地图…</div>}>
+          <LoadBoundary label="路线地图"><Suspense fallback={<div className="planner-map-status" role="status">正在打开地图…</div>}>
             <RoutePlannerMap host={host} editing={open} reference={reference?.points} points={points} inspected={open?currentSample?.coordinate||null:null} choosing={activePoint} dark={appearance==='dark'} onPick={mapPick} onEdit={updated=>{setShowWaypoints(true);changePoints(updated)}} onCancel={()=>setActive(null)}/>
-          </Suspense>
+          </Suspense></LoadBoundary>
           <div className="planner-map-footer">
             <span><Crosshair size={15}/> {currentSample?coordinateLabel(currentSample.coordinate):'拖动地图查看其他地区'}</span>
             {distance!==undefined&&<button onClick={togglePlay}>
@@ -352,7 +367,7 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
             <p role="status">{distance===undefined?'选好路线后，这里会显示沿途的高程。':!terrain?'正在读取沿线高程…':'沿线高程暂不可用。地图上的路线和距离仍可查看。'}</p>
             {terrain&&<button onClick={retryMissing}>重新读取高程</button>}
           </div>}
-          {incomplete&&<p className="planner-source">图中空白表示高程缺失。 <button onClick={retryMissing}>重新读取</button></p>}
+          {incomplete&&<p className="planner-source">图中空白表示高程缺失。{outsideCoverage>0&&'高纬路段超出地图和高程瓦片覆盖范围。'}{summary.valid+outsideCoverage<samples.length&&<button onClick={retryMissing}>重新读取</button>}</p>}
           {distance!==undefined&&<RouteDetails points={placed} samples={terrain||samples} summary={summary} onLocate={seek}/>}
           <div className="planner-source">选点之间沿球面最短弧取样。实际道路会绕行，也可能穿隧道或经过桥梁。剖面显示沿线地表，海域可能显示海床高程。 <a href={terrainSource} target="_blank" rel="noreferrer">{terrainCredit}</a></div>
         </section>

@@ -1,7 +1,7 @@
 import {useMemo,useRef,useState} from 'react'
 import {ArrowLeftRight,X} from 'lucide-react'
 import {knowledge,categoryInfo} from '../lib/catalog'
-import {climateReference,distanceKm,climateForCard,numberText,useLocalJson} from '../lib/learning'
+import {climateReference,distanceKm,climateForCard,climateReferenceNote,numberText,useLocalJson} from '../lib/learning'
 import type {ClimatePlace,ClimateSeries,Knowledge} from '../types'
 import ClimateChart from './ClimateChart'
 import CountryContext from './CountryContext'
@@ -16,6 +16,7 @@ export default function ComparePanel({ids,additionalPlaces,showingMap,month,setM
   const options=useMemo(()=>[...new Map([...(monthly.data?.places||[]).map(climateReference),...knowledge,...additionalPlaces].map(card=>[card.id,card])).values()],[monthly.data,additionalPlaces])
   const [a,b]=ids.map(id=>options.find(k=>k.id===id))
   const [ma,mb]=[a,b].map(k=>k?climateForCard(monthly.data,k):null)
+  const notes=[a&&ma&&climateReferenceNote(a,ma),b&&mb&&climateReferenceNote(b,mb)]
   const temperatures=[...(ma?.temperature||[]),...(mb?.temperature||[])],rain=[...(ma?.precipitation||[]),...(mb?.precipitation||[])]
   const scale={lo:Math.floor((Math.min(...temperatures,0)-3)/10)*10,hi:Math.ceil((Math.max(...temperatures,10)+3)/10)*10,maxP:Math.max(100,Math.ceil(Math.max(...rain,0)/100)*100)}
   function choosePair(next:string[]){
@@ -42,10 +43,10 @@ export default function ComparePanel({ids,additionalPlaces,showingMap,month,setM
       {a&&b&&<section className="compare-overview" aria-label="两地差异摘要"><h3>先看关键差异</h3><table><thead><tr><th scope="col">观察项</th><th scope="col">{a.name}</th><th scope="col">{b.name}</th></tr></thead><tbody>
         <tr><th scope="row">定位点坐标</th>{[a,b].map((card,index)=><td key={index}>{Math.abs(card.coordinates[1]).toFixed(1)}°{card.coordinates[1]<0?'S':'N'}，{Math.abs(card.coordinates[0]).toFixed(1)}°{card.coordinates[0]<0?'W':'E'}</td>)}</tr>
         {a.facts.filter(fact=>b.facts.some(other=>other.label===fact.label&&other.value!==fact.value)).slice(0,4).map(fact=><tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td><td>{b.facts.find(other=>other.label===fact.label)!.value}</td></tr>)}
-        <tr><th scope="row">月表参考点</th>{[ma,mb].map((place,index)=><td key={index}>{place?.name||(monthly.data?'暂无附近月表':monthly.error?'月表读取失败':'正在读取月表')}</td>)}</tr>
+        <tr><th scope="row">月表参考点</th>{[ma,mb].map((place,index)=><td key={index}>{place?.name||(monthly.data?'暂无附近月表':monthly.error?'月表读取失败':'正在读取月表')}{notes[index]&&<p className="data-caption">{notes[index]}</p>}</td>)}</tr>
         {(ma||mb)&&<tr><th scope="row">年均温</th>{[ma,mb].map((place,index)=><td key={index}>{place?annual(place).temperature.toFixed(1)+' °C':'—'}</td>)}</tr>}
         {(ma||mb)&&<tr><th scope="row">年降水</th>{[ma,mb].map((place,index)=><td key={index}>{place?numberText(annual(place).rain)+' mm':'—'}</td>)}</tr>}
-      </tbody></table><p className="data-caption">气候数值来自定位点150千米内的月表参考点，采用1991–2020长期格网资料；不代表整个国家、山脉或流域。横线表示缺少月表，不是零值。</p></section>}
+      </tbody></table><p className="data-caption">气温和降水采用 1991–2020 年的格网平均值。定位点没有专属月表时，取 150 千米内最近的城市或科考站作参考。单个格网的平均值不代表整个国家、山脉或流域。横线表示缺少月表。</p></section>}
       {ma&&mb&&<section className="compare-month">
         <label>逐月对照 <strong>{month} 月</strong>
           <input type="range" min="1" max="12" value={month} aria-label="对照月份" aria-valuetext={month+'月'} onChange={event=>setMonth(Number(event.target.value))}/>
@@ -55,7 +56,7 @@ export default function ComparePanel({ids,additionalPlaces,showingMap,month,setM
       </section>}
       <div className="compare-columns">{[a,b].map((card,index)=><section key={index}>
         {card&&<><button className="compare-place" onClick={event=>{lastPlace.current=event.currentTarget;onLocate(card);requestAnimationFrame(()=>resumeButton.current?.focus({preventScroll:true}))}}><span style={{color:categoryInfo[card.category].color}}>{categoryInfo[card.category].name}</span><strong>{card.name}</strong><small>{card.coordinates[1].toFixed(1)}°纬度 · 在地图上看</small></button><p>{card.summary}</p>
-        {[ma,mb][index]?<>{(!ma||!mb)&&<ClimateChart place={[ma,mb][index]!} scale={scale} compact/>}<p className="data-caption">月表参考点：{[ma,mb][index]!.name}，距地点约 {numberText(distanceKm(card.coordinates,[ma,mb][index]!.coordinates),' km')}。</p></>:monthly.data&&<p className="data-caption">定位点150千米内暂无月气候参考点，可以继续比较位置与已有资料。</p>}
+        {[ma,mb][index]?<>{(!a||!b)&&notes[index]&&<p className="data-caption">{notes[index]}</p>}{(!ma||!mb)&&<ClimateChart place={[ma,mb][index]!} scale={scale} compact/>}</>:monthly.data&&<p className="data-caption">定位点 150 千米内暂无月气候参考点，可以继续比较位置与已有资料。</p>}
         <details className="compare-details"><summary>位置、基本资料与地区解释</summary><dl className="facts">{card.facts.slice(0,4).map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl><p>{card.formation}</p>
         {(card.id.startsWith('country-')||(bindings as Record<string,string[]>)[card.id]?.some(id=>id.startsWith('country-')))&&<CountryContext countryId={card.id.startsWith('country-')?card.id:(bindings as Record<string,string[]>)[card.id].find(id=>id.startsWith('country-'))!}/>}</details></>}
       </section>)}</div>

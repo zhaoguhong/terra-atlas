@@ -1,6 +1,19 @@
 [
   {
     "source": {
+      "title": "盘锦市民政局 · 关于辽河口地名的答复",
+      "url": "https://mzj.panjin.gov.cn/2024_08/26_16/content-488253.html"
+    },
+    "rivers": [
+      {
+        "id": "river-liao",
+        "name": "辽河（下游旧道参考线）",
+        "original": "Liao"
+      }
+    ]
+  },
+  {
+    "source": {
       "title": "国家能源局 · 主要河流名录",
       "url": "https://www.nea.gov.cn/2012-01/04/c_131260325.htm"
     },
@@ -178,6 +191,308 @@
         "id": "river-onon",
         "name": "鄂嫩河",
         "original": "Onon"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "生态环境部 · 流域干流及重要支流（水体）清单",
+      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk05/202301/W020230109526405860559.pdf"
+    },
+    "rivers": [
+      {
+        "id": "river-nen",
+        "name": "嫩江",
+        "original": "Nen"
+      },
+      {
+        "id": "river-taoer",
+        "name": "洮儿河",
+        "original": "Tao’er"
+      },
+      {
+        "id": "river-chaor",
+        "name": "绰尔河",
+        "original": "Chaor"
+      },
+      {
+        "id": "river-hailar",
+        "name": "海拉尔河",
+        "original": "Hailar"
+      },
+      {
+        "id": "river-muling",
+        "name": "穆棱河",
+        "original": "Muling"
+      },
+      {
+        "id": "river-nemor",
+        "name": "讷谟尔河",
+        "original": "Nemor"
+      },
+      {
+        "id": "river-songacha",
+        "name": "松阿察河",
+        "original": "Song’acha"
+      },
+      {
+        "id": "river-daling",
+        "name": "大凌河",
+        "original": "Daling"
+      },
+      {
+        "id": "river-xar-moron",
+        "name": "西拉木伦河",
+        "original": "Xar Moron"
+      },
+      {
+        "id": "river-xiliao",
+        "name": "西辽河",
+        "original": "Xiliao"
+      },
+      {
+        "id": "river-luan",
+        "name": "滦河",
+        "original": "Luan"
+      },
+      {
+        "id": "river-shandian",
+        "name": "闪电河",
+        "original": "Shandian"
+      },
+      {
+        "id": "river-sanggan",
+        "name": "桑干河",
+        "original": "Sanggan"
+      },
+      {
+        "id": "river-yongding",
+        "name": "永定河",
+        "original": "Yongding"
+      },
+      {
+        "id": "river-jing",
+        "name": "泾河",
+        "original": "Jing"
+      },
+      {
+        "id": "river-qin",
+        "name": "沁河",
+        "original": "Qin"
+      },
+      {
+        "id": "river-dan",
+        "name": "丹江",
+        "original": "Dan"
+      },
+      {
+        "id": "river-duliu",
+        "name": "都柳江",
+        "original": "Duliu"
+      },
+      {
+        "id": "river-kunes",
+        "name": "巩乃斯河",
+        "original": "Künes"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "嫩江市人民政府 · 嫩江干流与南源交汇处",
+      "url": "https://www.nenjiang.gov.cn/njs/njgk/202202/c11_3766.shtml"
+    },
+    "rivers": [
+      {
+        "id": "river-dier-songhua-967",
+        "name": "嫩江（下游）",
+        "original": "Di’er Songhua",
+        "note": "原始英文名沿用了第二松花江。该线从嫩江顺流向东南，至三岔河与从吉林方向流来的第二松花江相接。",
+        "discard": [
+          "第二松花江"
+        ]
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "黑龙江省自然资源厅 · 嫩江源流",
+      "url": "https://zrzyt.hlj.gov.cn/zrzyt/c112211/202608/31966716/files/%E9%99%84%E4%BB%B61.%E3%80%8A%E3%80%88%E9%BB%91%E9%BE%99%E6%B1%9F%E7%9C%81%E7%9F%BF%E4%BA%A7%E8%B5%84%E6%BA%90%E2%80%9C%E5%8D%81%E4%BA%94%E4%BA%94%E2%80%9D%E8%A7%84%E5%88%92%E3%80%89%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%E3%80%8B%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89.pdf#page=81"
+    },
+    "rivers": [
+      {
+        "id": "river-nanweng",
+        "name": "南瓮河",
+        "original": "Nanweng"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "抚松县人民政府 · 二道松花江流域",
+      "url": "https://www.fusong.gov.cn/fsxzsj/pqgs/202008/W020200818538828490894.pdf#page=33"
+    },
+    "rivers": [
+      {
+        "id": "river-erdao",
+        "name": "二道松花江",
+        "original": "Erdao",
+        "note": "原始河线从长白山北麓延伸至两江口一带，包含上游二道白河河段。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "北京市人民政府 · 漳河与卫运河的分段",
+      "url": "https://www.beijing.gov.cn/ywdt/zwzt/jjjyth/xy/202412/t20241206_3958088.html"
+    },
+    "rivers": [
+      {
+        "id": "river-zhang",
+        "name": "漳河",
+        "original": "Zhang",
+        "note": "原始河线向上游延伸到浊漳河，向下游延伸到与卫河汇合后的卫运河，并非只画出漳河干流。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "陕西省水利厅 · 无定河干支流",
+      "url": "https://slt.shaanxi.gov.cn/sy/tzgg/202401/P020240104419579079082.pdf#page=55"
+    },
+    "rivers": [
+      {
+        "id": "river-wuding",
+        "name": "无定河",
+        "original": "Wuding",
+        "note": "这条河线只覆盖无定河下游至黄河的河段。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "周口市生态环境局 · 沙颍河水系",
+      "url": "https://sthb.zhoukou.gov.cn/sitesources/sthjj/upload/d28918ed2e6a4fecc777b7bc8d52df9e/1710746768497.pdf#page=89"
+    },
+    "rivers": [
+      {
+        "id": "river-ying",
+        "name": "颍河（沙颍河）",
+        "original": "Ying",
+        "note": "概化线位于安徽境内，只覆盖沙颍河下游至汇入淮河的河段。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "生态环境部 · 新安江与钱塘江水系",
+      "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk15/201909/t20190906_732784.html"
+    },
+    "rivers": [
+      {
+        "id": "river-fuchun",
+        "name": "新安江—富春江",
+        "original": "Fuchun",
+        "note": "原始河线以 Fuchun 标记，西起安徽，经千岛湖向杭州延伸。图中合并展示新安江、富春江及钱塘江的部分河段。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "浙江丽水九龙国家湿地公园总体规划 · 瓯江水系",
+      "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3657/site/attach/0/464da8c1202a410fa10fa62497df8fd6.pdf#page=34"
+    },
+    "rivers": [
+      {
+        "id": "river-ou-886",
+        "name": "瓯江",
+        "original": "Ou",
+        "note": "概化线包含上游龙泉溪和中游大溪的河段，东端止于温州附近。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "福建省水利厅 · 九龙江",
+      "url": "https://slt.fujian.gov.cn/ztzl/lsfzhzz/hhgk/201705/t20170508_3044906.htm"
+    },
+    "rivers": [
+      {
+        "id": "river-jiulong",
+        "name": "九龙江",
+        "original": "Jiulong",
+        "note": "概化线沿北溪一带向东南延伸，未覆盖西溪等整套河网。"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "西藏自治区水利厅 · 藏西江河流域",
+      "url": "https://slt.xizang.gov.cn/slxw/slyw/201910/t20191016_224387.html"
+    },
+    "rivers": [
+      {
+        "id": "river-shiquan",
+        "name": "狮泉河",
+        "original": "Shiquan"
+      },
+      {
+        "id": "river-damqogkanbab",
+        "name": "马泉河",
+        "original": "Damqogkanbab"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "西藏自治区人民政府 · 江河源保护行动方案",
+      "url": "https://www.xizang.gov.cn/zwgk/xxfb/zfwj/202111/t20211126_271580.html"
+    },
+    "rivers": [
+      {
+        "id": "river-zayu",
+        "name": "察隅河",
+        "original": "Zayü"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "生态环境部 · 昌都扎曲与昂曲汇流处",
+      "url": "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201808/W020180824577698033170.pdf#page=34"
+    },
+    "rivers": [
+      {
+        "id": "river-za",
+        "name": "扎曲",
+        "original": "Za"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "青海省人大 · 布哈河与青海湖",
+      "url": "https://www.qhrd.gov.cn/qhsrd/yajy/201901/t20190115_177020.html"
+    },
+    "rivers": [
+      {
+        "id": "river-buh",
+        "name": "布哈河",
+        "original": "Buh"
+      }
+    ]
+  },
+  {
+    "source": {
+      "title": "临沂市人民政府 · 沂河与沭河的流向",
+      "url": "https://www.linyi.gov.cn/sq/lygk/zrhj1.htm"
+    },
+    "rivers": [
+      {
+        "id": "river-yi",
+        "name": "Yi（河名待核）",
+        "original": "Yi",
+        "note": "原始名称为 Yi。河线经莒县、临沭一带，与当地资料所述的沭河走向部分相符，暂不能据此辨认沂河干流。"
       }
     ]
   }

@@ -111,7 +111,7 @@ function styleLayers(appearance:ResolvedAppearance): LayerSpecification[] {
 export function createTransportMap(map:GLMap, onFailure:(failed:boolean)=>void) {
   const url = new URL(import.meta.env.BASE_URL+'data/transport/network.pmtiles',location.href).href
   const archiveUrl = 'pmtiles://'+url
-  let hitLayers:string[] = [], lineLayers:string[] = [], labelLayers:string[] = []
+  let lineLayers:string[] = [], labelLayers:string[] = []
   let currentAppearance: ResolvedAppearance | undefined, currentKinds = '', currentSelection: string | undefined
   let failed=false
   let styles: LayerSpecification[] = []
@@ -128,7 +128,7 @@ export function createTransportMap(map:GLMap, onFailure:(failed:boolean)=>void) 
         map.removeSource(source)
       }
       if (failed) { failed=false; onFailure(false) }
-      styles=[]; lineLayers=[]; labelLayers=[]; hitLayers=[]
+      styles=[]; lineLayers=[]; labelLayers=[]
       return
     }
     if (!styles.length || appearanceChanged) styles=styleLayers(appearance)
@@ -152,25 +152,23 @@ export function createTransportMap(map:GLMap, onFailure:(failed:boolean)=>void) 
     lineLayers=visible.map(kind=>'transport-line-'+kind)
     if (selected) lineLayers.push('transport-selected')
     labelLayers=visible.map(kind=>'transport-label-'+kind)
-    hitLayers=[...lineLayers,...labelLayers]
   }
 
-  function pick(point:Point, longitude:number, radius:number):string|undefined {
+  function pick(point:Point, longitude:number, radius:number):MapGeoJSONFeature|undefined {
     if (!lineLayers.length) return
     const label=map.queryRenderedFeatures(point,{layers:labelLayers})[0]
-    if (label) return label.properties.id
+    if (label) return label
     const candidates=map.queryRenderedFeatures([[point.x-radius,point.y-radius],[point.x+radius,point.y+radius]],{layers:lineLayers})
-    let closest:string|undefined, shortest=Infinity
+    let closest:MapGeoJSONFeature|undefined, shortest=Infinity
     for (const feature of candidates) {
       const distance = lineDistance(map, feature, point, longitude)
-      if (distance<shortest) { shortest=distance; closest=feature.properties.id }
+      if (distance<shortest) { shortest=distance; closest=feature }
     }
     return shortest<=radius*radius ? closest : undefined
   }
 
   return {
     update, pick,
-    hitLayers:()=>hitLayers,
     handleError(event:ErrorEvent) {
       if ((event as ErrorEvent & {sourceId?:string}).sourceId!==source) return false
       if (!failed && map.getSource(source)) { failed=true; onFailure(true) }

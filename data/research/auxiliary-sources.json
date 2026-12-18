@@ -7,7 +7,7 @@
       "version": "Natural Earth 5.1.2; repository ca96624a56bd078437bca8184e78163e5039ad19",
       "license": "Public domain",
       "documentationUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
-      "processing": "保留SCALERANK≤7的代表聚落及ADM0CAP标记；中文优先，缺失用英文；NE_ID用于稳定ID，按缩放逐步显示。无人口着色或排名。首都标记来自此固定版本，不表示2026年迁都状态。项目采用中国地理学习口径，台湾、香港、澳门归属中国；保留原始要素ID与分列统计口径，不将来源中的地区代码解释为独立国家。",
+      "processing": "保留原 SCALERANK≤7 的代表点和全部 ADM0CAP 点，另纳入较高等级编号中的聚落与行政中心，后者从缩放 6 至 8 级逐步显示。使用 NE_ID 和原始坐标（保留五位小数），中文优先，以 NAME_ZH、NAME_ZHT、NAMEASCII 和 OpenCC 简体转写补充检索名。按 NE_ID 对照地方志、政府和研究机构的资料核订 14 处名称，旧称保留为检索名，错配地名除外。首都符号仅反映固定版本 ADM0CAP，台港澳地区另存原标记，地区中心不显示为国家首都。项目采用中国地理学习口径，台湾、香港、澳门归属中国；保留原始要素ID与分列统计口径，不将来源中的地区代码解释为独立国家。",
       "inputs": [
         {
           "path": "data/raw/auxiliary/ne_10m_populated_places.geojson",
@@ -19,11 +19,147 @@
       "outputs": [
         {
           "path": "/data/auxiliary-cities.geojson",
-          "sha256": "a3a20ecf9427f379d45a17d3ba51127929d05be2c10f265bc65ee4a95fa8887a",
-          "bytes": 1658762,
-          "features": 5528
+          "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+          "bytes": 2371801,
+          "features": 7339
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-12",
+      "nameReviews": {
+        "1159130129": {
+          "sourceName": "大理",
+          "name": "大荔县",
+          "retainAlias": false,
+          "url": "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/wns_16202/201405/P020240923621540740935.pdf#page=67"
+        },
+        "1159139161": {
+          "sourceName": "平壤",
+          "sourceLabel": "Pyongsan",
+          "sourceProvince": "Hwanghae-bukto",
+          "center": [
+            126.38664,
+            38.33669
+          ],
+          "name": "平山",
+          "nameEn": "Pyongsan",
+          "aliases": [
+            "平山邑"
+          ],
+          "retainAlias": false,
+          "url": "https://encykorea.aks.ac.kr/Article/E0059898",
+          "check": "韩国学中央研究院《韩国民族文化大百科全书》记载平山郡位于黄海北道南部，郡治为平山邑。该点的坐标在所列郡界经纬度范围内，原地名 Pyongsan 与平山对应。"
+        },
+        "1159139827": {
+          "sourceName": "登巴萨",
+          "sourceLabel": "Kuta",
+          "sourceProvince": "Bali",
+          "center": [
+            115.18412,
+            -8.71511
+          ],
+          "name": "库塔",
+          "nameEn": "Kuta",
+          "retainAlias": false,
+          "url": "https://denpasar.china-consulate.gov.cn/lqfq/bls/201506/t20150616_5400898.htm",
+          "locationUrl": "https://web-api.bps.go.id/download.php?f=yzLZpjmSbcjabIgjcScWqjNWODdTdThPSUp3Uk1NMFY3TjNIVzk3MVd4Ni9yelhTQTJFTVVzRmp6U2RoY2tSRi9Wd0krbkk1WVR4ODlGS1Y5a0dVcTBCaDZPWEwrN0EzMlUzMDBDaFlsZkdORSs4KzdLamlSc1lFSTlJa2llS0t0em10aHdLdkdod1FJNG00Vlc5alhSVS82ZFZIUEJQcUYwaFhwdldzSE9qNlFsSXFmRHlJUmlCL2tQUmtkR3lNMXp2TlJ2OHI4U2VoanZjd2FPTysra0t4NnRhZHhSQVltNDN4czNDaSt1eGNtaWhwL2ZnQXdRSkdMRmNWckhkYUFWQjdjeTZKR2lrbjVCM1U%3D#page=8",
+          "check": "中国驻登巴萨总领馆将 Kuta 译为库塔。印度尼西亚巴东县统计局《Statistik Daerah Kecamatan Kuta 2013》地理与气候一节给出的库塔坐标与该点相距约 1.4 千米。"
+        },
+        "1159145731": {
+          "sourceName": "昆士兰州",
+          "name": "英厄姆",
+          "retainAlias": false,
+          "url": "https://www.cneb.gov.cn/2018/03/11/ARTI1520740020307461.shtml",
+          "locationUrl": "https://collection.awm.gov.au/PL504846"
+        },
+        "1159146993": {
+          "sourceName": "荆门",
+          "sourceLabel": "Jianmen",
+          "sourceProvince": "Hubei",
+          "center": [
+            113.15806,
+            30.652
+          ],
+          "name": "天门",
+          "nameEn": "Tianmen",
+          "aliases": [
+            "天门市",
+            "天門",
+            "天門市"
+          ],
+          "retainAlias": false,
+          "url": "https://www.tianmen.gov.cn/csly/cwh/201611/t20161130_1931830.shtml",
+          "locationUrl": "https://www.tianmen.gov.cn/zjtm/zrdl/dlgk/t_1930189.shtml",
+          "check": "天门市政府记载，城区东湖、西湖位于东经 113°09′、北纬 30°39′。该点距这一位置不足 1 千米。荆门另有独立点位。"
+        },
+        "1159149783": {
+          "sourceName": "白城",
+          "sourceLabel": "Bose",
+          "sourceProvince": "Guangxi",
+          "center": [
+            106.61333,
+            23.89972
+          ],
+          "name": "百色",
+          "nameEn": "Baise",
+          "aliases": [
+            "百色市",
+            "Bose"
+          ],
+          "retainAlias": false,
+          "url": "https://snamr.shaanxi.gov.cn/sy/ztzl/sbgxhxfpyjhx/bzcx/gjbz/202409/P020250320614289923458.pdf#page=161",
+          "locationUrl": "https://pubs.usgs.gov/of/2007/1084/OF2007-1084v1.pdf#page=35",
+          "check": "广西百色站 59211 位于东经 106°36′、北纬 23°54′，与该点相距约 1.4 千米。美国地质调查局并列使用 Bose 和 Baise。吉林白城另有独立点位。"
+        },
+        "1159150623": {
+          "sourceName": "馬拿瓜",
+          "name": "马那瓜",
+          "retainAlias": true,
+          "url": "https://cs.mfa.gov.cn/zggmcg/ljmdd/bmz_655327/njlg_657145/"
+        },
+        "1159150849": {
+          "sourceName": "圣荷西",
+          "name": "圣何塞",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/bmz_679954/1206_680228/1206x0_680230/"
+        },
+        "1159150909": {
+          "sourceName": "瓜地馬拉",
+          "name": "危地马拉城",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/bmz_679954/1206_680850/1206x0_680852/"
+        },
+        "1159150965": {
+          "sourceName": "努尔苏丹",
+          "name": "阿斯塔纳",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676500/",
+          "nameEn": "Astana"
+        },
+        "1159151179": {
+          "sourceName": "奈比多",
+          "name": "内比都",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/yz_676205/1206_676788/1206x0_676790/"
+        },
+        "1159151191": {
+          "sourceName": "維多利亞",
+          "name": "维多利亚",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/fz_677316/1206_678428/1206x0_678430/"
+        },
+        "1159151205": {
+          "sourceName": "培亞",
+          "name": "普拉亚",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/web/gjhdq_676201/gj_676203/fz_677316/1206_677608/1206x0_677610/"
+        },
+        "1159151305": {
+          "sourceName": "三蘭港",
+          "name": "达累斯萨拉姆",
+          "retainAlias": true,
+          "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/fz_677316/1206_678574/"
+        }
+      }
     },
     {
       "id": "usgs-plates",

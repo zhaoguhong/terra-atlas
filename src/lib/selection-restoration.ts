@@ -1,9 +1,14 @@
+import bindings from '../data/feature-bindings.json'
+import legend from '../../public/data/climate-legend.json'
+import {gridIndex,readLocalJson,type Grid} from './learning'
+import {sourceForId} from './map-source'
 import {namedRiver,riverNameSource} from './river-names'
 import {dataCard,cardsById} from './catalog'
 import regionalCities from '../data/china-regional-cities.json'
+import reviewedCities from '../data/reviewed-cities.json'
 import type {GeoProperties,Selection,Knowledge} from '../types'
 
-const currentRegionalCities=new Map((regionalCities as unknown as GeoProperties[]).map(city=>[city.id,city]))
+const currentCities=new Map(([...regionalCities,...reviewedCities] as unknown as GeoProperties[]).map(city=>[city.id,city]))
 // Only display metadata is needed before the lazily loaded country geometry.
 // Source feature IDs and statistical scopes stay distinct from national bounds.
 const chinaRecords:Record<string,GeoProperties>={
@@ -25,21 +30,45 @@ function coordinates(value:unknown):[number,number]|undefined {
   return Array.isArray(value)&&value.length===2&&value.every(v=>typeof v==='number'&&Number.isFinite(v))&&Math.abs(value[0])<=180&&Math.abs(value[1])<=90?[value[0],value[1]]:undefined
 }
 
-// Older saves and links used 8 minutes of latitude for the UNESCO site's 8 seconds.
-export function restorePlaceCoordinates(card:Pick<Knowledge,'id'|'coordinates'>,saved:[number,number]):[number,number] {
-  return card.id==='guilin-karst'&&saved[0]===110+25/60+16/3600&&saved[1]===25+8/60?card.coordinates:saved
+// A shared or stored feature can only narrow a card's explicit geometry.
+// Climate classes are the exception: a click identifies a subtype and grid location.
+export function restoreCardSelection(card:Knowledge,featureId?:string|null,subtype?:string|null,point?:[number,number]):Selection {
+  if(card.category==='climate'){
+    const code=featureId?.replace(/^climate-/,'')||subtype?.split(' · ')[0]
+    const type=legend.find(item=>item.code===code&&card.id==='climate-'+item.family.toLowerCase())
+    if(!type)return {card}
+    return {
+      card:point?{...card,coordinates:point}:card,
+      ...(featureId==='climate-'+code?{featureId,source:'climate'}:{}),
+      subtype:type.code+' · '+type.name,
+    }
+  }
+  const ids=(bindings as Record<string,string[]>)[card.id]
+  // Fixed reference points always use the current dataset, including corrected locations.
+  return featureId&&ids?.includes(featureId)?{card,featureId,source:sourceForId(featureId),geographic:true}:{card}
+}
+
+// Only external climate coordinates need a grid lookup. History already holds
+// the verified selection or an actual map click from this session.
+export async function restoreExternalSelection(card:Knowledge,featureId?:string|null,subtype?:string|null,point?:[number,number]):Promise<Selection>{
+  const selection=restoreCardSelection(card,featureId,subtype,point)
+  if(!point||!selection.subtype||card.category!=='climate')return selection
+  const grid=await readLocalJson<Grid>('data/climate-grid.json')
+  const index=gridIndex(grid,point)
+  const type=legend.find(item=>item.code===selection.subtype?.split(' · ')[0])
+  return index!==null&&type&&grid.data[index]===type.value?selection:{card}
 }
 
 /** History stores navigation identity, never a permanent copy of lesson prose. */
 export function rehydrateSelection(saved:Selection|null|undefined):Selection|null {
   if(!saved?.card||typeof saved.card.id!=='string')return null
   const current=cardsById.get(saved.card.id)
-  if(current)return {...saved,card:{...current,coordinates:restorePlaceCoordinates(current,coordinates(saved.card.coordinates)||current.coordinates)}}
+  if(current)return restoreCardSelection(current,saved.featureId,saved.subtype,coordinates(saved.card.coordinates))
   if(riverNameSource(saved.card.id)){
     const p=namedRiver({id:saved.card.id,name:saved.card.name,nameEn:saved.card.englishName,aliases:saved.card.aliases})
     return {...saved,card:dataCard({...p,geometryType:saved.card.geometryType},saved.card.coordinates,'rivers')}
   }
-  const city=currentRegionalCities.get(saved.card.id)
+  const city=currentCities.get(saved.card.id)
   if(city)return {...saved,card:dataCard({...city,geometryType:'Point'},coordinates(saved.card.coordinates)||city.center!,'cities')}
   const record=Object.hasOwn(chinaRecords,saved.card.id)?chinaRecords[saved.card.id]:undefined
   if(record)return {...saved,card:dataCard({...record,geometryType:'MultiPolygon',parentCountryId:'country-chn',parentCountryName:'中国'},coordinates(saved.card.coordinates)||record.center!,'countries')}

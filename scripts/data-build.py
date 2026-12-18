@@ -23,7 +23,7 @@ from shapely.ops import unary_union
 from shapely import set_precision
 from opencc import OpenCC
 from china_presentation import country_features, PRESENTATION_NOTE
-from geographic_names import correct_region_name
+from geographic_names import correct_feature_name
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
@@ -44,6 +44,12 @@ NATURAL_NAME_OVERRIDES = {
     "Central Siberian Plateau": "中西伯利亚高原", "Indo-Gangetic Plain": "印度河—恒河平原",
     "North European Plain": "欧洲北部平原", "Amazon basin": "亚马孙盆地", "Congo basin": "刚果盆地",
     "Gobi Desert": "戈壁", "Atacama Desert": "阿塔卡马沙漠", "Kalahari Desert": "卡拉哈里沙漠",
+    "Borohoro Mts.": "博罗科努山", "Atherton Tableland": "阿瑟顿高原",
+    "North Island Volcanic Plateau": "北岛火山高原", "Ethiopian Highlands": "埃塞俄比亚高原",
+    "Kilimanjaro": "乞力马扎罗山", "Mount Kilimanjaro": "乞力马扎罗山", "Denali": "德纳利山",
+    "Mount Everest": "珠穆朗玛峰", "Everest": "珠穆朗玛峰", "Mount Elbrus": "厄尔布鲁士山",
+}
+RIVER_NAME_OVERRIDES = {
     "Yangtze": "长江", "Chang Jiang": "长江", "Huang": "黄河", "Yellow": "黄河",
     "Yellow River": "黄河", "Amazonas": "亚马孙河", "Amazon": "亚马孙河",
     "Nile": "尼罗河", "Victoria Nile": "维多利亚尼罗河", "Albert Nile": "艾伯特尼罗河",
@@ -67,19 +73,17 @@ NATURAL_NAME_OVERRIDES = {
     "Columbia": "哥伦比亚河", "Ohio": "俄亥俄河", "Paraná": "巴拉那河", "Parana": "巴拉那河",
     "Orinoco": "奥里诺科河", "São Francisco": "圣弗朗西斯科河", "Tocantins": "托坎廷斯河",
     "Madeira": "马代拉河", "Tapajós": "塔帕若斯河", "Rio Grande": "格兰德河",
+    "Xi": "西江（珠江水系）", "Nanpan": "南盘江", "Hongshui": "红水河", "Quan": "黔江",
+    "Xun": "浔江", "Dong": "东江", "Bei": "北江", "You": "右江", "Yong": "邕江",
+    "Yu": "郁江", "Zuo": "左江", "Liu": "柳江", "Rong": "融江",
+    "Tuotuo": "沱沱河", "Tongtian": "通天河", "Qumar": "楚玛尔河", "Dam": "当曲",
+}
+LAKE_NAME_OVERRIDES = {
     "Qinghai Hu": "青海湖", "Qinghai Lake": "青海湖", "Poyang Hu": "鄱阳湖",
     "Dongting Hu": "洞庭湖", "Tai Hu": "太湖", "Baikal": "贝加尔湖", "Lake Baikal": "贝加尔湖",
     "Caspian Sea": "里海", "Aral Sea": "咸海", "Lake Superior": "苏必利尔湖",
     "Lake Victoria": "维多利亚湖", "Lake Tanganyika": "坦噶尼喀湖", "Lake Malawi": "马拉维湖",
     "Lake Chad": "乍得湖", "Great Salt Lake": "大盐湖", "Lake Titicaca": "的的喀喀湖",
-    "Borohoro Mts.": "博罗科努山", "Atherton Tableland": "阿瑟顿高原",
-    "Xi": "西江（珠江水系）", "Nanpan": "南盘江", "Hongshui": "红水河", "Quan": "黔江",
-    "Xun": "浔江", "Dong": "东江", "Bei": "北江", "You": "右江", "Yong": "邕江",
-    "Yu": "郁江", "Zuo": "左江", "Liu": "柳江", "Rong": "融江",
-    "Tuotuo": "沱沱河", "Tongtian": "通天河", "Qumar": "楚玛尔河", "Dam": "当曲",
-    "North Island Volcanic Plateau": "北岛火山高原", "Ethiopian Highlands": "埃塞俄比亚高原",
-    "Kilimanjaro": "乞力马扎罗山", "Mount Kilimanjaro": "乞力马扎罗山", "Denali": "德纳利山",
-    "Mount Everest": "珠穆朗玛峰", "Everest": "珠穆朗玛峰", "Mount Elbrus": "厄尔布鲁士山",
 }
 RIVER_CANONICAL = {
     "Chang Jiang": "Yangtze", "Huang": "Yellow River", "Yellow": "Yellow River",
@@ -111,11 +115,12 @@ def read(name):
 
 
 def zh_name(p, name_en, kind):
-    # Country/river homonyms (Jordan, Niger, Senegal, Congo) must remain distinct.
-    if kind != "country":
-        for name in [name_en, p.get("name"), p.get("name_en")]:
-            if name in NATURAL_NAME_OVERRIDES:
-                return NATURAL_NAME_OVERRIDES[name]
+    # A river alias must never rename a lake, island or country (e.g. Murray).
+    names = {"country": {}, "river": RIVER_NAME_OVERRIDES,
+             "lake": LAKE_NAME_OVERRIDES}.get(kind, NATURAL_NAME_OVERRIDES)
+    for name in [name_en, p.get("name"), p.get("name_en")]:
+        if name in names:
+            return names[name]
     return CC.convert(p.get("name_zh") or p.get("name") or name_en or "")
 
 
@@ -184,7 +189,7 @@ for key, fs in groups.items():
     p = props(fs[0])
     geom = unary_union([shape(f["geometry"]) for f in fs]).simplify(0.018, preserve_topology=True)
     out = normalized_props(p, KINDS.get(p["featurecla"], "region"), f"region-{key}", geom, "natural-earth-10m-regions")
-    out = correct_region_name(out, p.get("name"))
+    out = correct_feature_name(out, p.get("name"))
     out["geometryNote"] = "Natural Earth自然地理标注范围（1:1000万概化），不是精确地貌边界。"
     regions.append(feature(geom, out))
 layers.append(write_layer("regions", regions))
@@ -195,7 +200,7 @@ for i, f in enumerate(read("ne_10m_lakes")):
     geom = shape(f["geometry"]).simplify(0.004, preserve_topology=True)
     key = p.get("ne_id") or f"unnamed-{i}"
     out = normalized_props(p, "lake", f"lake-{key}", geom, "natural-earth-10m-lakes")
-    lakes.append(feature(geom, out))
+    lakes.append(feature(geom, correct_feature_name(out, p.get("name"))))
 # Natural Earth's 10m lakes intentionally omits the Caspian Sea. The 50m
 # land polygon contains its real shoreline as an interior ring. Reuse that
 # measured cartographic line; do not invent a lake envelope.

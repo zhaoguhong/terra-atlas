@@ -131,7 +131,18 @@ for(const [id,name] of Object.entries(expectedCountryNames)){
 for(const rows of [read('public/data/learning-human.json').religion.countries,read('public/data/learning-country-languages.json').countries,read('public/data/learning-country-indicators.json').countries]){
   for(const row of rows)assert.equal(row.name,features.get(row.countryId)?.properties.name,row.countryId+' derived country name')
 }
-for(const row of read('public/data/learning-country-languages.json').countries){
+const languageRecords=read('public/data/learning-country-languages.json')
+const languageByCountry=new Map(languageRecords.countries.map(row=>[row.countryId,row]))
+assert.equal(languageRecords.countries.length,230,'country language records in the fixed snapshot')
+assert.equal(languageByCountry.size,languageRecords.countries.length)
+const checkedLanguageFiles=read('data/research/country-context-validation.json').verifiedSourceFiles
+assert.equal(Object.keys(checkedLanguageFiles).length,11)
+assert.equal(checkedLanguageFiles['africa/cf.json'],'country-cog','Brazzaville')
+assert.equal(checkedLanguageFiles['africa/cg.json'],'country-cod','Kinshasa')
+for(const [file,country] of Object.entries(checkedLanguageFiles)){
+  assert.equal(languageByCountry.get(country)?.sourceUrl,'https://github.com/factbook/factbook.json/blob/'+languageRecords.snapshot+'/'+file)
+}
+for(const row of languageRecords.countries){
   assert(row.languages.length+row.untranslatedEntries.length>0,row.countryId+' empty language overview')
   assert(row.sourceEntries.length>0,row.countryId+' missing source order')
   for(const entry of [...row.languages.map(language=>language.sourceLabel),...row.untranslatedEntries]){
@@ -149,6 +160,7 @@ console.log(`Verified ${knowledge.length} sourced cards, ${ids.size} geometries,
 
 const learningSources=read('public/data/learning-data-sources.json')
 const contextSources=read('public/data/country-context-sources.json')
+assert.equal(contextSources.coverage.languages,languageByCountry.size)
 let learningHashes=0
 for(const manifest of ['learning-data-sources','country-context-sources']){
   assert.equal(fs.readFileSync('public/data/'+manifest+'.json','utf8'),fs.readFileSync('data/research/'+manifest+'.json','utf8'),manifest+' copies diverge')
@@ -219,6 +231,35 @@ assert.equal(createHash('sha256').update(populationDecoded).digest('hex'),popula
 const monthly=read('public/data/learning-climate.json')
 const monthlySource=learningSources.sources.find(source=>source.id===monthly.sourceId)
 assert.equal(monthly.places.length,monthlySource.coverage.places)
+const siteFile='scripts/monthly-climate-sites.json',sites=read(siteFile)
+assert.equal(monthlySource.siteSelection.path,siteFile)
+assert.equal(monthlySource.siteSelection.sha256,createHash('sha256').update(fs.readFileSync(siteFile)).digest('hex'))
+const cityPoints=new Map(read('public/data/auxiliary-cities.geojson').features.map(({properties:p})=>[p.id,p]))
+const citySamples=new Map(monthly.places.filter(p=>p.sourceCityId).map(p=>[p.sourceCityId,p]))
+const sampleReport=read('data/research/learning-validation.json').checks[monthly.sourceId]
+const sampleGrid=read('public/data/climate-grid.json')
+assert.equal(citySamples.size,221,'independent monthly sites, including research stations')
+assert.equal([...citySamples.values()].filter(p=>p.inChina).length,35,'34 Chinese provincial centres and Genhe')
+assert.equal(monthlySource.coverage.citySites,citySamples.size)
+assert.equal(sites.referenceCardIds.length,146,'curated reference points with local monthly series')
+assert.equal(monthly.places.length,367)
+assert.equal(monthlySource.coverage.cardSites,sites.referenceCardIds.length)
+assert.deepEqual(monthly.places.filter(p=>p.referenceCardId).map(p=>p.referenceCardId),sites.referenceCardIds)
+assert.equal(monthly.places.length,citySamples.size+sites.referenceCardIds.length)
+const capitalPoints=[...cityPoints.values()].filter(city=>city.capital)
+assert.deepEqual(capitalPoints.filter(p=>!citySamples.has(p.id)).map(p=>p.id).sort(),sampleReport.capitalSitesWithoutCell)
+assert.equal(capitalPoints.filter(p=>citySamples.has(p.id)).length,169)
+assert.equal(monthlySource.coverage.capitalSites,169)
+assert.deepEqual(new Set([...citySamples.values()].map(p=>p.climateValue)),new Set(legend.filter(c=>c.presentAtResolution).map(c=>c.value)))
+assert.deepEqual(monthly.places.filter(p=>p.sampling!=='containing grid cell').map(p=>p.id),
+  ['climate-place-cape-town','climate-place-lima','climate-place-city-ne-1159149085'],'no further sampling across coastal gaps')
+for(const [pid,name,lon,lat,cityId] of sites.existingNamedSites){
+  const p=citySamples.get(cityId)
+  assert.deepEqual([p.id,p.name,...p.coordinates],['climate-place-'+pid,name,lon,lat],'existing monthly site '+pid)
+}
+for(const [code,cityId] of Object.entries(sites.climateExamples)){
+  assert.equal(citySamples.get(cityId)?.climateValue,legend.find(c=>c.code===code).value,code+' grid example')
+}
 for(const id of ['northeast-china-plain','north-china-plain','yangtze-middle-lower-plain','guilin-karst']){
   const card=knowledge.find(row=>row.id===id),place=monthly.places.find(row=>row.referenceCardId===id)
   assert.deepEqual(place?.coordinates,card.coordinates,id+' monthly series uses the actual reference point')
@@ -229,8 +270,29 @@ assert.equal(monthly.resolutionDegrees,.5)
 assert.equal(monthly.period,'1991–2020')
 assert.equal(new Set(monthly.places.map(p=>p.id)).size,monthly.places.length)
 for(const p of monthly.places){
+  const [lon,lat]=p.sampleCoordinates
+  const row=(89.75-lat)*2,col=(lon+179.75)*2
+  assert(Number.isInteger(row)&&Number.isInteger(col)&&row>=0&&row<360&&col>=0&&col<720,p.id+' valid 0.5° cell centre')
+  assert.equal(p.climateValue,sampleGrid.data[row*720+col],p.id+' matches published climate grid')
+  assert(p.sampleDistanceKm>=0&&p.sampleDistanceKm<40,p.id+' local climate reference')
+  if(p.sourceCityId){
+    const city=cityPoints.get(p.sourceCityId)
+    assert(city&&!p.referenceCardId,p.id+' unique sample source')
+    if(p.id==='climate-place-'+p.sourceCityId){
+      assert.deepEqual(p.coordinates,city.center,p.id+' uses city point')
+      assert.equal(p.name,city.name)
+    }
+  }
+  if(p.sampling==='containing grid cell'){
+    assert.equal(col,Math.floor((p.coordinates[0]+180)*2),p.id+' column')
+    assert.equal(row,Math.floor((90-p.coordinates[1])*2),p.id+' row')
+  }
+  for(const spread of [p.temperatureStd,p.precipitationStd]){
+    assert(spread.length===12&&spread.every(v=>Number.isFinite(v)&&v>=0),p.id+' monthly ensemble spread')
+  }
   if(p.referenceCardId){
     const card=knowledge.find(k=>k.id===p.referenceCardId)
+    assert.equal(!!p.waterReference,['rivers','lakes'].includes(card.category))
     assert.deepEqual(p.coordinates,card?.coordinates)
     assert.equal(p.sampling,'containing grid cell')
     assert(p.sampleCoordinates.every((v,i)=>Math.abs(v-p.coordinates[i])<=.25))

@@ -1,4 +1,4 @@
-import rawTopics from '../data/topics.json'
+import rawTopics from '../data/topic-index.json'
 import bindings from '../data/feature-bindings.json'
 import {cardsById} from './catalog'
 import {singleOverlay} from './theme-state'

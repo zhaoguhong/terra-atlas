@@ -1016,7 +1016,7 @@
         "url": "https://www.mdpi.com/2072-4292/17/9/1615"
       }
     ],
-    "geometryNote": "依据 Zhang 等（2025）图2数字化的内蒙古高原概化参考范围。",
+    "geometryNote": "依据 Zhang 等（2025）图2数字化的内蒙古高原概化参考范围，不是精确地貌界线或内蒙古自治区界线。",
     "sections": [
       {
         "title": "由东向西的水分阶梯",
@@ -9479,7 +9479,7 @@
         "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
       }
     ],
-    "geometryNote": "长江沿岸代表定位参考点。",
+    "geometryNote": "沿江平原跨越多个省区。图中只标代表点，未把长江三角洲或沿江省区当作全部平原边界。",
     "tags": [
       "冲积平原",
       "河湖联系"
@@ -17214,6 +17214,1849 @@
     "geometryNote": "Natural Earth 海南岛主岛概化标注参考范围。",
     "readingTopicIds": [
       "china-near-seas"
+    ]
+  },
+  {
+    "id": "brahmaputra",
+    "name": "雅鲁藏布江—布拉马普特拉河",
+    "englishName": "Yarlung Tsangpo – Brahmaputra",
+    "aliases": [
+      "雅鲁藏布江",
+      "雅江",
+      "马泉河",
+      "布拉马普特拉河",
+      "贾木那河",
+      "Yarlung Zangbo",
+      "Brahmaputra",
+      "Dihang",
+      "Jamuna"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      95.2241,
+      29.8665
+    ],
+    "summary": "雅鲁藏布江一路向东，在南迦巴瓦峰附近突然折向南方。出了喜马拉雅山的峡谷，江水在阿萨姆平原上铺开，分成许多股，绕过沙洲又重新汇合。",
+    "location": "上游马泉河在西藏西部。干流横贯青藏高原南部，在印度阿萨姆一带称布拉马普特拉河，进入孟加拉国后与恒河汇合，最终流入孟加拉湾。",
+    "formation": "山谷陡窄，急流能搬走大量泥沙。到了山前平地，河床坡度骤减，水流放慢，搬不动的泥沙陆续沉积。新长出的沙洲又把水流分开，河道便有了辫子一样的分岔。",
+    "connections": [
+      "年楚河、拉萨河、尼洋河沿途汇入雅鲁藏布江。",
+      "布拉马普特拉河把喜马拉雅山区的泥沙送到南亚平原和恒河三角洲。"
+    ],
+    "relatedIds": [
+      "himalayas",
+      "tibetan-plateau",
+      "ganges",
+      "ganges-plain"
+    ],
+    "facts": [
+      {
+        "label": "大拐弯",
+        "value": "南迦巴瓦峰附近"
+      },
+      {
+        "label": "河口海湾",
+        "value": "孟加拉湾"
+      }
+    ],
+    "sections": [
+      {
+        "title": "河水在山里也会分岔",
+        "body": "林芝一带的大拐弯格外醒目，急流在高山之间切出深峡。沿江往上游走，西藏也有宽阔的河谷，江心同样能长出沙洲。一条大江穿过宽谷和窄峡，河面就会一再铺开、收拢。"
+      },
+      {
+        "title": "洪水过后，主槽会换位置",
+        "body": "阿萨姆平原上，一片沙洲上游迎水的一端可能被冲掉，背水的一端却有泥沙接着堆积。洲边原来较浅的水道一旦承接更多水流，就会被冲深。多条水道交织的辫状河，年年都有机会改换走向。"
+      }
+    ],
+    "questions": [
+      "雅鲁藏布江离开高原以前，哪些河段也容易出现沙洲？",
+      "为什么阿萨姆平原上的主河槽会在洪水后挪动？"
+    ],
+    "tags": [
+      "雅鲁藏布大峡谷",
+      "辫状河",
+      "泥沙搬运"
+    ],
+    "geometryNote": "Natural Earth 概化河线包括马泉河、雅鲁藏布江大拐弯和布拉马普特拉河至孟加拉国的河段。下游只画出部分分汊，未延伸到孟加拉湾。",
+    "sources": [
+      {
+        "title": "西藏自治区生态环境厅 · 昌果新兴产业聚集园区自来水厂建设项目环境影响报告书，雅鲁藏布江水系",
+        "url": "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634693379266.pdf#page=78"
+      },
+      {
+        "title": "NASA 地球观测站 · 布拉马普特拉河的辫状河道",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-braided-brahmaputra-147591/"
+      },
+      {
+        "title": "NASA 地球观测站 · 西藏河谷中不断改道的雅鲁藏布江",
+        "url": "https://science.nasa.gov/earth/earth-observatory/braided-river-in-tibet-redraws-its-channels-154747/"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "huai-river",
+    "name": "淮河",
+    "englishName": "Huai River",
+    "aliases": [
+      "淮水",
+      "Huai He",
+      "Huaihe"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      115.2249,
+      32.3338
+    ],
+    "summary": "从河南桐柏山往东，淮河一路奔向黄海，到了江苏洪泽湖，大部分洪水却要转头向南，借长江入海。改变这条河去路的，是远在北方的黄河。",
+    "location": "淮河从河南南部流经安徽，汇入江苏洪泽湖。入江水道向南通往扬州三江营，入海水道向东通往黄海。",
+    "formation": "历史上黄河多次南下，借淮河下游河道入海。黄河带来的泥沙淤高河床，淮水难以向东排出，逐渐漫入上游一带的低洼地，洪泽湖随之扩大。",
+    "connections": [
+      "秦岭向东接上淮河一带，常被用来概括中国南北方的地理分界。",
+      "京杭大运河纵穿江淮之间，东西向的淮河入海水道在淮安与它立体交叉。"
+    ],
+    "relatedIds": [
+      "yellow-river",
+      "yangtze",
+      "qinling",
+      "grand-canal",
+      "yellow-sea"
+    ],
+    "facts": [
+      {
+        "label": "干流长度",
+        "value": "约 1,000 千米"
+      },
+      {
+        "label": "中下游相接处",
+        "value": "洪泽湖"
+      }
+    ],
+    "sections": [
+      {
+        "title": "黄河北去，泥沙留在原地",
+        "body": "1855 年，黄河改道向北，经山东入海。留在苏北平原的旧河床已经淤高，淮水很难沿着原路回到黄海。湖水向南溢出，沿途经过的湖泊也就成了淮河行洪的一部分。"
+      },
+      {
+        "title": "从洪泽湖出发的两条水路",
+        "body": "向南，湖水经三河闸进入入江水道，串起高邮湖、邵伯湖等湖泊，到三江营汇入长江。向东，人工开挖的入海水道从二河闸引出，经苏北平原直达海边。洪水来时，湖泊能暂存一部分来水，多条出路则给湖水腾出下泄的空间。"
+      }
+    ],
+    "questions": [
+      "为什么黄河改道北上以后，淮河还要借长江入海？",
+      "从洪泽湖出发，淮水可以沿哪些方向排出？"
+    ],
+    "tags": [
+      "黄河夺淮",
+      "洪泽湖",
+      "入海水道"
+    ],
+    "geometryNote": "Natural Earth 标为淮河的河线覆盖河南和安徽西部的部分河段，东端约在 116.5°E。向东至洪泽湖及湖下各条出水通道未纳入高亮。",
+    "sources": [
+      {
+        "title": "桐柏县人民政府 · 淮河水系变迁",
+        "url": "https://www.tongbai.gov.cn/2026/03-03/1388348.html"
+      },
+      {
+        "title": "淮安市政协文史资料 · 淮河入江、入海水道",
+        "url": "https://zx.huaian.gov.cn/col/14169_262675/art/17013600/17024315120470p93OQNX.html"
+      },
+      {
+        "title": "淮安市政协文史资料 · 淮河入海通道沿革",
+        "url": "https://zx.huaian.gov.cn/col/14069_277241/art/m/17119008/1714288500494dlZ5lWhk.html"
+      },
+      {
+        "title": "生态环境部 · 淮河入海水道二期工程环境影响报告书",
+        "url": "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201703/W020210318391131563655.pdf#page=546"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "hai-river",
+    "name": "海河",
+    "englishName": "Hai River",
+    "aliases": [
+      "Hai He",
+      "Haihe",
+      "海河水系"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      117.2322,
+      39.0932
+    ],
+    "summary": "从天津三岔河口到大沽口，海河干流只有七十多千米。沿着上游河网倒推，远在太行山和燕山的雨水，都有机会沿这条短短的河道流向渤海。",
+    "location": "海河干流从天津城区的三岔河口起，向东南穿过平原，在大沽口附近注入渤海湾。",
+    "formation": "永定河、大清河、子牙河以及南北运河从不同方向汇向天津，河网像一把展开的扇子。扇面铺得很宽，靠近扇柄的出水通道却很集中。",
+    "connections": [
+      "大运河的南运河与北运河在天津相接，沿河向东又能抵达海口。",
+      "海河、永定新河、子牙新河等如今分别通向渤海湾。"
+    ],
+    "relatedIds": [
+      "tianjin",
+      "north-china-plain",
+      "grand-canal",
+      "bohai-sea"
+    ],
+    "facts": [
+      {
+        "label": "干流起点",
+        "value": "天津三岔河口"
+      },
+      {
+        "label": "干流长度",
+        "value": "约 73 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "天津为什么叫“九河下梢”",
+        "body": "从北面的燕山、西面的太行山到东面的渤海，河流出山后就在低平的华北平原上往天津一带聚拢。几路洪峰若赶在一起，下游同一段河槽要在短时间里接下各路来水，水位便会很快抬高。"
+      },
+      {
+        "title": "让洪水分路到海边",
+        "body": "过去，许多河流的洪水都要集中到天津再出海。1963 年大洪水后，人们开辟或扩建了多条入海河道。上游来水可以经永定新河、子牙新河等通道分头入海，减轻海河干流的排洪压力。"
+      }
+    ],
+    "questions": [
+      "七十多千米长的海河干流，为什么会受到太行山区暴雨的影响？",
+      "分开几条入海通道，怎样改变天津城区的排洪压力？"
+    ],
+    "tags": [
+      "扇状水系",
+      "天津三岔河口",
+      "分洪"
+    ],
+    "geometryNote": "Natural Earth 的海河概化线从天津城区西北侧延伸到滨海新区，西北端越过三岔河口。干流长度按水利资料的起讫点计算，图线未包括整个扇状水系。",
+    "sources": [
+      {
+        "title": "旌德县人民政府 · 水利科普，我国七大水系",
+        "url": "https://www.ahjd.gov.cn/Jczwgk/show/2689795.html"
+      },
+      {
+        "title": "晋城市人民政府 · 海河之源在陵川",
+        "url": "https://www.jcgov.gov.cn/mljc/lswh/whys/whhd/202105/t20210514_1406154.shtml"
+      },
+      {
+        "title": "生态环境部 · 恩县洼滞洪区建设工程环境影响报告书，海河流域概况",
+        "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201609/W020160926494546299038.pdf#page=32"
+      },
+      {
+        "title": "天津市人民政府 · 天津市主要入海河流",
+        "url": "https://www.tj.gov.cn/zwgk/szfgb/xqk/2019/8/szfbgtwj/202005/t20200519_2370612.html"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "liao-river",
+    "name": "辽河",
+    "englishName": "Liao River",
+    "aliases": [
+      "Liao He",
+      "Liaohe",
+      "双台子河"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      123.7622,
+      42.5345
+    ],
+    "summary": "在辽东湾北岸，盘锦和营口都曾迎来辽河水。今天，辽河干流从盘锦入海，营口岸边流过的则是大辽河。两个相近的河名，留下了下游改道的记忆。",
+    "location": "东辽河与西辽河在辽宁昌图县福德店附近汇合，辽河干流向南穿过东北平原南部，经盘锦流入渤海。",
+    "formation": "辽河下游的平原由河流长期冲积而成。地势低平，河岸一旦溃决，洪水便可能沿着原有的潮沟冲出新河槽，给干流另辟一条入海的路。",
+    "connections": [
+      "盘锦一带的河口平原上，河道、潮沟和苇塘交错分布。",
+      "今天的浑河与太子河汇合后，经大辽河从营口入海。"
+    ],
+    "relatedIds": [
+      "liaoning",
+      "northeast-china-plain",
+      "bohai-sea",
+      "songhua-river"
+    ],
+    "facts": [
+      {
+        "label": "干流起点",
+        "value": "昌图县福德店附近"
+      },
+      {
+        "label": "现今河口",
+        "value": "盘锦，辽东湾北岸"
+      }
+    ],
+    "sections": [
+      {
+        "title": "潮沟变成新河道",
+        "body": "1861 年，辽河右岸冷家口溃决，洪水顺着双台子潮沟冲出一条河槽。后来人们又疏浚了这条新河道。原本流向营口的辽河有了第二个出口，一部分水改从盘锦一带流入渤海。"
+      },
+      {
+        "title": "同一片海湾，两条河各自入海",
+        "body": "1958 年，盘山六间房一带的外辽河被堵住了。辽河干流从此沿双台子河一路入海。营口方向的故道仍有河水流过，补给它的主要河流却换成了浑河和太子河，这一段便是今天的大辽河。"
+      }
+    ],
+    "questions": [
+      "一次决口怎样把海边的潮沟变成了河道？",
+      "今天从营口逆大辽河而上，会通往哪两条河？"
+    ],
+    "tags": [
+      "辽东湾",
+      "河流改道",
+      "河口平原"
+    ],
+    "geometryNote": "定位点在辽河干流。Natural Earth 所标辽河下游沿旧道通向营口，与现代干流经盘锦入海的走向不符，因此本卡只标点位。",
+    "sources": [
+      {
+        "title": "辽宁省生态环境厅 · 辽河保护区的范围",
+        "url": "https://sthj.ln.gov.cn/sthj/hjgl/stbh/6E59EA0CB2E5447C80A7E7D651575730/index.shtml"
+      },
+      {
+        "title": "盘锦市文化旅游和广播电视局 · 辽河口文化",
+        "url": "https://wlgdj.panjin.gov.cn/2021_04/01_09/content-315702.html"
+      },
+      {
+        "title": "盘锦市民政局 · 关于辽河口地名的答复",
+        "url": "https://mzj.panjin.gov.cn/2024_08/26_16/content-488253.html"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "songhua-river",
+    "name": "松花江",
+    "englishName": "Songhua River",
+    "aliases": [
+      "松花江干流",
+      "Songhua Jiang",
+      "Sungari"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      126.593,
+      45.7567
+    ],
+    "summary": "春天的松花江，有时上游的冰已经碎裂，下游的江面还冻着。流冰顺水而下，一旦在狭窄处卡住，冰块越积越多，上游水位反而会迅速升高。",
+    "location": "嫩江与第二松花江在三岔河汇合，松花江干流经哈尔滨、佳木斯向东北流，在同江汇入黑龙江。",
+    "formation": "北面的嫩江从大兴安岭流来，南面的第二松花江发源于长白山。两路来水汇入同一条干流，把东北西部和南部山地的降水送往三江平原。",
+    "connections": [
+      "嫩江与松花江流经的松嫩平原，是东北平原的一部分。",
+      "同江以下，松花江的来水随黑龙江继续向下游流去。"
+    ],
+    "relatedIds": [
+      "amur",
+      "greater-khingan",
+      "northeast-china-plain",
+      "heilongjiang"
+    ],
+    "facts": [
+      {
+        "label": "干流长度",
+        "value": "约 939 千米，从三岔河算起"
+      },
+      {
+        "label": "汇入河流",
+        "value": "黑龙江"
+      }
+    ],
+    "sections": [
+      {
+        "title": "冰块怎样拦住江水",
+        "body": "松花江下游有些河段由南向北流。春天，如果南段先解冻，北段的冰盖仍然完整，浮冰便可能在冰盖前缘堆成一道冰坝。冰坝挡住了水，江面就会从堵塞处往上游涨起来，形成凌汛。"
+      },
+      {
+        "title": "同一处水位上涨，原因可以不同",
+        "body": "积雪融化时，坡地和田野里的雪水顺沟谷流进江里，河道接到的水多了。冰凌卡塞时，来水即使没有明显增加，河道能通过的水量也会减小。春天这两种情形还可能赶在一起。"
+      }
+    ],
+    "questions": [
+      "上游先开江、下游冰盖尚未消融时，流冰会在哪里聚集？",
+      "融雪和冰塞都能使水位上涨，它们改变的分别是什么？"
+    ],
+    "tags": [
+      "凌汛",
+      "春季融雪",
+      "松嫩平原"
+    ],
+    "geometryNote": "Natural Earth 概化线覆盖嫩江和第二松花江汇合后至同江附近的干流，佳木斯附近分作两段。高亮不含南北两条源流。",
+    "sources": [
+      {
+        "title": "生态环境部 · 黑龙江省富锦市锦西灌区工程环境影响报告书，松花江水系",
+        "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201701/W020170106548130557442.pdf#page=94"
+      },
+      {
+        "title": "白银市白银区水务局 · 什么是汛期",
+        "url": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qswj/fdzdgknr/zczxwdk/art/2025/art_3c9badea4a444a55979641ef27eee9c0.html"
+      },
+      {
+        "title": "黑龙江省水利厅 · 黑龙江省防凌汛工作通知",
+        "url": "https://slt.hlj.gov.cn/slt/zywj/202603/c00_31920946.shtml"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "salween",
+    "name": "怒江—萨尔温江",
+    "englishName": "Nu – Salween River",
+    "aliases": [
+      "怒江",
+      "萨尔温江",
+      "Nu Jiang",
+      "Nujiang",
+      "Salween",
+      "Thanlwin"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      98.8862,
+      27.261
+    ],
+    "summary": "在云南西北部，怒江、澜沧江和金沙江并排向南奔流数百千米。三条大江隔山相望，怒江却独自沿着最西侧的深谷流入缅甸，最后抵达印度洋。",
+    "location": "怒江从青藏高原流向滇西，出境后称萨尔温江。下游有一段构成缅甸与泰国的界河，随后穿过缅甸东南部，在毛淡棉附近注入安达曼海。",
+    "formation": "滇西北的山脉和峡谷大致南北延伸。怒江沿高黎贡山与怒山之间的河谷下切，两侧的山脊把落在不同坡面上的雨水分送到相邻河谷。",
+    "connections": [
+      "怒江与澜沧江之间隔着怒山，澜沧江在下游称湄公河。",
+      "怒江水入印度洋，金沙江水则随长江东流，最终注入东海。"
+    ],
+    "relatedIds": [
+      "mekong",
+      "yangtze",
+      "yunnan",
+      "tibetan-plateau"
+    ],
+    "facts": [
+      {
+        "label": "三江中的位置",
+        "value": "最西侧"
+      },
+      {
+        "label": "河口",
+        "value": "缅甸毛淡棉附近，安达曼海"
+      }
+    ],
+    "sections": [
+      {
+        "title": "隔一道山脊，雨水就分了家",
+        "body": "怒山西坡的雨水顺支沟下山，汇进怒江。越过山脊，东坡的溪水却流向澜沧江。山脊就是分水岭。两条大江虽然相距不远，各自的河谷却深切在山地之中，很难横穿山脊汇到一起。"
+      },
+      {
+        "title": "三条大江各奔哪片海",
+        "body": "在三江并流区以南，金沙江转向东流，成为长江上游的一段。澜沧江继续南下，沿湄公河流向南海。怒江出云南进入缅甸后，从中南半岛西侧的毛淡棉附近入海。相邻的三条河谷，就这样分属太平洋和印度洋两大水系。"
+      }
+    ],
+    "questions": [
+      "一场雨落在怒山两侧，雨水分别会流向哪条河？",
+      "三江并流区的哪两条江，最后都把水送到了太平洋？"
+    ],
+    "tags": [
+      "三江并流",
+      "分水岭",
+      "跨境河流"
+    ],
+    "geometryNote": "Natural Earth 的三条概化线首尾相接，覆盖西藏、云南和境外干流至缅甸毛淡棉附近。高亮表示河道走向，不表示三江并流保护地的边界。",
+    "sources": [
+      {
+        "title": "联合国教科文组织世界遗产中心 · 云南三江并流保护区",
+        "url": "https://whc.unesco.org/zh/list/1083/"
+      },
+      {
+        "title": "咸宁市水利和湖泊局 · 我国的主要河流有哪些",
+        "url": "https://slj.xianning.gov.cn/slwh/201604/t20160413_1056925.shtml"
+      },
+      {
+        "title": "联合国粮农组织 · 萨尔温江流域",
+        "url": "https://www.fao.org/fileadmin/user_upload/faowater/docs/WR_37_web.pdf#page=181"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "congo-river",
+    "name": "刚果河",
+    "englishName": "Congo River",
+    "aliases": [
+      "扎伊尔河",
+      "Congo",
+      "Zaire River"
+    ],
+    "coordinates": [
+      16.522,
+      -1.8615
+    ],
+    "summary": "刚果河干流画出一道跨过赤道又折回去的大弧线。在下游的金沙萨，一年里往往能等到两次水量高峰。",
+    "location": "流经非洲中部的刚果盆地，向西注入大西洋。",
+    "formation": "赤道两侧的雨带随季节南北移动。南北支流涨水的时间错开，干流接连收到两股来水。",
+    "connections": [
+      "亚马孙河也汇集赤道两侧的雨水，两条大河的流域都伸到雨林之外。",
+      "尼罗河同样把远方的降水送到下游，沿岸却有大片荒漠。"
+    ],
+    "relatedIds": [
+      "amazon-river",
+      "nile",
+      "africa-continent"
+    ],
+    "tags": [
+      "赤道",
+      "汛期",
+      "刚果盆地"
+    ],
+    "questions": [
+      "干流从南半球出发，穿过赤道几次才到下游？",
+      "假如南北支流同时进入雨季，下游的水量变化会怎样？"
+    ],
+    "geometryNote": "Natural Earth 中归并为 Congo 的三段概化河线，包括上游卢阿拉巴河的一段，西端止于约东经 13.2°，未画到大西洋岸。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "入海方向",
+        "value": "大西洋"
+      },
+      {
+        "label": "下游观测断面",
+        "value": "金沙萨与布拉柴维尔之间"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两岸的雨季错开了",
+        "body": "当北半球的支流进入丰水期，南半球的一些支流还在退水。过几个月，雨带南移，南侧支流又把雨水汇入干流。下游的水位曲线叠加了这两种节奏。"
+      },
+      {
+        "title": "为什么两个峰不一样高",
+        "body": "南北两边汇水的面积、雨量和河水走过的距离各不相同。河水还会漫进湿地，再慢慢流回河槽。干流的流量峰值既受上游雨势影响，也取决于各支流洪水抵达的时间。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IRD · 刚果河与亚马孙河的赤道流域对比",
+        "url": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-01/010036266.pdf"
+      },
+      {
+        "title": "Geosciences · 刚果河下游的流量与物质输送",
+        "url": "https://www.mdpi.com/2076-3263/10/9/341"
+      },
+      {
+        "title": "JGR Atmospheres · 刚果河流域的降水与径流",
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2017JD027422"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "niger-river",
+    "name": "尼日尔河",
+    "englishName": "Niger River",
+    "aliases": [
+      "Niger",
+      "尼日河"
+    ],
+    "coordinates": [
+      0.7109,
+      14.9476
+    ],
+    "summary": "尼日尔河离海岸还很远，就在马里铺开了一片三角洲。洪水退去后，沙脊与弯曲的汊道又从湿地里露出来。",
+    "location": "从西非几内亚高地向东北进到马里，绕过大弯后折向东南，经尼日利亚注入几内亚湾。",
+    "formation": "河水进入地势平缓的低地，流速减慢，泥沙分散沉积。分汊的河道和季节淹没的洼地连成内陆三角洲。",
+    "connections": [
+      "洪水在马里的低地摊开后，仍有水沿干流继续奔向海洋。",
+      "奥卡万戈河也在内陆形成三角洲，尾闾却在干旱的内陆盆地。"
+    ],
+    "relatedIds": [
+      "okavango-delta",
+      "sahara",
+      "nile"
+    ],
+    "tags": [
+      "萨赫勒",
+      "内陆三角洲",
+      "季节性湿地"
+    ],
+    "questions": [
+      "为什么马里本地少雨时也可能遇到洪水？",
+      "内陆三角洲下游还有河道，能据此判断它属于内流河吗？"
+    ],
+    "geometryNote": "Natural Earth 尼日尔河概化河线，仅示主要通道，两处三角洲的汊道和季节水面未完整表示。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "内陆三角洲",
+        "value": "马里"
+      },
+      {
+        "label": "河口三角洲",
+        "value": "尼日利亚南部"
+      }
+    ],
+    "sections": [
+      {
+        "title": "沙漠边上为何会泛绿",
+        "body": "几内亚高地雨季来临，河水一路向东北流。几周后，即便马里当地的雨已经转小，上游的来水仍能漫过河岸。大片浅水给草本植物送去水分，沙地间便长出绿带。"
+      },
+      {
+        "title": "一条河有两处三角洲",
+        "body": "在马里，河水散进低地，绕过沙脊再汇回干流。在尼日利亚南部，河水又分成许多汊道，这回分别流向大海。两处都能看到分流和沉积，区别在于分出去的水最终往哪里走。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 萨赫勒的季节性湿地",
+        "url": "https://science.nasa.gov/earth/earth-observatory/a-seasonal-emerald-in-the-sahel-149117/"
+      },
+      {
+        "title": "NASA 地球观测站 · 马里境内的尼日尔河",
+        "url": "https://science.nasa.gov/earth/earth-observatory/niger-river-in-mali-4588/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "indus",
+    "name": "印度河",
+    "englishName": "Indus River",
+    "aliases": [
+      "Indus",
+      "信度河"
+    ],
+    "coordinates": [
+      68.8827,
+      27.8494
+    ],
+    "summary": "巴基斯坦南部，印度河两旁的绿色农田伸到干燥的平原深处。山里的冬雪、夏季的雨和把水送出河谷的干渠，一起决定了庄稼何时有水可用。",
+    "location": "源区在青藏高原西部，河流穿过高山峡谷，向南经巴基斯坦注入阿拉伯海。",
+    "formation": "上游积雪和冰川融水随暖季增加，季风降雨又给河流补水。进入低地后，河流搬来的泥沙在河道两侧堆积。",
+    "connections": [
+      "印度河和恒河都接收高山融水，印度河下游的农田尤其依赖灌溉。",
+      "喀喇昆仑山的冰雪参与了这条大河的季节变化。"
+    ],
+    "relatedIds": [
+      "ganges",
+      "himalayas",
+      "summit-k2"
+    ],
+    "tags": [
+      "冰雪融水",
+      "灌溉",
+      "巴基斯坦"
+    ],
+    "questions": [
+      "山顶降雪最多的月份和山下河水最多的月份为什么会错开？",
+      "河道退水后，远处农田还能从哪里得到灌溉水？"
+    ],
+    "geometryNote": "Natural Earth 狮泉河与印度河概化干流，源头细流、灌渠与河口分汊未完整表示。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "入海水域",
+        "value": "阿拉伯海"
+      },
+      {
+        "label": "主要补水过程",
+        "value": "高山冰雪消融和降雨"
+      }
+    ],
+    "sections": [
+      {
+        "title": "冬天的雪何时进河",
+        "body": "冬季降在高山上的雪可以存留几个月。到初夏，山上积雪加速消融，印度河水量开始增加。季风带来的降雨若与融水赶在一起，低地河道就可能漫溢。"
+      },
+      {
+        "title": "冬季也能种一茬庄稼",
+        "body": "大河在夏天来水多，冬季作物需要水时河水已回落。水库把一部分丰水期来水留到以后，渠道再把水送到远离干流的田块。河畔与干燥腹地之间，由此伸出了成片的绿洲。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 印度河的季节变化",
+        "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/indus-river/"
+      },
+      {
+        "title": "NASA 地球观测站 · 巴基斯坦的印度河",
+        "url": "https://science.nasa.gov/earth/earth-observatory/indus-river-pakistan-43890/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "murray-river",
+    "name": "墨累河",
+    "englishName": "Murray River",
+    "aliases": [
+      "Murray",
+      "River Murray",
+      "默里河",
+      "墨累河干流"
+    ],
+    "coordinates": [
+      143.5811,
+      -35.2494
+    ],
+    "summary": "墨累河从澳大利亚东南部山地流向内陆，最后绕到南岸。临近海边，淡水先进入湖泊，再通过水闸和潮汐影响下的河口流向大海。",
+    "location": "发源于澳大利亚东南部大分水岭一带，沿新南威尔士州与维多利亚州交界向西，进入南澳大利亚州后转向南。",
+    "formation": "东部高地收集的水沿河谷进入较干的平原。到下游，河水与海潮共同搬运泥沙，改变河口通道。",
+    "connections": [
+      "达令河从北面汇入墨累河。",
+      "大分水岭东侧的河流离海较近，西侧的一部分水要在内陆绕行很远。"
+    ],
+    "relatedIds": [
+      "great-dividing-range",
+      "australia"
+    ],
+    "tags": [
+      "墨累—达令盆地",
+      "灌溉",
+      "河口湿地"
+    ],
+    "questions": [
+      "源头离东岸更近，河水为什么绕远路流向南岸？",
+      "旱年河口积沙增多，会怎样影响湖海之间的水交换？"
+    ],
+    "geometryNote": "Natural Earth 墨累河两段概化干流，止于下游湖区附近。达令河、入海口和水闸未并入高亮。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "主要支流",
+        "value": "达令河"
+      },
+      {
+        "label": "下游湖泊",
+        "value": "亚历山德里娜湖"
+      }
+    ],
+    "sections": [
+      {
+        "title": "河水流进果园",
+        "body": "在南澳大利亚州，沿河农田借灌溉水种植柑橘、杏仁和蔬菜。水闸和堰可以调节河道水位，方便引水，留给下游湖泊与湿地的水量也会随之改变。"
+      },
+      {
+        "title": "河口为什么会变窄",
+        "body": "海潮把沙带到河口，出海的水流又能把沙冲走。上游来水少、湖区向海放水也少时，沙容易在河口堆积，挤窄通道。于是，远在内陆的用水安排也会影响海边的水流。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "澳大利亚气象局 · 墨累—达令流域地形和水系",
+        "url": "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml"
+      },
+      {
+        "title": "南澳大利亚州环境与水务厅 · 墨累河沿岸用水",
+        "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray"
+      },
+      {
+        "title": "南澳大利亚州环境与水务厅 · 下游湖泊与河口",
+        "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray/coorong-lower-lakes-and-murray-mouth"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "volga",
+    "name": "伏尔加河",
+    "englishName": "Volga River",
+    "aliases": [
+      "Volga",
+      "Волга"
+    ],
+    "coordinates": [
+      34.454,
+      56.2413
+    ],
+    "summary": "欧洲的伏尔加河一路向南，在里海岸边分成许多细汊。尽头虽叫“海”，整条河却属于内流水系。",
+    "location": "流经俄罗斯欧洲部分，在里海西北岸形成宽阔的三角洲。",
+    "formation": "干流把流域里的淡水和泥沙送到浅水湖岸。流速减小，泥沙落下，水流在沉积形成的浅滩间不断分汊。",
+    "connections": [
+      "伏尔加河给里海带来大部分河流入水。",
+      "与流入黑海的多瑙河相比，它的河水最终留在封闭的内陆湖盆里。"
+    ],
+    "relatedIds": [
+      "caspian",
+      "russia",
+      "danube"
+    ],
+    "tags": [
+      "内流河",
+      "里海",
+      "三角洲"
+    ],
+    "questions": [
+      "判断一条河是否外流，应该看河长、流量，还是水的最终去向？",
+      "当里海水位下降时，平缓的北岸会露出哪些浅滩？"
+    ],
+    "geometryNote": "Natural Earth 伏尔加河概化河线，湖库段与三角洲分汊未完整表示。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "汇入水体",
+        "value": "里海"
+      },
+      {
+        "label": "水系归宿",
+        "value": "内陆湖盆"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一条大河也能是内流河",
+        "body": "伏尔加河收集了俄罗斯西部大片土地上的降水。河口的水面一直铺到天边，但里海没有天然河道把湖水送进大洋，伏尔加河的水最终主要靠蒸发离开湖盆。"
+      },
+      {
+        "title": "河口的绿色细纹",
+        "body": "在卫星影像里，河口密密的绿色带子向里海展开。淡水沿汊道流过，浅滩和岸边长出植被。水道、沙洲与湿地交错在一起，分出了比干流复杂得多的湖岸线。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 伏尔加河三角洲",
+        "url": "https://science.nasa.gov/earth/earth-observatory/volga-river-delta-7047/"
+      },
+      {
+        "title": "NASA · 伏尔加河与里海",
+        "url": "https://science.nasa.gov/photojournal/volga-delta-and-the-caspian-sea/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "ob-river",
+    "name": "鄂毕河",
+    "englishName": "Ob River",
+    "aliases": [
+      "鄂比河",
+      "Ob",
+      "Обь"
+    ],
+    "coordinates": [
+      80.4751,
+      59.3334
+    ],
+    "summary": "春天的西西伯利亚，上游已经开始融雪，北边的河道还封着冰。鄂毕河向北流，下游的一段冰就可能让上游大片平原积水。",
+    "location": "穿过西西伯利亚平原，经鄂毕湾通向北冰洋的喀拉海。",
+    "formation": "南北回暖的早晚不同。开河时，漂下来的碎冰在仍有冰盖的河段卡住，水流受阻，水位便会迅速上升。",
+    "connections": [
+      "从新疆阿尔泰山流出的额尔齐斯河加入鄂毕河水系。",
+      "再向东，叶尼塞河也把淡水送往喀拉海。"
+    ],
+    "relatedIds": [
+      "altai",
+      "yenisei",
+      "arctic-ocean"
+    ],
+    "tags": [
+      "冰塞",
+      "西西伯利亚平原",
+      "额尔齐斯河"
+    ],
+    "questions": [
+      "若沿程气温相近、河道同时解冻，冰塞还会这样容易形成吗？",
+      "同样的水位涨幅，在峡谷和平原会淹到同样远吗？"
+    ],
+    "geometryNote": "Natural Earth 鄂毕河两段概化河线，未把额尔齐斯河等支流并入干流。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "流向",
+        "value": "总体向北"
+      },
+      {
+        "label": "河口水域",
+        "value": "鄂毕湾"
+      }
+    ],
+    "sections": [
+      {
+        "title": "河面先从哪一头打开",
+        "body": "在向北跨越多个纬度的鄂毕河，春季融雪往往先从南边开始。上游增加的水量把碎冰带向北方，前方的冰盖却可能还很牢固。一旦碎冰挤成冰塞，水便向两岸漫开。"
+      },
+      {
+        "title": "积水为何铺得那么宽",
+        "body": "在起伏很小的河漫滩上，水位只要抬高一点，水边就能向外移动很远。融雪本来就会抬高水位，再碰上冰塞，卫星影像上的河道便会突然变成宽阔的水带。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 鄂毕河冰塞",
+        "url": "https://science.nasa.gov/earth/earth-observatory/ice-jams-the-ob-river-7854/"
+      },
+      {
+        "title": "中国科学院地理资源所 · 阿尔泰山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html"
+      },
+      {
+        "title": "NASA 地球观测站 · 两条大河注入喀拉海",
+        "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "yenisei",
+    "name": "叶尼塞河",
+    "englishName": "Yenisei River",
+    "aliases": [
+      "Yenisey",
+      "Yenisei",
+      "Енисей"
+    ],
+    "coordinates": [
+      87.5874,
+      64.3776
+    ],
+    "summary": "贝加尔湖的水有一条去北冰洋的路。它先从湖的西南部流进安加拉河，汇入叶尼塞河后，再一路向北流到喀拉海。",
+    "location": "纵贯西伯利亚，入海处位于鄂毕湾以东、勒拿河口以西。",
+    "formation": "支流把山地、湖泊与干流连在一起。上游湖泊可以暂存来水，下游河口的淡水又在海面铺开，与咸水混合。",
+    "connections": [
+      "贝加尔湖经安加拉河外泄，里海则没有天然出海河道。",
+      "鄂毕河和叶尼塞河在不同河口把陆地物质带入同一片海。"
+    ],
+    "relatedIds": [
+      "baikal",
+      "ob-river",
+      "lena"
+    ],
+    "tags": [
+      "安加拉河",
+      "贝加尔湖",
+      "喀拉海"
+    ],
+    "questions": [
+      "贝加尔湖和里海，哪一个能沿天然河道流向海洋？",
+      "河口之外的海面为什么也能看出河流的影响？"
+    ],
+    "geometryNote": "Natural Earth 标为 Yenisey 的河线从约北纬 58.1° 起，展示中下游一段。安加拉河及上游未合入。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "湖泊来水",
+        "value": "贝加尔湖经安加拉河汇入"
+      },
+      {
+        "label": "入海水域",
+        "value": "喀拉海"
+      }
+    ],
+    "sections": [
+      {
+        "title": "湖岸之外还有一整条水路",
+        "body": "贝加尔湖四周虽有高山，湖水却有出口。流出湖盆的安加拉河把水送往叶尼塞河。追踪一座湖的水系，有时得沿着一条改过名字的河，继续追到几千千米外的海岸。"
+      },
+      {
+        "title": "河水入海后还能追多远",
+        "body": "在喀拉海的卫星影像上，河口外的海水会出现黄褐色旋纹。河流带来的细颗粒和溶解的植物残体改变了水色，海流继续把这些物质带到远离岸边的地方。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "联合国欧洲经济委员会 · 跨境河湖评估中的贝加尔湖水系",
+        "url": "https://unece.org/fileadmin/DAM/env/water/blanks/assessment/assessmentweb_full.pdf#page=52"
+      },
+      {
+        "title": "NASA 地球观测站 · 两条大河注入喀拉海",
+        "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/"
+      },
+      {
+        "title": "NASA 地球观测站 · 喀拉海上的旋纹",
+        "url": "https://science.nasa.gov/earth/earth-observatory/tawny-swirls-in-the-kara-sea-145468/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "id": "lena",
+    "name": "勒拿河",
+    "englishName": "Lena River",
+    "aliases": [
+      "Lena",
+      "Лена"
+    ],
+    "coordinates": [
+      107.4824,
+      57.3242
+    ],
+    "summary": "勒拿河抵达北冰洋前分出许多汊道。入夏，覆盖三角洲的冰雪退去，岛上显出密密麻麻的池塘，脚下的深层土壤却依然冻结。",
+    "location": "从西伯利亚东部向北流，在拉普捷夫海岸展开宽阔的三角洲。",
+    "formation": "泥沙在河口累积成岛。夏季只有上层土壤解冻，下方多年冻土阻碍水向深处渗漏，低洼处便容易积水。",
+    "connections": [
+      "鄂毕河、叶尼塞河与勒拿河都把西伯利亚的融雪径流送入北冰洋。",
+      "伏尔加河三角洲也有许多汊道，却位于温暖得多的内陆湖岸。"
+    ],
+    "relatedIds": [
+      "yenisei",
+      "arctic-region",
+      "volga"
+    ],
+    "tags": [
+      "多年冻土",
+      "三角洲",
+      "拉普捷夫海"
+    ],
+    "questions": [
+      "多年冻土怎样影响融雪水下渗？",
+      "在冬季影像上，哪些夏天清晰可辨的水面会藏到冰雪下面？"
+    ],
+    "geometryNote": "Natural Earth 勒拿河概化干流，北端到三角洲上缘附近，未用主河线代替三角洲水网。",
+    "category": "rivers",
+    "region": "world",
+    "facts": [
+      {
+        "label": "入海水域",
+        "value": "拉普捷夫海"
+      },
+      {
+        "label": "夏季地表",
+        "value": "浅池、湿地和河汊交错"
+      }
+    ],
+    "sections": [
+      {
+        "title": "冰雪下面的池塘",
+        "body": "河口岛屿到了夏天，表层土壤融化，下面仍是多年冻土。雨水和融雪水很难一直向下渗，便在细小的地形凹陷里汇集起来。于是，寒冷的北极海岸也会出现大面积湿地。"
+      },
+      {
+        "title": "春水先到，海冰还在",
+        "body": "南边的融水顺河而下，河口附近的海冰却可能还未退尽。河水沿汊道奔向海岸，带去泥沙和热量。年复一年的封冻与解冻，让同一座三角洲在不同月份呈现出截然不同的面貌。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 勒拿河三角洲的解冻季",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lena-delta-shakes-off-winter-145170/"
+      },
+      {
+        "title": "NASA 地球观测站 · 勒拿河入海的泥沙",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lena-river-sedimentation-150076/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ]
+  },
+  {
+    "category": "lakes",
+    "region": "china",
+    "geometryNote": "Natural Earth 概化湖面，水岸随季节和年份变化。",
+    "id": "hongze-lake",
+    "name": "洪泽湖",
+    "englishName": "Hongze Lake",
+    "aliases": [
+      "洪泽",
+      "Lake Hongze"
+    ],
+    "coordinates": [
+      118.5683,
+      33.2538
+    ],
+    "summary": "淮河进入江苏平原，水面突然铺宽。今天的洪泽湖，和黄河改道送来的泥沙、运河沿线越筑越高的大堤都有关系。",
+    "location": "位于江苏西部的淮河中下游交接处，湖东侧有洪泽湖大堤。",
+    "formation": "黄河夺淮后，泥沙淤高淮河下游河床，淮水难以及时排走。沿湖筑堤蓄水又抬高了水位，原来分散的浅湖逐渐连成一片。",
+    "connections": [
+      "淮河上游的降雨会影响湖区需要容纳的洪水。",
+      "南水北调东线利用了洪泽湖所在的河湖水网。"
+    ],
+    "relatedIds": [
+      "huai-river",
+      "yellow-river",
+      "grand-canal",
+      "south-north-water"
+    ],
+    "tags": [
+      "蓄清刷黄",
+      "高家堰",
+      "淮河"
+    ],
+    "questions": [
+      "河床淤高发生在下游，为什么上游的湖面会扩大？",
+      "修堤蓄水和疏通航道之间有什么联系？"
+    ],
+    "facts": [
+      {
+        "label": "所属水系",
+        "value": "淮河"
+      },
+      {
+        "label": "东岸大堤旧称",
+        "value": "高家堰"
+      }
+    ],
+    "sections": [
+      {
+        "title": "下游淤高，上游成湖",
+        "body": "淮水原来可以沿自己的河道向东入海。黄河改道后，大量泥沙沉在淮河下游，出水口越来越不通畅。平原上的水一时排不走，便向低处漫开，把几片小湖连在一起。"
+      },
+      {
+        "title": "为了冲沙，先把水拦住",
+        "body": "为了保持漕运畅通，人们加筑高家堰，把泥沙较少的淮水蓄起来，借集中下泄的水流冲刷黄河带来的积沙。堤越筑越高，堤西蓄起的水也改变了湖泊的轮廓。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "福建省自然资源厅 · 洪泽湖的形成过程",
+        "url": "https://zrzyt.fujian.gov.cn/ztzl/dejdtjs/dxxzs/202002/t20200228_5205207.htm"
+      },
+      {
+        "title": "淮安市生态环境局 · 洪泽湖水系与成湖背景",
+        "url": "https://sthjj.huaian.gov.cn/upload/2017-01/0f131e63-e67e-4238-8a1e-ac285c752876.pdf#page=10"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "category": "lakes",
+    "region": "china",
+    "geometryNote": "Natural Earth 概化湖面，水岸随季节和年份变化。",
+    "id": "chao-lake",
+    "name": "巢湖",
+    "englishName": "Lake Chao",
+    "aliases": [
+      "巢湖湖区",
+      "Chaohu Lake",
+      "Chao Lake"
+    ],
+    "coordinates": [
+      117.4167,
+      31.5817
+    ],
+    "summary": "从合肥城区顺南淝河往下走，就到了巢湖西岸。夏秋季一阵风过后，湖里的蓝藻能聚到一侧岸边，让同一片湖的两岸呈现不同的颜色。",
+    "location": "位于安徽中部、长江北岸。湖水经东侧的裕溪河通往长江。",
+    "formation": "浅湖接收周边河流带来的水和营养物质。氮、磷丰富时，蓝藻容易大量繁殖，水面漂浮的藻群再随风聚集。",
+    "connections": [
+      "巢湖和太湖都要处理入湖河流带来的营养物质。",
+      "巢湖与长江之间有闸门调节水量，水位涨落受人工调度影响。"
+    ],
+    "relatedIds": [
+      "taihu",
+      "anhui",
+      "yangtze"
+    ],
+    "tags": [
+      "富营养化",
+      "蓝藻水华",
+      "裕溪河"
+    ],
+    "questions": [
+      "为什么一侧湖岸水华严重，另一侧却可能看不到？",
+      "上游削减养分输入后，湖底沉积物还会怎样影响水质？"
+    ],
+    "facts": [
+      {
+        "label": "入湖河流举例",
+        "value": "南淝河、杭埠河"
+      },
+      {
+        "label": "通江水道",
+        "value": "裕溪河"
+      }
+    ],
+    "sections": [
+      {
+        "title": "河水把什么带进了湖",
+        "body": "河水从西面、北面和南面流进巢湖，氮、磷也随水进入湖里。藻类吸收这些营养物质，死亡后沉到湖底。时间久了，底泥也积存了相当一部分养分。"
+      },
+      {
+        "title": "岸边的一抹绿从哪来",
+        "body": "开阔湖面的蓝藻可以连成一条条色带，风又把它们推向下风岸。岸边几小时内浓起来的绿色，有一部分来自别处漂来的藻群。风向一变，聚集的位置也会改变。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "朝阳市水务局 · 巢湖水系",
+        "url": "https://swj.chaoyang.gov.cn/html/CYSLJ/202307/0168956061400374.html"
+      },
+      {
+        "title": "生态环境部 · 巢湖富营养化与水华分布",
+        "url": "https://www.mee.gov.cn/gkml/hbb/bgt/201012/W020101206595119451462.pdf#page=26"
+      },
+      {
+        "title": "应急管理部 · 巢湖闸与防汛调度",
+        "url": "https://www.mem.gov.cn/xw/gdyj/202406/t20240624_492529.shtml"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "category": "lakes",
+    "region": "china",
+    "geometryNote": "Natural Earth 概化湖面，水岸随季节和年份变化。",
+    "id": "namtso",
+    "name": "纳木错",
+    "englishName": "Namtso",
+    "aliases": [
+      "纳木措",
+      "纳木错湖",
+      "Nam Co",
+      "Nam Tso"
+    ],
+    "coordinates": [
+      90.582,
+      30.7254
+    ],
+    "summary": "海拔超过 4700 米的纳木错，湖底一层层的泥沙保留着高原环境变化的痕迹。研究者把长长的沉积物样柱从水下取出，便能追溯比气象站记录久远得多的过去。",
+    "location": "位于西藏中部的青藏高原上，湖盆封闭，没有常年流往外海的河道。",
+    "formation": "山地来水和湖面降水补充湖水，蒸发带走水分。湖盆拦下河水携带的细颗粒，让泥沙在湖底逐渐堆积。",
+    "connections": [
+      "青海湖也坐落在封闭湖盆里，湖岸进退都与水量收支有关。",
+      "高原上有的湖接收冰川融水，有的主要依靠降水和地表径流。"
+    ],
+    "relatedIds": [
+      "qinghai-lake",
+      "tibetan-plateau",
+      "xizang"
+    ],
+    "tags": [
+      "高原湖泊",
+      "湖泊钻探",
+      "沉积物"
+    ],
+    "questions": [
+      "为什么湖面扩大本身不足以确定冰川融化了多少？",
+      "湖底的泥沙为什么能用来研究岸上植被的变化？"
+    ],
+    "facts": [
+      {
+        "label": "湖面海拔",
+        "value": "超过 4700 米"
+      },
+      {
+        "label": "钻探对象",
+        "value": "湖底沉积物"
+      }
+    ],
+    "sections": [
+      {
+        "title": "雨雪怎样改变湖岸",
+        "body": "盆地里的雨雪有一部分沿山坡流进湖泊。若连续几年收入的水比蒸发等途径失去的多，湖水就会逐渐淹过低缓的岸滩。湖岸向外推进，既可能与降水有关，也可能与融水增加有关。"
+      },
+      {
+        "title": "从湖底往回读",
+        "body": "河水冲过裸岩、土壤和草地，把不同的颗粒带进湖盆。新泥盖住旧泥，沉积物里还夹着植物留下的痕迹。研究者给不同深度的沉积物定年，再比较其中的成分，便能追踪流域环境怎样随时间改变。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国科学院 · 纳木错国际大陆科学钻探",
+        "url": "https://www.cas.cn/yx/202407/t20240715_5025385.shtml"
+      },
+      {
+        "title": "中国科学院青藏高原研究所 · 不同补给类型湖泊的水量变化",
+        "url": "https://itpcas.cas.cn/kycg/yjcg/201908/t20190830_5374124.html"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "category": "lakes",
+    "region": "world",
+    "geometryNote": "高亮 Natural Earth 的北咸海与南咸海两个概化水面。湖岸逐年变化，图形不能用来量取历史或当日水域面积。",
+    "id": "aral-sea",
+    "name": "咸海",
+    "englishName": "Aral Sea",
+    "aliases": [
+      "北咸海",
+      "南咸海",
+      "Aral",
+      "North Aral Sea",
+      "South Aral Sea"
+    ],
+    "coordinates": [
+      60.6343,
+      46.4336
+    ],
+    "summary": "在中亚，过去连成一片的咸海分成了几个水体。北边的渔业一度恢复，南边的东部湖盆却在 2014 年夏天干涸。两处的分化和河水被引向哪里密切相关。",
+    "location": "位于哈萨克斯坦与乌兹别克斯坦之间，主要来水河流是锡尔河和阿姆河。",
+    "formation": "流域内大规模引河水灌溉后，流进湖里的水大幅减少。蒸发仍在继续，水位降低，原先连通的浅水区先露出湖底。",
+    "connections": [
+      "北咸海借堤坝留住锡尔河来水。",
+      "与里海一样，咸海处在没有天然出海河道的湖盆中。"
+    ],
+    "relatedIds": [
+      "caspian",
+      "dead-sea",
+      "tarim-river"
+    ],
+    "tags": [
+      "内流湖",
+      "引水灌溉",
+      "阿姆河",
+      "锡尔河"
+    ],
+    "questions": [
+      "为什么同样的水位下降，在浅水湖岸会露出更宽的湖底？",
+      "堤坝留住北边的淡水，对南边能接到的来水有什么影响？"
+    ],
+    "facts": [
+      {
+        "label": "分隔南北的堤坝",
+        "value": "2005 年建成"
+      },
+      {
+        "label": "南咸海东部湖盆",
+        "value": "2014 年夏季曾干涸"
+      }
+    ],
+    "sections": [
+      {
+        "title": "浅滩从水下露出",
+        "body": "两条大河原本从远处把水送进干燥的湖盆。上游把水分进灌渠后，能到湖边的水变少了。湖水蒸发，盐分却留在水里，剩下的湖水越来越咸，原来生活在这里的鱼类难以生存。"
+      },
+      {
+        "title": "北边留下了水",
+        "body": "2005 年建成的堤坝减少了北部湖水向南流失，北咸海水位回升，盐度降低，一些鱼类得以回归。南部湖盆仍受阿姆河来水多寡的影响，东部浅水区在不同年份会干涸或重新积水。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 咸海卫星影像时间序列",
+        "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/"
+      },
+      {
+        "title": "NASA 地球观测站 · 2014 年南咸海东部湖盆干涸",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/"
+      }
+    ],
+    "readingTopicIds": [
+      "world-rivers"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "category": "mountains",
+    "region": "china",
+    "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+    "id": "taihang",
+    "name": "太行山脉",
+    "englishName": "Taihang Mountains",
+    "aliases": [
+      "太行山",
+      "太行",
+      "Taihang Shan"
+    ],
+    "coordinates": [
+      113.7406,
+      38.6425
+    ],
+    "summary": "从河北平原向西看，太行山地陡然升起。山中却有一条条可以横穿山岭的通道，井陉就是其中一条。",
+    "location": "太行山脉大致呈东北—西南走向，横在黄土高原东缘与华北平原之间。",
+    "formation": "山地抬升，东侧盆地下沉，山前形成显著的高差。河流向低处切入岩层，山地里逐渐出现深谷和陡崖。",
+    "connections": [
+      "太行山东麓紧接华北平原，向西越岭便进入山西。",
+      "水流带出山的沙石堆在山口，逐渐成为山前平原的一部分。"
+    ],
+    "relatedIds": [
+      "loess-plateau",
+      "north-china-plain",
+      "hebei",
+      "shanxi"
+    ],
+    "tags": [
+      "太行八陉",
+      "井陉",
+      "阶梯分界"
+    ],
+    "questions": [
+      "山口外为什么常能找到成片较平坦的地面？",
+      "沿河谷和沿山脊过太行，哪种路线更容易避开陡崖？"
+    ],
+    "facts": [
+      {
+        "label": "东侧",
+        "value": "华北平原"
+      },
+      {
+        "label": "西侧",
+        "value": "黄土高原"
+      }
+    ],
+    "sections": [
+      {
+        "title": "平原尽头的陡坡",
+        "body": "太行山以东，沉降的低地不断接收周围山地送来的泥沙，逐渐被填平。以西的山地则保留着起伏。两侧长期朝不同方向变化，使山前这段高差格外醒目。"
+      },
+      {
+        "title": "从哪里翻过去",
+        "body": "古人把山脉间可通行的狭道称作陉。沿山谷深入，再从较低的山口越岭，可以少爬许多陡坡。河北井陉境内的古驿道穿过村庄和沟谷，正是晋冀之间这样的通道。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "国家林草局 · 太行山的地理分界与地质遗迹",
+        "url": "https://www.forestry.gov.cn/c/www/gkjyfw/133880.jhtml"
+      },
+      {
+        "title": "河北省文物局 · 太行古陉与井陉驿道",
+        "url": "https://wenwu.hebei.gov.cn/system/2025/05/26/030344164.shtml"
+      },
+      {
+        "title": "淮南市自然资源和规划局 · 中国地形地貌概况",
+        "url": "https://zrzyj.huainan.gov.cn/gtyw/dzhj/dzzl/96972082.html"
+      }
+    ],
+    "readingTopicIds": [
+      "china-terrain"
+    ],
+    "mediaIds": [
+      "diagram-structures"
+    ]
+  },
+  {
+    "category": "mountains",
+    "region": "china",
+    "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+    "id": "nanling",
+    "name": "南岭",
+    "englishName": "Nanling Mountains",
+    "aliases": [
+      "五岭",
+      "南岭山脉",
+      "Nan Ling"
+    ],
+    "coordinates": [
+      111.6197,
+      24.5871
+    ],
+    "summary": "一阵雨落在南岭，向北流的水可以沿湘江进入长江，向南流的水则可能汇入珠江。古人偏在这里找到一处低地，让两边的船有了往来的水路。",
+    "location": "东西向延伸在广西、湖南、广东和江西交界一带，构成长江与珠江两大水系之间的分水地带。",
+    "formation": "几列山岭交错排列，山脊之间又穿插着河谷和低地。分水线沿着高处曲折延伸，两端并不排成一条直线。",
+    "connections": [
+      "湘江经洞庭湖汇入长江，漓江则属于珠江水系。",
+      "兴安的灵渠利用两侧河源相近的地形沟通两大水系。"
+    ],
+    "relatedIds": [
+      "pearl-river",
+      "dongting-lake",
+      "guilin-karst",
+      "guangxi"
+    ],
+    "tags": [
+      "分水岭",
+      "灵渠",
+      "湘江",
+      "漓江"
+    ],
+    "questions": [
+      "南岭的总体走向和每一小段分水线都一致吗？",
+      "为什么跨流域运河倾向于从两条河的上游之间穿过？"
+    ],
+    "facts": [
+      {
+        "label": "北侧水系",
+        "value": "长江水系"
+      },
+      {
+        "label": "南侧水系",
+        "value": "珠江水系"
+      }
+    ],
+    "sections": [
+      {
+        "title": "五岭之间也有低地",
+        "body": "越城岭、都庞岭、萌渚岭、骑田岭和大庾岭合称五岭。山岭彼此错开，山间还夹着低地。北流和南流的溪水常把源头伸到彼此很近的地方，最后却流向不同的海岸。"
+      },
+      {
+        "title": "让船越过分水岭",
+        "body": "在广西兴安，湘江上游和漓江上游相距很近。秦代开凿的灵渠从湘江引水，借这段低地接通南北水路。越岭的困难由此落到了怎样分水、怎样控制渠道水位上。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "淮南市自然资源和规划局 · 中国地形地貌概况",
+        "url": "https://zrzyj.huainan.gov.cn/gtyw/dzhj/dzzl/96972082.html"
+      },
+      {
+        "title": "国家林草局等 · 南岭山地水系与源区",
+        "url": "https://www.gov.cn/zhengce/zhengceku/2022-01/16/5668537/files/4bf60bd301d2442c866f684af33533c9.pdf#page=7"
+      }
+    ],
+    "readingTopicIds": [
+      "china-terrain"
+    ],
+    "mediaIds": [
+      "diagram-structures"
+    ]
+  },
+  {
+    "category": "mountains",
+    "region": "china",
+    "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+    "id": "wuyi-mountains",
+    "name": "武夷山脉",
+    "englishName": "Wuyi Mountains",
+    "aliases": [
+      "武夷山",
+      "Wuyi Shan",
+      "Wuyishan"
+    ],
+    "coordinates": [
+      116.9689,
+      26.7789
+    ],
+    "summary": "武夷山北段相邻的两条溪谷，一条可以把水送到福建沿海，另一条却要绕道鄱阳湖，再随长江东去。",
+    "location": "沿福建和江西之间的山地向东北—西南延伸，武夷山国家公园位于山脉北段。",
+    "formation": "水流从山脊两侧沿坡面向低处集中，逐渐切出支谷。小溪沿谷地汇成更大的河流，两侧便各自形成树枝状的水网。",
+    "connections": [
+      "江西一侧的河流汇向鄱阳湖。",
+      "福建一侧有闽江、汀江等水系的源头，河水沿不同谷地离开山地。"
+    ],
+    "relatedIds": [
+      "fujian",
+      "jiangxi",
+      "poyang-lake",
+      "southeast-hills"
+    ],
+    "tags": [
+      "闽江",
+      "汀江",
+      "闽赣分水岭"
+    ],
+    "questions": [
+      "武夷山西侧的水要经过哪座大湖才能进入长江？",
+      "一处景区的边界能代表整座山脉的范围吗？"
+    ],
+    "facts": [
+      {
+        "label": "西侧去向",
+        "value": "鄱阳湖水系"
+      },
+      {
+        "label": "东侧去向",
+        "value": "闽江、汀江等水系"
+      }
+    ],
+    "sections": [
+      {
+        "title": "溪谷向哪边汇合",
+        "body": "在山脊西边，一条条溪谷汇向江西的河网，水先流进鄱阳湖，再进入长江。越过山脊到了东边，河谷转向福建一侧，闽江上游的水沿着峡谷一路流向海岸。"
+      },
+      {
+        "title": "从一条溪到整列山",
+        "body": "九曲溪是武夷山北部辨认度很高的一段溪谷。沿着山脉向西南走，还有许多相互隔开的源区。国家公园集中保护了其中一部分山地，整条山脉则横跨更长的闽赣交界地带。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "武夷山国家公园管理局 · 山脉与三大水系",
+        "url": "https://wysgjgy.fj.gov.cn/zwgk/jcgh/202609/P020260903344711631793.pdf#page=7"
+      },
+      {
+        "title": "武夷山国家公园管理局 · 九曲溪与水系",
+        "url": "https://wysgjgy.fujian.gov.cn/zwgk/jcgh/202609/P020260903344713941139.pdf#page=41"
+      }
+    ],
+    "readingTopicIds": [
+      "china-terrain"
+    ],
+    "mediaIds": [
+      "diagram-structures"
+    ]
+  },
+  {
+    "category": "mountains",
+    "region": "china",
+    "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+    "id": "altai",
+    "name": "阿尔泰山脉",
+    "englishName": "Altai Mountains",
+    "aliases": [
+      "阿尔泰山",
+      "阿尔泰",
+      "Altay Mountains"
+    ],
+    "coordinates": [
+      90.1043,
+      47.8309
+    ],
+    "summary": "新疆北部有一片山地，积雪融化以后，水能一路流到北冰洋。隔着几道山脊，另一股水却在盆地里结束了旅程。",
+    "location": "阿尔泰山系横跨亚洲内陆多国，中国境内的一段位于新疆北部、准噶尔盆地以北。",
+    "formation": "西风带来的水汽沿河谷向东深入。空气遇到高山被迫抬升，降温后形成雨雪，山上的积雪又把一部分水留到了暖季。",
+    "connections": [
+      "额尔齐斯河经斋桑泊进入鄂毕河水系。",
+      "乌伦古河也从阿尔泰山地获取水源，最终留在内陆。"
+    ],
+    "relatedIds": [
+      "junggar-basin",
+      "xinjiang",
+      "ob-river"
+    ],
+    "tags": [
+      "西风",
+      "额尔齐斯河",
+      "乌伦古河"
+    ],
+    "questions": [
+      "西边的谷地为什么会影响山上的降雪？",
+      "只知道一条河发源在新疆，能判断河水是否流向海洋吗？"
+    ],
+    "facts": [
+      {
+        "label": "外流河例子",
+        "value": "额尔齐斯河"
+      },
+      {
+        "label": "内流河例子",
+        "value": "乌伦古河"
+      }
+    ],
+    "sections": [
+      {
+        "title": "干旱腹地的雪从哪里来",
+        "body": "海洋离这里很远，西边的河谷却给水汽留出了通道。湿空气爬升到山地，山上得到的降水比低处多，积雪也留得更久。融雪时节，许多短小的山溪一同给山下的河流补水。"
+      },
+      {
+        "title": "从同一片山地出发",
+        "body": "额尔齐斯河向西北流，经过哈萨克斯坦，再汇入俄罗斯境内的鄂毕河。乌伦古河流出山口后进入干旱盆地，水在途中不断损失。这两条河相距不远，最后却分属外流和内流两个系统。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国科学院地理资源所 · 阿尔泰山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html"
+      }
+    ],
+    "readingTopicIds": [
+      "china-terrain"
+    ],
+    "mediaIds": [
+      "diagram-structures"
+    ]
+  },
+  {
+    "category": "mountains",
+    "region": "world",
+    "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+    "id": "appalachians",
+    "name": "阿巴拉契亚山脉",
+    "englishName": "Appalachian Mountains",
+    "aliases": [
+      "阿巴拉契亚",
+      "阿巴拉契亚山",
+      "Appalachians"
+    ],
+    "coordinates": [
+      -76.7917,
+      40.9522
+    ],
+    "summary": "北美东部的阿巴拉契亚山地里，一道道长岭与宽谷相间排列。它们的走向，能追溯到古老海底的岩层被大陆碰撞挤皱的年代。",
+    "location": "沿北美洲东部延伸，山系中部有大片走向近乎平行的岭谷。",
+    "formation": "古老的沉积岩层在挤压下弯曲、错动。长期风化和侵蚀剥去上覆岩石，抗蚀性不同的岩层逐渐形成高低相间的地形。",
+    "connections": [
+      "与北美西部的落基山脉相对，阿巴拉契亚山脉更靠近大西洋。",
+      "乌拉尔山脉也经历了古老的大陆碰撞与漫长的侵蚀。"
+    ],
+    "relatedIds": [
+      "rockies",
+      "urals",
+      "north-america-continent"
+    ],
+    "tags": [
+      "褶皱",
+      "差异侵蚀",
+      "谢南多厄谷地"
+    ],
+    "questions": [
+      "沿着长谷走和横穿多条山岭，哪一程起伏更大？",
+      "古老的海底沉积物怎样到了今天的山脊上？"
+    ],
+    "facts": [
+      {
+        "label": "地形实例",
+        "value": "谢南多厄谷地"
+      },
+      {
+        "label": "常见岩石",
+        "value": "石灰岩、页岩和砂岩"
+      }
+    ],
+    "sections": [
+      {
+        "title": "山里曾有一片浅海",
+        "body": "今天谢南多厄谷地的石灰岩和砂岩，有些原料来自远古潮滩。沉积物一层层压实成岩，后来大陆相撞，原本近乎水平的岩层受到挤压，弯成一列列褶皱。"
+      },
+      {
+        "title": "山岭为什么排成行",
+        "body": "岩层被剥开后，石灰岩容易受水溶蚀，部分坚硬的砂岩却能长久保持高起。岩层本来就成带延伸，侵蚀沿着软硬不同的条带展开，留下了狭长的山岭和谷地。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "美国国家公园管理局 · 谢南多厄谷地的地质演化",
+        "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm"
+      }
+    ],
+    "readingTopicIds": [
+      "world-terrain"
+    ],
+    "mediaIds": [
+      "diagram-structures"
+    ]
+  },
+  {
+    "category": "mountains",
+    "region": "world",
+    "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+    "id": "great-dividing-range",
+    "name": "大分水岭",
+    "englishName": "Great Dividing Range",
+    "aliases": [
+      "澳大利亚大分水岭",
+      "东部高地"
+    ],
+    "coordinates": [
+      149.6644,
+      -25.1946
+    ],
+    "summary": "澳大利亚东岸附近的雨水，落在山脊两边，入海的路能相差很远。东侧的溪流很快奔向海岸，西侧的水却可能跟着墨累河一路流到大陆南岸。",
+    "location": "沿澳大利亚东部延伸，东南段高地构成墨累—达令流域东侧和南侧的一部分边界。",
+    "formation": "沿海与内陆之间的高地把地表径流分向两侧，迎风坡上升的空气也更容易形成降水，背风谷地相对干燥。",
+    "connections": [
+      "墨累河上游的多条支流发源于澳大利亚阿尔卑斯山地。",
+      "在大陆内侧，河水跨过较干的平原，补给沿岸农田和湿地。"
+    ],
+    "relatedIds": [
+      "australia",
+      "murray-river",
+      "oceania-region"
+    ],
+    "tags": [
+      "澳大利亚东部高地",
+      "分水岭",
+      "雨影"
+    ],
+    "questions": [
+      "同在山地东南段，为什么有的河入东海岸，有的河入南海岸？",
+      "山地下雪偏少的年份，哪些平原可能受到影响？"
+    ],
+    "facts": [
+      {
+        "label": "所在大陆",
+        "value": "澳大利亚大陆"
+      },
+      {
+        "label": "内陆一侧的水系举例",
+        "value": "墨累—达令水系"
+      }
+    ],
+    "sections": [
+      {
+        "title": "离海近，水路远",
+        "body": "澳大利亚东南部的一些河源距离东海岸很近，却位于分水岭的内陆一侧。水顺着向西倾斜的谷地汇集，进入墨累河水系，绕过大片平原才抵达南部海岸。"
+      },
+      {
+        "title": "高地给低地供水",
+        "body": "湿空气遇山爬升，在一侧山坡带来雨雪，越过山岭后又在一些谷地留下雨影。山上汇成的河水能流进这些少雨的地方，平原上的用水因此也受远处山地降水的影响。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "澳大利亚气象局 · 墨累—达令流域地形和水系",
+        "url": "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml"
+      },
+      {
+        "title": "澳大利亚政府 · 吉普斯兰高地、海岸与雨影",
+        "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/rfa/regions/vic-gippsland/enviroment/national-estate/vic_natest_gipps.pdf#page=39"
+      }
+    ],
+    "readingTopicIds": [
+      "world-terrain"
+    ],
+    "mediaIds": [
+      "diagram-structures"
     ]
   }
 ]

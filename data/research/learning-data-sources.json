@@ -57,10 +57,23 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6",
-      "processing": "1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。城市和陆地案例按定位坐标取样，新增地点案例只采用坐标所在的有效格网。海岸缺测时记录附近完整陆地格网的位置与距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。",
+      "processing": "1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。新增地点仅采用定位点所在的有效格网。原有利马、开普敦和澳门样点沿用附近有完整数据的陆地格网，注明格心及距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。",
+      "siteSelection": {
+        "path": "scripts/monthly-climate-sites.json",
+        "sha256": "15bd5e7f3e64840e5c41b78c69000bd065e406e73cb57f5fe83931678c47fb61",
+        "pointSources": [
+          "natural-earth-cities",
+          "src/data/knowledge.json"
+        ],
+        "method": "保留原有城市参考点坐标及 ID。按 Natural Earth 城市点 ID 取样，增选有完整月值的首都标记点和气候示例。精选卡片仅按清单中指定 ID 的定位点取样。"
+      },
       "coverage": {
-        "places": 183,
-        "months": 12
+        "places": 367,
+        "months": 12,
+        "citySites": 221,
+        "cardSites": 146,
+        "capitalSites": 169,
+        "climateTypes": 28
       },
       "inputs": [
         {
@@ -83,8 +96,8 @@
       "outputs": [
         {
           "path": "public/data/learning-climate.json",
-          "bytes": 127933,
-          "sha256": "e0dd9f422a4f25d1381e15df3c8779af6e9309213f0d750ac294afa100b6bbf0"
+          "bytes": 262094,
+          "sha256": "a06154bc5dd929acc484ce6858be767dedd7703fca2e7d98856d507ce3337124"
         }
       ]
     },
@@ -716,5 +729,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T15:20:41.699142+00:00"
+  "generatedAt": "2026-12-12T03:36:39.496401+00:00"
 }

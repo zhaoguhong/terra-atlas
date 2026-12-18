@@ -214,26 +214,6 @@ def build_provinces():
     record({'id': 'natural-earth-10m-admin1-learning', 'title': 'Natural Earth中国省级学习范围', 'url': 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/', 'downloadUrls':[url], 'version': NE_COMMIT, 'period':'Natural Earth数据版本快照', 'license':'Public domain', 'licenseUrl':'https://www.naturalearthdata.com/about/terms-of-use/', 'processing':note + ' 简化0.006度，保拓扑，坐标保留4位小数。', 'coverage': {'features':len(features)}}, [raw], [out], {'valid': True, 'features':len(features), 'ids':[f['id'] for f in features]})
 
 
-# City coordinates are explicit named sample sites, not fabricated climate values.
-CLIMATE_PLACES = [
- ('chengdu','成都',104.0665,30.5728),('lhasa','拉萨',91.1322,29.6604),('guangzhou','广州',113.2644,23.1291),('hohhot','呼和浩特',111.7492,40.8426),
- ('beijing','北京',116.4074,39.9042),('shanghai','上海',121.4737,31.2304),('harbin','哈尔滨',126.6424,45.7569),('urumqi','乌鲁木齐',87.6168,43.8256),
- ('kunming','昆明',102.8329,24.8801),('wuhan','武汉',114.3055,30.5928),('xian','西安',108.9398,34.3416),('lanzhou','兰州',103.8343,36.0611),
- ('xining','西宁',101.7782,36.6171),('haikou','海口',110.3312,20.0310),('nanjing','南京',118.7969,32.0603),('chongqing','重庆',106.5516,29.5630),
- ('fuzhou','福州',119.2965,26.0745),('jinan','济南',117.1201,36.6512),('shenyang','沈阳',123.4315,41.8057),('yinchuan','银川',106.2309,38.4872),
- ('taipei','台北',121.5654,25.0330),('hong-kong','香港',114.1694,22.3193),('tokyo','东京',139.6917,35.6895),('seoul','首尔',126.9780,37.5665),
- ('new-delhi','新德里',77.2090,28.6139),('mumbai','孟买',72.8777,19.0760),('bangkok','曼谷',100.5018,13.7563),('singapore','新加坡',103.8198,1.3521),
- ('jakarta','雅加达',106.8456,-6.2088),('dubai','迪拜',55.2708,25.2048),('cairo','开罗',31.2357,30.0444),('nairobi','内罗毕',36.8219,-1.2921),
- ('cape-town','开普敦',18.4241,-33.9249),('lagos','拉各斯',3.3792,6.5244),('paris','巴黎',2.3522,48.8566),('london','伦敦',-0.1276,51.5074),
- ('berlin','柏林',13.4050,52.5200),('moscow','莫斯科',37.6173,55.7558),('rome','罗马',12.4964,41.9028),('madrid','马德里',-3.7038,40.4168),
- ('oslo','奥斯陆',10.7522,59.9139),('helsinki','赫尔辛基',24.9384,60.1699),('reykjavik','雷克雅未克',-21.9426,64.1466),('new-york','纽约',-74.0060,40.7128),
- ('los-angeles','洛杉矶',-118.2437,34.0522),('chicago','芝加哥',-87.6298,41.8781),('mexico-city','墨西哥城',-99.1332,19.4326),('vancouver','温哥华',-123.1207,49.2827),
- ('sao-paulo','圣保罗',-46.6333,-23.5505),('buenos-aires','布宜诺斯艾利斯',-58.3816,-34.6037),('lima','利马',-77.0428,-12.0464),('santiago','圣地亚哥',-70.6693,-33.4489),
- ('sydney','悉尼',151.2093,-33.8688),('melbourne','墨尔本',144.9631,-37.8136),('perth','珀斯',115.8605,-31.9505),('auckland','奥克兰',174.7633,-36.8485),
- ('kathmandu','加德满都',85.3240,27.7172),('addis-ababa','亚的斯亚贝巴',38.7578,8.9806),('tehran','德黑兰',51.3890,35.6892),('tashkent','塔什干',69.2401,41.2995),
-]
-
-
 def build_climate():
     url = 'https://ndownloader.figshare.com/files/61012816'
     archive = acquire('climate_data_0p5.zip', url)
@@ -250,68 +230,102 @@ def build_climate():
     try:
         for s in sources:
             assert s.count == 12 and s.width == 720 and s.height == 360
+            assert s.transform == kg.transform, 'Mismatched classification and monthly climate grids'
             assert s.tags()['NETCDF_DIM_time_VALUES'] == '{1,2,3,4,5,6,7,8,9,10,11,12}'
-        # Pair terrestrial cases with the grid cell at their own locator.
-        # Open water, summit spot heights and global concepts need different scales.
-        cities_path = PUBLIC / 'auxiliary-cities.geojson'
-        cities = {f['properties']['id']: f['properties'] for f in json.loads(cities_path.read_text())['features']}
-        capitals = [1159149907,1159151365,1159151393,1159151387,1159149793,1159151383,
-                    1159151375,1159151369,1159151323,1159151325,1159149085]
-        city_places = list(CLIMATE_PLACES)
-        for ne_id in capitals:
-            city = cities['city-ne-' + str(ne_id)]
-            city_places.append((city['id'], city['name'], *city['center']))
-        existing_ids = {site[0] for site in city_places}
-        knowledge_path = ROOT / 'src/data/knowledge.json'
-        cards = json.loads(knowledge_path.read_text())
-        bindings = json.loads((ROOT/'src/data/feature-bindings.json').read_text())
-        additional = {'amazon-rainforest','serengeti-savanna','canadian-boreal-forest','northeast-blacksoil',
-                      'hexi-renewables','xilingol-pasture','kafa-coffee','great-plains-wheat','hetao-irrigation',
-                      'okavango-delta','qinshui-coal','qarhan-resources','atacama-copper','grand-canal','three-gorges-project',
-                      'guilin-karst','shilin-karst','wulong-karst','danxiashan','langshan-danxia'}
-        cases = []
-        for card in cards:
-            cid = card['id']
-            if cid in existing_ids or cid.startswith('summit-') or card.get('mapRole') == 'concept':
+        # Preserve the coordinates and public IDs of the original 60 city
+        # samples. The explicit city link is for discovery, not a resampling.
+        site_file = ROOT / 'scripts/monthly-climate-sites.json'
+        sites = json.loads(site_file.read_text())
+        cities = {f['properties']['id']: f['properties'] for f in
+                  json.loads((PUBLIC / 'auxiliary-cities.geojson').read_text())['features']}
+        city_links = {}
+        selected = []
+        for pid, name, lon, lat, city_id in sites['existingNamedSites']:
+            city = cities[city_id]
+            assert name == city['name'] or (name == '奥克兰' and city['nameEn'] == 'Auckland')
+            assert math.dist((lon,lat),city['center']) < .35, pid
+            city_links[pid] = city_id
+            selected.append((pid,name,lon,lat))
+
+        # New sites must have their own valid cell. In particular, never use
+        # another island across the water as a proxy for an island capital.
+        cube = np.stack([source.read() for source in sources])
+        kg_values = kg.read(1)
+        valid = kg_values > 0
+        assert np.array_equal(kg_values.ravel(),json.loads((PUBLIC / 'climate-grid.json').read_text())['data'])
+        for i, source in enumerate(sources):
+            valid &= np.all(np.isfinite(cube[i]) & (cube[i] != source.nodata), axis=0)
+        legend = {row['value']: row['code'] for row in json.loads((PUBLIC / 'climate-legend.json').read_text())
+                  if row['presentAtResolution']}
+        reviewed = sites['additionalChinaCentres'] + list(sites['climateExamples'].values())
+        capital_ids = {cid for cid,city in cities.items() if city['capital']}
+        missing = []
+        for city_id in reviewed + sorted(capital_ids - set(city_links.values())):
+            city = cities[city_id]
+            if not valid[sources[0].index(*city['center'])] and city_id not in reviewed:
+                missing.append(city_id)
                 continue
-            terrestrial = card['category'] in {'mountains','terrain','rivers'} or cid in additional
-            administrative = any(ref.startswith(('province-', 'country-')) for ref in bindings.get(cid, []))
-            if terrestrial or administrative:
-                cases.append((cid,card['name']+'定位点',*card['coordinates']))
-        card_ids = {site[0] for site in cases}
-        for pid, name, lon, lat in [*city_places, *cases]:
-            row, col = sources[0].index(lon,lat)
+            assert city_id not in city_links
+            city_links[city_id] = city_id
+            selected.append((city_id,city['name'],*city['center']))
+        assert len(set(city_links.values())) == len(city_links)
+        assert capital_ids - set(city_links.values()) == set(missing)
+
+        # Geography cards are opt-in. A new card is never sampled implicitly
+        # from its category, its main feature or another card's point.
+        cards = {card['id']:card for card in json.loads((ROOT / 'src/data/knowledge.json').read_text())}
+        card_ids = set(sites['referenceCardIds'])
+        assert len(card_ids) == len(sites['referenceCardIds']) and not card_ids.intersection(city_links)
+        for cid in sites['referenceCardIds']:
+            card = cards[cid]
+            assert card.get('mapRole') != 'concept'
+            selected.append((cid,card['name']+'定位点',*card['coordinates']))
+
+        geod = Geod(ellps='WGS84')
+        for pid,name,lon,lat in selected:
+            row,col = sources[0].index(lon,lat)
+            moved = not valid[row,col]
+            if moved:
+                assert pid in {'lima','cape-town','city-ne-1159149085'}, pid
+                choices = []
+                for rr in range(row-2,row+3):
+                    for cc in range(col-2,col+3):
+                        if valid[rr,cc]:
+                            xy = sources[0].xy(rr,cc)
+                            choices.append((geod.inv(lon,lat,*xy)[2],rr,cc))
+                _,row,col = min(choices)
             sample = list(sources[0].xy(row,col))
-            # Coastal cities may fall into an ocean/no-data climate pixel. Choose
-            # closest complete land pixel within 1 degree and disclose movement.
-            choices = []
-            for rr in range(max(0,row-2),min(360,row+3)):
-                for cc in range(max(0,col-2),min(720,col+3)):
-                    vals = [s.read(window=Window(cc,rr,1,1)).reshape(12) for s in sources]
-                    if all(np.all(np.isfinite(v)) and np.all(v != s.nodata) for v,s in zip(vals,sources)):
-                        xy = list(sources[0].xy(rr,cc)); d = ((xy[0]-lon)*math.cos(math.radians(lat)))**2 + (xy[1]-lat)**2
-                        choices.append((d,rr,cc,xy,vals))
-            if pid in card_ids and not any(c[1:3] == (row,col) for c in choices):
-                continue
-            assert choices, (pid, 'no nearby complete land climate cell')
-            # For a coordinate exactly on a grid edge, keep rasterio's containing
-            # cell when valid. Only displace the sample when that cell is missing.
-            _,rr,cc,sample,vals = min(choices,key=lambda c:(c[1:3] != (row,col), c[0]))
-            t,p,ts,ps = [[round(float(x),3) for x in v] for v in vals]
-            assert all(-100 < x < 70 for x in t) and all(x >= 0 for x in p)
-            moved = rr != row or cc != col
-            distance = Geod(ellps='WGS84').inv(lon,lat,*sample)[2]/1000
-            kgvalue = int(kg.read(1,window=Window(cc,rr,1,1))[0,0])
+            distance = geod.inv(lon,lat,*sample)[2]/1000
+            assert distance < 40, pid
+            t,p,ts,ps = [[round(float(x),3) for x in v] for v in cube[:,:,row,col]]
+            assert all(-100 < x < 70 for x in t) and all(x >= 0 for x in p+ts+ps)
+            kgvalue = int(kg_values[row,col])
             places.append({'id':'climate-place-'+pid,'name':name,'coordinates':[lon,lat], 'sampleCoordinates':sample,'sampleDistanceKm':round(distance,2),'sampling':'nearest complete land pixel within 1 degree' if moved else 'containing grid cell', 'temperature':t,'precipitation':p,'temperatureStd':ts,'precipitationStd':ps,'annualTemperature':round(sum(t)/12,2),'annualPrecipitation':round(sum(p),1),'climateValue':kgvalue,'sourceId':'beck-v3-monthly-1991-2020'})
             if pid in card_ids:
                 places[-1]['referenceCardId'] = pid
+                if cards[pid]['category'] in {'rivers','lakes'}:
+                    places[-1]['waterReference'] = True
+            else:
+                places[-1]['sourceCityId'] = city_links[pid]
+                if cities[city_links[pid]]['country'] in {'China','中国'}:
+                    places[-1]['inChina'] = True
+        city_types = {place['sourceCityId']:legend[place['climateValue']] for place in places if 'sourceCityId' in place}
+        assert set(city_types.values()) == set(legend.values())
+        for code,city_id in sites['climateExamples'].items():
+            assert city_types[city_id] == code, city_id
     finally:
         for s in sources: s.close()
         kg.close()
     out = PUBLIC / 'learning-climate.json'
-    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。城市和陆地案例按定位坐标取样，新增地点案例只采用坐标所在的有效格网。海岸缺测时记录附近完整陆地格网的位置与距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
+    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。新增地点仅采用定位点所在的有效格网。原有利马、开普敦和澳门样点沿用附近有完整数据的陆地格网，注明格心及距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
     write(out, {'period':'1991–2020','resolution':0.5,'resolutionDegrees':0.5,'sourceId':'beck-v3-monthly-1991-2020','version':'V3, January 2026 correction','months':list(range(1,13)),'units':{'temperature':'°C','precipitation':'mm/month'},'note':note,'places':places})
-    record({'id':'beck-v3-monthly-1991-2020','title':'Beck V3 1991–2020月气温与降水气候平均', 'url':'https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074','downloadUrls':[url],'version':'V3, January 2026 correction; file 61012816','archiveMd5':expected_md5,'period':'1991–2020','license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','attribution':'Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6','processing':note,'coverage':{'places':len(places),'months':12}},[archive,mean,std],[out],{'valid':True,'archiveMd5Verified':True,'places':len(places),'months':12,'monthlyVariablesVerified':True,'coastalSamplesMoved':[p['id'] for p in places if p['sampling']!='containing grid cell'],'allFinite':True})
+    record({'id':'beck-v3-monthly-1991-2020','title':'Beck V3 1991–2020月气温与降水气候平均', 'url':'https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074','downloadUrls':[url],'version':'V3, January 2026 correction; file 61012816','archiveMd5':expected_md5,'period':'1991–2020','license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','attribution':'Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6','processing':note,'siteSelection':{
+        'path':'scripts/monthly-climate-sites.json','sha256':sha(site_file),
+        'pointSources':['natural-earth-cities','src/data/knowledge.json'],
+        'method':'保留原有城市参考点坐标及 ID。按 Natural Earth 城市点 ID 取样，增选有完整月值的首都标记点和气候示例。精选卡片仅按清单中指定 ID 的定位点取样。',
+    },'coverage':{'places':len(places),'months':12,'citySites':len(city_links),'cardSites':len(card_ids),
+        'capitalSites':len(capital_ids)-len(missing),'climateTypes':len(legend)}},[archive,mean,std],[out],
+        {'valid':True,'capitalSitesWithoutCell':missing,'representedClimateTypes':sorted(set(city_types.values())),'archiveMd5Verified':True,'places':len(places),'months':12,'monthlyVariablesVerified':True,'coastalSamplesMoved':[p['id'] for p in places if p['sampling']!='containing grid cell'],'allFinite':True})
 
 
 RELIGIONS = [('christian','基督宗教','#628db6'),('muslim','伊斯兰教','#3c9a82'),('hindu','印度教','#d48b42'),('buddhist','佛教','#d4b650'),('jewish','犹太教','#a17ab4'),('folk','民间与传统宗教','#aa7857'),('other','其他宗教','#87939e'),('unaffiliated','无宗教归属','#788f72')]

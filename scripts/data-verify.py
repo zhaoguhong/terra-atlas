@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import rasterio
 from rasterio.features import rasterize
-from shapely.geometry import Polygon, shape
+from shapely.geometry import Point, Polygon, shape
+from shapely.strtree import STRtree
 from shapely import set_precision
 from opencc import OpenCC
 from china_presentation import country_properties
@@ -41,6 +42,30 @@ assert all(p["id"] in feature_by_id for p in gazetteer)
 assert len({p["id"] for p in gazetteer}) == len(gazetteer)
 report["namedSearchObjects"] = len(gazetteer)
 report["checks"].append("Every gazetteer entry resolves to a real deployed feature; no duplicate search IDs.")
+
+by_id = {row["id"]: row for row in gazetteer}
+for row in json.loads((ROOT / "scripts/geographic-name-corrections.json").read_text())["corrections"]:
+    key = row["featureId"]
+    for field in ["name", "nameEn", "aliases"]:
+        assert feature_by_id[key]["properties"][field] == by_id[key][field] == row[field], (key, field)
+report["checks"].append("Reviewed region and waterbody names match both the map and the gazetteer.")
+
+marine = json.loads((ROOT / "scripts/marine-reference-inputs.lock.json").read_text())
+marine_path = ROOT / marine["path"]
+assert hashlib.sha256(marine_path.read_bytes()).hexdigest() == marine["sha256"]
+raw_marine = {f["properties"]["ne_id"]: f for f in json.loads(marine_path.read_text())["features"]}
+labels = json.loads((ROOT / "src/data/marine-labels.json").read_text())
+land = STRtree([shape(f["geometry"]) for f in json.loads((OUT / "land.geojson").read_text())["features"]])
+for (number, name, zh), label in zip(marine["atlas"], labels, strict=True):
+    key = f"region-marine-ne-{number}"
+    source = raw_marine[number]
+    area = shape(feature_by_id[key]["geometry"])
+    assert key == label["id"] and name == source["properties"]["name"], key
+    assert area.equals(set_precision(shape(source["geometry"]), 0.0001, mode="valid_output")), key
+    assert label["name"] == by_id[key]["name"] == zh, key
+    center = Point(label["center"])
+    assert area.covers(center) and not len(land.query(center, predicate="intersects")), key
+report["checks"].append("Marine labels resolve to the original quantized Natural Earth polygons and fall inside their areas off land.")
 
 country_names = {}
 cc = OpenCC("t2s")

@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {addNaturalCases,installNaturalCards,naturalCards,naturalInputs,naturalRevision} from './add-natural-cases.mjs'
 import {createHash} from 'node:crypto'
 import landforms from '../data/reading/existing-landforms.mjs'
 import waterClimate from '../data/reading/water-climate.mjs'
@@ -56,6 +57,7 @@ for(const place of newPlaces){
   if(index===-1)knowledge.push(card);else knowledge[index]=card
   bindings[place.id]=[]
 }
+installNaturalCards(knowledge,bindings)
 const byId=new Map(knowledge.map(k=>[k.id,k]))
 let topics=read('data/reading/topic-inputs.json')
 const sourceIndex=new Map([...knowledge.flatMap(worldGeographyBaselineSources),...topics.flatMap(topic=>topic.sources)].map(s=>[s.url,s]))
@@ -158,6 +160,7 @@ for(const topic of topics){
 }
 const consolidated=consolidateTopics(topics,articles)
 topics=consolidated.topics;articles=consolidated.articles
+addNaturalCases(topics,articles,byId)
 const editorialInputs=applyReadingEdits(topics,articles)
 const landformRevision=reviseLandformTopics(topics,articles)
 const worldGeographyRevision=reviseWorldGeography(topics,articles,knowledge)
@@ -233,6 +236,12 @@ for(const decision of chinaSeasAreaDecisions){
   if(index===-1)area.decisions.push(decision)
   else area.decisions[index]=decision
 }
+for(const card of naturalCards){
+  const decision={cardId:card.id,name:card.name,decision:!card.featureIds.length?'point':card.category==='rivers'?'line':'area',featureIds:card.featureIds,changed:true,reason:card.geometryNote}
+  const index=area.decisions.findIndex(row=>row.cardId===card.id)
+  if(index===-1)area.decisions.push(decision)
+  else area.decisions[index]=decision
+}
 area.changedCards=area.decisions.filter(row=>row.changed).length
 area.readingAddition={reviewedAt:date,placeIds:newPlaces.map(p=>p.id),coordinateSources:[...new Set(newPlaces.map(p=>p.source+'maps/'))]}
 for(const path of ['data/research/area-presentation-review.json','public/data/area-presentation-review.json'])write(path,area)
@@ -256,7 +265,8 @@ inputs.push(landformInput,landformGuideInput,'data/reading/landform-sources.json
 inputs.push(worldGeographyInput,worldGeographyGuideInput,worldGeographySourceInput,'scripts/revise-world-geography.mjs')
 inputs.push('scripts/agriculture-topic-retirement.mjs','scripts/ocean-topic-retirement.mjs',...chinaSeasInputs.filter(path=>!inputs.includes(path)))
 outputs.push('src/data/topic-redirects.json')
-const manifest={version:'reading-2026-12-03',reviewedAt:'2026-12-03',atmosphereSourceReview,inputs:inputs.map(path=>({path,sha256:sha(path)})),license:'原创正文与 SVG 为 CC BY 4.0；第三方照片按各自许可，见 media。',processing:'正文按专题编写，案例引用已有精选卡片的原创解读；图片下载到本地，保留原图来源和署名。概念 SVG 标注非实测；语言地图另由既有真实使用区及语言参考点直接投影，各自记录版本和处理；近海使用锁定的海域及岛屿要素。',
+inputs.push(...[...naturalInputs,...naturalRevision.geometrySources].filter(path=>!inputs.includes(path)))
+const manifest={version:'reading-2026-12-12',reviewedAt:naturalRevision.reviewedAt,naturalRevision,atmosphereSourceReview,inputs:inputs.map(path=>({path,sha256:sha(path)})),license:'原创正文与 SVG 为 CC BY 4.0；第三方照片按各自许可，见 media。',processing:'正文按专题编写，案例引用已有精选卡片的原创解读；图片下载到本地，保留原图来源和署名。概念 SVG 标注非实测；语言地图另由既有真实使用区及语言参考点直接投影，各自记录版本和处理；近海使用锁定的海域及岛屿要素。',
   mapGuides:{method:'逐主题独立编写简版科普短文，每段链接支持该解释的完整章节；地图案例指向有来源的地理对象或标明依据的观察地点。',topics:topics.map(t=>({id:t.id,sectionIds:t.mapGuide.sections.map(s=>s.sectionId),characters:t.mapGuide.sections.reduce((n,s)=>n+s.body.length,0),caseIds:t.mapGuide.cases.map(c=>c.id)}))},
   topicCount:topics.length,cardCount:knowledge.length,moduleCount:topics.reduce((n,t)=>n+t.modules.length,0),climateNoteCount:notes.length,
   reviewLimits:['本次为编写过程中的来源与一致性自查，不声称外部专家审定。','原有来源保留其原始时期；没有把旧统计更新为实时数据。','照片是特定地点与拍摄时刻的景观记录，不能代替地貌完整范围。'],

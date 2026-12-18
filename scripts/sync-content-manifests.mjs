@@ -27,6 +27,7 @@ for(const name of ['marine-reference-sources','landform-reference-region-sources
     processing:Array.isArray(geometrySource.processing)?geometrySource.processing.join(' '):geometrySource.processing,
     geometrySourceManifest:'/data/'+name+'.json',accessedAt:geometrySource.reviewedAt||'2026-11-13'})
 }
+manifest.naturalRevision=reading.naturalRevision
 manifest.provinceRevision=reading.provinceRevision
 manifest.waterCycleRevision=reading.waterCycleRevision
 manifest.landformRevision=reading.landformRevision
@@ -55,6 +56,11 @@ Object.assign(aliases,Object.fromEntries(topicPlan.flatMap(group=>group.from.map
 const landformRedirects=read('src/data/topic-redirects.json')
 for(const [id,target] of Object.entries(landformRedirects))aliases[id]=target.topicId
 for(const item of coverage.coverage)item.topicIds=[...new Set(item.topicIds.map(id=>aliases[id]||id))].filter(id=>topics.some(t=>t.id===id))
+for(const [id,region] of [['china-natural-patterns','china'],['landforms-water','world']]){
+  const row=coverage.coverage.find(item=>item.id===id)
+  const extra=knowledge.filter(card=>card.region===region&&reading.naturalRevision.placeIds.includes(card.id))
+  row.cardIds=[...new Set([...row.cardIds,...extra.map(card=>card.id)])]
+}
 const oceanCoverage=coverage.coverage.find(item=>item.id==='land-sea-continent')
 if(oceanCoverage&&topics.some(topic=>topic.id==='world-oceans')){
   oceanCoverage.topicIds=[...new Set([...oceanCoverage.topicIds,'world-oceans'])]
@@ -76,6 +82,8 @@ if(oceanCoverage&&chinaSeas){
   addCoverage('land-sea-continent',[chinaSeas.id])
   oceanCoverage.cardIds=[...new Set([...oceanCoverage.cardIds,...chinaSeas.stops])]
   oceanCoverage.implemented.push('中国近海篇沿大陆海岸比较四个海区、三个海峡和两座大岛。')
+  oceanCoverage.implemented.push('地图可叠加 USGS 提供的 PB2002 板块边界线。点击海域地名可查看 Natural Earth 标注参考范围。')
+  oceanCoverage.remaining=['尚未提供全球地震目录和海底地形专用图层。板块边界线不能用来判断局地断层位置或地震危险性。']
 }
 addCoverage('weather-climate',['map-climate','world-oceans'])
 addCoverage('development-cooperation',['world-terrain','china-city-environment'],['港口腹地、越岭交通和资源开发解释地区之间的生产联系，农牧业案例归入相关地区与自然环境专题。'])

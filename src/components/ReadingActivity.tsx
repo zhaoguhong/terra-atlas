@@ -1,13 +1,13 @@
 import {lazy,Suspense,useState} from 'react'
 import type {TopicArticle} from '../types'
+import LoadBoundary from './LoadBoundary'
 import EarthLab from './EarthLab'
 import './ReadingActivity.css'
 
-const ChinaClimateCompare=lazy(()=>import('./ChinaRegionsActivities').then(m=>({default:m.ChinaClimateCompare})))
+const TopicClimateCompare=lazy(()=>import('./TopicClimateCompare'))
 const QinlingDivideExplorer=lazy(()=>import('./ChinaRegionsActivities').then(m=>({default:m.QinlingDivideExplorer})))
 const ChinaSeasonSlice=lazy(()=>import('./ChinaRegionsActivities').then(m=>({default:m.ChinaSeasonSlice})))
 const SichuanReliefCallout=lazy(()=>import('./ChinaRegionsActivities').then(m=>({default:m.SichuanReliefCallout})))
-const WorldClimateCompare=lazy(()=>import('./TopicActivities').then(m=>({default:m.WorldClimateCompare})))
 const SeasonSnowCallout=lazy(()=>import('./TopicActivities').then(m=>({default:m.SeasonSnowCallout})))
 const ChinaStepsProfile=lazy(()=>import('./TopicActivities').then(m=>({default:m.ChinaStepsProfile})))
 const YangtzeTraceLab=lazy(()=>import('./TopicActivities').then(m=>({default:m.YangtzeTraceLab})))
@@ -15,8 +15,8 @@ const PlateBoundaryLab=lazy(()=>import('./TopicActivities').then(m=>({default:m.
 const LandformAgentLab=lazy(()=>import('./TopicActivities').then(m=>({default:m.LandformAgentLab})))
 const WaterBalanceLab=lazy(()=>import('./TopicActivities').then(m=>({default:m.WaterBalanceLab})))
 const WeatherFrontLab=lazy(()=>import('./TopicActivities').then(m=>({default:m.WeatherFrontLab})))
-const PopulationCountryCompare=lazy(()=>import('./TopicActivities').then(m=>({default:m.PopulationCountryCompare})))
-const LanguageFamilyExplorer=lazy(()=>import('./TopicActivities').then(m=>({default:m.LanguageFamilyExplorer})))
+const PopulationCountryCompare=lazy(()=>import('./PopulationLanguageActivities').then(m=>({default:m.PopulationCountryCompare})))
+const LanguageFamilyExplorer=lazy(()=>import('./PopulationLanguageActivities').then(m=>({default:m.LanguageFamilyExplorer})))
 const MaritimeChokepointLab=lazy(()=>import('./TopicActivities').then(m=>({default:m.MaritimeChokepointLab})))
 
 type Activity = NonNullable<TopicArticle['sections'][number]['activity']>
@@ -66,24 +66,32 @@ function Generation(){
 }
 
 export default function ReadingActivity({kind}:{kind:Activity}){
+  return <LoadBoundary label="互动实验" resetKey={kind}>
+    <Suspense fallback={<p className="reading-experiment" role="status">正在加载互动实验…</p>}>
+      <Experiment kind={kind}/>
+    </Suspense>
+  </LoadBoundary>
+}
+
+function Experiment({kind}:{kind:Activity}){
   if(kind==='religion-share')return <CommunityShare/>
   if(kind==='generation')return <Generation/>
-  if(kind==='china-climate-compare')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载气候对照台…</p>}><ChinaClimateCompare/></Suspense>
-  if(kind==='qinling-divide')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载秦岭地形剖面…</p>}><QinlingDivideExplorer/></Suspense>
-  if(kind==='china-season-slice')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载东部四城农时轴…</p>}><ChinaSeasonSlice/></Suspense>
-  if(kind==='sichuan-relief-compare')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载四川盆地卷帘对照…</p>}><SichuanReliefCallout/></Suspense>
-  if(kind==='world-climate-compare')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载全球气候对照台…</p>}><WorldClimateCompare mode="world"/></Suspense>
-  if(kind==='drylands-climate-compare')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载干旱区气候对照台…</p>}><WorldClimateCompare mode="drylands"/></Suspense>
-  if(kind==='season-snow-callout')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载卫星积雪地图…</p>}><SeasonSnowCallout/></Suspense>
-  if(kind==='china-steps-profile')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载三级阶梯剖面…</p>}><ChinaStepsProfile/></Suspense>
-  if(kind==='yangtze-trace-lab')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载长江节点漫游…</p>}><YangtzeTraceLab/></Suspense>
-  if(kind==='plate-boundary-lab')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载板块边界实验室…</p>}><PlateBoundaryLab/></Suspense>
-  if(kind==='landform-agent-lab')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载外力地貌谱系…</p>}><LandformAgentLab/></Suspense>
-  if(kind==='water-balance-lab')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载地表水分去向实验…</p>}><WaterBalanceLab/></Suspense>
-  if(kind==='weather-front-lab')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载锋面与地形雨实验…</p>}><WeatherFrontLab/></Suspense>
-  if(kind==='population-country-compare')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载国家人口对照台…</p>}><PopulationCountryCompare/></Suspense>
-  if(kind==='language-family-explorer')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载语系探索器…</p>}><LanguageFamilyExplorer/></Suspense>
-  if(kind==='maritime-chokepoint-lab')return <Suspense fallback={<p className="reading-experiment" role="status">正在加载海运咽喉对照台…</p>}><MaritimeChokepointLab/></Suspense>
+  if(kind==='china-climate-compare')return <TopicClimateCompare mode="china"/>
+  if(kind==='qinling-divide')return <QinlingDivideExplorer/>
+  if(kind==='china-season-slice')return <ChinaSeasonSlice/>
+  if(kind==='sichuan-relief-compare')return <SichuanReliefCallout/>
+  if(kind==='world-climate-compare')return <TopicClimateCompare mode="world"/>
+  if(kind==='drylands-climate-compare')return <TopicClimateCompare mode="drylands"/>
+  if(kind==='season-snow-callout')return <SeasonSnowCallout/>
+  if(kind==='china-steps-profile')return <ChinaStepsProfile/>
+  if(kind==='yangtze-trace-lab')return <YangtzeTraceLab/>
+  if(kind==='plate-boundary-lab')return <PlateBoundaryLab/>
+  if(kind==='landform-agent-lab')return <LandformAgentLab/>
+  if(kind==='water-balance-lab')return <WaterBalanceLab/>
+  if(kind==='weather-front-lab')return <WeatherFrontLab/>
+  if(kind==='population-country-compare')return <PopulationCountryCompare/>
+  if(kind==='language-family-explorer')return <LanguageFamilyExplorer/>
+  if(kind==='maritime-chokepoint-lab')return <MaritimeChokepointLab/>
   return <details className="reading-lab-disclosure"><summary>{kind==='daylight'?'换个纬度，看白昼有多长':'换个比例尺，量同一段路'}</summary>
     <EarthLab topicId={kind==='daylight'?'earth-seasons':'earth-map-reading'}/>
   </details>

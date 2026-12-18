@@ -4,9 +4,9 @@
     "public/data/learning-provinces.geojson": "5ad64c1b66842805f34345f0d588530b5b029f57b4ef92a5f860414fdd2a8d20",
     "data/reading/province-relief-tiles.json": "727398872f78d3ebc50abecd1ff45a833e0c20cff3d951070d650a950e00d235",
     "data/reading/province-relief-labels.json": "c8596222a561c71387ebf0fe6a80dcee97aee60cb65574b0053bc77d409cbeea",
-    "src/data/feature-bindings.json": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4",
+    "src/data/feature-bindings.json": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7",
     "public/data/rivers.geojson": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324",
-    "public/data/lakes.geojson": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009"
+    "public/data/lakes.geojson": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a"
   },
   "coasts": {
     "N21E111": "adeea611f361fc82058e964a0f936b8ccb51136defcfb43c4ef36037165e7fd4",

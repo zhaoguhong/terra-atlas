@@ -33,11 +33,13 @@ export default function MapLegend({title,subtitle,sections,basinStatus,onRetryBa
   const entryCount=sections.reduce((sum,section)=>sum+(section.entries?.length||0),0)
   const primary=sections[0]
   const preview=primary?.entries?.slice(0,6)||[]
+  const compact=!expanded && title==='阅读地图' && !subtitle && !primary?.scale
+    && preview.length>0 && preview.length<=4 && (!basinStatus || basinStatus==='off')
   const renderEntry=(entry:LegendEntry)=>onEntryClick&&entry.id.startsWith('action:')
     ?<button key={entry.id} className="map-legend-entry" aria-pressed={entry.active} onClick={()=>onEntryClick(entry.id)} title={entry.description}><Symbol entry={entry}/><span>{entry.label}</span></button>
     :<span key={entry.id} className="map-legend-entry" title={entry.description}><Symbol entry={entry}/><span>{entry.label}</span></span>
-  return <aside ref={element} className={'legend panel map-legend '+(expanded?'is-expanded':'')} aria-label="地图图例">
-    <div className="map-legend-header"><div><strong>{title}</strong>{subtitle&&<small>{subtitle}</small>}</div><button ref={toggle} aria-label={expanded?'收起图例':'展开图例'} aria-expanded={expanded} aria-controls={id} onClick={()=>setExpanded(value=>!value)}>{expanded?<ChevronDown size={14}/>:<ChevronUp size={14}/>}<span>{expanded?'收起':'展开'}</span></button></div>
+  return <aside ref={element} className={'legend panel map-legend '+(expanded?'is-expanded':'')} aria-label="地图图例" data-compact={compact||undefined}>
+    <div className="map-legend-header"><div><strong>{title}</strong>{subtitle&&<small>{subtitle}</small>}</div><button ref={toggle} aria-label={expanded?'收起图例':'展开图例'} aria-expanded={expanded} aria-controls={id} onClick={()=>setExpanded(value=>!value)}>{expanded?<ChevronDown size={14}/>:<ChevronUp size={14}/>}<span>{expanded?'收起':compact?'图例':'展开'}</span></button></div>
     {(basinStatus==='loading'||basinStatus==='error')&&<div className="map-legend-status" role="status">{basinStatus==='loading'?'正在绘制汇水分区…':'汇水分区加载失败。'}{basinStatus==='error'&&<button onClick={onRetryBasins}>重试汇水分区</button>}</div>}
     {!expanded&&<div className="map-legend-preview">{primary?.scale?<Scale scale={primary.scale}/>:preview.map(renderEntry)}{(primary?.entries?.length||0)>preview.length&&<button className="map-legend-more" onClick={()=>setExpanded(true)}>还有 {(primary?.entries?.length||0)-preview.length} 项</button>}</div>}
     {expanded&&<div id={id} className="map-legend-body">

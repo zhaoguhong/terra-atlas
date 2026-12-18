@@ -30,7 +30,7 @@ test('older WebViews can load the base map and fill the screen with the producti
   await expect(page.getByRole('combobox', { name: '搜索地理对象' })).toBeInViewport({ ratio: 1 })
   if (isMobile) {
     await expect(page.getByRole('button', { name: '更多操作' })).toBeInViewport({ ratio: 1 })
-    const topics = page.getByRole('button', { name: '打开主题探索', exact: true })
+    const topics = page.getByRole('button', { name: '主题地图', exact: true })
     await expect(topics).toBeInViewport({ ratio: 1 })
     await page.getByRole('button', { name: '展开图例' }).click()
     await expect(topics).toBeHidden()

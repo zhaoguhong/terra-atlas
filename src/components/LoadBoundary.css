@@ -1,0 +1,27 @@
+.load-recovery {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 14px;
+  border-radius: 10px;
+}
+.load-recovery.floating {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 92vw);
+  z-index: 50;
+}
+.load-recovery button {
+  flex: none;
+  padding: 0 10px;
+  border-radius: 6px;
+  min-height: 44px;
+  background: var(--accent);
+  color: var(--on-accent);
+}

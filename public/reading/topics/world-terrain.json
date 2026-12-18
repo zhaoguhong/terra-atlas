@@ -2,7 +2,7 @@
   "id": "world-terrain",
   "title": "世界地形与山系",
   "introduction": "在秘鲁安第斯山脉海拔五千米的冰川脚下，往西只走两百公里就能掉进太平洋，可从雪峰东坡淌下的一股冰水，却要沿着亚马孙河一路向东横穿整片南美大陆，奔流六千多公里才注入大西洋。世界级山系看似是把大地劈成两半的高墙，实则一边替各洲筑起地形骨架、拦下海洋水汽，一边源源不断地向千里之外的冲积平原输送淡水与肥土。顺着山脉、高原、平原一直走到地球上十四座 8000 米极峰，就能看清各大陆起伏背后的底层秩序。",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-12",
   "parts": [
     {
       "id": "world-mountain-ranges",
@@ -197,6 +197,18 @@
       "continuation": true
     },
     {
+      "id": "world-mountain-ranges-module-ridges",
+      "title": "阿巴拉契亚的平行岭谷",
+      "paragraphs": [
+        "再到北美东部看阿巴拉契亚山地。谢南多厄谷地一带，古老海底的沉积物先变成一层层岩石，随后被大陆碰撞挤成褶皱。漫长的侵蚀逐渐剥去外层，较耐侵蚀的砂岩常在高处连成山岭，容易溶蚀的石灰岩地带则发育出低谷。今天一列列平行的长岭，还留着岩层当初被挤皱的方向。"
+      ],
+      "caseIds": [
+        "appalachians"
+      ],
+      "partId": "world-mountain-ranges",
+      "continuation": true
+    },
+    {
       "id": "world-mountain-ranges-module-europe",
       "title": "欧洲与欧亚腹地：冰雕阿尔卑斯与古生代乌拉尔",
       "paragraphs": [
@@ -206,6 +218,18 @@
       "caseIds": [
         "alps",
         "urals"
+      ],
+      "partId": "world-mountain-ranges",
+      "continuation": true
+    },
+    {
+      "id": "world-mountain-ranges-module-divide",
+      "title": "澳大利亚东部的分水岭",
+      "paragraphs": [
+        "澳大利亚东部的大分水岭，把近在咫尺的两处河源分给了不同的海岸。东坡的水可以很快进入海洋，东南段山地另一侧的水却有一部分流向内陆，汇入墨累河，绕到大陆南岸才入海。对下游平原来说，远处山坡的雨雪也能决定旱季还有多少水可用。"
+      ],
+      "caseIds": [
+        "great-dividing-range"
       ],
       "partId": "world-mountain-ranges",
       "continuation": true
@@ -707,6 +731,18 @@
     {
       "title": "Wikidata · Shishapangma（峰顶参考坐标）",
       "url": "https://www.wikidata.org/wiki/Q105124"
+    },
+    {
+      "title": "美国国家公园管理局 · 谢南多厄谷地的地质演化",
+      "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm"
+    },
+    {
+      "title": "澳大利亚气象局 · 墨累—达令流域地形和水系",
+      "url": "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml"
+    },
+    {
+      "title": "澳大利亚政府 · 吉普斯兰高地、海岸与雨影",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/rfa/regions/vic-gippsland/enviroment/national-estate/vic_natest_gipps.pdf#page=39"
     }
   ],
   "presentation": "essay"

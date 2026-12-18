@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-13",
+  "reviewedAt": "2026-12-12",
   "policy": "按明确Natural Earth要素ID与原始NAME逐项校订名称；保留真实几何，不根据译名合并不同对象。错误的上位区域名不作为搜索别名。",
   "corrections": [
     {
@@ -51,6 +51,106 @@
       "reason": "保留原始NAME对应的南部山地对象，移除源NAME_EN中更宽泛的Western Ghats译名；不将局部参考面当作整个西高止山脉。",
       "sources": [
         "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      ]
+    },
+    {
+      "featureId": "region-1159102857",
+      "originalName": "Madeira",
+      "name": "马德拉岛",
+      "nameEn": "Madeira Island",
+      "aliases": [
+        "马德拉岛",
+        "Madeira Island",
+        "Madeira",
+        "馬德拉島"
+      ],
+      "reason": "原始标注为岛屿，采用 NAME_ZH 的简体写法。南美洲马代拉河的英文同名不能用来替换岛名。",
+      "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_polys.geojson"
+      ]
+    },
+    {
+      "featureId": "lake-1159117181",
+      "originalName": "Lake Murray",
+      "name": "默里湖（巴布亚新几内亚）",
+      "nameEn": "Lake Murray",
+      "aliases": [
+        "默里湖（巴布亚新几内亚）",
+        "Lake Murray",
+        "默里湖",
+        "Murray"
+      ],
+      "reason": "保留 NAME_ZH 默里湖。按原始湖面所在国家区分同名湖泊，移除澳大利亚河流的译名。",
+      "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson"
+      ]
+    },
+    {
+      "featureId": "lake-1159124947",
+      "originalName": "Lake Murray",
+      "name": "默里湖（美国）",
+      "nameEn": "Lake Murray",
+      "aliases": [
+        "默里湖（美国）",
+        "Lake Murray",
+        "默里湖",
+        "Murray"
+      ],
+      "reason": "保留 NAME_ZH 默里湖。原始类型为水库，按所在国家区别同名湖泊，移除澳大利亚河流的译名。",
+      "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson"
+      ]
+    },
+    {
+      "featureId": "lake-1159122817",
+      "originalName": "Songhua Hu",
+      "name": "松花湖",
+      "nameEn": "Songhua Lake",
+      "aliases": [
+        "松花湖",
+        "Songhua Lake",
+        "Songhua",
+        "Songhua Hu"
+      ],
+      "reason": "按 NAME_ZH 恢复湖名，保留湖泊英文标识，移除同名河流的中文别名。",
+      "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson"
+      ]
+    },
+    {
+      "featureId": "lake-1159123057",
+      "originalName": "Tungabhadra",
+      "name": "通格珀德拉水库",
+      "nameEn": "Tungabhadra Reservoir",
+      "aliases": [
+        "通格珀德拉水库",
+        "Tungabhadra Reservoir",
+        "Tungabhadra"
+      ],
+      "reason": "原始类型和 NAME_EN 均指向水库，采用 NAME_ZH 的河名专名和水库类型。",
+      "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson"
+      ]
+    },
+    {
+      "featureId": "lake-1159123481",
+      "originalName": "Tiete",
+      "name": "巴拉博尼塔水库",
+      "nameEn": "Barra Bonita Reservoir",
+      "aliases": [
+        "巴拉博尼塔水库",
+        "Barra Bonita Reservoir",
+        "Tiete"
+      ],
+      "reason": "原始类型及 NAME_EN 指向水库，按英文水库名称音译，移除河名误译。",
+      "sources": [
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson"
       ]
     }
   ]

@@ -2,7 +2,7 @@
   "id": "world-rivers",
   "title": "世界河流与湖泊",
   "introduction": "夜幕降临，从太空俯瞰漆黑一片的撒哈拉东部，一道明亮的金色灯带正像发光的植物茎叶般紧贴尼罗河谷向北伸展，在开罗以北骤然散开成一片璀璨的三角洲灯海。开罗全年降水量只有区区 25 毫米，这条大河凭什么能在滴雨难求的沙漠里喂饱上亿人口？顺着大河逆流而上，再潜进裂谷深湖与封闭盐湖的水面之下，你会发现河湖的命运从来不由岸边一地的晴雨决定，而是写满整片流域的水量与盐分账本。",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-12",
   "parts": [
     {
       "id": "world-river-contrast",
@@ -163,6 +163,18 @@
       "continuation": true
     },
     {
+      "id": "world-river-contrast-module-inland-delta",
+      "title": "尼日尔河的内陆三角洲",
+      "paragraphs": [
+        "西非的尼日尔河也把湿润高地的水送到干旱地带。河水从几内亚高地向东北流进马里，在平缓的低地摊开，每年汛期都能在沙地间铺出一片湿地。这处内陆三角洲离海还很远，水流重新汇集后继续向东南走，到尼日利亚南部才分汊入海。"
+      ],
+      "caseIds": [
+        "niger-river"
+      ],
+      "partId": "world-river-contrast",
+      "continuation": true
+    },
+    {
       "id": "world-river-contrast-module-module-2",
       "title": "亚马孙与马莫雷河：大河在雨林低地不停画圆弧",
       "paragraphs": [
@@ -182,6 +194,18 @@
       }
     },
     {
+      "id": "world-river-contrast-module-equator",
+      "title": "刚果河两岸的雨季",
+      "paragraphs": [
+        "非洲的刚果河也从赤道两侧收水。热带雨带向北、向南移动，南北两边的支流在不同月份涨水。到了下游金沙萨一带，一年的流量曲线上往往能看到两个峰。峰顶相差多高，还得看每次降雨落在哪些支流，洪水又在沿途停留了多久。"
+      ],
+      "caseIds": [
+        "congo-river"
+      ],
+      "partId": "world-river-contrast",
+      "continuation": true
+    },
+    {
       "id": "world-river-contrast-module-module-3",
       "title": "恒河：喜马拉雅泥沙与季风暴雨共同筑出的粮仓",
       "paragraphs": [
@@ -191,6 +215,20 @@
       "caseIds": [
         "ganges",
         "ganges-plain"
+      ],
+      "partId": "world-river-contrast",
+      "continuation": true
+    },
+    {
+      "id": "world-river-contrast-module-irrigation",
+      "title": "印度河与墨累河的灌溉",
+      "paragraphs": [
+        "印度河上游的雪在初夏加速消融，季风雨接着补充河水。到了冬季，巴基斯坦平原上的农田依然需要灌溉，夏季存下的一部分水便经渠道流向田间。水库把用水的时间往后移，渠道把用水的地方从河边推到了平原深处。",
+        "在澳大利亚，墨累河沿岸的果园也靠引水灌溉。同一条河流到南岸，还要给下游湖泊和湿地补水。海潮把沙送进河口，出海的淡水又把沙冲走。旱年留给下游的水少了，河口就更容易积沙变窄。"
+      ],
+      "caseIds": [
+        "indus",
+        "murray-river"
       ],
       "partId": "world-river-contrast",
       "continuation": true
@@ -213,6 +251,21 @@
       "caseIds": [
         "mississippi",
         "usa"
+      ],
+      "partId": "world-river-contrast",
+      "continuation": true
+    },
+    {
+      "id": "world-river-contrast-module-arctic",
+      "title": "西伯利亚向北流的三条大河",
+      "paragraphs": [
+        "把目光移到西伯利亚，鄂毕河、叶尼塞河与勒拿河大体都向北流。春季南边先暖，融雪水和破裂的冰块一起下行，北边的河面可能还没解冻。碎冰一旦卡住，水位迅速升高，两岸的低地便会积水。",
+        "鄂毕河与叶尼塞河流向喀拉海，贝加尔湖的水也能经安加拉河汇入叶尼塞河。再往东，勒拿河在拉普捷夫海岸分出许多汊道。即使到了夏天，三角洲上深处的冻土仍阻碍水向下渗，岛屿表面留下了许多浅池。"
+      ],
+      "caseIds": [
+        "ob-river",
+        "yenisei",
+        "lena"
       ],
       "partId": "world-river-contrast",
       "continuation": true
@@ -360,6 +413,20 @@
       "continuation": true
     },
     {
+      "id": "world-lakes-module-inland-water",
+      "title": "伏尔加河与咸海的水量收支",
+      "paragraphs": [
+        "伏尔加河带来的淡水在里海西北岸散开，沉下的泥沙堆出了大片三角洲。水能流进湖盆，却没有天然河道把它再送到大洋。河再长、河口再宽，伏尔加河依然是内流河。",
+        "往东到咸海，两条大河的水被大量引去灌溉，湖水蒸发的损失得不到补充，原本连通的水面逐渐分开。2005 年落成的堤坝让北咸海留住更多锡尔河来水，湖水盐度回落。南咸海东部的浅水湖盆却在 2014 年夏天一度干涸。"
+      ],
+      "caseIds": [
+        "volga",
+        "aral-sea"
+      ],
+      "partId": "world-lakes",
+      "continuation": true
+    },
+    {
       "id": "world-lakes-section-4",
       "title": "一汪湖水的清浊，答案常写在几十公里外的上游农田里",
       "paragraphs": [
@@ -495,6 +562,90 @@
     {
       "title": "USGS · Understanding plate motions",
       "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+    },
+    {
+      "title": "NASA 地球观测站 · 萨赫勒的季节性湿地",
+      "url": "https://science.nasa.gov/earth/earth-observatory/a-seasonal-emerald-in-the-sahel-149117/"
+    },
+    {
+      "title": "NASA 地球观测站 · 马里境内的尼日尔河",
+      "url": "https://science.nasa.gov/earth/earth-observatory/niger-river-in-mali-4588/"
+    },
+    {
+      "title": "IRD · 刚果河与亚马孙河的赤道流域对比",
+      "url": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-01/010036266.pdf"
+    },
+    {
+      "title": "Geosciences · 刚果河下游的流量与物质输送",
+      "url": "https://www.mdpi.com/2076-3263/10/9/341"
+    },
+    {
+      "title": "JGR Atmospheres · 刚果河流域的降水与径流",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2017JD027422"
+    },
+    {
+      "title": "NASA 地球观测站 · 印度河的季节变化",
+      "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/indus-river/"
+    },
+    {
+      "title": "NASA 地球观测站 · 巴基斯坦的印度河",
+      "url": "https://science.nasa.gov/earth/earth-observatory/indus-river-pakistan-43890/"
+    },
+    {
+      "title": "澳大利亚气象局 · 墨累—达令流域地形和水系",
+      "url": "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml"
+    },
+    {
+      "title": "南澳大利亚州环境与水务厅 · 墨累河沿岸用水",
+      "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray"
+    },
+    {
+      "title": "南澳大利亚州环境与水务厅 · 下游湖泊与河口",
+      "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray/coorong-lower-lakes-and-murray-mouth"
+    },
+    {
+      "title": "NASA 地球观测站 · 鄂毕河冰塞",
+      "url": "https://science.nasa.gov/earth/earth-observatory/ice-jams-the-ob-river-7854/"
+    },
+    {
+      "title": "中国科学院地理资源所 · 阿尔泰山脉",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html"
+    },
+    {
+      "title": "NASA 地球观测站 · 两条大河注入喀拉海",
+      "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/"
+    },
+    {
+      "title": "联合国欧洲经济委员会 · 跨境河湖评估中的贝加尔湖水系",
+      "url": "https://unece.org/fileadmin/DAM/env/water/blanks/assessment/assessmentweb_full.pdf#page=52"
+    },
+    {
+      "title": "NASA 地球观测站 · 喀拉海上的旋纹",
+      "url": "https://science.nasa.gov/earth/earth-observatory/tawny-swirls-in-the-kara-sea-145468/"
+    },
+    {
+      "title": "NASA 地球观测站 · 勒拿河三角洲的解冻季",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lena-delta-shakes-off-winter-145170/"
+    },
+    {
+      "title": "NASA 地球观测站 · 勒拿河入海的泥沙",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lena-river-sedimentation-150076/"
+    },
+    {
+      "title": "NASA 地球观测站 · 伏尔加河三角洲",
+      "url": "https://science.nasa.gov/earth/earth-observatory/volga-river-delta-7047/"
+    },
+    {
+      "title": "NASA · 伏尔加河与里海",
+      "url": "https://science.nasa.gov/photojournal/volga-delta-and-the-caspian-sea/"
+    },
+    {
+      "title": "NASA 地球观测站 · 咸海卫星影像时间序列",
+      "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/"
+    },
+    {
+      "title": "NASA 地球观测站 · 2014 年南咸海东部湖盆干涸",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/"
     }
   ],
   "presentation": "essay"

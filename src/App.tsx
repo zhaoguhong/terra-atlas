@@ -1,31 +1,35 @@
+import {usePageMetadata} from './lib/page-metadata'
 import {resolveTopicReference,migrateReadingProgress} from './lib/topic-redirects'
 import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties} from 'react'
-import {ArrowDown,ArrowLeftRight,ArrowRight,Bookmark,BookOpen,Check,ChevronLeft,Compass,Download,Globe2,Info,Layers,LocateFixed,MapPin,MoreHorizontal,Mountain,Pin,Plus,Ruler,Search,Share2,Shuffle,Trash2,Upload,Users,Languages,Church,Waves,X,ZoomIn,ZoomOut,CloudSun,Grid2X2,TrainFront,Route,TrainTrack} from 'lucide-react'
+import {ArrowDown,ArrowLeftRight,ArrowRight,Bookmark,BookOpen,Check,ChevronLeft,Compass,Download,Globe2,Info,Layers,LocateFixed,MapPin,MoreHorizontal,Mountain,Pin,Plus,Ruler,Search,Share2,Trash2,Upload,Users,Languages,Church,Waves,X,ZoomIn,ZoomOut,CloudSun,Grid2X2,TrainFront,Route,TrainTrack} from 'lucide-react'
 import type {AtlasHandle,Measurement} from './components/AtlasMap'
 import {sourceForId} from './lib/map-source'
 import {homePath,topicsPath,topicPath,topicRoute,normalizeLegacyReadingUrl,followTopicLink} from './lib/topic-url'
+const mapModuleError='地图组件加载失败'
 const RoutePlanner=lazy(()=>import('./RoutePlanner'))
 const AtlasMap=lazy(()=>import('./components/AtlasMap'))
 const KnowledgePanel=lazy(()=>import('./components/KnowledgePanel'))
 const AtlasInfo=lazy(()=>import('./components/AtlasInfo'))
 import TopicPanel from './components/TopicPanel'
 import DiscoveryQuestions from './components/DiscoveryQuestions'
+import LoadBoundary from './components/LoadBoundary'
+const PracticePanel = lazy(() => import('./components/PracticePanel'))
 import ShapeComparison from './components/ShapeComparison'
 import HomeRouteCard from './components/HomeRouteCard'
 import './components/TopicReading.css'
 import './components/Fieldwork.css'
 import MobileSheetHandle from './components/MobileSheetHandle'
 import MapLegend from './components/MapLegend'
-import {categoryInfo,curatedSearchIndex,dataCard,knowledge,cardsById,matchCard} from './lib/catalog'
+import {categoryInfo,dataCard,knowledge,cardsById,matchCard} from './lib/catalog'
 import {namedRiver} from './lib/river-names'
-import {readingMatches,coordinateMatches,type ReadingHit,type CoordinateHit} from './lib/exploration-search'
-import {createSearchIndex,searchCatalog,normalize} from './lib/search'
-import SearchResultLabel from './components/SearchResultLabel'
+import type {ReadingHit,CoordinateHit} from './lib/exploration-search'
+import AtlasSearch,{type SearchHandle,type SearchHit} from './components/AtlasSearch'
 import {selectionRepresentation} from './lib/geometry-presentation'
-import {resolveTransport,transportClasses,transportIndexPath,transportKinds,transportSearchFeature,transportSelection} from './lib/transport'
+import {resolveTransport,transportClasses,transportKinds,transportSelection} from './lib/transport'
 import type {TransportRoute} from './types'
-import {addSavedView,defaultLayers,loadPreferences,parsePreferences,createPreferenceWriter,mergeReadingProgress,validCamera,validDisplay,validThematic,type SavedField,type Preferences} from './lib/storage'
-import {climateReference,distanceKm,numberText,readLocalJson,useLocalJson,type HumanData} from './lib/learning'
+import {countNoteConflicts,parseRecordBackup} from './lib/record-backup'
+import {addSavedView,recordLimit,defaultLayers,loadPreferences,parsePreferences,createPreferenceWriter,mergeReadingProgress,validCamera,validDisplay,validThematic,type SavedField,type Preferences} from './lib/storage'
+import {climateReference,numberText,readLocalJson,useLocalJson,type HumanData} from './lib/learning'
 import {topicForSelection,topicLayers,topicMapMembers,topics} from './lib/topics'
 import {distributionIds,legacyTopic,singleOverlay,topicOverlays} from './lib/theme-state'
 import type {Camera,Category,ReadingProgress,ClimateSeries,GeoProperties,Knowledge,LayerState,MapDisplay,MapProbe,OnlineMapStatus,SavedView,Selection,ThematicState,TopicArticle,Topic,TopicGroup,TopicOverlay,TopicScope,View} from './types'
@@ -39,8 +43,9 @@ import {mobileLayoutQuery,useLandscapeLayout,useMobileLayout} from './lib/mobile
 import {useReadingPosition} from './lib/reading-position'
 import {loadReadingResume,saveReadingResume} from './lib/reading'
 import {useAppearance} from './lib/appearance'
-import {coordinatesInBounds} from './lib/discovery'
-import {rehydrateSelection,rehydrateSelectionTrail,restorePlaceCoordinates} from './lib/selection-restoration'
+import {discoveryPage, rankDiscoveries} from './lib/discovery'
+import NearbyExploration from './components/NearbyExploration'
+import {rehydrateSelection,rehydrateSelectionTrail,restoreCardSelection,restoreExternalSelection} from './lib/selection-restoration'
 
 const TopicReader=lazy(()=>import('./components/TopicReader'))
 
@@ -144,10 +149,11 @@ export default function App(){
     const next={...pendingPreferences.current.readingProgress,[id]:value}
     pendingPreferences.current={...pendingPreferences.current,readingProgress:next};setReadingProgress(next)
     saveReadingResume(history.state?.terraAtlasEntryId,id,value)
-    if(flush){
-      setStorageWarning(!preferenceWriter.save(pendingPreferences.current))
-      const entry=history.state?.terraAtlasNavigation as NavigationEntry|undefined
-      if(entry?.readerTopicId===id)history.replaceState({...history.state,terraAtlasNavigation:{...entry,readerProgress:value}},'')
+    if(flush)setStorageWarning(!preferenceWriter.save(pendingPreferences.current))
+    // Back/forward does not fire pagehide for two chapters of the same article.
+    const entry=history.state?.terraAtlasNavigation as NavigationEntry|undefined
+    if(entry?.readerTopicId===id&&entry.studyScreen==='article'){
+      history.replaceState({...history.state,terraAtlasNavigation:{...entry,readerProgress:value}},'')
     }
   },[])
   const [placeNames,setPlaceNames]=savedField('placeNames')
@@ -170,10 +176,8 @@ export default function App(){
   const [selection,setSelection]=useState<Selection|null>(()=>rehydrateSelection(restoredNavigation?.selection))
   const [memberTrail,setMemberTrail]=useState<Selection[]>(()=>rehydrateSelectionTrail(restoredNavigation?.trail))
   const [probe,setProbe]=useState<MapProbe|null>(null)
-  const [query,setQuery]=useState('')
   const [searchOpen,setSearchOpen]=useState(false)
   const [moreOpen,setMoreOpen]=useState(false)
-  const [searchIndex,setSearchIndex]=useState(0)
   const [tab,setTab]=useState<'explore'|'topics'|'saved'>(restoredNavigation?.tab||(!entryRoute&&!location.hash?'explore':initial.topicId?'topics':'explore'))
   const [loadedFeatures,setLoadedFeatures]=useState<GeoProperties[]>([])
   const [compareOpen,setCompareOpen]=useState(false)
@@ -217,6 +221,7 @@ export default function App(){
   const [toast,setToast]=useState('')
   const [undo,setUndo]=useState<{message:string;restore:()=>void}|null>(null)
   const [activeCategory,setActiveCategory]=useState<Category|'all'>('all')
+  const [visibleOnly,setVisibleOnly]=useState(false)
   const [discoveryBatch,setDiscoveryBatch]=useState(0)
   const [bounds,setBounds]=useState<[number,number,number,number]|null>(null)
   const [activeTopic,setActiveTopic]=useState<string|null>(initial.topicId)
@@ -250,10 +255,13 @@ export default function App(){
   const readingTrigger=useRef<HTMLElement|null>(null)
   const attribution=useRef<HTMLDivElement>(null)
   const [attributionHeight,setAttributionHeight]=useState(11)
-  const searchBox=useRef<HTMLDivElement>(null)
   const headerMore=useRef<HTMLDivElement>(null)
   const moreTrigger=useRef<HTMLButtonElement>(null)
-  const input=useRef<HTMLInputElement>(null)
+  const search=useRef<SearchHandle>(null)
+  const closeSearch=useCallback((restoreFocus=false)=>{
+    setSearchOpen(false)
+    if(restoreFocus)moreTrigger.current?.focus({preventScroll:true})
+  },[])
   const importInput=useRef<HTMLInputElement>(null)
   const hashApplied=useRef(restoredNavigation||entryRoute?location.hash:'')
   const sharedPlaceRequest=useRef(0)
@@ -264,34 +272,18 @@ export default function App(){
   const restoreHash=useRef<(h:AtlasHandle)=>void>(()=>{})
   const navigation=useRef<NavigationEntry|null>(null)
   const restoredHistoryHash=useRef<string|null>(null)
-  const monthly=useLocalJson<ClimateSeries>(mapStarted?'data/learning-climate.json':null)
+  const [searched,setSearched]=useState(false)
+  useEffect(()=>{if(searchOpen)setSearched(true)},[searchOpen])
+  const monthly=useLocalJson<ClimateSeries>(mapStarted||searched||searchOpen?'data/learning-climate.json':null)
   const human=useLocalJson<HumanData>(mapStarted&&layers.religion?'data/learning-human.json':null)
   const languageMeta=useLocalJson<LanguageAreaMeta>(mapStarted&&layers.language&&thematicModes(thematic).languageMode!=='overview'?'data/language-areas-meta.json':null)
   const [languageQuery,setLanguageQuery]=useState('')
-  const referenceIndex=useMemo(()=>createSearchIndex((monthly.data?.places||[]).map(climateReference),p=>[p.name]),[monthly.data])
-  const featureIndex=useMemo(()=>createSearchIndex(catalog.filter(p=>!matchCard(p)&&(!p.id.startsWith('language-')||(thematicModes(thematic).languageMode==='points'?!p.id.startsWith('language-area-'):p.id.startsWith('language-area-')))),p=>[p.name,p.nameEn,...(p.aliases||[])]),[catalog,thematic.languageMode])
-  const routeIndex=useLocalJson<TransportRoute[]>(searchOpen?transportIndexPath:null)
-  const routeSearch=useMemo(()=>createSearchIndex((routeIndex.data||[]).filter(r=>!r.unnamed).map(transportSearchFeature),r=>[r.name,...r.aliases||[]]),[routeIndex.data])
-  const searchable=useMemo(()=>[...featureIndex,...routeSearch],[featureIndex,routeSearch])
-  const allResults=useMemo(()=>{
-    const matches=searchCatalog(query,curatedSearchIndex,referenceIndex,searchable)
-    const term=normalize(query.trim())
-    if(!term)return matches
-    const exact=routeSearch.filter(entry=>entry.terms.includes(term)).map(entry=>entry.value)
-    const ids=new Set(exact.map(r=>r.id))
-    const coordinates=coordinateMatches(query)
-    if(coordinates.length)return coordinates
-    return [...[...exact,...matches.filter(r=>!ids.has(r.id))].slice(0,10),...readingMatches(topics,term)]
-  },[query,referenceIndex,searchable,routeSearch])
-  const list=useMemo(()=>knowledge.filter(k=>k.category!=='climate'&&(activeCategory==='all'||k.category===activeCategory)&&(view==='world'||k.region==='china')),[activeCategory,view])
-  const suggestions=useMemo(()=>{
-    const candidates=list.filter(k=>!selection||k.id!==selection.card.id)
-    const inView=(k:Knowledge)=>bounds&&coordinatesInBounds(k.coordinates,bounds)
-    const related=new Set(selection?.card.relatedIds||[])
-    const ranked=[...candidates].sort((a,b)=>Number(related.has(b.id))-Number(related.has(a.id))||Number(!!inView(b))-Number(!!inView(a))||distanceKm(a.coordinates,camera.center)-distanceKm(b.coordinates,camera.center))
-    const start=ranked.length?(discoveryBatch*3)%ranked.length:0
-    return [...ranked.slice(start),...ranked.slice(0,start)].slice(0,5)
-  },[list,bounds,selection,camera.center,discoveryBatch])
+  const candidates=useMemo(()=>{
+    const scope=knowledge.filter(card=>card.category!=='climate'&&(activeCategory==='all'||card.category===activeCategory)
+      &&(view==='world'||card.region==='china'))
+    return rankDiscoveries(scope,selection?.card,camera.center,bounds,visibleOnly)
+  },[activeCategory,view,selection?.card,camera.center,bounds,visibleOnly])
+  const suggestions=useMemo(()=>discoveryPage(candidates,discoveryBatch,5),[candidates,discoveryBatch])
   const languageFamilies=familyMetadata.families
   const topic=topicForSelection(activeTopic)
   const readerTopic=topicForSelection(readerTopicId)
@@ -306,34 +298,28 @@ export default function App(){
   const onlineError=onlineStatus.detail==='error'||onlineStatus.terrain==='error'
   navigation.current={bookReview,routeEditing:routeOpen,topicId:activeTopic,library:topicLibrary,view,topicScope,topicGroup,topicQuery,selection,trail:memberTrail,layers,camera,thematic,opacity,display,panelOpen,tab,studyScreen,readerTopicId,readerReturn,readerProgress:readerTopicId?readingProgress[readerTopicId]:undefined,mobileLayers,sheet}
 
+  usePageMetadata(studyScreen,readerTopic)
   useEffect(()=>{
     const path=studyScreen==='article'&&readerTopicId?topicPath(readerTopicId):studyScreen==='library'?topicsPath:homePath
     if(location.pathname!==path){
       history.replaceState(history.state,'',path)
       hashApplied.current='';setUrlHash('')
     }
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')
-    const pageUrl = new URL(path, canonical?.href || location.href).href
-    const pageTopic=studyScreen==='article'?readerTopic:null
-    let schema=document.querySelector<HTMLScriptElement>('#topic-structured-data')
-    if(pageTopic){
-      if(!schema){schema=document.createElement('script');schema.id='topic-structured-data';schema.type='application/ld+json';document.head.append(schema)}
-      schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:pageTopic.title,description:pageTopic.description,inLanguage:'zh-CN',mainEntityOfPage:pageUrl,author:{'@type':'Organization',name:'山河图'}})
-    }else schema?.remove()
-    document.title=pageTopic?`${pageTopic.title} · 山河图`:studyScreen==='library'?'学主题 · 山河图':'山河图 · Terra Atlas'
-    if (canonical) canonical.href = pageUrl
-    document.querySelector('meta[name=description]')?.setAttribute('content',pageTopic?.description||'山河图 Terra Atlas：自由探索中国与世界的自然、人文地理。')
     // A fresh share link must finish applying before its initial state is saved.
     if(studyScreen==='map'&&location.hash&&hashApplied.current!==location.hash)return
     history.replaceState({...history.state,terraAtlasEntryId:history.state?.terraAtlasEntryId||newNavigationEntryId(),terraAtlasUrl:location.href,terraAtlasNavigation:navigation.current},'')
-  },[activeTopic,topicLibrary,view,topicScope,topicGroup,topicQuery,selection,memberTrail,layers,camera,thematic,opacity,display,panelOpen,tab,studyScreen,readerTopicId,readerReturn,mobileLayers,sheet,routeOpen,bookReview])
+  },[activeTopic,topicLibrary,view,topicScope,topicGroup,topicQuery,selection,memberTrail,layers,camera,thematic,opacity,display,panelOpen,tab,studyScreen,readerTopicId,readerReturn,readerSession,mobileLayers,sheet,routeOpen,bookReview])
   useEffect(()=>{
+    // The reader restores paragraph anchors, including on same-document history traversal.
+    const scrollRestoration=history.scrollRestoration
+    history.scrollRestoration='manual'
     const restore=(event:PopStateEvent)=>{
       const saved=event.state?.terraAtlasNavigation as NavigationEntry|undefined
       if(!saved||!validCamera(saved.camera))return
       const restored=topicForSelection(saved.topicId,saved.selection?.card.id)
       const restoredSelection=rehydrateSelection(saved.selection)
       const readingRoute=saved.readerTopicId?resolveTopicReference(saved.readerTopicId,saved.readerProgress?.sectionId):null
+      if(saved.studyScreen==='article'&&navigation.current?.studyScreen==='article')setReaderSession(value=>value+1)
       if(saved.studyScreen==='article'&&navigation.current?.studyScreen==='map')focusAfterRender(()=>readingTrigger.current?.isConnected?readingTrigger.current:null)
       setBookReview(saved.bookReview??null);setFinder(null);setBookEditor(null)
       setMode(saved.routeEditing?'route':'explore');if(saved.routeEditing)setRouteStarted(true)
@@ -349,7 +335,8 @@ export default function App(){
       if(atlas.current)restoreView(atlas.current)
       else pendingMapView.current=restoreView
     }
-    window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore)
+    window.addEventListener('popstate',restore)
+    return()=>{history.scrollRestoration=scrollRestoration;window.removeEventListener('popstate',restore)}
   },[])
 
   function preferences():Preferences{return {appearance,favorites,savedTopics,readingProgress,placeNames,savedViews,books,layers,camera,view,opacity,thematic,display,notes,collections,topicId:activeTopic}}
@@ -378,7 +365,6 @@ export default function App(){
     return()=>resize.disconnect()
   },[])
   useEffect(()=>{
-    const close=(e:PointerEvent)=>{if(!searchBox.current?.contains(e.target as Node))setSearchOpen(false)}
     const key=(e:KeyboardEvent)=>{
       if(e.key==='Escape'){
         if(document.querySelector('dialog[open]'))return
@@ -388,10 +374,10 @@ export default function App(){
         if(mapSettingsOpen){e.preventDefault();closeMapSettings();return}
         if(mobileLayers){e.preventDefault();closeExplorer();return}
       }
-      if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();setMoreOpen(false);setSearchOpen(true);input.current?.focus()}
+      if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();setMoreOpen(false);setSearchOpen(true);search.current?.focus()}
     }
-    document.addEventListener('pointerdown',close);document.addEventListener('keydown',key)
-    return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',key)}
+    document.addEventListener('keydown',key)
+    return()=>document.removeEventListener('keydown',key)
   },[moreOpen,searchOpen,mobileLayers,mapSettingsOpen,tab,topicLibrary,modal,article])
   useEffect(()=>{
     setMoreOpen(false)
@@ -458,7 +444,9 @@ export default function App(){
   function pushNavigation(){
     const map=atlas.current?.map,entry=navigation.current
     if(!entry)return
-    const live=map?{...entry,camera:{center:map.getCenter().toArray() as [number,number],zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}}:entry
+    const current=entry.studyScreen==='article'&&entry.readerTopicId
+      ?{...entry,readerProgress:pendingPreferences.current.readingProgress[entry.readerTopicId]}:entry
+    const live=map?{...current,camera:{center:map.getCenter().toArray() as [number,number],zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}}:current
     history.replaceState({...history.state,terraAtlasEntryId:history.state?.terraAtlasEntryId||newNavigationEntryId(),terraAtlasUrl:location.href,terraAtlasNavigation:live},'')
     history.pushState({...history.state,terraAtlasEntryId:newNavigationEntryId(),terraAtlasUrl:location.href,terraAtlasNavigation:live},'')
   }
@@ -485,7 +473,7 @@ export default function App(){
     if(distribution)startTopic(distribution)
     else if(selection?.card.id!==s.card.id){pushNavigation();if(inTopic&&selection)setMemberTrail(trail=>[...trail,selection].slice(-30))}
     if(inTopic||distribution){setTab('topics');setTopicLibrary(false);setExplorerOpen(true)}
-    setSelection(s);setPanelOpen(true);setProbe(null);setMobileLayers(false);setSearchOpen(false);setQuery('');setCompareOpen(false);setSheet('half')
+    setSelection(s);setPanelOpen(true);setProbe(null);setMobileLayers(false);setSearchOpen(false);search.current?.clear();setCompareOpen(false);setSheet('half')
     if(!inTopic&&!distribution){enableFor(s.card);if(s.card.region)setView(s.card.region)}
     if(s.transport)setLayers(l=>({...l,[transportClasses[s.transport!.kind].layer]:true}))
     if(fly){
@@ -493,12 +481,12 @@ export default function App(){
       locateWhenReady(nearby?{...s,card:{...s.card,mapZoom:8}}:s)
     }
   }
-  function pickResult(result:Knowledge|GeoProperties|ReadingHit|CoordinateHit){
+  function pickResult(result:SearchHit,route?:TransportRoute){
     if(result.id.startsWith('coordinate:')){
       const {coordinate}=result as CoordinateHit
       pushNavigation();cancelSharedPlace();setStudyScreen('map');setMode('explore')
       setSelection(null);setCompareOpen(false);setPanelOpen(false);setMobileLayers(false)
-      setSearchOpen(false);setQuery('');setProbe({coordinates:coordinate})
+      setSearchOpen(false);search.current?.clear();setProbe({coordinates:coordinate})
       const target={...camera,center:coordinate,zoom:Math.max(6,camera.zoom)}
       if(atlas.current)atlas.current.reframe(null,target)
       else {setMapStartCamera(target);pendingMapView.current=handle=>handle.reframe(null,target)}
@@ -506,33 +494,32 @@ export default function App(){
     }
     if('topic' in result){
       const hit=result as ReadingHit
-      setQuery('');openReading(hit.topic,hit.sectionId)
+      search.current?.clear();openReading(hit.topic,hit.sectionId)
       return
     }
     if(result.id.startsWith('transport-')){
-      const route=routeIndex.data?.find(r=>r.id===result.id)
       if(route)pick(transportSelection(route))
       return
     }
     if('summary' in result)pick({card:result as Knowledge})
     else{const p=result as GeoProperties;pick({card:matchCard(p)||dataCard(p,p.center||camera.center,sourceFor(p)),featureId:p.id,source:sourceFor(p),geographic:true})}
   }
-  async function resolveSelection(id:string,featureId?:string):Promise<Selection|null>{
-    if(id.startsWith('transport-'))return resolveTransport(id)
+  async function resolveSelection(id:string,saved?:SavedView):Promise<Selection|null>{
+    if(id.startsWith('transport-'))return resolveTransport(id,saved?.placeCoordinates)
     const card=cardsById.get(id)
-    if(card&&!featureId)return {card}
+    if(card)return restoreExternalSelection(card,saved?.featureId,saved?.subtype,saved?.placeCoordinates)
     const reference=monthly.data?.places.find(p=>p.id===id)
-    if(reference&&!featureId)return {card:climateReference(reference)}
-    if(id.startsWith('climate-place-')&&!featureId){
+    if(reference)return {card:climateReference(reference)}
+    if(id.startsWith('climate-place-')){
       const data=await readLocalJson<ClimateSeries>('data/learning-climate.json')
       const place=data.places.find(p=>p.id===id)
       return place?{card:climateReference(place)}:null
     }
     // The map owns the source-to-ID mapping and loads disabled layers on demand.
-    const found=await atlas.current?.resolveFeature(featureId||id)
-    if(!found)return card?{card}:null
+    const found=await atlas.current?.resolveFeature(id)
+    if(!found)return null
     const {properties:p,source}=found
-    return {card:card||matchCard(p)||dataCard(p,p.center||camera.center,source),featureId:p.id,source,geographic:true}
+    return {card:matchCard(p)||dataCard(p,p.center||camera.center,source),featureId:p.id,source,geographic:true}
   }
   async function pickId(id:string){
     cancelSharedPlace()
@@ -578,7 +565,7 @@ export default function App(){
   function goHome(){
     setStudyScreen('map');setReaderReturn(false)
     atlas.current?.clearMeasurement()
-    pushNavigation();setMemberTrail([]);setTab('explore');setMobileLayers(false);setExplorerOpen(true);setExplorerPinned(false);setPanelOpen(false);setMode('explore');setPractice(null);setQuery('');setActiveCategory('all');setDiscoveryBatch(0);setSheet('half')
+    pushNavigation();setMemberTrail([]);setTab('explore');setMobileLayers(false);setExplorerOpen(true);setExplorerPinned(false);setPanelOpen(false);setMode('explore');setPractice(null);search.current?.clear();setActiveCategory('all');setVisibleOnly(false);setDiscoveryBatch(0);setSheet('half')
     cancelSharedPlace()
     history.replaceState(history.state,'',location.pathname+location.search);hashApplied.current='';setUrlHash('')
     setView('china');setSelection(null);setProbe(null);setCompareOpen(false);setActiveTopic(null);setTopicLibrary(true);setTopicScope('all');setTopicGroup('all');setTopicQuery('');setMoreOpen(false);setSearchOpen(false);setLayers(l=>singleOverlay(l,null));void atlas.current?.showRelations([],{fit:false})
@@ -597,6 +584,7 @@ export default function App(){
   function favorite(){
     if(!selection)return
     const id=selection.card.id
+    if(!favorites.includes(id)&&preferenceWriter.current().favorites.length>=1000){setToast('收藏已达 1000 个，请先整理收藏。');return}
     setPlaceNames(names=>({...names,[id]:selection.card.name}))
     setFavorites(f=>favorites.includes(id)?f.filter(i=>i!==id):[...new Set([...f,id])]);setToast(favorites.includes(id)?'已移出收藏':'已收藏这个地方')
   }
@@ -629,9 +617,8 @@ export default function App(){
     setSelection(null);setPanelOpen(true);setMode('explore');setPractice(null);setSheet('half')
     atlas.current?.reframe(null,savedCamera,savedDisplay)
     try{
-      const selected=saved.place?await resolveSelection(saved.place,saved.featureId):null
+      const s=saved.place?await resolveSelection(saved.place,saved):null
       if(request!==pendingPickIdRequest.current)return
-      const s=selected?{...selected,...(saved.subtype?{subtype:saved.subtype}:{}),...(saved.placeCoordinates?{card:{...selected.card,coordinates:restorePlaceCoordinates(selected.card,saved.placeCoordinates)}}:{})}:null
       setSelection(s);atlas.current?.reframe(s,savedCamera,savedDisplay)
       setToast(saved.place&&!s?'地图已恢复，但未找到保存的地点。':'已恢复保存的视图')
     }catch{if(request===pendingPickIdRequest.current)setToast('地图已恢复，地点资料加载失败；可再次打开这个视图重试。')}
@@ -646,6 +633,10 @@ export default function App(){
   }
   function addCollection(){
     if(!collectionName.trim()){setToast('先为这组收藏起个名字。');return}
+    if(preferenceWriter.current().collections.length>=recordLimit){
+      setToast('已有 '+recordLimit+' 个主题集合，请先删除不用的集合。')
+      return
+    }
     setCollections(c=>[...c,{id:'collection-'+newNavigationEntryId(),name:collectionName.trim().slice(0,80),places:[...favorites]}]);setCollectionName('');setToast('已将当前收藏保存为主题集合')
   }
   function exportRecords(){
@@ -657,14 +648,15 @@ export default function App(){
   async function importRecords(file?:File){
     if(!file)return
     try{
-      if(file.size>2_000_000)throw new Error('记录文件过大')
-      const raw=JSON.parse(await file.text());if(raw.format!=='terra-atlas-records'||!raw.preferences)throw new Error('请使用山河图导出的记录文件')
-      const p=parsePreferences(raw.preferences)
-      const stored=preferenceWriter.importRecords(p)
+      if(file.size>16*1024*1024)throw new Error('记录文件超过 16 MiB，未导入任何记录。')
+      const incoming=parseRecordBackup(await file.text())
+      const conflicts=countNoteConflicts(preferenceWriter.current(),incoming)
+      const stored=preferenceWriter.importRecords(incoming)
       setStorageWarning(!stored)
       setReadingProgress(current=>mergeReadingProgress(current,preferenceWriter.current().readingProgress))
-      setToast(stored?'已合并收藏、阅读进度与保存视图':storageMessage)
-    }catch(e){setToast(e instanceof Error?e.message:'记录未能导入')}
+      setUndo(null)
+      setToast(!stored?storageMessage:conflicts?'已合并记录，'+conflicts+' 处笔记或批注不同，已保留本机内容。':'已合并收藏、阅读进度与保存视图')
+    }catch(e){setUndo(null);setToast(e instanceof Error?e.message:'记录未能导入')}
     if(importInput.current)importInput.current.value=''
   }
   async function share(){
@@ -706,10 +698,11 @@ export default function App(){
     setDisplay(hashDisplay)
     const reference=monthly.data?.places.find(p=>p.id===id)
     const card=(id?cardsById.get(id):null)||(reference?climateReference(reference):null)
-    const p=catalog.find(p=>p.id===id||p.id===params.get('feature'))
+    const p=catalog.find(p=>p.id===id)
     let selected:Selection|null=null
+    const climatePoint=card?.category==='climate'&&params.has('plng')&&params.has('plat')&&(params.has('feature')||params.has('subtype'))
     if(card){
-      selected={card:{...card,coordinates:restorePlaceCoordinates(card,coordinatesFor(card.coordinates))},...(params.get('feature')?{featureId:params.get('feature')!,source:sourceForId(params.get('feature')!)}:{}),...(params.get('subtype')?{subtype:params.get('subtype')!}:{})}
+      if(!climatePoint)selected=restoreCardSelection(card,params.get('feature'),params.get('subtype'))
     }else if(p)selected={card:matchCard(p)||dataCard(p,p.center||camera.center,sourceFor(p)),source:sourceFor(p),featureId:p.id,geographic:true}
     setSelection(selected);setMemberTrail([]);setPanelOpen(true);setProbe(null);setCompareOpen(false);setExplorerOpen(true);setSheet('half');setSearchOpen(false);setMobileLayers(false)
     const enabled=params.has('layers')?new Set((params.get('layers')||'').split(',')):null
@@ -725,6 +718,7 @@ export default function App(){
     if(id&&!selected){
       const isCurrent=()=>sharedPlaceRequest.current===request&&location.hash===hash&&atlas.current===handle
       const resolve=async():Promise<Selection|null>=>{
+        if(card&&climatePoint)return restoreExternalSelection(card,params.get('feature'),params.get('subtype'),coordinatesFor(card.coordinates))
         if(id.startsWith('transport-')){
           const selection=await resolveTransport(id)
           return selection?{...selection,card:{...selection.card,coordinates:coordinatesFor(selection.card.coordinates)}}:null
@@ -732,21 +726,16 @@ export default function App(){
         if(id.startsWith('climate-place-')){
           const series=await readLocalJson<ClimateSeries>('data/learning-climate.json')
           const place=series.places.find(p=>p.id===id)
-          return place?{card:{...climateReference(place),coordinates:coordinatesFor(place.coordinates)}}:null
+          return place?{card:climateReference(place)}:null
         }
-        for(const featureId of new Set([id,params.get('feature')].filter((v):v is string=>!!v))){
-          const found=await handle.resolveFeature(featureId)
-          if(!isCurrent())return null
-          if(found){
-            const {properties:p,source}=found
-            if(source==='climate'){
-              const card=knowledge.find(k=>k.id===`climate-${String(p.family).toLowerCase()}`)
-              if(card)return {card:{...card,coordinates:coordinatesFor(p.center||camera.center)},source,featureId:p.id,subtype:`${p.code} · ${p.name}`}
-            }
-            return {card:matchCard(p)||dataCard(p,p.center||camera.center,source),source,featureId:p.id,geographic:true}
-          }
+        const found=await handle.resolveFeature(id)
+        if(!found||!isCurrent())return null
+        const {properties:p,source}=found
+        if(source==='climate'){
+          const card=cardsById.get('climate-'+String(p.family).toLowerCase())
+          if(card)return restoreExternalSelection(card,p.id,null,coordinatesFor(p.center||card.coordinates))
         }
-        return null
+        return {card:matchCard(p)||dataCard(p,p.center||camera.center,source),source,featureId:p.id,geographic:true}
       }
       const restorePlace=()=>{void resolve().then(s=>{
         if(!isCurrent())return
@@ -773,9 +762,13 @@ export default function App(){
   }
   function onCatalog(items:GeoProperties[]){setLoadedFeatures(items)}
   function openReading(t:Topic,sectionId?:string){
-    if(sectionId){reportReading(t.id,{sectionId,offset:0,updatedAt:Date.now()});setReaderSession(value=>value+1)}
     if(activeTopic!==t.id)startTopic(t)
     else pushNavigation()
+    if(sectionId){
+      history.replaceState(history.state,'',topicPath(t.id)+'#'+sectionId)
+      reportReading(t.id,{sectionId,offset:0,updatedAt:Date.now()})
+      setReaderSession(value=>value+1)
+    }
     cancelSharedPlace();setReaderTopicId(t.id);setStudyScreen('article');setReaderReturn(false);setMobileLayers(false);setSearchOpen(false);setMoreOpen(false);setMapSettingsOpen(false)
   }
   function returnToReading(){if(readerTopicId){
@@ -947,7 +940,7 @@ export default function App(){
     for(const element of elements)element.inert=mobileLayout&&(mobileLayers||mapSettingsOpen)
     return()=>{for(const element of elements)element.inert=false}
   },[mobileLayout,mobileLayers,mapSettingsOpen,selection,compareOpen,probe,practice,mode])
-  const detail=selection&&panelOpen&&!compareOpen&&!probe?<Suspense fallback={<aside className={`knowledge-panel panel sheet-${sheet}${topic&&tab!=='explore'?' embedded':' mobile-reading-sheet'}`} aria-busy="true"><p role="status">正在打开地点资料…</p></aside>}><KnowledgePanel embedded={!!topic&&tab!=='explore'} selection={selection} note={notes[selection.card.id]||''} onNote={text=>setNotes(previous=>{
+  const detail=selection&&panelOpen&&!compareOpen&&!probe?<LoadBoundary label="地点资料" floating><Suspense fallback={<aside className={`knowledge-panel panel sheet-${sheet}${topic&&tab!=='explore'?' embedded':' mobile-reading-sheet'}`} aria-busy="true"><p role="status">正在打开地点资料…</p></aside>}><KnowledgePanel embedded={!!topic&&tab!=='explore'} selection={selection} note={notes[selection.card.id]||''} onNote={text=>setNotes(previous=>{
     const next={...previous}
     if(text)next[selection.card.id]=text
     else delete next[selection.card.id]
@@ -957,7 +950,7 @@ export default function App(){
       if(layer)setLayers(current=>({...current,[layer]:true}))
       if(mobileLayout)changeSheet('peek')
       requestAnimationFrame(()=>atlas.current?.reframe(null,target,display))
-    }} onClimate={setArticle} onReadTopic={id=>{const entry=topicForSelection(id);if(entry)openReading(entry)}}/></Suspense>:null
+    }} onClimate={setArticle} onReadTopic={id=>{const entry=topicForSelection(id);if(entry)openReading(entry)}}/></Suspense></LoadBoundary>:null
 
   const renderLayerRow=(key:LayerKey)=>{const layer=layerInfo[key],Icon=layer.icon;return <label key={key} className={['layer-row',layers[key]?'enabled':''].join(' ')}><span className={'layer-icon '+key}><Icon size={18} strokeWidth={1.6}/></span><span className="layer-copy"><strong>{layer.name}</strong><small>{layer.description}</small></span><input type="checkbox" aria-label={layer.label+'图层'} checked={layers[key]} onChange={()=>toggleLayer(key)}/><span className="toggle"/></label>}
 
@@ -988,19 +981,9 @@ export default function App(){
 
   </div>
 
-  const discoveries=<section className="nearby-exploration" aria-label="附近探索">
-    <div className="nearby-heading"><h2><Compass size={16}/>{selection?'接着探索':'从附近开始'}</h2><button disabled={!list.length}  aria-label="随机探索一个地方" onClick={()=>{const pool=list.filter(k=>k.id!==selection?.card.id);if(pool.length)pick({card:pool[Math.floor(Math.random()*pool.length)]})}}><Shuffle size={14}/>随机去一处</button></div>
-    <p>移动地图，优先发现附近有讲解的地方。</p>
-    <div className="suggestions">{suggestions.slice(0,3).map(k=><button key={k.id} onClick={()=>pick({card:k})}><span className="suggestion-dot" style={{background:categoryInfo[k.category].color}}/><span><strong>{k.name}</strong><small>{categoryInfo[k.category].name} · {k.location.split('。')[0].slice(0,26)}</small></span><ArrowRight size={14}/></button>)}</div>
-    <div className="discovery-actions"><button onClick={()=>{setDiscoveryBatch(batch=>batch+1);requestAnimationFrame(()=>topicScrollRef.current?.querySelector('.discovery-panel .suggestions>button')?.scrollIntoView({block:'nearest'}))}} disabled={list.filter(k=>k.id!==selection?.card.id).length<=3}><Shuffle size={14}/>换一批</button><span aria-live="polite">{list.length?`当前范围共 ${list.length} 处精选内容`:'当前范围暂无这类内容，可换个分类或查看全球。'}</span></div>
-    <details className="nearby-filters"><summary>筛选附近内容 · {activeCategory==='all'?'全部':categoryInfo[activeCategory].name}</summary><div className="category-filter">{(['all','mountains','terrain','rivers','lakes','regions','human','population','religion','language'] as const).map(c=><button aria-pressed={activeCategory===c} key={c} onClick={()=>{setActiveCategory(c);setDiscoveryBatch(0)}}>{c==='all'?'全部':categoryInfo[c].name}</button>)}</div></details>
-    <DiscoveryQuestions bounds={bounds} center={camera.center} appearance={resolvedAppearance} onExplore={target=>{
-      exitTopic();setPanelOpen(false);setMode('explore');setLayers(l=>({...l,rivers:true,lakes:true}))
-      atlas.current?.reframe(null,target,display)
-    }}/>
-  </section>
 
-  const mapStatus=(status==='loading'||error||sharedPlaceError)&&<div className={'map-status panel '+(error||sharedPlaceError?'error':'')} role="status">{status==='loading'?<><span className="loading-dot"/>正在打开地图…</>:error?<><Info size={16}/><span>{status}</span><button onClick={retryMap}>重试</button></>:<><Info size={16}/><span>{sharedPlaceError}</span>{retrySharedPlace.current&&<button onClick={retryMap}>重试</button>}<button aria-label="关闭分享提示" onClick={()=>setSharedPlaceError('')}>关闭</button></>}</div>
+
+  const mapStatus=status!==mapModuleError&&(status==='loading'||error||sharedPlaceError)&&<div className={'map-status panel '+(error||sharedPlaceError?'error':'')} role="status">{status==='loading'?<><span className="loading-dot"/>正在打开地图…</>:error?<><Info size={16}/><span>{status}</span><button onClick={retryMap}>重试</button></>:<><Info size={16}/><span>{sharedPlaceError}</span>{retrySharedPlace.current&&<button onClick={retryMap}>重试</button>}<button aria-label="关闭分享提示" onClick={()=>setSharedPlaceError('')}>关闭</button></>}</div>
 
   const renderTopicPanel=(library:boolean)=><TopicPanel readingProgress={readingProgress} mapMode={studyScreen==='map'} scope={topicScope} query={topicQuery} topic={topic} library={library} group={topicGroup} selection={panelOpen&&!compareOpen&&!probe?selection:null} controls={topicControls} learningTools={topic&&['earth-seasons','earth-map-reading'].includes(topic.id)?<Suspense fallback={<p role="status">正在加载观察工具…</p>}><EarthLab topicId={topic.id}/></Suspense>:null} detail={detail} onScope={setTopicScope} onQuery={setTopicQuery} onGroup={setTopicGroup} onStart={startTopic} onRead={openReading} onLibrary={showMapTopicLibrary} onBack={previousMember} canGoBack={memberTrail.length>0} onShowMap={showTopicMap} onExit={exitTopic} onPick={pickId} onOverview={topicOverview} onSave={saveView} onShare={()=>void share()} sheet={sheet} onSheet={changeSheet}/>
   return <div className="app" data-study-screen={studyScreen} style={{'--map-attribution-height':`${attributionHeight}px`} as CSSProperties} data-map-status={status} data-detail-status={onlineStatus.detail} data-terrain-status={onlineStatus.terrain}>
@@ -1008,9 +991,9 @@ export default function App(){
       <button className="brand" onClick={goHome} aria-label="山河图首页"><span className="brand-mark"><Mountain size={25} strokeWidth={1.4}/><span/></span><span><strong>山河图</strong><small>TERRA ATLAS</small></span></button>
       <nav className="study-navigation" aria-label="浏览方式"><button aria-current={studyScreen==='map'?'page':undefined} onClick={showMapScreen}>看地图</button><a href={topicsPath} aria-current={studyScreen!=='map'?'page':undefined} onClick={event=>followTopicLink(event,showTopicLibrary)}>学主题</a></nav>
       <div className="map-view-actions" role="group" aria-label="地图定位"><button onClick={()=>focusMap('china')} title="将地图定位到中国"><MapPin size={14}/>定位中国</button><button onClick={()=>focusMap('world')} title="查看全球地图"><Globe2 size={14}/>全球视野</button></div>
-      <div className={`search-box ${mobileLayout&&searchOpen?'mobile-search-open':''}`} ref={searchBox} onBlur={event=>{if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget))setSearchOpen(false)}}><Search size={18}/><input ref={input} role="combobox" aria-autocomplete="list" aria-expanded={searchOpen&&!!query.trim()} aria-controls={searchOpen&&query.trim()?"place-search-results":undefined} aria-activedescendant={searchOpen&&query.trim()&&allResults[searchIndex]?`place-result-${searchIndex}`:undefined} aria-label="搜索地理对象" placeholder={mobileLayout&&!searchOpen?'搜索':'搜索地点、线路、专题或坐标…'} value={query} onFocus={()=>{setSearchOpen(true);setMoreOpen(false)}} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);setMoreOpen(false);setSearchIndex(0)}} onKeyDown={e=>{if(e.nativeEvent.isComposing)return;if(e.key==='ArrowDown'){e.preventDefault();setSearchIndex(i=>Math.max(0,Math.min(i+1,allResults.length-1)))}if(e.key==='ArrowUp'){e.preventDefault();setSearchIndex(i=>Math.max(0,i-1))}if(e.key==='Enter'&&allResults[searchIndex])pickResult(allResults[searchIndex])}}/>{query?<button className="icon-button search-clear" aria-label="清空搜索" onClick={()=>{setQuery('');input.current?.focus()}}><X size={16}/></button>:<kbd>⌘ K</kbd>}{mobileLayout&&searchOpen&&<button className="icon-button search-close" aria-label="关闭搜索" onClick={()=>{setSearchOpen(false);moreTrigger.current?.focus({preventScroll:true})}}><ChevronLeft size={20}/></button>}
-        {searchOpen&&query.trim()&&<div className="search-results" id="place-search-results" role="listbox" aria-label="搜索结果">{allResults.length?allResults.map((r,i)=><button key={r.id} id={`place-result-${i}`} role="option" aria-selected={searchIndex===i} tabIndex={-1} onMouseDown={event=>event.preventDefault()} className={searchIndex===i?'focused':''} onClick={()=>pickResult(r)}><SearchResultLabel result={r}/><ArrowRight size={15}/></button>):(!gazetteer.data&&!gazetteer.error||!routeIndex.data&&!routeIndex.error)?<div className="empty-result" role="status">正在读取搜索索引…</div>:<div className="empty-result"><Search size={22}/><strong>没有找到“{query}”</strong><span>试试中文、英文名称或主题，如“昆仑山”“人口”“Alps”。</span></div>}{gazetteer.error&&<button type="button" onClick={gazetteer.retry}>重试地名索引</button>}{routeIndex.error&&<button type="button" className="text-button" onClick={routeIndex.retry}>重试线路索引</button>}<div className="search-foot">↑ ↓ 选择，Enter 打开 · 坐标可输入经度、纬度</div></div>}
-      </div>
+      <AtlasSearch ref={search} mobile={mobileLayout} open={searchOpen} catalog={catalog}
+        languagePoints={modes.languageMode==='points'} gazetteer={gazetteer} monthly={monthly}
+        onOpen={()=>{setSearchOpen(true);setMoreOpen(false)}} onClose={closeSearch} onPick={pickResult}/>
       <div className="header-more-wrap" ref={headerMore} onBlur={event=>{
         // A breakpoint can hide the focused control before the layout effect runs.
         if(event.target instanceof HTMLElement&&!event.target.getClientRects().length){
@@ -1024,13 +1007,13 @@ export default function App(){
       </div>
     </header>
     <main data-book-review={!!bookPage||undefined} inert={studyScreen!=='map'} className="map-stage" data-route-open={routeOpen||undefined} data-reading-sheet={readingSheetOpen&&!mapSettingsOpen?sheet:undefined} data-side-panel={sidePanel} data-map-settings={mapSettingsOpen||undefined}>
-      <Suspense fallback={null}>{mapStarted&&<AtlasMap appearance={resolvedAppearance} key={retry} topic={topic} layers={layers} opacity={opacity} camera={mapStartCamera} selection={selection} selectedTransportId={selection?.transport?.id} onTransportSelect={pickTransport} thematic={thematic} display={display} onOnlineStatus={setOnlineStatus} onBasinStatus={setBasinStatus} mode={mode} onSelect={s=>pick(s,false)} onCamera={next=>setCamera(previous=>
+      <LoadBoundary label="地图" floating onFailure={()=>setStatus(mapModuleError)}><Suspense fallback={null}>{mapStarted&&<AtlasMap appearance={resolvedAppearance} key={retry} topic={topic} layers={layers} opacity={opacity} camera={mapStartCamera} selection={selection} selectedTransportId={selection?.transport?.id} onTransportSelect={pickTransport} thematic={thematic} display={display} onOnlineStatus={setOnlineStatus} onBasinStatus={setBasinStatus} mode={mode} onSelect={s=>pick(s,false)} onCamera={next=>setCamera(previous=>
         Math.abs(previous.center[0]-next.center[0])<1e-8&&Math.abs(previous.center[1]-next.center[1])<1e-8&&
-        previous.zoom===next.zoom&&(previous.bearing??0)===(next.bearing??0)&&(previous.pitch??0)===(next.pitch??0)?previous:next)} onReady={ready} onStatus={setStatus} onCatalog={onCatalog} onVisible={setBounds} onProbe={p=>{cancelSharedPlace();setProbe(p);setPanelOpen(false);setCompareOpen(false);setMobileLayers(false)}} onMeasurement={setMeasurement}/>}</Suspense>
+        previous.zoom===next.zoom&&(previous.bearing??0)===(next.bearing??0)&&(previous.pitch??0)===(next.pitch??0)?previous:next)} onReady={ready} onStatus={setStatus} onCatalog={onCatalog} onVisible={setBounds} onProbe={p=>{cancelSharedPlace();setProbe(p);setPanelOpen(false);setCompareOpen(false);setMobileLayers(false)}} onMeasurement={setMeasurement}/>}</Suspense></LoadBoundary>
       <div className="map-vignette"/>
-      {routeStarted&&<Suspense fallback={routeOpen?<div className="map-status" role="status">正在打开路线编辑器…</div>:null}>
+      {routeStarted&&<LoadBoundary label="路线编辑器" floating><Suspense fallback={routeOpen?<div className="map-status" role="status">正在打开路线编辑器…</div>:null}>
         <RoutePlanner appearance={resolvedAppearance} host={atlas.current?.map??null} open={routeOpen} onCollapse={collapseRoute}/>
-      </Suspense>}
+      </Suspense></LoadBoundary>}
       <aside id="explorer-panel" ref={topicPanelRef} inert={mobileLayout&&mapSettingsOpen} className={['explorer','panel',mobileLayers?'mobile-open':'',topicReaderOpen?'topic-active mobile-reading-sheet sheet-'+sheet:'',desktopExplorerCollapsed?'desktop-collapsed':''].join(' ')} aria-label="探索与主题">
         {topicReaderOpen&&<MobileSheetHandle sheet={sheet} title={selection?.card.name||topic!.title} panelRef={topicPanelRef} scrollRef={topicScrollRef} onSheet={changeSheet} contentId="topic-reading-content"/>}
         <div className="panel-tabs"><button aria-pressed={tab==='explore'} onClick={showDiscoveries}><Compass size={14}/>随便看看</button><button aria-pressed={tab==='topics'} onClick={showMapTopicLibrary}><BookOpen size={14}/>主题地图</button><button aria-pressed={tab==='saved'} onClick={()=>showExplorerTab('saved')}><Bookmark size={14}/>收藏{favorites.length>0&&<sup>{favorites.length}</sup>}</button><button className="mobile-only icon-button" aria-label="关闭探索面板" onClick={closeExplorer}><X size={17}/></button><button className="desktop-only pin-explorer icon-button" aria-label="固定探索面板" aria-pressed={explorerPinned} title={explorerPinned?'取消固定，阅读地点时自动收起':'固定探索面板，阅读地点时保持展开'} onClick={()=>setExplorerPinned(value=>!value)}><Pin size={15}/></button><button className="desktop-only collapse-explorer icon-button" aria-label="收起探索面板" onClick={()=>setExplorerOpen(false)}><ChevronLeft size={17}/></button></div>
@@ -1038,8 +1021,16 @@ export default function App(){
         <div className="explorer-scroll" ref={topicScrollRef} id="topic-reading-content" inert={mobileLayout&&topicReaderOpen&&sheet==='peek'}>
           {tab==='topics'&&studyScreen==='map'&&renderTopicPanel(topicLibrary)}
           {tab==='explore'&&<div className="discovery-panel">{recentReading&&<a className="resume-reading" href={topicPath(recentReading.id)} onClick={event=>followTopicLink(event,()=>openReading(recentReading))}><BookOpen size={16}/><span>继续上次阅读 · {recentReading.title}</span><ArrowRight size={14}/></a>}
-            <div className="discovery-scope" role="group" aria-label="随便看看范围">{(['china','world'] as const).map(scope=><button key={scope} aria-pressed={view===scope} onClick={()=>{setView(scope);setDiscoveryBatch(0)}}>{scope==='china'?'中国':'全球'}</button>)}</div>
-            {discoveries}
+            <NearbyExploration candidates={candidates} suggestions={suggestions} hasSelection={!!selection}
+              category={activeCategory} view={view} visibleOnly={visibleOnly}
+              onView={scope=>{setView(scope);setDiscoveryBatch(0)}}
+              onVisibleOnly={enabled=>{setVisibleOnly(enabled);setDiscoveryBatch(0)}}
+              onCategory={category=>{setActiveCategory(category);setDiscoveryBatch(0)}}
+              onNext={()=>setDiscoveryBatch(batch=>batch+1)} onPick={card=>pick({card})}/>
+            <DiscoveryQuestions bounds={bounds} center={camera.center} appearance={resolvedAppearance} onExplore={target=>{
+              exitTopic();setPanelOpen(false);setMode('explore');setLayers(l=>({...l,rivers:true,lakes:true}))
+              atlas.current?.reframe(null,target,display)
+            }}/>
             <HomeRouteCard onOpen={openRoute} base={import.meta.env.BASE_URL}/>
             {view==='china'&&(transportVisible?<section className="transport-switches" aria-label="中国交通路网">
               <div><strong><Route size={16}/>中国交通路网</strong><button onClick={()=>showTransportNetwork('china',{preserveFilters:true})}>全国视野</button></div>
@@ -1054,7 +1045,7 @@ export default function App(){
             {topic&&<button className="topic-resume" onClick={resumeTopic}><BookOpen size={15}/><span>继续主题 · {topic.title}</span><ArrowRight size={14}/></button>}
           </div>}
           {tab==='saved'&&<>
-            <div className="explorer-intro"><p>保存在当前浏览器。<br/>导出文件可以在另一台设备导入。</p></div>
+            <div className="explorer-intro"><p>保存在当前浏览器。<br/>导入时会保留本机已有的笔记和批注。</p></div>
             <div className="record-actions"><button onClick={exportRecords}><Download size={14}/>导出记录</button><button onClick={()=>importInput.current?.click()}><Upload size={14}/>导入记录</button><input ref={importInput} type="file" accept=".json,application/json" hidden aria-label="导入探索记录文件" onChange={e=>void importRecords(e.target.files?.[0])}/></div>
             <div className="section-label"><Bookmark size={14}/><span>收藏地点</span><small>{favorites.length}</small></div>
             <div className="saved-list">{favorites.length?favorites.map(id=>{const k=cardsById.get(id),p=catalog.find(p=>p.id===id),r=monthly.data?.places.find(p=>p.id===id);return <div key={id}><button onClick={()=>pickId(id)}><MapPin size={14}/><span>{k?.name||p?.name||r?.name||placeNames[id]||'已保存的地理对象'}</span></button><button className="icon-button" aria-label={'移除收藏 '+(k?.name||p?.name||placeNames[id]||id)} onClick={()=>{const index=favorites.indexOf(id);setFavorites(f=>f.filter(v=>v!==id));setUndo({message:'已移除收藏',restore:()=>setFavorites(f=>f.includes(id)?f:[...f.slice(0,index),id,...f.slice(index)])})}}><Trash2 size={13}/></button></div>}):<p className="empty-saved">打开地点卡片，收藏想继续研究的地方。</p>}</div>
@@ -1067,14 +1058,14 @@ export default function App(){
             <div className="saved-list">{savedViews.length?savedViews.map(v=><div key={v.id}><button onClick={()=>restore(v)}><MapPin size={14}/><span>{v.name}</span></button><button className="icon-button" aria-label={'删除视图 '+v.name} onClick={()=>{const index=savedViews.indexOf(v);setSavedViews(a=>a.filter(x=>x.id!==v.id));setUndo({message:'已删除视图',restore:()=>setSavedViews(a=>a.some(x=>x.id===v.id)?a:[...a.slice(0,index),v,...a.slice(index)].slice(0,40))})}}><Trash2 size={13}/></button></div>):<p className="empty-saved">主题、底图、辅助图层、透明度、地点和位置会一起保存。</p>}</div>
           </>}
         </div>
-        <div className="explorer-foot"><span><i/>本地资料 · 自由探索</span></div>
+
       </aside>
       {desktopExplorerCollapsed&&<button className="reopen-explorer panel desktop-only" aria-label="展开探索面板" onClick={()=>{setExplorerOpen(true);setExplorerPinned(true)}}><BookOpen size={16}/>探索</button>}
       {(!topic||tab==='explore')&&detail}
       {((selection&&!panelOpen)||topic&&!panelOpen)&&(!mobileLayout||!topic)&&!probe&&!compareOpen&&<button className="reopen-card panel" onClick={()=>{setPanelOpen(true);if(topic&&tab!=='explore'){setTab('topics');setTopicLibrary(false)}}}><BookOpen size={14}/>{tab==='explore'?selection?.card.name:topic?.title||selection?.card.name}<ArrowDown size={13}/></button>}
-      {probe&&<Suspense fallback={<p className="map-status" role="status">正在加载点查…</p>}><ProbePanel probe={probe} atlas={atlas.current} onClose={()=>setProbe(null)} onClimate={probeClimate} onPlace={pickId}/></Suspense>}
-      {finder!==null&&<Suspense fallback={null}><ClimateFinder initialId={finder} onClose={()=>setFinder(null)} onCompare={(a,b,month)=>{if(month!==undefined)setCompareMonth(month);setFinder(null);openCompare();setCompareIds([a,b])}}/></Suspense>}
-      {bookEditor&&<Suspense fallback={null}><ObservationBooks startAt={bookEditor} books={books} views={savedViews} update={setBooks} annotate={(id,observation)=>setSavedViews(items=>items.map(v=>v.id===id?{...v,observation}:v))} onRead={readBook} onClose={()=>setBookEditor(null)}/></Suspense>}
+      {probe&&<LoadBoundary label="点查" floating><Suspense fallback={<p className="map-status" role="status">正在加载点查…</p>}><ProbePanel probe={probe} atlas={atlas.current} onClose={()=>setProbe(null)} onClimate={probeClimate} onPlace={pickId}/></Suspense></LoadBoundary>}
+      {finder!==null&&<LoadBoundary label="气候筛选" floating><Suspense fallback={null}><ClimateFinder initialId={finder} onClose={()=>setFinder(null)} onCompare={(a,b,month)=>{if(month!==undefined)setCompareMonth(month);setFinder(null);openCompare();setCompareIds([a,b])}}/></Suspense></LoadBoundary>}
+      {bookEditor&&<LoadBoundary label="观察册" floating><Suspense fallback={null}><ObservationBooks startAt={bookEditor} books={books} views={savedViews} update={setBooks} annotate={(id,observation)=>setSavedViews(items=>items.map(v=>v.id===id?{...v,observation}:v))} onRead={readBook} onClose={()=>setBookEditor(null)}/></Suspense></LoadBoundary>}
       {bookReview&&book&&bookPage&&<aside className="book-review panel" aria-label="翻阅地图观察册">
         <header><h3>{book.name}</h3><button aria-label="结束翻阅" className="icon-button" onClick={()=>{setBookReview(null);showExplorerTab('saved');setBookEditor({bookId:book.id,viewId:bookPage.id})}}><X size={17}/></button></header>
         <p>{pageNumber+1} / {bookPages.length} · {bookPage.name}</p>
@@ -1083,8 +1074,18 @@ export default function App(){
           {bookPage.observation&&<button aria-pressed={bookReview.showNote} onClick={()=>setBookReview({...bookReview,showNote:!bookReview.showNote})}>{bookReview.showNote?'隐藏批注':'查看批注'}</button>}
           <button disabled={pageNumber===bookPages.length-1} onClick={()=>readBook(book.id,bookPages[pageNumber+1].id)}>下一页</button></div>
       </aside>}
-      {compareOpen&&<Suspense fallback={<p className="map-status" role="status">正在加载对比…</p>}><ComparePanel month={compareMonth} setMonth={setCompareMonth} onFindClimate={setFinder} showingMap={mobileLayout&&compareMapVisible} onResume={()=>setCompareMapVisible(false)} ids={compareIds} additionalPlaces={compareSelections.map(place=>place.card)} onChange={setCompareIds} onClose={()=>{setCompareOpen(false);setPanelOpen(compareReturnPanel.current&&(!!selection||!!topic))}} onLocate={card=>{cancelSharedPlace();compareReturnPanel.current=true;const place=compareSelections.find(place=>place.card.id===card.id)||{card};setSelection(place);if(mobileLayout)setCompareMapVisible(true);locateWhenReady(place)}}/></Suspense>}
-      {practice&&practiceCard&&<aside className="practice-panel panel" aria-label="探索回顾"><div className="knowledge-top"><span>回顾 {practice.index+1} / {practice.ids.length}</span><button className="icon-button" aria-label="退出回顾" onClick={()=>setPractice(null)}><X size={17}/></button></div><div><h2>{practiceCard.name}</h2><p>{practiceCard.questions?.[0]||'它在哪里？它与周围地形、气候或人的生活有什么联系？'}</p>{practice.revealed&&<p className="practice-answer">{practiceCard.sections?.[0]?.body||practiceCard.formation}</p>}<button className="secondary-button" onClick={()=>{setPractice(p=>p?{...p,revealed:true}:p);atlas.current?.locate({card:practiceCard})}}>展开解释并在地图上看</button><button className="text-button" onClick={()=>practice.index+1<practice.ids.length?setPractice(p=>p?{...p,index:p.index+1,revealed:false}:p):(setPractice(null),setToast('回顾完成，可以继续探索'))}>{practice.index+1<practice.ids.length?'下一处':'完成回顾'}<ArrowRight size={14}/></button></div></aside>}
+      {compareOpen&&<LoadBoundary label="两地对比" floating><Suspense fallback={<p className="map-status" role="status">正在加载对比…</p>}><ComparePanel month={compareMonth} setMonth={setCompareMonth} onFindClimate={setFinder} showingMap={mobileLayout&&compareMapVisible} onResume={()=>setCompareMapVisible(false)} ids={compareIds} additionalPlaces={compareSelections.map(place=>place.card)} onChange={setCompareIds} onClose={()=>{setCompareOpen(false);setPanelOpen(compareReturnPanel.current&&(!!selection||!!topic))}} onLocate={card=>{cancelSharedPlace();compareReturnPanel.current=true;const place=compareSelections.find(place=>place.card.id===card.id)||{card};setSelection(place);if(mobileLayout)setCompareMapVisible(true);locateWhenReady(place)}}/></Suspense></LoadBoundary>}
+      {practice&&practiceCard&&<LoadBoundary label="探索回顾" floating>
+        <Suspense fallback={<p className="map-status" role="status">正在打开回顾…</p>}>
+          <PracticePanel card={practiceCard} current={practice.index+1} count={practice.ids.length}
+            revealed={practice.revealed} onClose={()=>setPractice(null)}
+            onReveal={()=>{setPractice({...practice,revealed:true});atlas.current?.locate({card:practiceCard})}}
+            onNext={()=>{
+              if(practice.index+1<practice.ids.length)setPractice({...practice,index:practice.index+1,revealed:false})
+              else {setPractice(null);setToast('回顾完成，可以继续探索')}
+            }}/>
+        </Suspense>
+      </LoadBoundary>}
       {mobileLayout&&studyScreen==='map'&&tab==='explore'&&!mobileLayers&&!readingSheetOpen&&!mapSettingsOpen&&recentReading&&<a className="home-reading-resume panel" href={topicPath(recentReading.id)} onClick={event=>followTopicLink(event,()=>openReading(recentReading))}><BookOpen size={16}/><span>继续上次阅读 · {recentReading.title}</span><ArrowRight size={14}/></a>}
       {mapSettingsOpen&&<aside id="map-layer-panel" ref={layerPanelRef} className="layer-panel panel" aria-labelledby="map-layer-heading">
         <div className="layer-panel-heading"><div><Layers size={17}/><h2 id="map-layer-heading">图层与底图</h2></div><button className="icon-button" aria-label="关闭图层面板" onClick={closeMapSettings}><X size={18}/></button></div>
@@ -1116,7 +1117,12 @@ export default function App(){
         if(kind==='family'){setThematic(current=>({...current,language:current.language===value?'all':value,languageId:'all'}));setLanguageQuery('')}
         if(kind==='language'){setThematic(current=>({...current,language:'all',languageId:current.languageId===value?'all':value}));setLanguageQuery('')}
       }}/>
-      {mobileLayout&&!mapSettingsOpen&&!mobileLayers&&!readingSheetOpen&&!compareOpen&&!probe&&!practice&&mode==='explore'&&<button ref={topicTrigger} className="topic-launch panel" aria-label="打开主题探索" aria-controls="explorer-panel" onClick={()=>tab==='explore'?showDiscoveries():topic?resumeTopic():showTopicLibrary()}><Compass size={18}/><span>{tab==='explore'?'随便看看':topic?'继续探索 · '+topic.title:'探索地图'}</span><ArrowRight size={15}/></button>}
+      {mobileLayout&&!mapSettingsOpen&&!mobileLayers&&!readingSheetOpen&&!compareOpen&&!probe&&!practice&&mode==='explore'&&<>
+        <button ref={topicTrigger} className="topic-launch panel" aria-label="打开主题探索" aria-controls="explorer-panel" onClick={()=>tab==='explore'?showDiscoveries():topic?resumeTopic():showMapTopicLibrary()}><Compass size={18}/><span>{tab==='explore'?'随便看看':topic?'继续探索 · '+topic.title:'探索地图'}</span><ArrowRight size={15}/></button>
+        {tab==='explore'&&!readerReturn&&<button className="topic-launch map-topic-shortcut panel" aria-controls="explorer-panel" onClick={showMapTopicLibrary}>
+          <Layers size={17}/>主题地图
+        </button>}
+      </>}
       {!mobileLayers&&mapStatus}
       <div ref={attribution} className="map-attribution"><span>Natural Earth · 局部高程 Mapzen/Tilezen</span>{display.basemap==='detail'&&onlineStatus.detail!=='error'&&onlineStatus.detail!=='off'&&<span className="online-map-attribution">详细地图：<a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span>}{display.terrain3d&&onlineStatus.terrain!=='error'&&onlineStatus.terrain!=='off'&&<span className="online-map-attribution">高程：<a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener noreferrer">Mapterhorn</a></span>}{transportVisible&&<span className="transport-attribution">交通 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap 贡献者</a> · ODbL</span>}{layers.climate&&<span>气候：Beck V3 · CC BY 4.0</span>}{layers.population&&<span>人口：JRC GHS-POP 2020</span>}{layers.language&&<span>语言：{modes.languageMode==='overview'?'Unicode CLDR 48':modes.languageMode==='points'?'Glottolog 5.3':'Glottography · 2007图集'}</span>}{layers.basins&&<span>流域：BasinATLAS · Linke et al. (2019) · CC BY 4.0</span>}{layers.plates&&<span>板块：USGS · Bird (2003)</span>}<button onClick={()=>setModal('sources')}>资料与许可</button></div>
       {studyScreen==='map'&&(undo||toast||storageWarning)&&<div className="toast panel" role="status"><Check size={15}/>{storageWarning?storageMessage:undo?undo.message:toast}{undo&&<button onClick={()=>{undo.restore();setUndo(null);setToast('已撤销删除')}}>撤销</button>}</div>}
@@ -1124,9 +1130,9 @@ export default function App(){
     </main>
     {studyScreen==='library'&&<section className="study-library" aria-label="学习主题目录">{renderTopicPanel(true)}</section>}
     {studyScreen!=='map'&&(toast||storageWarning)&&<div className="toast panel reading-toast" role="status"><Check size={15}/>{storageWarning?storageMessage:toast}</div>}
-    {readerTopic&&<Suspense fallback={studyScreen==='article'?<section className="topic-reading-page"><p className="reading-loading" role="status">正在打开专题…</p></section>:null}><TopicReader key={readerTopic.id+readerSession} topic={readerTopic} initialArticle={initialArticle?.id===readerTopic.id?initialArticle:undefined} visible={studyScreen==='article'} progress={readingProgress[readerTopic.id]} saved={savedTopics.includes(readerTopic.id)} onProgress={reportReading} onBack={()=>readingMap()} onLibrary={showTopicLibrary} onMap={readingMap} onRead={openReading} onSave={saveTopic} onShare={()=>void share()}/></Suspense>}
+    {readerTopic&&<LoadBoundary label="专题" floating><Suspense fallback={studyScreen==='article'?<section className="topic-reading-page"><p className="reading-loading" role="status">正在打开专题…</p></section>:null}><TopicReader key={readerTopic.id+readerSession} topic={readerTopic} initialArticle={initialArticle?.id===readerTopic.id?initialArticle:undefined} visible={studyScreen==='article'} progress={readingProgress[readerTopic.id]} saved={savedTopics.includes(readerTopic.id)} onProgress={reportReading} onBack={()=>readingMap()} onLibrary={showTopicLibrary} onMap={readingMap} onRead={openReading} onSave={saveTopic} onShare={()=>void share()}/></Suspense></LoadBoundary>}
     {(modal||article)&&<div className="modal-backdrop" onClick={()=>{setModal(null);setArticle(null)}}><div className="modal panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e=>e.stopPropagation()}><button className="modal-close icon-button" aria-label="关闭对话框" onClick={()=>{setModal(null);setArticle(null)}}><X size={20}/></button>
-      <Suspense fallback={<p id="modal-title" role="status">正在打开资料…</p>}><AtlasInfo article={article} modal={modal} onNote={setArticle} onLegend={()=>{setArticle(null);setModal('climate')}} onReadClimate={()=>{setArticle(null);setModal(null);openReading(topicForSelection('map-climate')!)}}/></Suspense>
+      <LoadBoundary label="背景资料"><Suspense fallback={<p id="modal-title" role="status">正在打开资料…</p>}><AtlasInfo article={article} modal={modal} onNote={setArticle} onLegend={()=>{setArticle(null);setModal('climate')}} onReadClimate={()=>{setArticle(null);setModal(null);openReading(topicForSelection('map-climate')!)}}/></Suspense></LoadBoundary>
     </div></div>}
   </div>
 }

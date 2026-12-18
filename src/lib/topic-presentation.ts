@@ -1,5 +1,5 @@
-import rawTopics from '../data/topics.json' with { type: 'json' }
-import rawKnowledge from '../data/knowledge.json' with { type: 'json' }
+import rawTopics from '../data/topic-index.json' with { type: 'json' }
+import rawKnowledge from '../data/place-index.json' with { type: 'json' }
 import rawBindings from '../data/feature-bindings.json' with { type: 'json' }
 import type { Knowledge, Topic } from '../types'
 

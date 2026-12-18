@@ -1,10 +1,10 @@
 {
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-12",
   "seasonSnowSourceManifest": "/data/season-snow.json",
   "riverTraceSourceManifest": "/data/river-trace/sources.json",
   "onlineMapSourceManifest": "/data/online-map-sources.json",
-  "contentCount": 224,
-  "scope": "个人自由探索：中国与世界224张精选自然及人文地理卡片、30种气候笔记、29个单选主题；按区域、地形、水系、气候、人口文化、资源交通及地球地图七类组织。",
+  "contentCount": 248,
+  "scope": "个人自由探索：中国与世界248张精选自然及人文地理卡片、30种气候笔记、29个单选主题；按区域、地形、水系、气候、人口文化、资源交通及地球地图七类组织。",
   "authoring": "根据公开一手及权威资料原创中文概括、解释与观察问题，未整篇转载文章或复制其他项目代码；每卡与笔记保留可核对来源。代表点不构成范围，量化事实标注年份、单位和统计口径。",
   "climateClassification": {
     "scheme": "Köppen–Geiger",
@@ -355,9 +355,9 @@
       "inputVersion": "Natural Earth v5.1.2 / 1:10m marine geography label polygons",
       "license": "Public domain",
       "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "processing": "按锁定的NE_ID和原始英文名称双重核对，选取五大洋、地中海、马六甲与直布罗陀海峡，以及渤海、黄海、东海、南海、台湾海峡和琼州海峡的原始参考面；保留南北分片，不从定位点、海岸外接框或行政范围推测海域；GEOS安全量化至0.0001°。中文统一采用本站规范名称。",
+      "processing": "按锁定的 NE_ID 和原始名称核对参考面，保留大洋南北分片。新增海域采用原始中文名转简体，标注位置取自面内代表点，地名表与轮廓共用同一 ID。GEOS 保拓扑量化至 0.0001°。未用点位、外接框或行政界线推测海域。",
       "geometrySourceManifest": "/data/marine-reference-sources.json",
-      "accessedAt": "2026-12-01",
+      "accessedAt": "2026-12-12",
       "version": "Natural Earth v5.1.2，1:1000万海洋地理标注参考面",
       "scope": "沿用海域输入锁，核对四海及台湾、琼州两海峡对应的六个 NE_ID 和源名称。"
     },
@@ -5327,6 +5327,460 @@
       "accessedAt": "2026-12-01"
     },
     {
+      "title": "西藏自治区生态环境厅 · 昌果新兴产业聚集园区自来水厂建设项目环境影响报告书，雅鲁藏布江水系",
+      "url": "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634693379266.pdf#page=78",
+      "usedBy": [
+        "brahmaputra",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 布拉马普特拉河的辫状河道",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-braided-brahmaputra-147591/",
+      "usedBy": [
+        "brahmaputra",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 西藏河谷中不断改道的雅鲁藏布江",
+      "url": "https://science.nasa.gov/earth/earth-observatory/braided-river-in-tibet-redraws-its-channels-154747/",
+      "usedBy": [
+        "brahmaputra",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "桐柏县人民政府 · 淮河水系变迁",
+      "url": "https://www.tongbai.gov.cn/2026/03-03/1388348.html",
+      "usedBy": [
+        "huai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "淮安市政协文史资料 · 淮河入江、入海水道",
+      "url": "https://zx.huaian.gov.cn/col/14169_262675/art/17013600/17024315120470p93OQNX.html",
+      "usedBy": [
+        "huai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "淮安市政协文史资料 · 淮河入海通道沿革",
+      "url": "https://zx.huaian.gov.cn/col/14069_277241/art/m/17119008/1714288500494dlZ5lWhk.html",
+      "usedBy": [
+        "huai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "生态环境部 · 淮河入海水道二期工程环境影响报告书",
+      "url": "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201703/W020210318391131563655.pdf#page=546",
+      "usedBy": [
+        "huai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "旌德县人民政府 · 水利科普，我国七大水系",
+      "url": "https://www.ahjd.gov.cn/Jczwgk/show/2689795.html",
+      "usedBy": [
+        "hai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "晋城市人民政府 · 海河之源在陵川",
+      "url": "https://www.jcgov.gov.cn/mljc/lswh/whys/whhd/202105/t20210514_1406154.shtml",
+      "usedBy": [
+        "hai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "生态环境部 · 恩县洼滞洪区建设工程环境影响报告书，海河流域概况",
+      "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201609/W020160926494546299038.pdf#page=32",
+      "usedBy": [
+        "hai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "天津市人民政府 · 天津市主要入海河流",
+      "url": "https://www.tj.gov.cn/zwgk/szfgb/xqk/2019/8/szfbgtwj/202005/t20200519_2370612.html",
+      "usedBy": [
+        "hai-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "辽宁省生态环境厅 · 辽河保护区的范围",
+      "url": "https://sthj.ln.gov.cn/sthj/hjgl/stbh/6E59EA0CB2E5447C80A7E7D651575730/index.shtml",
+      "usedBy": [
+        "liao-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "盘锦市文化旅游和广播电视局 · 辽河口文化",
+      "url": "https://wlgdj.panjin.gov.cn/2021_04/01_09/content-315702.html",
+      "usedBy": [
+        "liao-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "盘锦市民政局 · 关于辽河口地名的答复",
+      "url": "https://mzj.panjin.gov.cn/2024_08/26_16/content-488253.html",
+      "usedBy": [
+        "liao-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "生态环境部 · 黑龙江省富锦市锦西灌区工程环境影响报告书，松花江水系",
+      "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201701/W020170106548130557442.pdf#page=94",
+      "usedBy": [
+        "songhua-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "白银市白银区水务局 · 什么是汛期",
+      "url": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qswj/fdzdgknr/zczxwdk/art/2025/art_3c9badea4a444a55979641ef27eee9c0.html",
+      "usedBy": [
+        "songhua-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "黑龙江省水利厅 · 黑龙江省防凌汛工作通知",
+      "url": "https://slt.hlj.gov.cn/slt/zywj/202603/c00_31920946.shtml",
+      "usedBy": [
+        "songhua-river",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "联合国教科文组织世界遗产中心 · 云南三江并流保护区",
+      "url": "https://whc.unesco.org/zh/list/1083/",
+      "usedBy": [
+        "salween",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "咸宁市水利和湖泊局 · 我国的主要河流有哪些",
+      "url": "https://slj.xianning.gov.cn/slwh/201604/t20160413_1056925.shtml",
+      "usedBy": [
+        "salween",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "联合国粮农组织 · 萨尔温江流域",
+      "url": "https://www.fao.org/fileadmin/user_upload/faowater/docs/WR_37_web.pdf#page=181",
+      "usedBy": [
+        "salween",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "IRD · 刚果河与亚马孙河的赤道流域对比",
+      "url": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2024-01/010036266.pdf",
+      "usedBy": [
+        "congo-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "Geosciences · 刚果河下游的流量与物质输送",
+      "url": "https://www.mdpi.com/2076-3263/10/9/341",
+      "usedBy": [
+        "congo-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "JGR Atmospheres · 刚果河流域的降水与径流",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2017JD027422",
+      "usedBy": [
+        "congo-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 萨赫勒的季节性湿地",
+      "url": "https://science.nasa.gov/earth/earth-observatory/a-seasonal-emerald-in-the-sahel-149117/",
+      "usedBy": [
+        "niger-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 马里境内的尼日尔河",
+      "url": "https://science.nasa.gov/earth/earth-observatory/niger-river-in-mali-4588/",
+      "usedBy": [
+        "niger-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 印度河的季节变化",
+      "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/indus-river/",
+      "usedBy": [
+        "indus",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 巴基斯坦的印度河",
+      "url": "https://science.nasa.gov/earth/earth-observatory/indus-river-pakistan-43890/",
+      "usedBy": [
+        "indus",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "澳大利亚气象局 · 墨累—达令流域地形和水系",
+      "url": "https://www.bom.gov.au/water/nwa/2014/mdb/contextual/physicalinformation.shtml",
+      "usedBy": [
+        "murray-river",
+        "great-dividing-range",
+        "reading:world-terrain",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "南澳大利亚州环境与水务厅 · 墨累河沿岸用水",
+      "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray",
+      "usedBy": [
+        "murray-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "南澳大利亚州环境与水务厅 · 下游湖泊与河口",
+      "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray/coorong-lower-lakes-and-murray-mouth",
+      "usedBy": [
+        "murray-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 伏尔加河三角洲",
+      "url": "https://science.nasa.gov/earth/earth-observatory/volga-river-delta-7047/",
+      "usedBy": [
+        "volga",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA · 伏尔加河与里海",
+      "url": "https://science.nasa.gov/photojournal/volga-delta-and-the-caspian-sea/",
+      "usedBy": [
+        "volga",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 鄂毕河冰塞",
+      "url": "https://science.nasa.gov/earth/earth-observatory/ice-jams-the-ob-river-7854/",
+      "usedBy": [
+        "ob-river",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "中国科学院地理资源所 · 阿尔泰山脉",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692378.html",
+      "usedBy": [
+        "ob-river",
+        "altai",
+        "reading:china-terrain",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 两条大河注入喀拉海",
+      "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/",
+      "usedBy": [
+        "ob-river",
+        "yenisei",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "联合国欧洲经济委员会 · 跨境河湖评估中的贝加尔湖水系",
+      "url": "https://unece.org/fileadmin/DAM/env/water/blanks/assessment/assessmentweb_full.pdf#page=52",
+      "usedBy": [
+        "yenisei",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 喀拉海上的旋纹",
+      "url": "https://science.nasa.gov/earth/earth-observatory/tawny-swirls-in-the-kara-sea-145468/",
+      "usedBy": [
+        "yenisei",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 勒拿河三角洲的解冻季",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lena-delta-shakes-off-winter-145170/",
+      "usedBy": [
+        "lena",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 勒拿河入海的泥沙",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lena-river-sedimentation-150076/",
+      "usedBy": [
+        "lena",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "福建省自然资源厅 · 洪泽湖的形成过程",
+      "url": "https://zrzyt.fujian.gov.cn/ztzl/dejdtjs/dxxzs/202002/t20200228_5205207.htm",
+      "usedBy": [
+        "hongze-lake",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "淮安市生态环境局 · 洪泽湖水系与成湖背景",
+      "url": "https://sthjj.huaian.gov.cn/upload/2017-01/0f131e63-e67e-4238-8a1e-ac285c752876.pdf#page=10",
+      "usedBy": [
+        "hongze-lake",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "朝阳市水务局 · 巢湖水系",
+      "url": "https://swj.chaoyang.gov.cn/html/CYSLJ/202307/0168956061400374.html",
+      "usedBy": [
+        "chao-lake",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "生态环境部 · 巢湖富营养化与水华分布",
+      "url": "https://www.mee.gov.cn/gkml/hbb/bgt/201012/W020101206595119451462.pdf#page=26",
+      "usedBy": [
+        "chao-lake",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "应急管理部 · 巢湖闸与防汛调度",
+      "url": "https://www.mem.gov.cn/xw/gdyj/202406/t20240624_492529.shtml",
+      "usedBy": [
+        "chao-lake",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "中国科学院 · 纳木错国际大陆科学钻探",
+      "url": "https://www.cas.cn/yx/202407/t20240715_5025385.shtml",
+      "usedBy": [
+        "namtso",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "中国科学院青藏高原研究所 · 不同补给类型湖泊的水量变化",
+      "url": "https://itpcas.cas.cn/kycg/yjcg/201908/t20190830_5374124.html",
+      "usedBy": [
+        "namtso",
+        "reading:china-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 咸海卫星影像时间序列",
+      "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+      "usedBy": [
+        "aral-sea",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "NASA 地球观测站 · 2014 年南咸海东部湖盆干涸",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/",
+      "usedBy": [
+        "aral-sea",
+        "reading:world-rivers"
+      ]
+    },
+    {
+      "title": "国家林草局 · 太行山的地理分界与地质遗迹",
+      "url": "https://www.forestry.gov.cn/c/www/gkjyfw/133880.jhtml",
+      "usedBy": [
+        "taihang",
+        "reading:china-terrain"
+      ]
+    },
+    {
+      "title": "河北省文物局 · 太行古陉与井陉驿道",
+      "url": "https://wenwu.hebei.gov.cn/system/2025/05/26/030344164.shtml",
+      "usedBy": [
+        "taihang",
+        "reading:china-terrain"
+      ]
+    },
+    {
+      "title": "淮南市自然资源和规划局 · 中国地形地貌概况",
+      "url": "https://zrzyj.huainan.gov.cn/gtyw/dzhj/dzzl/96972082.html",
+      "usedBy": [
+        "taihang",
+        "nanling",
+        "reading:china-terrain"
+      ]
+    },
+    {
+      "title": "国家林草局等 · 南岭山地水系与源区",
+      "url": "https://www.gov.cn/zhengce/zhengceku/2022-01/16/5668537/files/4bf60bd301d2442c866f684af33533c9.pdf#page=7",
+      "usedBy": [
+        "nanling",
+        "reading:china-terrain"
+      ]
+    },
+    {
+      "title": "武夷山国家公园管理局 · 山脉与三大水系",
+      "url": "https://wysgjgy.fj.gov.cn/zwgk/jcgh/202609/P020260903344711631793.pdf#page=7",
+      "usedBy": [
+        "wuyi-mountains",
+        "reading:china-terrain"
+      ]
+    },
+    {
+      "title": "武夷山国家公园管理局 · 九曲溪与水系",
+      "url": "https://wysgjgy.fujian.gov.cn/zwgk/jcgh/202609/P020260903344713941139.pdf#page=41",
+      "usedBy": [
+        "wuyi-mountains",
+        "reading:china-terrain"
+      ]
+    },
+    {
+      "title": "美国国家公园管理局 · 谢南多厄谷地的地质演化",
+      "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+      "usedBy": [
+        "appalachians",
+        "reading:world-terrain"
+      ]
+    },
+    {
+      "title": "澳大利亚政府 · 吉普斯兰高地、海岸与雨影",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/rfa/regions/vic-gippsland/enviroment/national-estate/vic_natest_gipps.pdf#page=39",
+      "usedBy": [
+        "great-dividing-range",
+        "reading:world-terrain"
+      ]
+    },
+    {
       "title": "noaa.gov · global atmospheric circulations",
       "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
       "usedBy": [
@@ -7240,8 +7694,8 @@
   "featureBindingReview": {
     "reviewedAt": "2026-10-11",
     "method": "每个非气候卡采用明确真实要素ID或空数组；逐卡比对名称、尺度、坐标与对象归属，独立审查全部绑定和人文量化来源，不采用模糊别名或邻近点替代身份。",
-    "naturalCards": 82,
-    "boundCards": 139,
+    "naturalCards": 106,
+    "boundCards": 162,
     "bindingsFile": "src/data/feature-bindings.json",
     "pointOnlyCards": [
       "ganges-plain",
@@ -7323,7 +7777,8 @@
       "wulong-karst",
       "danxiashan",
       "langshan-danxia",
-      "bohai-strait"
+      "bohai-strait",
+      "liao-river"
     ],
     "notes": [
       "鄱阳湖仅绑定lake-1159114015；安徽鄱湖lake-1159114699是不同对象。",
@@ -7337,7 +7792,7 @@
       "新增准噶尔、柴达木使用明确 Natural Earth 要素 ID；长江中下游平原保留空绑定与代表点。",
       "十四座主峰逐一核对经典名录与 Wikidata 实体 ID，记录坐标快照版本；全部为真实参考点，未生成山体范围。"
     ],
-    "nonClimateCards": 219
+    "nonClimateCards": 243
   },
   "climateNoteCount": 30,
   "topicCount": 29,
@@ -7398,11 +7853,11 @@
     "public/data/learning-data-sources.json",
     "public/data/country-context-sources.json"
   ],
-  "sourceCount": 469,
+  "sourceCount": 525,
   "themeSourceManifest": "/data/theme-sources.json",
   "editorialRevision": {
-    "version": "reading-2026-12-03",
-    "reviewedAt": "2026-12-03",
+    "version": "reading-2026-12-12",
+    "reviewedAt": "2026-12-12",
     "topicIds": [
       "china-terrain",
       "china-rivers",
@@ -7883,5 +8338,41 @@
       }
     ]
   },
-  "riverNameManifest": "/data/river-names.json"
+  "riverNameManifest": "/data/river-names.json",
+  "naturalRevision": {
+    "version": "natural-cases-2026-12-12",
+    "reviewedAt": "2026-12-12",
+    "placeIds": [
+      "brahmaputra",
+      "huai-river",
+      "hai-river",
+      "liao-river",
+      "songhua-river",
+      "salween",
+      "congo-river",
+      "niger-river",
+      "indus",
+      "murray-river",
+      "volga",
+      "ob-river",
+      "yenisei",
+      "lena",
+      "hongze-lake",
+      "chao-lake",
+      "namtso",
+      "aral-sea",
+      "taihang",
+      "nanling",
+      "wuyi-mountains",
+      "altai",
+      "appalachians",
+      "great-dividing-range"
+    ],
+    "geometrySources": [
+      "public/data/rivers.geojson",
+      "public/data/lakes.geojson",
+      "public/data/regions.geojson"
+    ],
+    "processing": "原创中文讲解与问题按 CC BY 4.0 发布。所引资料仅用于核实事实，原文权利归各自作者。定位点取自 Natural Earth 河线顶点或水面与山地参考面内点，底图版本与公共领域声明见地理数据来源清单。辽河旧道与现河口不符，只保留上游定位点。山地面仅作概化标注参考。"
+  }
 }

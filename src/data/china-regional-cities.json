@@ -1,5 +1,125 @@
 [
   {
+    "id": "city-ne-1159122761",
+    "name": "八德区",
+    "nameEn": "Bade",
+    "center": [
+      121.29889,
+      24.9575
+    ],
+    "rank": 9,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159122779",
+    "name": "平镇区",
+    "nameEn": "Pingzhen",
+    "center": [
+      121.21611,
+      24.94389
+    ],
+    "rank": 9,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159122791",
+    "name": "太保",
+    "nameEn": "Taibao",
+    "center": [
+      120.33333,
+      23.45
+    ],
+    "rank": 9,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159122805",
+    "name": "桃园区",
+    "nameEn": "Taoyuan",
+    "center": [
+      121.31111,
+      24.98889
+    ],
+    "rank": 8,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159122823",
+    "name": "杨梅区",
+    "nameEn": "Yangmei",
+    "center": [
+      121.15,
+      24.91667
+    ],
+    "rank": 9,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159122837",
+    "name": "宜兰",
+    "nameEn": "Yilan City",
+    "center": [
+      121.75,
+      24.75
+    ],
+    "rank": 8,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159122859",
+    "name": "竹北",
+    "nameEn": "Zhubei",
+    "center": [
+      121.01194,
+      24.83333
+    ],
+    "rank": 9,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159132385",
+    "name": "斗六",
+    "nameEn": "Douliu",
+    "center": [
+      120.54389,
+      23.7075
+    ],
+    "rank": 8,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
     "id": "city-ne-1159132389",
     "name": "中坜区",
     "nameEn": "Zhongli",
@@ -23,6 +143,36 @@
       25.13326
     ],
     "rank": 7,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159132397",
+    "name": "南投",
+    "nameEn": "Nantou City",
+    "center": [
+      120.68333,
+      23.91667
+    ],
+    "rank": 8,
+    "country": "中国",
+    "regionName": "台湾",
+    "capital": false,
+    "parentCountryId": "country-chn",
+    "sourceCountry": "Taiwan"
+  },
+  {
+    "id": "city-ne-1159132403",
+    "name": "朴子",
+    "nameEn": "Puzi",
+    "center": [
+      120.24194,
+      23.46111
+    ],
+    "rank": 8,
     "country": "中国",
     "regionName": "台湾",
     "capital": false,

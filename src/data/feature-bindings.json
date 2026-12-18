@@ -508,5 +508,85 @@
   ],
   "hainan-island": [
     "region-1159103373"
+  ],
+  "brahmaputra": [
+    "river-damqogkanbab",
+    "river-brahmaputra",
+    "river-dihang"
+  ],
+  "huai-river": [
+    "river-huai"
+  ],
+  "hai-river": [
+    "river-hai"
+  ],
+  "liao-river": [],
+  "songhua-river": [
+    "river-sungari"
+  ],
+  "salween": [
+    "river-salween-134",
+    "river-nu",
+    "river-salween-153"
+  ],
+  "congo-river": [
+    "river-congo-41",
+    "river-congo-43",
+    "river-congo-45"
+  ],
+  "niger-river": [
+    "river-niger"
+  ],
+  "indus": [
+    "river-shiquan",
+    "river-indus"
+  ],
+  "murray-river": [
+    "river-murray-97",
+    "river-murray-54"
+  ],
+  "volga": [
+    "river-volga"
+  ],
+  "ob-river": [
+    "river-ob-114",
+    "river-ob-24"
+  ],
+  "yenisei": [
+    "river-yenisey"
+  ],
+  "lena": [
+    "river-lena"
+  ],
+  "hongze-lake": [
+    "lake-1159113359"
+  ],
+  "chao-lake": [
+    "lake-1159115069"
+  ],
+  "namtso": [
+    "lake-1159113637"
+  ],
+  "aral-sea": [
+    "lake-1729982865",
+    "lake-1159126555"
+  ],
+  "taihang": [
+    "region-1159103569"
+  ],
+  "nanling": [
+    "region-1159103913"
+  ],
+  "wuyi-mountains": [
+    "region-1159103921"
+  ],
+  "altai": [
+    "region-1159104169"
+  ],
+  "appalachians": [
+    "region-1159104191"
+  ],
+  "great-dividing-range": [
+    "region-1159104295"
   ]
 }

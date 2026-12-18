@@ -39,6 +39,23 @@ by_id={f['properties']['id']:f['properties'] for f in countries}
 for name, id in name_aliases.items():
     if id in by_id:names[normal(name)]=by_id[id]
 
+# The snapshot sometimes has no short form, or the short form is ambiguous.
+# Check the source file and the full name together, never the token "none".
+# For the two entries without a full name, also check the seat of government.
+verified_entries = {
+    'africa/cf.json': ('country-cog', 'Republic of the Congo', 'Brazzaville'),
+    'africa/cg.json': ('country-cod', 'Democratic Republic of the Congo', 'Kinshasa'),
+    'africa/ct.json': ('country-caf', 'Central African Republic', 'Bangui'),
+    'africa/iv.json': ('country-civ', "Republic of Côte d'Ivoire", 'Yamoussoukro'),
+    'africa/sh.json': ('country-shn', 'Saint Helena, Ascension, and Tristan da Cunha', 'Jamestown'),
+    'australia-oceania/fm.json': ('country-fsm', 'Federated States of Micronesia', 'Palikir'),
+    'central-america-n-caribbean/dr.json': ('country-dom', 'Dominican Republic', 'Santo Domingo'),
+    'central-america-n-caribbean/tb.json': ('country-blm', 'Overseas Collectivity of Saint Barthelemy', 'Gustavia'),
+    'central-america-n-caribbean/vq.json': ('country-vir', 'Virgin Islands', 'Charlotte Amalie'),
+    'middle-east/ae.json': ('country-are', 'United Arab Emirates', 'Abu Dhabi'),
+    'south-america/fk.json': ('country-flk', 'Falkland Islands (Islas Malvinas)', 'Stanley'),
+}
+
 archive=RAW/'factbook-144d6977.tar.gz'
 assert digest(archive)==ARCHIVE_HASH, 'Factbook snapshot hash mismatch'
 records=[]
@@ -47,8 +64,18 @@ with tarfile.open(archive) as tar:
     for member in tar.getmembers():
         if not member.isfile() or not member.name.endswith('.json') or '/meta/' in member.name:continue
         d=json.load(tar.extractfile(member))
-        short=d.get('Government',{}).get('Country name',{}).get('conventional short form',{}).get('text','')
-        p=names.get(normal(short))
+        government=d.get('Government',{})
+        country=government.get('Country name',{})
+        short=html.unescape(country.get('conventional short form',{}).get('text',''))
+        source_file=member.name.split('/',1)[1]
+        if source_file in verified_entries:
+            destination,expected_name,seat=verified_entries[source_file]
+            full=html.unescape(country.get('conventional long form',{}).get('text',''))
+            assert (short if full=='none' else full)==expected_name,source_file
+            assert government['Capital']['name']['text'].split(' (')[0]==seat,source_file
+            p=by_id[destination]
+        else:
+            p=names.get(normal(short)) if short and short!='none' else None
         language=d.get('People and Society',{}).get('Languages',{})
         text=language.get('Languages',{}).get('text',language.get('text',''))
         if not text:continue
@@ -65,7 +92,8 @@ with tarfile.open(archive) as tar:
             'period':f'{years[-1]}年资料' if years else '条目未注明语言统计年份',
             'sourceId':'factbook-language-snapshot','sourceUrl':f'https://github.com/factbook/factbook.json/blob/{COMMIT}/'+member.name.split('/',1)[1]})
 assert all(r['languages'] or r['untranslatedEntries'] for r in records), 'Empty language display'
-assert len(records)>180, f'Unexpected low language coverage: {len(records)}'
+assert len(records)==230, f'Unexpected language coverage in the pinned snapshot: {len(records)}'
+assert {row[0] for row in verified_entries.values()}.issubset(r['countryId'] for r in records)
 duplicates={r['countryId'] for r in records if sum(x['countryId']==r['countryId'] for x in records)>1}
 assert not duplicates, [(r['countryId'],r['sourceUrl']) for r in records if r['countryId'] in duplicates]
 language_output={'title':'国家与地区语言概览','snapshot':COMMIT,'categories':[{'id':id,'name':name} for id,name,_ in LABELS],
@@ -121,9 +149,9 @@ sources=[{'id':'factbook-language-snapshot','title':'CIA World Factbook · 历�
     'version':COMMIT,'period':'条目各自注明年份；未注明保留未知，不视为2026现状',
     'license':'Public domain / mirror CC0 1.0','licenseUrl':f'https://github.com/factbook/factbook.json/blob/{COMMIT}/LICENSE.md',
     'inputPath':'data/raw/factbook-144d6977.tar.gz','inputSha256':ARCHIVE_HASH,
-    'processing':'按括号之外的逗号和分号保留原文列举；仅对完整名称明确匹配中文标签，未匹配的名称及混合陈述保留为可见原文条目。词源说明和克里奥尔名称不映射为其词源语言；保留原文顺序与逐项摘录。仅按国家名称和人工别名明确连接。标签不代表法定地位、语言比例或地区边界；去除未核实的地区官方地位备注。'}]+indicator_sources
+    'processing':'按括号之外的逗号和分号保留原文列举；仅对完整名称明确匹配中文标签，未匹配的名称及混合陈述保留为可见原文条目。词源说明和克里奥尔名称不映射为其词源语言；保留原文顺序与逐项摘录。按名称和已核实别名连接。对原先无法匹配的 11 条资料，逐项核对快照文件名、长名或短名、政府驻地和地图单元 ID。标签不代表法定地位、语言比例或地区边界；去除未核实的地区官方地位备注。'}]+indicator_sources
 artifacts=[{'path':'/data/'+name,'sha256':digest(PUBLIC/name),'size':(PUBLIC/name).stat().st_size} for name in ['learning-country-languages.json','learning-country-indicators.json']]
-manifest={'reviewedAt':'2026-11-25','sources':sources,'artifacts':artifacts,'coverage':{'languages':len(records),'indicators':len(rows),'population':sum(r['population'] is not None for r in rows),'urbanPercent':sum(r['urbanPercent'] is not None for r in rows),'mapUnits':len(by_id)}}
+manifest={'reviewedAt':'2026-12-12','sources':sources,'artifacts':artifacts,'coverage':{'languages':len(records),'indicators':len(rows),'population':sum(r['population'] is not None for r in rows),'urbanPercent':sum(r['urbanPercent'] is not None for r in rows),'mapUnits':len(by_id)}}
 write(RESEARCH/'country-context-sources.json',manifest);write(PUBLIC/'country-context-sources.json',manifest)
-write(RESEARCH/'country-context-validation.json',{'status':'passed','languageRecords':len(records),'unmatchedSourceNames':unmatched,'checks':['fixed snapshot SHA256','unique exact country connections','unknown years preserved','both 2024 WDI snapshot hashes and indicator IDs','single WDI reporting unit per map ID','World Bank aggregates omitted','null is not zero','whole-label translations preserve source order','untranslated and mixed entries remain visible','no empty language display'],'artifacts':artifacts})
+write(RESEARCH/'country-context-validation.json',{'status':'passed','languageRecords':len(records),'verifiedSourceFiles':{path:row[0] for path,row in verified_entries.items()},'unmatchedSourceNames':unmatched,'checks':['fixed snapshot SHA256','unique exact country connections','verified file, name and capital for short-name exceptions','unknown years preserved','both 2024 WDI snapshot hashes and indicator IDs','single WDI reporting unit per map ID','World Bank aggregates omitted','null is not zero','whole-label translations preserve source order','untranslated and mixed entries remain visible','no empty language display'],'artifacts':artifacts})
 print(f'Country context: {len(records)} language records, {len(stats)} country contexts; {len(unmatched)} source entries have no matching map unit.')

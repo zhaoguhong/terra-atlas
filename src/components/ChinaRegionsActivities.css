@@ -85,6 +85,7 @@
 }
 .cr-picker{
   display:flex;
+  min-width:0;
   flex-direction:column;
   gap:5px;
   font-size:12px;
@@ -142,7 +143,6 @@
   margin-bottom:6px;
 }
 .cr-legend span{display:inline-flex;align-items:center;gap:6px}
-.cr-legend-hint{margin-left:auto;font-size:11px;opacity:.85}
 .cr-line-key{
   display:inline-block;
   width:16px;
@@ -161,7 +161,6 @@
 .cr-grid{stroke:var(--line,#dce2d3);stroke-width:1}
 .cr-axis-text,.cr-axis-unit{fill:var(--ink-muted,#6d7e6b);font-size:11px;font-variant-numeric:tabular-nums}
 .cr-zero-line{stroke:var(--ink-muted,#7a8c79);stroke-dasharray:4 4;stroke-width:1.1;opacity:.7}
-.cr-zero-label{fill:var(--ink-muted,#6d7e6b);font-size:10px}
 .cr-month-focus{fill:var(--ink,#325442);opacity:.07}
 .cr-bar-a{fill:var(--cr-a-soft)}
 .cr-bar-b{fill:var(--cr-b-soft)}
@@ -185,34 +184,29 @@
   font-variant-numeric:tabular-nums;
   color:var(--ink,#304c3d);
 }
-.cr-month-readout strong{font-size:12px}
 .cr-delta{color:var(--ink-muted,#627560);margin-left:auto}
 
-.cr-metrics{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-  margin-top:12px;
-}
-.cr-metrics>div{
-  background:var(--surface,#faf9f2);
-  border:1px solid var(--line,#dce2d3);
-  border-radius:8px;
-  padding:9px 10px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.cr-metrics span{font-size:11px;color:var(--ink-muted,#667965)}
-.cr-metrics b{
-  font-size:13px;
-  font-weight:600;
-  font-variant-numeric:tabular-nums;
-  color:var(--ink,#2d4c3b);
+.cr-month-control{
   display:flex;
   align-items:center;
+  gap:14px;
+  color:var(--ink);
+  font-size:13px;
 }
-
+.cr-month-control strong{min-width:3em;font-variant-numeric:tabular-nums}
+.cr-month-control input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--ink)}
+.cr-comparison-table{
+  width:100%;
+  margin:12px 0;
+  border-collapse:collapse;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+.cr-comparison-table :is(th,td){padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}
+.cr-comparison-table th:first-child{text-align:left}
+.cr-comparison-table tbody th{font-weight:400}
+.cr-comparison-table td{white-space:nowrap}
+.cr-footnote a{color:inherit;text-underline-offset:3px}
 .cr-footnote{
   display:block;
   margin-top:12px;
@@ -556,9 +550,15 @@
 
 @media(max-width:759px){
   .cr-pickers{grid-template-columns:1fr}
-  .cr-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-pickers .cr-picker select{min-height:44px;font-size:16px}
+  .cr-comparison .cr-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cr-comparison .cr-picker select{padding-inline:4px;font-size:14px}
+  .cr-comparison .cr-chart-wrap{padding-inline:6px}
+  .cr-comparison-table{font-size:12px}
+  .cr-comparison-table :is(th,td){padding-inline:2px}
+  .cr-presets button,.cr-qinling-stops button{min-height:42px}
+  .cr-month-readout{display:grid;grid-template-columns:minmax(0,1fr)}
   .cr-delta{margin-left:0;flex-basis:100%}
-  .cr-legend-hint{margin-left:0}
   .cr-transect-row{grid-template-columns:1fr;gap:8px}
   .cr-transect-city{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
   .cr-transect-city em{margin-top:0}

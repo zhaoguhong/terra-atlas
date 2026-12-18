@@ -23,7 +23,7 @@ export default function ClimateChart({place,compact=false,scale,month}:{place:Cl
       {t.map((v,i)=><g key={i}><circle cx={x(i)} cy={y(v)} r={month===i+1?4.5:2.5} fill="#b36d4c"><title>{i+1}月气温 {v.toFixed(1)} °C</title></circle><text x={x(i)} y={h-10} textAnchor="middle">{i+1}</text></g>)}
     </svg>
     <p className="data-caption">1991–2020 长期格网平均 · 0.5°取样 · Beck V3</p>
-    <p className="data-caption">参考点 {coordinateLabel(place.coordinates)}，取样格心 {coordinateLabel(place.sampleCoordinates)}，相距约 {place.sampleDistanceKm.toFixed(1)} 千米。{place.referenceCardId?'数值仅描述该格网，区内其他地方的海拔与气候可能不同。':'数值是格网长期平均，不能视为城市气象站观测。'}</p>
+    <p className="data-caption">参考点 {coordinateLabel(place.coordinates)}，取样格心 {coordinateLabel(place.sampleCoordinates)}，相距约 {place.sampleDistanceKm.toFixed(1)} 千米。{place.referenceCardId?'格网的气温和降水只反映定位点附近的气候，不能推算整个区域的平均值。':'数值是格网长期平均，不能视为城市气象站观测。'}{place.waterReference&&'图中气温只指空气温度，水温和水位需另行观测。'}</p>
     {!compact&&<details><summary>查看十二个月数据</summary><div className="monthly-table"><table><thead><tr><th>月份</th><th>均温 °C</th><th>降水 mm</th></tr></thead><tbody>{t.map((v,i)=><tr key={i}><td>{i+1}月</td><td>{v.toFixed(1)}</td><td>{p[i].toFixed(1)}</td></tr>)}</tbody></table></div></details>}
   </figure>
 }

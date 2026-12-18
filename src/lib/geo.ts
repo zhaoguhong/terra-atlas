@@ -1,5 +1,20 @@
 import type { Feature, Geometry, Position } from 'geojson'
 
+export const mercatorLatitudeLimit = 85.05112878
+export const outsideMercator = (latitude: number) => Math.abs(latitude) > mercatorLatitudeLimit
+
+// USGS boundary records have no label point. Choose an actual vertex of a
+// source line for search, shares and bookmarks, even if the map is elsewhere.
+export function boundaryReference(geometry: Geometry): [number, number] | undefined {
+  const lines = geometry.type === 'MultiLineString' ? geometry.coordinates :
+    geometry.type === 'LineString' ? [geometry.coordinates] : []
+  const vertices = lines.flat()
+  const visible = vertices.filter(point => !outsideMercator(point[1]))
+  const candidates = visible.length ? visible : vertices
+  const node = candidates[Math.floor(candidates.length / 2)]
+  if (node) return [node[0], node[1]]
+}
+
 export type Bounds = [number, number, number, number]
 
 /** Keep camera state in one canonical world without clipping at the dateline. */
@@ -35,7 +50,8 @@ export function geometryBounds(features: Feature[]): Bounds | null {
   west -= worldOffset; east -= worldOffset
   let south = 90, north = -90
   coordinates.forEach(p => { south = Math.min(south, p[1]); north = Math.max(north, p[1]) })
-  return [west, Math.max(-85, south), east, Math.min(85, north)]
+  const latitude = (value: number) => Math.max(-mercatorLatitudeLimit, Math.min(mercatorLatitudeLimit, value))
+  return [west, latitude(south), east, latitude(north)]
 }
 
 /** Avoid visible HTML panels; measurements are relative to the map, not the window. */

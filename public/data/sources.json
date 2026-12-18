@@ -123,8 +123,8 @@
     },
     {
       "path": "/data/lakes.geojson",
-      "size": 2011623,
-      "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009"
+      "size": 2012501,
+      "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a"
     },
     {
       "path": "/data/land.geojson",
@@ -138,8 +138,8 @@
     },
     {
       "path": "/data/regions.geojson",
-      "size": 2245869,
-      "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e"
+      "size": 2246036,
+      "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60"
     },
     {
       "path": "/data/rivers.geojson",
@@ -158,8 +158,8 @@
     },
     {
       "path": "/data/gazetteer.json",
-      "size": 929594,
-      "sha256": "9d1fc095b07cc1e9b36b912290e48d8d5d34cd3b4928c6302599079c3ae99b73"
+      "size": 959453,
+      "sha256": "a6a6e980f430b9a4f686f0e923def30dec172c5e7699cd7fa2502dc084f4f11f"
     }
   ],
   "downloadAttempts": [

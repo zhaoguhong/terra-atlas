@@ -1,4 +1,4 @@
-import {useId} from 'react'
+import {useId,useMemo} from 'react'
 import {formatRouteKm as number,type RouteSample} from '../lib/route-profile'
 
 type Props = {reference?:RouteSample[]; samples:RouteSample[]; index:number; selectedIndex:number; peakIndices:number[]; onInspect:(index:number)=>void; onPreview:(index:number|null)=>void}
@@ -15,11 +15,8 @@ function continuousRuns(samples:RouteSample[]){
   return runs
 }
 
-export default function RoutePlannerProfile({reference,samples,index,selectedIndex,peakIndices,onInspect,onPreview}:Props){
-  const gradient=useId()
-  const current=samples[index], selected=samples[selectedIndex]
-  const currentLength=samples.at(-1)!.km
-  const length=Math.max(currentLength,reference?.at(-1)?.km??0)
+function profileDrawing(samples:RouteSample[],reference:RouteSample[]|undefined,gradient:string){
+  const length=Math.max(samples.at(-1)!.km,reference?.at(-1)?.km??0)
   const elevations=[...samples,...(reference??[])].flatMap(sample=>sample.elevation===null?[]:[sample.elevation])
   const low=Math.min(...elevations), high=Math.max(...elevations)
   const unit=10**Math.floor(Math.log10(Math.max(15,high-low)/3))
@@ -29,26 +26,41 @@ export default function RoutePlannerProfile({reference,samples,index,selectedInd
   const x=(km:number)=>km/length*1000
   const y=(elevation:number)=>96-(elevation-floor)/(ceiling-floor)*92
   const runs=continuousRuns(samples)
+  const ticks=Array.from({length:1+Math.round((ceiling-floor)/interval)},(_,i)=>floor+i*interval)
+  const background=<>
+    {floor<0&&ceiling>0&&<div className="planner-chart-zero" style={{top:y(0)+'%'}}/>}
+    {ticks.map(tick=><div key={tick} className="planner-chart-tick" style={{top:y(tick)+'%'}}><span>{tick.toLocaleString('zh-CN')}</span></div>)}
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id={gradient} x2="0" y2="100%"><stop stopColor="var(--route-green)" stopOpacity=".5"/><stop offset="1" stopColor="var(--route-green)" stopOpacity=".08"/></linearGradient></defs>
+      {runs.map(points=>{
+        const component=points.map((point,i)=>`${i?'L':'M'}${x(point.km).toFixed(2)},${y(point.elevation!).toFixed(2)}`).join(' ')
+        if(points.length===1) return <path key={points[0].km} d={component+' h.01'} stroke="var(--route-green)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
+        return <g key={points[0].km}><path d={`${component} V96 H${x(points[0].km)} Z`} fill={`url(#${gradient})`}/>
+          <path d={component} fill="none" stroke="var(--route-green)" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/></g>
+      })}
+      {reference&&continuousRuns(reference).map(points=><polyline key={points[0].km} points={points.map(point=>x(point.km)+','+y(point.elevation!)).join(' ')} fill="none" stroke="var(--route-reference)" strokeDasharray="5 3" strokeWidth="2" vectorEffect="non-scaling-stroke"/>)}
+    </svg>
+  </>
+  return {length,x,y,background}
+}
+
+export default function RoutePlannerProfile({reference,samples,index,selectedIndex,peakIndices,onInspect,onPreview}:Props){
+  const gradient=useId()
+  const current=samples[index], selected=samples[selectedIndex]
+  const currentLength=samples.at(-1)!.km
+  // Cursor changes keep both the axes and the potentially 1,600-point drawing.
+  const {length,x,y,background}=useMemo(
+    ()=>profileDrawing(samples,reference,gradient),
+    [samples,reference,gradient],
+  )
   const retained=reference&&current.km<=reference.at(-1)!.km
     ?reference.reduce((closest,sample)=>Math.abs(sample.km-current.km)<Math.abs(closest.km-current.km)?sample:closest)
     :undefined
-  const ticks=Array.from({length:1+Math.round((ceiling-floor)/interval)},(_,i)=>floor+i*interval)
   return <figure className="planner-profile">
     <figcaption><strong>沿线地形剖面</strong><span>距起点 {number(current.km)} 公里 · {elevationText(current)}{retained&&' · 对照邻近样点 '+elevationText(retained)}</span></figcaption>
     <div className="planner-profile-axis">
       <div className="planner-chart" onPointerLeave={()=>onPreview(null)}>
-        {floor<0&&ceiling>0&&<div className="planner-chart-zero" style={{top:y(0)+'%'}}/>}
-        {ticks.map(tick=><div key={tick} className="planner-chart-tick" style={{top:y(tick)+'%'}}><span>{tick.toLocaleString('zh-CN')}</span></div>)}
-        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id={gradient} x2="0" y2="100%"><stop stopColor="var(--route-green)" stopOpacity=".5"/><stop offset="1" stopColor="var(--route-green)" stopOpacity=".08"/></linearGradient></defs>
-          {runs.map(points=>{
-            const component=points.map((point,i)=>`${i?'L':'M'}${x(point.km).toFixed(2)},${y(point.elevation!).toFixed(2)}`).join(' ')
-            if(points.length===1) return <path key={points[0].km} d={component+' h.01'} stroke="var(--route-green)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
-            return <g key={points[0].km}><path d={`${component} V96 H${x(points[0].km)} Z`} fill={`url(#${gradient})`}/>
-              <path d={component} fill="none" stroke="var(--route-green)" strokeWidth="1.6" vectorEffect="non-scaling-stroke"/></g>
-          })}
-          {reference&&continuousRuns(reference).map(points=><polyline key={points[0].km} points={points.map(point=>x(point.km)+','+y(point.elevation!)).join(' ')} fill="none" stroke="var(--route-reference)" strokeDasharray="5 3" strokeWidth="2" vectorEffect="non-scaling-stroke"/>)}
-        </svg>
+        {background}
         {peakIndices.map(i=><i key={i} aria-hidden="true" className="planner-chart-extreme" style={{left:x(samples[i].km)/10+'%',top:y(samples[i].elevation!)+'%'}}/>)}
         <i className="planner-chart-cursor" style={{left:x(current.km)/10+'%'}}>
           {current.elevation!==null&&<i style={{top:y(current.elevation)+'%'}}/>}

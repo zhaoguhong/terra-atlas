@@ -50,3 +50,18 @@ test('map updates: opacity and language filters preserve source geometry while r
   await page.locator('#human-opacity').fill('0.5')
   expect(await writes(page),'religion opacity must not rebuild religion statistics or other geometry').toEqual({})
 })
+
+test('loading an auxiliary overlay leaves unrelated label and selection sources untouched',async({page})=>{
+  await page.goto('/#place=yangtze')
+  await baseReady(page)
+  for(const source of ['regions','rivers','lakes','peaks','summits'])await sourceLoaded(page,source)
+  await resetWrites(page)
+  await page.getByRole('button',{name:'打开图层面板',exact:true}).click()
+  for(const [label,source] of [['城市与首都图层','cities'],['流域与分水岭图层','basins'],['板块边界图层','plates']]){
+    await page.getByRole('checkbox',{name:label,exact:true}).check()
+    await sourceLoaded(page,source)
+  }
+  await mapSettled(page)
+  expect(await writes(page)).toEqual({})
+  expect(await page.evaluate(()=>window.__terraAtlas!.map.queryRenderedFeatures({layers:['selection-line']}).some(f=>f.properties.id==='river-yangtze'))).toBe(true)
+})

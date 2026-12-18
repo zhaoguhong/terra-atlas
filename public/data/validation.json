@@ -1,8 +1,10 @@
 {
-  "verifiedAt": "2026-11-12T17:31:47.664142+00:00",
+  "verifiedAt": "2026-12-12T04:00:29.078141+00:00",
   "checks": [
     "All deployed GeoJSON geometries are valid, non-empty WGS84 features with globally unique IDs.",
     "Every gazetteer entry resolves to a real deployed feature; no duplicate search IDs.",
+    "Reviewed region and waterbody names match both the map and the gazetteer.",
+    "Marine labels resolve to the original quantized Natural Earth polygons and fall inside their areas off land.",
     "Country and region labels use the project's Chinese geography convention; Taiwan, Hong Kong and Macao explicitly belong to China, with original IDs and separate source statistical scopes preserved.",
     "The deployed climate lookup grid is byte-for-byte equal to the official 1991–2020 0.5° GeoTIFF values.",
     "Rasterizing every deployed climate polygon reconstructs every original climate grid cell exactly.",
@@ -17,9 +19,9 @@
       "sha256": "64d47ace211851ff095cbcabd8698c2e81d10c01ab9166cc6569640938b15e80"
     },
     "auxiliary-cities": {
-      "features": 5528,
-      "bytes": 1658762,
-      "sha256": "a3a20ecf9427f379d45a17d3ba51127929d05be2c10f265bc65ee4a95fa8887a"
+      "features": 7339,
+      "bytes": 2371801,
+      "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707"
     },
     "auxiliary-plates": {
       "features": 1175,
@@ -43,8 +45,8 @@
     },
     "lakes": {
       "features": 1354,
-      "bytes": 2011623,
-      "sha256": "5dbfe4e4990cc0399292e56fcde661d32109bdec0fe4038e7547c488315a1009"
+      "bytes": 2012501,
+      "sha256": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a"
     },
     "land": {
       "features": 1420,
@@ -72,9 +74,9 @@
       "sha256": "5ad64c1b66842805f34345f0d588530b5b029f57b4ef92a5f860414fdd2a8d20"
     },
     "marine-reference-regions": {
-      "features": 10,
-      "bytes": 216629,
-      "sha256": "7f21924fac1b4be92e1faeda37f12eb80c91173176653907a0a5040d5245a5da"
+      "features": 131,
+      "bytes": 884826,
+      "sha256": "c2cb091727a0ba97dae68fc0c3f146354df14422991459307ec155984d0f065c"
     },
     "peaks": {
       "features": 633,
@@ -83,8 +85,8 @@
     },
     "regions": {
       "features": 1040,
-      "bytes": 2245869,
-      "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e"
+      "bytes": 2246036,
+      "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60"
     },
     "rivers": {
       "features": 1209,
@@ -97,7 +99,7 @@
       "sha256": "6dd1d19eb45a1e1e4b458d56c1d8a2889b3c1af62e537529af49b54a98254cf2"
     }
   },
-  "namedSearchObjects": 3869,
+  "namedSearchObjects": 3984,
   "climate": {
     "system": "Köppen–Geiger",
     "period": "1991–2020",

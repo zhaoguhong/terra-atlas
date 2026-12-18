@@ -1,27 +1,27 @@
 {
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-12",
   "scope": "逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。",
-  "contentCount": 224,
+  "contentCount": 248,
   "topicCount": 29,
   "summary": {
-    "area": 112,
-    "line": 12,
-    "point": 79,
+    "area": 122,
+    "line": 25,
+    "point": 80,
     "concept": 0,
     "distribution": 21
   },
   "inputs": [
     {
       "path": "src/data/knowledge.json",
-      "sha256": "a2b4d90ab1daa0e88d709bbb0c6b8429fffeb9af1617c1d0e59da472e7314e2c"
+      "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c"
     },
     {
       "path": "src/data/feature-bindings.json",
-      "sha256": "4656c0baa5848255e3a6042a93023f8026235529dd2ed9d664c6c13aa54265a4"
+      "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7"
     },
     {
       "path": "src/data/topics.json",
-      "sha256": "d81d9074cf85881a44189a413771967725eeb1d833bec86ec7a8ceca1f5247dc"
+      "sha256": "2174ea5d3a59615af1e5bf3ed037be55ab73f1bd1fcbb3073f13e13b6352d3a9"
     }
   ],
   "decisions": [
@@ -259,7 +259,7 @@
       ],
       "scope": "概化标注参考范围",
       "needsExtent": false,
-      "geometryNote": "依据 Zhang 等（2025）图2数字化的内蒙古高原概化参考范围。",
+      "geometryNote": "依据 Zhang 等（2025）图2数字化的内蒙古高原概化参考范围，不是精确地貌界线或内蒙古自治区界线。",
       "topics": [
         "china-terrain"
       ]
@@ -1953,7 +1953,7 @@
       "geometryTypes": [],
       "scope": "区域定位，尚无范围一致的完整区域",
       "needsExtent": true,
-      "geometryNote": "长江沿岸代表定位参考点。",
+      "geometryNote": "沿江平原跨越多个省区。图中只标代表点，未把长江三角洲或沿江省区当作全部平原边界。",
       "topics": [
         "china-terrain",
         "china-regions"
@@ -3598,6 +3598,424 @@
       "topics": [
         "china-near-seas"
       ]
+    },
+    {
+      "cardId": "brahmaputra",
+      "name": "雅鲁藏布江—布拉马普特拉河",
+      "representation": "line",
+      "featureIds": [
+        "river-damqogkanbab",
+        "river-brahmaputra",
+        "river-dihang"
+      ],
+      "geometryTypes": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化河线包括马泉河、雅鲁藏布江大拐弯和布拉马普特拉河至孟加拉国的河段。下游只画出部分分汊，未延伸到孟加拉湾。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "huai-river",
+      "name": "淮河",
+      "representation": "line",
+      "featureIds": [
+        "river-huai"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 标为淮河的河线覆盖河南和安徽西部的部分河段，东端约在 116.5°E。向东至洪泽湖及湖下各条出水通道未纳入高亮。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "hai-river",
+      "name": "海河",
+      "representation": "line",
+      "featureIds": [
+        "river-hai"
+      ],
+      "geometryTypes": [
+        "LineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 的海河概化线从天津城区西北侧延伸到滨海新区，西北端越过三岔河口。干流长度按水利资料的起讫点计算，图线未包括整个扇状水系。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "liao-river",
+      "name": "辽河",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "定位点在辽河干流。Natural Earth 所标辽河下游沿旧道通向营口，与现代干流经盘锦入海的走向不符，因此本卡只标点位。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "songhua-river",
+      "name": "松花江",
+      "representation": "line",
+      "featureIds": [
+        "river-sungari"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化线覆盖嫩江和第二松花江汇合后至同江附近的干流，佳木斯附近分作两段。高亮不含南北两条源流。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "salween",
+      "name": "怒江—萨尔温江",
+      "representation": "line",
+      "featureIds": [
+        "river-salween-134",
+        "river-nu",
+        "river-salween-153"
+      ],
+      "geometryTypes": [
+        "LineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 的三条概化线首尾相接，覆盖西藏、云南和境外干流至缅甸毛淡棉附近。高亮表示河道走向，不表示三江并流保护地的边界。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "congo-river",
+      "name": "刚果河",
+      "representation": "line",
+      "featureIds": [
+        "river-congo-41",
+        "river-congo-43",
+        "river-congo-45"
+      ],
+      "geometryTypes": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 中归并为 Congo 的三段概化河线，包括上游卢阿拉巴河的一段，西端止于约东经 13.2°，未画到大西洋岸。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "niger-river",
+      "name": "尼日尔河",
+      "representation": "line",
+      "featureIds": [
+        "river-niger"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 尼日尔河概化河线，仅示主要通道，两处三角洲的汊道和季节水面未完整表示。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "indus",
+      "name": "印度河",
+      "representation": "line",
+      "featureIds": [
+        "river-shiquan",
+        "river-indus"
+      ],
+      "geometryTypes": [
+        "LineString",
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 狮泉河与印度河概化干流，源头细流、灌渠与河口分汊未完整表示。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "murray-river",
+      "name": "墨累河",
+      "representation": "line",
+      "featureIds": [
+        "river-murray-97",
+        "river-murray-54"
+      ],
+      "geometryTypes": [
+        "MultiLineString",
+        "LineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 墨累河两段概化干流，止于下游湖区附近。达令河、入海口和水闸未并入高亮。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "volga",
+      "name": "伏尔加河",
+      "representation": "line",
+      "featureIds": [
+        "river-volga"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 伏尔加河概化河线，湖库段与三角洲分汊未完整表示。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "ob-river",
+      "name": "鄂毕河",
+      "representation": "line",
+      "featureIds": [
+        "river-ob-114",
+        "river-ob-24"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 鄂毕河两段概化河线，未把额尔齐斯河等支流并入干流。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "yenisei",
+      "name": "叶尼塞河",
+      "representation": "line",
+      "featureIds": [
+        "river-yenisey"
+      ],
+      "geometryTypes": [
+        "LineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 标为 Yenisey 的河线从约北纬 58.1° 起，展示中下游一段。安加拉河及上游未合入。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "lena",
+      "name": "勒拿河",
+      "representation": "line",
+      "featureIds": [
+        "river-lena"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 勒拿河概化干流，北端到三角洲上缘附近，未用主河线代替三角洲水网。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "hongze-lake",
+      "name": "洪泽湖",
+      "representation": "area",
+      "featureIds": [
+        "lake-1159113359"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "有来源的概化区域",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化湖面，水岸随季节和年份变化。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "chao-lake",
+      "name": "巢湖",
+      "representation": "area",
+      "featureIds": [
+        "lake-1159115069"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "有来源的概化区域",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化湖面，水岸随季节和年份变化。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "namtso",
+      "name": "纳木错",
+      "representation": "area",
+      "featureIds": [
+        "lake-1159113637"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "有来源的概化区域",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化湖面，水岸随季节和年份变化。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "aral-sea",
+      "name": "咸海",
+      "representation": "area",
+      "featureIds": [
+        "lake-1729982865",
+        "lake-1159126555"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "有来源的概化区域",
+      "needsExtent": false,
+      "geometryNote": "高亮 Natural Earth 的北咸海与南咸海两个概化水面。湖岸逐年变化，图形不能用来量取历史或当日水域面积。",
+      "topics": [
+        "world-rivers"
+      ]
+    },
+    {
+      "cardId": "taihang",
+      "name": "太行山脉",
+      "representation": "area",
+      "featureIds": [
+        "region-1159103569"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+      "topics": [
+        "china-terrain"
+      ]
+    },
+    {
+      "cardId": "nanling",
+      "name": "南岭",
+      "representation": "area",
+      "featureIds": [
+        "region-1159103913"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+      "topics": [
+        "china-terrain"
+      ]
+    },
+    {
+      "cardId": "wuyi-mountains",
+      "name": "武夷山脉",
+      "representation": "area",
+      "featureIds": [
+        "region-1159103921"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+      "topics": [
+        "china-terrain"
+      ]
+    },
+    {
+      "cardId": "altai",
+      "name": "阿尔泰山脉",
+      "representation": "area",
+      "featureIds": [
+        "region-1159104169"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+      "topics": [
+        "china-terrain"
+      ]
+    },
+    {
+      "cardId": "appalachians",
+      "name": "阿巴拉契亚山脉",
+      "representation": "area",
+      "featureIds": [
+        "region-1159104191"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+      "topics": [
+        "world-terrain"
+      ]
+    },
+    {
+      "cardId": "great-dividing-range",
+      "name": "大分水岭",
+      "representation": "area",
+      "featureIds": [
+        "region-1159104295"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "概化标注参考范围",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
+      "topics": [
+        "world-terrain"
+      ]
     }
   ],
   "topics": [
@@ -3624,7 +4042,11 @@
         "qinling",
         "greater-khingan",
         "tarim-basin",
-        "junggar-basin"
+        "junggar-basin",
+        "altai",
+        "taihang",
+        "nanling",
+        "wuyi-mountains"
       ],
       "areas": [
         "tibetan-plateau",
@@ -3642,7 +4064,11 @@
         "qinling",
         "greater-khingan",
         "tarim-basin",
-        "junggar-basin"
+        "junggar-basin",
+        "altai",
+        "taihang",
+        "nanling",
+        "wuyi-mountains"
       ],
       "locationOnly": [
         "yangtze-middle-lower-plain",
@@ -3674,7 +4100,16 @@
         "taihu",
         "tibetan-plateau",
         "sichuan-basin",
-        "shanghai"
+        "shanghai",
+        "songhua-river",
+        "liao-river",
+        "hai-river",
+        "huai-river",
+        "hongze-lake",
+        "salween",
+        "brahmaputra",
+        "namtso",
+        "chao-lake"
       ],
       "areas": [
         "qinghai-lake",
@@ -3683,10 +4118,14 @@
         "taihu",
         "tibetan-plateau",
         "sichuan-basin",
-        "shanghai"
+        "shanghai",
+        "hongze-lake",
+        "namtso",
+        "chao-lake"
       ],
       "locationOnly": [
-        "south-north-water"
+        "south-north-water",
+        "liao-river"
       ],
       "unresolvedExtents": []
     },
@@ -3723,7 +4162,9 @@
         "summit-gasherbrum-i",
         "summit-broad-peak",
         "summit-gasherbrum-ii",
-        "summit-shishapangma"
+        "summit-shishapangma",
+        "appalachians",
+        "great-dividing-range"
       ],
       "areas": [
         "himalayas",
@@ -3737,7 +4178,9 @@
         "brazilian-highlands",
         "great-plains",
         "pampas",
-        "amazon-basin"
+        "amazon-basin",
+        "appalachians",
+        "great-dividing-range"
       ],
       "locationOnly": [
         "fujisan",
@@ -3781,7 +4224,16 @@
         "tanganyika",
         "victoria",
         "great-lakes",
-        "dead-sea"
+        "dead-sea",
+        "niger-river",
+        "congo-river",
+        "indus",
+        "murray-river",
+        "ob-river",
+        "yenisei",
+        "lena",
+        "volga",
+        "aral-sea"
       ],
       "areas": [
         "egypt",
@@ -3792,7 +4244,8 @@
         "tanganyika",
         "victoria",
         "great-lakes",
-        "dead-sea"
+        "dead-sea",
+        "aral-sea"
       ],
       "locationOnly": [
         "ganges-plain"

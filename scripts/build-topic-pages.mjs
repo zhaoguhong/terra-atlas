@@ -1,13 +1,40 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {createServer} from 'vite'
 
 // Vite's SSR loader uses exactly the same article renderer and assets as the app.
 // No second copy of the prose or separate editorial template is maintained.
 const outputRoot=process.argv[2]||'dist'
-const template=await readFile(resolve(outputRoot,'index.html'),'utf8')
+// Serve the static text and map shell without queuing render-blocking CSS
+// behind every module preload. Keep Vite's original stylesheet cascade.
+const generated=await readFile(resolve(outputRoot,'index.html'),'utf8')
+const styles=/^[ \t]*<link rel="stylesheet"[^>]+>\r?\n/gm
+const styleTags=generated.match(styles)
+if(!styleTags?.length||!generated.includes('<script type="module"'))throw Error('Missing Vite entry assets')
+const template=generated.replace(styles,'').replace(/^[ \t]*<script type="module"/m, tag=>styleTags.join('')+tag)
 const base=template.match(/src="([^"]*)assets\/[^"/]+\.js"/)?.[1]||'/'
-const server=await createServer({base,server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'})
+// Only standalone articles need the reader immediately. Follow its static
+// dependencies, not optional activities, embedded maps or other lazy chunks.
+const manifestPath=resolve(outputRoot,'.reader-assets.json')
+const manifest=JSON.parse(await readFile(manifestPath,'utf8'))
+await unlink(manifestPath)
+const readerLinks=new Set()
+const visited=new Set()
+function preloadReader(key){
+  if(visited.has(key))return
+  visited.add(key)
+  const chunk=manifest[key]
+  if(template.includes('"'+base+chunk.file+'"'))return
+  readerLinks.add(`<link rel="modulepreload" crossorigin href="${base}${chunk.file}">`)
+  for(const css of chunk.css||[]){
+    if(!template.includes('"'+base+css+'"'))readerLinks.add(`<link rel="preload" as="style" crossorigin href="${base}${css}">`)
+  }
+  for(const dependency of chunk.imports||[])preloadReader(dependency)
+}
+preloadReader('src/components/TopicReader.tsx')
+// The SSR loader has a different dependency graph. Sharing the dev server's
+// cache invalidates lazy browser modules (e.g. PMTiles) during a local build.
+const server=await createServer({base,cacheDir:'node_modules/.vite-topic-pages',server:{middlewareMode:true,watch:null,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'})
 try {
   const {renderArticle}=await server.ssrLoadModule('/scripts/render-topics.tsx')
   const topics=JSON.parse(await readFile('src/data/topics.json','utf8'))
@@ -27,6 +54,7 @@ try {
     html=html.replace('</head>',()=>`${schema?`<script id="topic-structured-data" type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}</head>`).replace('<div id="root"></div>',()=>`<div id="root">${links}${body}</div>`)
     // Reuse this response for the first interactive render; no duplicate JSON request.
     if(article)html=html.replace('</body>',()=>`<script id="initial-article" type="application/json">${JSON.stringify(article).replace(/</g,'\\u003c')}</script></body>`)
+    if(article)html=html.replace('</head>',()=>[...readerLinks,'</head>'].join('\n'))
     const output=resolve(outputRoot,route.slice(base.length),'index.html')
     await mkdir(resolve(output,'..'),{recursive:true});await writeFile(output,html)
   }

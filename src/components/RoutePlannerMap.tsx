@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import {Crosshair, Grip, Maximize, X} from 'lucide-react'
 import * as maplibre from 'maplibre-gl'
 import type {GeoJSONSource, StyleSpecification} from 'maplibre-gl'
@@ -33,7 +33,7 @@ const palette=(dark:boolean)=>({ocean:dark?'#19292b':'#dbe9ed',land:dark?'#43504
 const wrap=(lon:number)=>(lon%360+540)%360-180
 const clampLat=(lat:number)=>Math.max(-maxRouteLatitude,Math.min(maxRouteLatitude,lat))
 
-function drawRoute(instance:maplibre.Map,points:(RoutePoint|null)[]){
+function routeFeatures(points:(RoutePoint|null)[]){
   const features:Feature<Geometry>[]=[]
   points.forEach((point,index)=>{
     if(!point)return
@@ -44,7 +44,7 @@ function drawRoute(instance:maplibre.Map,points:(RoutePoint|null)[]){
       geometry:{type:'MultiLineString',coordinates:greatCircleRoute([previous.coordinate,point.coordinate])},
     })
   })
-  ;(instance.getSource('route') as GeoJSONSource).setData(collection(features))
+  return collection(features)
 }
 
 export default function RoutePlannerMap({host, editing=true, reference, points, inspected, choosing, dark, onPick, onEdit, onCancel}:Props){
@@ -61,6 +61,18 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
   const [failed,setFailed]=useState(false)
   const [baseFailed,setBaseFailed]=useState(false)
   const [attempt,setAttempt]=useState(0)
+  const writes=useRef(new WeakMap<GeoJSONSource,number>())
+  const writeOverlay=useCallback((instance:maplibre.Map,id:string,data:FeatureCollection)=>{
+    const source=instance.getSource<GeoJSONSource>(id)
+    if(!source)return
+    const revision=(writes.current.get(source)??0)+1
+    writes.current.set(source,revision)
+    void source.setData(data).catch(()=>{
+      if(map.current!==instance||instance.getSource(id)!==source||writes.current.get(source)!==revision)return
+      setReady(false)
+      setFailed(true)
+    })
+  },[])
   pickRef.current=onPick
   choosingRef.current=editing?choosing:null
   useEffect(()=>{
@@ -84,18 +96,36 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
       {id:'cursor',type:'circle',source:'cursor',paint:{'circle-radius':6,'circle-color':'#fef8e3','circle-stroke-color':colors.route,'circle-stroke-width':3}},
     ]}
     if(host!==undefined){
-      setReady(!!host)
-      if(!host)return
+      if(!host){setReady(false);return}
       map.current=host
-      for(const name of ['route','route-reference','cursor'])host.addSource(name,{type:'geojson',data:empty})
-      const routeLayers=style.layers.filter(layer=>'source' in layer&&['route','route-reference','cursor'].includes(String(layer.source)))
-      for(const layer of routeLayers)host.addLayer(layer)
+      const sources=['route','route-reference','cursor']
+      const routeLayers=style.layers.filter(layer=>'source' in layer&&sources.includes(String(layer.source)))
+      // On context loss MapLibre detaches the style. A restored snapshot can
+      // already contain the route, but not edits made during the interruption.
+      const install=()=>{
+        for(const name of sources)if(!host.getSource(name))host.addSource(name,{type:'geojson',data:empty})
+        for(const layer of routeLayers)if(!host.getLayer(layer.id))host.addLayer(layer)
+        if(host.getLayoutProperty('cursor','visibility')==='none')host.setLayoutProperty('cursor','visibility','visible')
+        setFailed(false)
+        setReady(true)
+      }
+      const suspend=()=>setReady(false)
+      host.on('webglcontextlost',suspend)
+      host.on('style.load',install)
+      if(host.getLayer('relief'))install()
+      else suspend()
       host.on('click',pick)
       return ()=>{
         host.off('click',pick)
+        host.off('webglcontextlost',suspend)
+        host.off('style.load',install)
         pins.current.forEach(pin=>pin.remove());pins.current=[]
-        for(const layer of [...routeLayers].reverse())if(host.getLayer(layer.id))host.removeLayer(layer.id)
-        for(const name of ['route','route-reference','cursor'])if(host.getSource(name))host.removeSource(name)
+        const remove=()=>{
+          for(const layer of [...routeLayers].reverse())if(host.getLayer(layer.id))host.removeLayer(layer.id)
+          for(const name of sources)if(host.getSource(name))host.removeSource(name)
+        }
+        if(host.getLayer('relief'))remove()
+        else host.once('style.load',remove)
         map.current=null
       }
     }
@@ -107,16 +137,18 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
     try {
       instance=new maplibre.Map({container:container.current!,style,center:[104,34],zoom:2.5,minZoom:0,maxZoom:13,attributionControl:false,dragRotate:false,touchPitch:false,locale:{'Map.Title':'选线地图'}})
     } catch {setFailed(true);return}
+    lastFit.current=[]
+    setBaseFailed(false)
     map.current=instance
     instance.addControl(new maplibre.NavigationControl({showCompass:false}),'top-right')
     instance.addControl(new maplibre.ScaleControl({unit:'metric'}),'bottom-right')
     instance.getCanvas().addEventListener('webglcontextlost',contextLost)
-    function contextLost(){setFailed(true)}
+    function contextLost(){setReady(false);setFailed(true)}
     instance.once('style.load',()=>{
       setReady(true)
       fetch(base+'data/'+packedPath('countries.geojson'),{signal:abort.signal})
         .then(response=>{if(!response.ok)throw Error('Missing borders');return unpackJson(response)})
-        .then(data=>{if(!abort.signal.aborted)(instance.getSource('borders') as GeoJSONSource).setData(data)})
+        .then(data=>{if(!abort.signal.aborted)return instance.getSource<GeoJSONSource>('borders')?.setData(data)})
         .catch(()=>{if(!abort.signal.aborted)setBaseFailed(true)})
     })
     instance.on('click',pick)
@@ -130,14 +162,13 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
 
   useEffect(()=>{
     if(!ready||!map.current)return
-    const source=map.current.getSource('route-reference') as GeoJSONSource
-    source.setData(collection(reference?[{type:'Feature',properties:{},geometry:{
+    writeOverlay(map.current,'route-reference',collection(reference?[{type:'Feature',properties:{},geometry:{
       type:'MultiLineString',coordinates:greatCircleRoute(reference.map(point=>point.coordinate)),
     }}]:[]))
-  },[reference,ready,host])
+  },[reference,ready,host,writeOverlay])
 
   useEffect(()=>{
-    if(!ready||!map.current)return
+    if(!ready||!map.current?.getLayer('cursor'))return
     const colors=palette(dark), instance=map.current
     if(host===undefined){
       instance.setPaintProperty('ocean','background-color',colors.ocean)
@@ -164,7 +195,7 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
       return [new maplibre.Marker({element,anchor:'bottom',offset:[0,-9]}).setLngLat(point.coordinate).addTo(instance)]
     })
     const placed=points.filter((point):point is RoutePoint=>point!==null)
-    drawRoute(instance,points)
+    writeOverlay(instance,'route',routeFeatures(points))
     if(host)return
     if(!placed.length){lastFit.current=[];return}
     if(placed.length===1){
@@ -174,7 +205,7 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
       fitPlannerRoute(instance,placed)
     }
     lastFit.current=placed
-  },[points,ready,host])
+  },[points,ready,host,writeOverlay])
 
   useEffect(()=>{
     const instance=map.current
@@ -189,6 +220,7 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
       return [event.clientX-rect.left,event.clientY-rect.top]
     }
     function hitTest([x,y]:[number,number],touch:boolean):Hit|null{
+      if(!instance!.getLayer('endpoints'))return null
       const radius=touch?15:7
       const nearby=instance!.queryRenderedFeatures([[x-radius,y-radius],[x+radius,y+radius]],{layers:['endpoints','route-line']})
       const node=nearby.find(feature=>feature.layer.id==='endpoints')
@@ -225,10 +257,10 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
         if(Math.hypot(x-gesture.start[0],y-gesture.start[1])<5)return
         gesture.moved=true
         setDragHint(gesture.hit.insert?'松开添加途经点':'松开保存位置')
-        instance!.setLayoutProperty('cursor','visibility','none')
+        if(instance!.getLayer('cursor'))instance!.setLayoutProperty('cursor','visibility','none')
       }
       const updated=edited(event,gesture.hit)
-      drawRoute(instance!,updated)
+      writeOverlay(instance!,'route',routeFeatures(updated))
       if(!gesture.hit.insert){
         pins.current.find(pin=>Number(pin.getElement().dataset.index)===gesture!.hit.index)?.setLngLat(updated[gesture.hit.index]!.coordinate)
       }
@@ -241,13 +273,13 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
       canvas.style.cursor=''
       if(!moved)return
       setDragHint('')
-      instance!.setLayoutProperty('cursor','visibility','visible')
+      if(instance!.getLayer('cursor'))instance!.setLayoutProperty('cursor','visibility','visible')
       if(event?.type==='pointerup'){
         const updated=edited(event,hit)
         lastFit.current=updated.filter((point):point is RoutePoint=>!!point)
         editRef.current(updated)
       }else{
-        drawRoute(instance!,points)
+        writeOverlay(instance!,'route',routeFeatures(points))
         const original=points[hit.index]
         if(original&&!hit.insert)pins.current.find(pin=>Number(pin.getElement().dataset.index)===hit.index)?.setLngLat(original.coordinate)
       }
@@ -264,14 +296,14 @@ export default function RoutePlannerMap({host, editing=true, reference, points, 
     canvas.addEventListener('mousedown',blockMapStart,options)
     window.addEventListener('keydown',escape,options)
     return ()=>{listeners.abort();if(map.current===instance)finish();canvas.style.cursor=''}
-  },[ready,points,choosing,editing,host])
+  },[ready,points,choosing,editing,host,writeOverlay])
 
   useEffect(()=>{
     if(!ready||!map.current)return
-    ;(map.current.getSource('cursor') as GeoJSONSource).setData(collection(
+    writeOverlay(map.current,'cursor',collection(
       inspected&&Math.abs(inspected[1])<=maxRouteLatitude?[marker(inspected)]:[],
     ))
-  },[inspected,ready,host])
+  },[inspected,ready,host,writeOverlay])
 
   return <div className="planner-map-wrap" data-choosing={!!choosing}>
     {host===undefined&&<div className="planner-map" ref={container} aria-label="路线选点地图"/>}

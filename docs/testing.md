@@ -138,3 +138,18 @@ npm run test:e2e -- tests/records-multitab.spec.ts --repeat-each=5
 `tests/transport-map.spec.ts` 在桌面、手机竖屏和横屏验证全国干线显示、张掖附近真实 G30 的点击、全线高亮、图层关闭和瓦片加载失败重试。`tests/transport-search.spec.ts` 检查编号与别名检索、线路收藏、刷新、分享链接，以及直接打开河西走廊后搜索张掖并查看附近高速公路。两份用例使用本站实际构建的归档，浏览器按 HTTP Range 读取数据。
 
 自选路线的真实瓦片样本、跨高程产品误差、缺失瓦片重试与重建方法见[自选路线高程核查](route-terrain-audit.md)。
+
+### 数据扩展与界面联动
+
+在运行完整浏览器回归前，先用同一份输入执行 `npm run reading:build`、`npm run data:check`、`npm test` 和 `npm run build`。测试会读取工作区中的卡片、月表、主题成员与正文，再与生产预览逐项比较。如果改变了数据，重新构建后再开始回归，避免拿新版的章节或地点清单去验证旧的 HTML。
+
+- `tests/city-search.spec.ts` 在城市图层关闭时查省区全名、城市与别名，核对真实选中点、收藏、分享与刷新。
+- `tests/city-history.spec.ts` 和 `tests/search-coverage.spec.ts` 检查按 ID 修正历史旧名、同名城市消歧，以及线路与城市索引晚到时能否保留键盘选中的月表。后一个场景需要同时延迟两份索引，因为任一索引都可能填满前十条结果。
+- `tests/selection-parts.spec.ts` 从单个河段或水面进入，先查选中数据源的 ID，再操作“查看全部”并核对每个部分的实际屏幕命中。
+- `tests/natural-cards.spec.ts` 和 `tests/marine-hydrology.spec.ts` 核对多段河线、旧道与现代河口、海域标注点击、境外流域以及底图首包返回时丢失 WebGL 的恢复。
+- `tests/atlas-shell.spec.ts` 覆盖图内推荐、地图工具与图例、夹在两栏之间的窄屏布局、阅读分包失败和页面分享元数据。
+- `tests/state-integrity.spec.ts` 覆盖矛盾的分享地点、重载与历史记录、键盘选择和备份保护。
+- `tests/topic-experiments.spec.ts` 和 `tests/optimization.spec.ts` 检查气候、语言、人口实验与山峰参考点距离。`tests/reading-map-links.spec.ts` 验证隐藏和恢复带图表的长文时，阅读位置仍与所点击的地点对应。
+- `tests/route-recovery.spec.ts` 检查路线编辑和恢复。默认高程回归用锁定样本；要复核在线瓦片，可以单独运行 `ROUTE_LIVE_TERRAIN=1 SITE_URL=http://127.0.0.1:4176 npm run test:e2e -- tests/route-terrain.spec.ts --project=desktop -g 'geographic profile'`。这个选项会向外部高程服务请求样例路线所在瓦片。
+
+构建末尾的 `scripts/verify-site.mjs` 校验首页、专题目录、全部独立文章及两个路线入口的规范地址，核对站点地图、文章元数据和许可文件，并检查产物中有无原始输入、私密目录、符号链接或调试文件。它只检查静态文件，地图命中与阅读恢复仍由真实浏览器验证。

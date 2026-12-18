@@ -152,3 +152,11 @@
   .ta-fam-row{grid-template-columns:102px minmax(0,1fr) 54px;gap:7px;font-size:12px}
   .ta-kv>div{grid-template-columns:1fr;gap:2px}
 }
+
+.ta-pop-group .ta-bar-row{grid-template-columns:minmax(100px,1fr) minmax(0,3fr) auto}
+.ta-pop-group strong{min-width:84px;white-space:nowrap}
+.ta-fam-row{min-height:42px}
+@media(max-width:759px){
+  .ta-pop-group .ta-bar-row{grid-template-columns:1fr auto}
+  .ta-fam-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;padding:6px 3px}
+}

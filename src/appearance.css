@@ -1,4 +1,31 @@
-/* UI tokens intentionally do not replace categorical map/legend/chart colors. */
+/* The controls use ink, paper and a single active colour. Map and chart
+   swatches keep their own data palettes. */
+:root {
+  --ink: #233e36;
+  --ink-muted: #54695f;
+  --green: #21634f;
+  --surface: #fcfbf6;
+  --surface-raised: #eef2ea;
+  --surface-alt: #e1eee5;
+  --line: #d8dfd6;
+  --border: var(--line);
+  --muted: var(--ink-muted);
+  --bg: #f5f5ee;
+  --text: var(--ink);
+  --accent: #24614e;
+  --on-accent: #fff;
+  --shadow: 0 2px 5px #182c2110, 0 10px 30px #182c211a;
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --font-title: "Songti SC", "Noto Serif CJK SC", serif;
+}
+:root[data-theme=dark] {
+  --surface-alt: #314c3e;
+  --bg: #111c17;
+  --text: #e1eadf;
+  --accent: #a5d6b8;
+  --on-accent: #142219;
+}
 :root[data-theme=dark]{--ink:#e1eadf;--ink-muted:#afc1b2;--surface:#18251f;--surface-raised:#25372d;--line:#42584a;--paper:#18251f;--green:#b4d5a2;--muted:#afc1b2;--border:#42584a;--shadow:0 8px 35px #0006;color:#e1eadf;background:#111a17}
 .appearance-control{display:flex;align-items:center;gap:5px;padding-left:6px;font-size:11px;color:var(--ink-muted,#657a68);white-space:nowrap}
 .appearance-control select{font:inherit;color:var(--ink,#315847);background:var(--surface,#faf9f1);border:1px solid var(--line,#dfdfd1);border-radius:6px;padding:7px 3px;max-width:94px;cursor:pointer}

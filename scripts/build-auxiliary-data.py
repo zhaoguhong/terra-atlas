@@ -6,7 +6,8 @@ import hashlib,json,subprocess,sys,urllib.request
 from pathlib import Path
 import shapefile
 from shapely.geometry import shape,mapping
-from china_presentation import city_properties, PRESENTATION_NOTE
+from china_presentation import city_properties, regional_city_metadata, PRESENTATION_NOTE
+from opencc import OpenCC
 RAW=Path('data/raw/auxiliary');RAW.mkdir(parents=True,exist_ok=True)
 OUT=Path('public/data')
 MANIFEST=Path('data/research/auxiliary-sources.json')
@@ -32,15 +33,52 @@ commit='ca96624a56bd078437bca8184e78163e5039ad19'
 city_url=f'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{commit}/geojson/ne_10m_populated_places.geojson'
 b,city_input=cached('ne_10m_populated_places.geojson',city_url)
 cities=[]
+reviews=json.loads(Path('scripts/city-name-review.json').read_text())
+simplify=OpenCC('t2s')
+city_processing=('保留原 SCALERANK≤7 的代表点和全部 ADM0CAP 点，另纳入较高等级编号中的聚落与行政中心，后者从缩放 6 至 8 级逐步显示。'
+ '使用 NE_ID 和原始坐标（保留五位小数），中文优先，以 NAME_ZH、NAME_ZHT、NAMEASCII 和 OpenCC 简体转写补充检索名。'
+ f'按 NE_ID 对照地方志、政府和研究机构的资料核订 {len(reviews)} 处名称，旧称保留为检索名，错配地名除外。首都符号仅反映固定版本 ADM0CAP，台港澳地区另存原标记，地区中心不显示为国家首都。'+PRESENTATION_NOTE)
 for f in json.loads(b)['features']:
  p=f['properties'];capital=bool(p.get('ADM0CAP'))
- # Representative cities, not a list of every settlement or a population ranking.
  rank=p.get('SCALERANK',10)
- if rank>7 and not capital:continue
+ if rank>7 and not capital and p['FEATURECLA'] not in ('Populated place','Admin-1 capital','Admin-1 region capital','Admin-0 region capital'):continue
  name=p.get('NAME_ZH') or p.get('NAME_EN') or p['NAME']
- props={'id':'city-ne-'+str(p['NE_ID']),'name':name,'nameEn':p.get('NAME_EN') or p['NAME'],'kind':'city','capital':capital,'country':p.get('ADM0NAME',''),'rank':rank,'minZoom':1.8 if capital else 2.5 if rank<=2 else 3.5 if rank<=4 else 5,'center':rounded(f['geometry']['coordinates']),'sourceId':'natural-earth-cities'}
+ english=p.get('NAME_EN') or p['NAME']
+ zoom=1.8 if capital else 2.5 if rank<=2 else 3.5 if rank<=4 else max(5,rank-2)
+ props={'id':'city-ne-'+str(p['NE_ID']),'name':name,'nameEn':english,'kind':'city','capital':capital,'country':p.get('ADM0NAME',''),'rank':rank,'minZoom':zoom,'center':rounded(f['geometry']['coordinates']),'sourceId':'natural-earth-cities'}
+ traditional=p.get('NAME_ZHT') or ''
+ variants=(simplify.convert(name),traditional,simplify.convert(traditional),p.get('NAMEASCII'))
+ review=reviews.get(str(p['NE_ID']))
+ if review:
+  assert name==review['sourceName']
+  if 'center' in review:
+   assert (p['NAME'],p['ADM1NAME'],props['center'])==(review['sourceLabel'],review['sourceProvince'],review['center']),props['id']
+  variants=(*variants,name,english) if review['retainAlias'] else ()
+  variants=(*variants,*review.get('aliases',[]))
+  name=props['name']=review['name']
+  english=props['nameEn']=review.get('nameEn',english)
+ aliases=list(dict.fromkeys(v for v in variants if v and v not in (name,english)))
+ if aliases:props['aliases']=aliases
  cities.append({'type':'Feature','geometry':{'type':'Point','coordinates':props['center']},'properties':city_properties(props)})
 print('Cities',len(cities),flush=True)
+city_output=output('auxiliary-cities.geojson',cities)
+if '--cities-only' in sys.argv:
+ # Reproduce the city outputs without downloading plate or basin archives.
+ entry=next(s for s in previous['sources'] if s['id']=='natural-earth-cities')
+ assert entry['inputs']==[city_input]
+ entry.update(processing=city_processing,nameReviews=reviews,outputs=[city_output],reviewedAt='2026-12-12')
+ def pretty(path,value):
+  path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+ for path in [MANIFEST,OUT/'auxiliary-sources.json']:pretty(path,previous)
+ regional=Path('src/data/china-regional-cities.json')
+ pretty(regional,regional_city_metadata(cities))
+ presentation=Path('data/research/china-presentation-sources.json')
+ manifest=json.loads(presentation.read_text())
+ for item in manifest['inputs']+manifest['outputs']:
+  if item['path'] in (str(regional),str(OUT/'auxiliary-cities.geojson'),'scripts/china_presentation.py','scripts/build-china-presentation.py'):
+   item['sha256']=digest(Path(item['path']).read_bytes())
+ for path in [presentation,OUT/presentation.name]:pretty(path,manifest)
+ sys.exit(0)
 plate_endpoint='https://earthquake.usgs.gov/arcgis/rest/services/eq/map_plateboundaries/MapServer/1/query'
 b,ids_input=cached('usgs-plate-ids.json',plate_endpoint+'?where=1%3D1&returnIdsOnly=true&f=json')
 plate_ids=sorted(json.loads(b)['objectIds']);plate_inputs=[ids_input];plate_features=[]
@@ -70,7 +108,7 @@ for index,f in enumerate(plate_data['features']):
 subprocess.run([sys.executable,str(Path(__file__).with_name('build-basin-atlas.py'))],check=True)
 basin_source=next(source for source in json.loads(MANIFEST.read_text())['sources'] if source['id']=='basinatlas-l3')
 manifest={'reviewedAt':'2026-10-20','versionPolicy':'固定原始输入快照及SHA-256；复用缓存时严格核对，不把当前网页或服务数据当作持续更新。','sources':[
- {'id':'natural-earth-cities','version':'Natural Earth 5.1.2; repository '+commit,'license':'Public domain','documentationUrl':'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/','processing':'保留SCALERANK≤7的代表聚落及源ADM0CAP标记；中文优先，缺失用英文；NE_ID用于稳定ID，按缩放逐步显示。无人口着色或排名。台港澳城市归属中国，原始国家栏和首都标记另存sourceCountry/sourceCapital，台北等地区中心不显示为国家首都。'+PRESENTATION_NOTE,'inputs':[city_input],'outputs':[output('auxiliary-cities.geojson',cities)]},
+ {'id':'natural-earth-cities','version':'Natural Earth 5.1.2; repository '+commit,'license':'Public domain','documentationUrl':'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/','processing':city_processing,'nameReviews':reviews,'reviewedAt':'2026-12-12','inputs':[city_input],'outputs':[city_output]},
  {'id':'usgs-plates','version':'USGS公开板块边界服务快照 2026-10-11；来源Bird (2003) PB2002','license':'USGS公开地理资料，保留原服务归属：Bird, P. (2003), An updated digital model of plate boundaries, DOI 10.1029/2001GC000252；USGS reuse policy https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits','documentationUrl':'https://earthquake.usgs.gov/arcgis/rest/services/eq/map_plateboundaries/MapServer','processing':'以WGS84按完整ID目录分批读取，核对全部ID，保留输入边界类别；只舍入坐标，不连接案例点或生成虚构边界。汇聚类别不进一步擅自划分俯冲/碰撞。','inputs':plate_inputs,'outputs':[output('auxiliary-plates.geojson',plates)]},
  basin_source
  ],'validation':{'method':'核对缓存SHA-256、源ID唯一、城市真实点位与筛选规则、板块源类别和完整响应、分区数量及面积属性、输出几何有效性；处理后的公开产物逐项记录SHA-256。','limitations':'全球及区域学习尺度；城市并非全部聚落；源版本首都标记非实时；流域边界与板块边界均经过概化，不用于工程、风险预测或精确测量。'}}

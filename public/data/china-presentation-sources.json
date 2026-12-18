@@ -23,15 +23,15 @@
   "inputs": [
     {
       "path": "scripts/china_presentation.py",
-      "sha256": "1428a22dc876af143f75c4ab086cf405b94cf7a928f4d4aaa120578d8b22efa2"
+      "sha256": "031ad5ceedcac8364b1b90d058fc85c20ae6e14f20d42963f3a3510f32611b16"
     },
     {
       "path": "scripts/build-china-presentation.py",
-      "sha256": "2ca811489175dfbd8e5c2eec2cae69d353f5f0464998c4adbafaa0ba79559d83"
+      "sha256": "41d325db3c0a5f4c24d8b0a5216e3013f29d0d54a01d58fb410f019de2a79b3b"
     },
     {
       "path": "scripts/build-learning-data.py",
-      "sha256": "1122ce2570064c656f81c00bc0e5d944234a3c925f3c8f463b0c33908bf647e1"
+      "sha256": "a0661261eb00ed52280e969bbcc03a5deecb6ff1a63ed9a0f6d9e49f12365409"
     },
     {
       "path": "public/data/learning-provinces.geojson",
@@ -45,11 +45,11 @@
     },
     {
       "path": "public/data/regions.geojson",
-      "sha256": "a5c2d79e9761926e96a4d1955cd1e920626e157402034bcc67bc9721460fd39e"
+      "sha256": "31f0286d4b4aa49ce08e37c7f092f4be7055e0acf60c06037a588b55290c2c60"
     },
     {
       "path": "public/data/gazetteer.json",
-      "sha256": "9d1fc095b07cc1e9b36b912290e48d8d5d34cd3b4928c6302599079c3ae99b73"
+      "sha256": "a6a6e980f430b9a4f686f0e923def30dec172c5e7699cd7fa2502dc084f4f11f"
     },
     {
       "path": "public/data/learning-human.json",
@@ -57,7 +57,7 @@
     },
     {
       "path": "public/data/learning-country-languages.json",
-      "sha256": "9ab050e5d89b010e92c4482e6e0be3cc9091eb4c6ea9aad7be41b3a8d4597de3"
+      "sha256": "d10a95fea4026697fb2b1a6b840d765ada434c88dd660bda717df0846d7d4cda"
     },
     {
       "path": "public/data/learning-country-indicators.json",
@@ -69,11 +69,11 @@
     },
     {
       "path": "public/data/auxiliary-cities.geojson",
-      "sha256": "a3a20ecf9427f379d45a17d3ba51127929d05be2c10f265bc65ee4a95fa8887a"
+      "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707"
     },
     {
       "path": "src/data/china-regional-cities.json",
-      "sha256": "1fc90efc0f13f98150b821bf581d87d91938f470267859ecd45d133ce3d50e74"
+      "sha256": "9c365f1958fca261264e5b870643d02753904781a7be048ef662ebd28c4dc198"
     }
   ],
   "validation": {

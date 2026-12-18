@@ -35,13 +35,19 @@ export type TopicKind = 'collection' | 'distribution' | 'connections'
 export type TopicOverlay = 'climate' | 'population' | 'religion' | 'language'
 export type TopicVisual = {kind:'bars';title:string;unit:string;rows:{label:string;value:number;place?:string}[];note:string;sources:{title:string;url:string}[]} | {kind:'comparison';title:string;columns:string[];rows:string[][];note?:string} | {kind:'plates';title:string;note:string}
 export interface Topic {
-  id: string; title: string; description: string; question: string; stops: string[]; layers: string[]; region: View; takeaway: string;
+  id: string; title: string; description: string; question: string; stops: string[]; layers: string[]; region: View;
   group: TopicGroup; kind: TopicKind; shared?: boolean; overlay: TopicOverlay | null;
-  sections: {title: string; body: string}[]; sources: {title: string; url: string}[]; geometryNote?: string;
+  geometryNote?: string;
   visuals?: TopicVisual[];
+  modules?: {id: string; partTitle?:string; title: string; description: string; stops: string[]}[];
+  reading?: {updatedAt?:string;parts?:ReadingPart[];chapters?:{id:string;title:string}[];coverId:string; keywords:string[]; highlights:string[]; minutes:number; relatedTopicIds:string[]};
+}
+export interface TopicGuide {
+  takeaway: string
+  sections: {title: string; body: string}[]
+  sources: {title: string; url: string}[]
+  explanations: Record<string, string>
   mapGuide?: {summary?:string;sections:{sectionId:string;title:string;body:string}[];cases:{id:string;prompt:string}[]};
-  modules?: {id: string; partTitle?:string; title: string; description: string; detail?:string; stops: string[]}[];
-  reading?: {parts?:ReadingPart[];chapters?:{id:string;title:string}[];coverId:string; keywords:string[]; highlights:string[]; minutes:number; relatedTopicIds:string[]};
 }
 export interface ReadingProgress {sectionId:string; offset:number; updatedAt:number; anchor?:{id:string; offset:number; gap?:number}}
 export interface ReadingPart {id:string;title:string;sectionId:string;description:string;keywords:string[]}
@@ -64,7 +70,7 @@ export interface ReadingMedia {
   sourceUrls?:string[]; placeIds?:string[]; licenseUrl?:string;
 }
 export interface ClimateNote { code: string; title: string; description: string; seasons: string; landscape: string; examples: string[]; questions: string[]; sources: {title:string;url:string}[]; sections?:{title:string;body:string}[]; mediaIds?:string[]; readingTopicIds?:string[] }
-export interface ClimatePlace { id: string; name: string; coordinates: [number,number]; sampleCoordinates: [number,number]; sampleDistanceKm: number; referenceCardId?:string; temperature: number[]; precipitation: number[]; [key:string]: unknown }
+export interface ClimatePlace { id: string; name: string; coordinates: [number,number]; sampleCoordinates: [number,number]; sampleDistanceKm: number; referenceCardId?:string; sourceCityId?:string; inChina?:boolean; waterReference?:boolean; climateValue?:number; temperature: number[]; precipitation: number[]; [key:string]: unknown }
 export interface ClimateSeries { period: string; resolution?: number; resolutionDegrees?: number; sourceId: string; places: ClimatePlace[]; [key:string]:unknown }
 export interface MapProbe { coordinates: [number,number] }
 export interface GeoProperties {

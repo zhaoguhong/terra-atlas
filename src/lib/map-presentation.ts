@@ -55,3 +55,9 @@ export function thematicModes(value:Partial<ThematicState>|undefined) {
     languageId:typeof value?.languageId==='string'?value.languageId:'all',
   }
 }
+
+// Shared by the map and its legend. Distribution palettes are independent.
+export const basePalette = {
+  light: {ocean:'#91cbe2', river:'#297795', lake:'#5899ad', border:'#526c5b', province:'#4f7864'},
+  dark: {ocean:'#021d44', river:'#64b5d5', lake:'#387e99', border:'#b0bcaa', province:'#8eae98'},
+} as const

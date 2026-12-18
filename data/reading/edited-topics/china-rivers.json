@@ -2,7 +2,7 @@
   "id": "china-rivers",
   "title": "中国河流与湖泊",
   "introduction": "七月的一场暴雨砸在青藏高原东北部，隔着同一道分水岭落下的两滴雨，命运天差地别：一滴滚进长江源流，劈开横断山峡谷、穿过洞庭鄱阳，在六千多千米外奔入东海；另一滴滑进柴达木或青海湖盆地，再也找不到通向大海的出口，最终化作水汽升空、把盐分留在咸水湖底。顺着水流的来路往上游追，再顺着出口往下游看，中国的江河湖泊就串成了一张活生生的水网。",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-12",
   "parts": [
     {
       "id": "china-rivers",
@@ -170,6 +170,23 @@
       "continuation": true
     },
     {
+      "id": "china-rivers-module-plains",
+      "title": "平原上的汇流与改道",
+      "paragraphs": [
+        "东北平原北部的松花江汇入黑龙江，南部的辽河则流向渤海。辽河过去能经外辽河通往营口，1958 年外辽河被截断后，辽河干流改由盘锦一带入海。旧地图上的一条连线，有时记录的是河道过去的去向。",
+        "华北平原上的几条大河在天津附近汇成海河，下游干流虽短，却要接纳来自广阔平原和山地的水。再往南，黄河曾夺淮入海，泥沙抬高了淮河下游河床。水排不出去，上游低处便积起水来。后来人们又加筑高家堰，原来分散的浅湖逐渐连成今天的洪泽湖。"
+      ],
+      "caseIds": [
+        "songhua-river",
+        "liao-river",
+        "hai-river",
+        "huai-river",
+        "hongze-lake"
+      ],
+      "partId": "china-rivers",
+      "continuation": true
+    },
+    {
       "id": "china-rivers-module-southern",
       "title": "多口入海的珠江与跨国奔流的澜沧江—湄公河",
       "paragraphs": [
@@ -178,6 +195,19 @@
       "caseIds": [
         "pearl-river",
         "mekong"
+      ],
+      "partId": "china-rivers",
+      "continuation": true
+    },
+    {
+      "id": "china-rivers-module-gorges",
+      "title": "从高山峡谷到下游平原",
+      "paragraphs": [
+        "同在高山间穿行，怒江沿纵谷向南进入缅甸，雅鲁藏布江却先在喜马拉雅山北麓一路向东，在南迦巴瓦峰附近急转。到了阿萨姆平原，布拉马普特拉河有了向两岸展开的余地，沙洲把水流分成许多股。山地里受谷壁约束的急流，在平原上变成了一张时分时合的河网。"
+      ],
+      "caseIds": [
+        "salween",
+        "brahmaputra"
       ],
       "partId": "china-rivers",
       "continuation": true
@@ -304,6 +334,18 @@
       "continuation": true
     },
     {
+      "id": "china-lakes-module-sediments",
+      "title": "纳木错的湖底沉积",
+      "paragraphs": [
+        "封闭湖盆留住的还有细小的泥沙。西藏纳木错的湖面海拔超过 4700 米，周围山坡上的碎屑和植物残体随水沉到湖底。新泥盖上旧泥，研究者钻取不同深度的沉积物，给它们定年，再比较颗粒和成分，便能研究岸上环境如何变化。"
+      ],
+      "caseIds": [
+        "namtso"
+      ],
+      "partId": "china-lakes",
+      "continuation": true
+    },
+    {
       "id": "china-lakes-section-3",
       "title": "吞吐长江：鄱阳湖与洞庭湖的“双面四季”",
       "paragraphs": [
@@ -340,6 +382,18 @@
       ],
       "caseIds": [
         "taihu"
+      ],
+      "partId": "china-lakes",
+      "continuation": true
+    },
+    {
+      "id": "china-lakes-module-chao",
+      "title": "巢湖的水华与风向",
+      "paragraphs": [
+        "安徽巢湖西部，南淝河把合肥一带的水带进湖里，湖水再经东侧的裕溪河流向长江。遇上蓝藻水华，湖面漂浮的藻群还会随风移动，渐渐堆到下风岸。一天之内，某处岸边的水忽然浓绿，既要看藻类繁殖了多少，也要看风把它们推到了哪里。"
+      ],
+      "caseIds": [
+        "chao-lake"
       ],
       "partId": "china-lakes",
       "continuation": true
@@ -565,6 +619,114 @@
     {
       "title": "湖南省生态环境厅 · 长江河口生态环境修复",
       "url": "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html"
+    },
+    {
+      "title": "生态环境部 · 黑龙江省富锦市锦西灌区工程环境影响报告书，松花江水系",
+      "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201701/W020170106548130557442.pdf#page=94"
+    },
+    {
+      "title": "白银市白银区水务局 · 什么是汛期",
+      "url": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qswj/fdzdgknr/zczxwdk/art/2025/art_3c9badea4a444a55979641ef27eee9c0.html"
+    },
+    {
+      "title": "黑龙江省水利厅 · 黑龙江省防凌汛工作通知",
+      "url": "https://slt.hlj.gov.cn/slt/zywj/202603/c00_31920946.shtml"
+    },
+    {
+      "title": "辽宁省生态环境厅 · 辽河保护区的范围",
+      "url": "https://sthj.ln.gov.cn/sthj/hjgl/stbh/6E59EA0CB2E5447C80A7E7D651575730/index.shtml"
+    },
+    {
+      "title": "盘锦市文化旅游和广播电视局 · 辽河口文化",
+      "url": "https://wlgdj.panjin.gov.cn/2021_04/01_09/content-315702.html"
+    },
+    {
+      "title": "盘锦市民政局 · 关于辽河口地名的答复",
+      "url": "https://mzj.panjin.gov.cn/2024_08/26_16/content-488253.html"
+    },
+    {
+      "title": "旌德县人民政府 · 水利科普，我国七大水系",
+      "url": "https://www.ahjd.gov.cn/Jczwgk/show/2689795.html"
+    },
+    {
+      "title": "晋城市人民政府 · 海河之源在陵川",
+      "url": "https://www.jcgov.gov.cn/mljc/lswh/whys/whhd/202105/t20210514_1406154.shtml"
+    },
+    {
+      "title": "生态环境部 · 恩县洼滞洪区建设工程环境影响报告书，海河流域概况",
+      "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201609/W020160926494546299038.pdf#page=32"
+    },
+    {
+      "title": "天津市人民政府 · 天津市主要入海河流",
+      "url": "https://www.tj.gov.cn/zwgk/szfgb/xqk/2019/8/szfbgtwj/202005/t20200519_2370612.html"
+    },
+    {
+      "title": "桐柏县人民政府 · 淮河水系变迁",
+      "url": "https://www.tongbai.gov.cn/2026/03-03/1388348.html"
+    },
+    {
+      "title": "淮安市政协文史资料 · 淮河入江、入海水道",
+      "url": "https://zx.huaian.gov.cn/col/14169_262675/art/17013600/17024315120470p93OQNX.html"
+    },
+    {
+      "title": "淮安市政协文史资料 · 淮河入海通道沿革",
+      "url": "https://zx.huaian.gov.cn/col/14069_277241/art/m/17119008/1714288500494dlZ5lWhk.html"
+    },
+    {
+      "title": "生态环境部 · 淮河入海水道二期工程环境影响报告书",
+      "url": "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201703/W020210318391131563655.pdf#page=546"
+    },
+    {
+      "title": "福建省自然资源厅 · 洪泽湖的形成过程",
+      "url": "https://zrzyt.fujian.gov.cn/ztzl/dejdtjs/dxxzs/202002/t20200228_5205207.htm"
+    },
+    {
+      "title": "淮安市生态环境局 · 洪泽湖水系与成湖背景",
+      "url": "https://sthjj.huaian.gov.cn/upload/2017-01/0f131e63-e67e-4238-8a1e-ac285c752876.pdf#page=10"
+    },
+    {
+      "title": "联合国教科文组织世界遗产中心 · 云南三江并流保护区",
+      "url": "https://whc.unesco.org/zh/list/1083/"
+    },
+    {
+      "title": "咸宁市水利和湖泊局 · 我国的主要河流有哪些",
+      "url": "https://slj.xianning.gov.cn/slwh/201604/t20160413_1056925.shtml"
+    },
+    {
+      "title": "联合国粮农组织 · 萨尔温江流域",
+      "url": "https://www.fao.org/fileadmin/user_upload/faowater/docs/WR_37_web.pdf#page=181"
+    },
+    {
+      "title": "西藏自治区生态环境厅 · 昌果新兴产业聚集园区自来水厂建设项目环境影响报告书，雅鲁藏布江水系",
+      "url": "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634693379266.pdf#page=78"
+    },
+    {
+      "title": "NASA 地球观测站 · 布拉马普特拉河的辫状河道",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-braided-brahmaputra-147591/"
+    },
+    {
+      "title": "NASA 地球观测站 · 西藏河谷中不断改道的雅鲁藏布江",
+      "url": "https://science.nasa.gov/earth/earth-observatory/braided-river-in-tibet-redraws-its-channels-154747/"
+    },
+    {
+      "title": "中国科学院 · 纳木错国际大陆科学钻探",
+      "url": "https://www.cas.cn/yx/202407/t20240715_5025385.shtml"
+    },
+    {
+      "title": "中国科学院青藏高原研究所 · 不同补给类型湖泊的水量变化",
+      "url": "https://itpcas.cas.cn/kycg/yjcg/201908/t20190830_5374124.html"
+    },
+    {
+      "title": "朝阳市水务局 · 巢湖水系",
+      "url": "https://swj.chaoyang.gov.cn/html/CYSLJ/202307/0168956061400374.html"
+    },
+    {
+      "title": "生态环境部 · 巢湖富营养化与水华分布",
+      "url": "https://www.mee.gov.cn/gkml/hbb/bgt/201012/W020101206595119451462.pdf#page=26"
+    },
+    {
+      "title": "应急管理部 · 巢湖闸与防汛调度",
+      "url": "https://www.mem.gov.cn/xw/gdyj/202406/t20240624_492529.shtml"
     }
   ],
   "presentation": "essay"

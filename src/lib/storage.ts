@@ -10,8 +10,9 @@ export interface ObservationBook { id:string; name:string; views:string[] }
 export interface Collection { id: string; name: string; places: string[] }
 export interface Preferences { books:ObservationBook[]; appearance: Appearance; favorites: string[]; placeNames: Record<string,string>; savedViews: SavedView[]; layers: LayerState; camera: Camera; view: View; opacity: number; thematic: ThematicState; display: MapDisplay; notes: Record<string,string>; collections: Collection[]; topicId:string|null; savedTopics:string[]; readingProgress:Record<string,ReadingProgress> }
 const defaults: Preferences = { books:[], appearance: 'system', favorites: [], placeNames: {}, savedViews: [], layers: defaultLayers, camera: initialCamera, view: 'china', opacity: 0.48, thematic: defaultThematic, display: defaultDisplay, notes: {}, collections: [],topicId:null,savedTopics:[],readingProgress:{} }
+export const recordLimit=40
 export function addSavedView(views:SavedView[],books:ObservationBook[],view:SavedView){
-  if(views.length<40)return [view,...views]
+  if(views.length<recordLimit)return [view,...views]
   const inBooks=new Set(books.flatMap(book=>book.views))
   const replaceable=[...views].reverse().find(item=>!item.observation?.trim()&&!inBooks.has(item.id))
   return replaceable?[view,...views.filter(item=>item.id!==replaceable.id)]:views
@@ -33,6 +34,36 @@ export function validThematic(value:unknown):ThematicState {
   const v=value as Partial<ThematicState>|undefined
   return {religion:typeof v?.religion==='string'?v.religion:'largest',language:typeof v?.language==='string'?v.language:'all',opacity:typeof v?.opacity==='number'&&v.opacity>=.15&&v.opacity<=.9?v.opacity:.72,climateMode:v?.climateMode==='types'?'types':'groups',languageMode:v?.languageMode==='points'?'points':v?.languageMode==='families'?'families':v?.languageMode==='areas'?'areas':'overview',languageId:typeof v?.languageId==='string'?v.languageId:'all'}
 }
+function storedCamera({center,zoom,bearing,pitch}:Camera,display:MapDisplay):Camera {
+  return {center,zoom,...(bearing===undefined?{}:{bearing}),pitch:display.terrain3d?pitch??0:0}
+}
+
+function parseSavedViews(views:unknown):SavedView[] {
+  if(!Array.isArray(views))return []
+  const result:SavedView[]=[]
+  for(const item of views){
+    if(result.length===recordLimit)break
+    if(!item||typeof item.id!=='string'||typeof item.name!=='string'||!validCamera(item.camera))continue
+    const display=validDisplay(item.display),layers=validLayers(item.layers)
+    const point=item.placeCoordinates
+    result.push({
+      id:item.id,name:item.name,layers,display,
+      camera:storedCamera(item.camera,display),
+      topicId:validTopicReference(item.topicId,layers),
+      view:item.view==='world'?'world':'china',
+      thematic:validThematic(item.thematic),
+      opacity:typeof item.opacity==='number'&&item.opacity>=.15&&item.opacity<=.85?item.opacity:undefined,
+      observation:typeof item.observation==='string'?item.observation.slice(0,1000):undefined,
+      place:typeof item.place==='string'?item.place:undefined,
+      featureId:typeof item.featureId==='string'?item.featureId:undefined,
+      subtype:typeof item.subtype==='string'?item.subtype.slice(0,200):undefined,
+      placeCoordinates:Array.isArray(point)&&point.length===2&&point.every(Number.isFinite)
+        &&Math.abs(point[0])<=180&&Math.abs(point[1])<=90?[point[0],point[1]]:undefined,
+    })
+  }
+  return result
+}
+
 export function parsePreferences(value: unknown): Preferences {
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('记录格式不正确')
   const p=value as Partial<Preferences>
@@ -46,16 +77,16 @@ export function parsePreferences(value: unknown): Preferences {
     return destination===id?destination:resolveTopicReference(id,progress[id]?.sectionId).topicId
   })
   return {
-    books:Array.isArray(p.books)?p.books.filter(b=>b&&typeof b.id==='string'&&typeof b.name==='string').slice(0,40).map(b=>({id:b.id,name:b.name.slice(0,80),views:[...new Set(strings(b.views))].slice(0,40)})):[],
+    books:Array.isArray(p.books)?p.books.filter(b=>b&&typeof b.id==='string'&&typeof b.name==='string').slice(0,recordLimit).map(b=>({id:b.id,name:b.name.slice(0,80),views:[...new Set(strings(b.views))].slice(0,recordLimit)})):[],
     savedTopics:[...new Set(bookmarks)],readingProgress:migrateReadingProgress(progress),
     appearance:p.appearance==='light'||p.appearance==='dark'?p.appearance:'system',
-    favorites:strings(p.favorites),
+    favorites:[...new Set(strings(p.favorites))],
     placeNames:Object.fromEntries(Object.entries(p.placeNames||{}).filter(([id,name])=>id.length<200&&typeof name==='string').slice(0,1000).map(([id,name])=>[id,name.slice(0,120)])),
-    savedViews:Array.isArray(p.savedViews)?p.savedViews.filter(v=>v&&typeof v.id==='string'&&typeof v.name==='string'&&validCamera(v.camera)).slice(0,40).map(v=>{const savedDisplay=validDisplay(v.display),savedLayers=validLayers(v.layers);return {...v,observation:typeof v.observation==='string'?v.observation.slice(0,1000):undefined,place:typeof v.place==='string'?v.place:undefined,featureId:typeof v.featureId==='string'?v.featureId:undefined,subtype:typeof v.subtype==='string'?v.subtype.slice(0,200):undefined,placeCoordinates:Array.isArray(v.placeCoordinates)&&v.placeCoordinates.length===2&&v.placeCoordinates.every(Number.isFinite)&&Math.abs(v.placeCoordinates[0])<=180&&Math.abs(v.placeCoordinates[1])<=90?v.placeCoordinates:undefined,display:savedDisplay,thematic:validThematic(v.thematic),camera:{...v.camera,pitch:savedDisplay.terrain3d?v.camera.pitch??0:0},layers:savedLayers,topicId:validTopicReference(v.topicId,savedLayers),view:v.view==='world'?'world':'china'}}):[],
-    layers,topicId:validTopicReference(p.topicId,layers)??(p.topicId===null?null:legacyTopic(layers)),camera:validCamera(p.camera)?{...p.camera,pitch:display.terrain3d?p.camera.pitch??0:0}:initialCamera,view:p.view==='world'?'world':'china',display,
+    savedViews:parseSavedViews(p.savedViews),
+    layers,topicId:validTopicReference(p.topicId,layers)??(p.topicId===null?null:legacyTopic(layers)),camera:validCamera(p.camera)?storedCamera(p.camera,display):initialCamera,view:p.view==='world'?'world':'china',display,
     opacity:typeof p.opacity==='number'&&p.opacity>=0.15&&p.opacity<=0.85?p.opacity:0.48,
     thematic:validThematic(p.thematic),
-    notes,collections:Array.isArray(p.collections)?p.collections.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string').slice(0,40).map(c=>({...c,name:c.name.slice(0,80),places:strings(c.places)})):[],
+    notes,collections:Array.isArray(p.collections)?p.collections.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string').slice(0,recordLimit).map(c=>({id:c.id,name:c.name.slice(0,80),places:[...new Set(strings(c.places))]})):[],
   }
 }
 
@@ -149,8 +180,9 @@ function readPending(){
 function readStore(){
   const pending=readPending()
   const raw=localStorage.getItem(preferencesKey)
-  let current:Preferences
-  try{current=parsePreferences(JSON.parse(raw||'{}'))}catch{current={...defaults}}
+  // An unreadable snapshot must not be compacted into an empty one. The
+  // writer keeps new edits exportable in memory while the original stays intact.
+  let current=parsePreferences(JSON.parse(raw??'{}'))
   for(const {batch} of pending)current=applyChanges(current,batch.changes)
   return {current:pending.length?parsePreferences(current):current,pending,raw}
 }
@@ -200,24 +232,34 @@ export function mergeReadingProgress(current:Preferences['readingProgress'],inco
 }
 
 function mergeImport(current:Preferences,incoming:Preferences):Preferences {
-  const combine=<T extends {id:string}>(a:T[],b:T[])=>[...a,...b.filter(item=>!a.some(existing=>existing.id===item.id))].slice(0,40)
+  const combine=<T extends {id:string}>(a:T[],b:T[],label:string)=>{
+    const items=[...a,...b.filter(item=>!a.some(existing=>existing.id===item.id))]
+    if(items.length>recordLimit)throw new Error('合并后'+label+'超过 '+recordLimit+' 个，请先整理后再导入。')
+    return items
+  }
   const incomingViews=new Map(incoming.savedViews.map(view=>[view.id,view]))
-  const savedViews=combine(current.savedViews,incoming.savedViews).map(view=>{
+  const savedViews=combine(current.savedViews,incoming.savedViews,'地图视图').map(view=>{
     const observation=incomingViews.get(view.id)?.observation
     return view.observation||!observation?view:{...view,observation}
   })
   const incomingBooks=new Map(incoming.books.map(book=>[book.id,book]))
   const availableViews=new Set(savedViews.map(view=>view.id))
-  const books=combine(current.books,incoming.books).map(book=>{
+  const books=combine(current.books,incoming.books,'观察册').map(book=>{
     const imported=incomingBooks.get(book.id)
     if(!imported)return book
     const views=[...new Set([...book.views,...imported.views])].filter(id=>availableViews.has(id))
     return {...book,views}
   })
-  return {...current,favorites:[...new Set([...current.favorites,...incoming.favorites])],
-    savedTopics:[...new Set([...current.savedTopics,...incoming.savedTopics])],readingProgress:mergeReadingProgress(current.readingProgress,incoming.readingProgress),
-    placeNames:{...current.placeNames,...incoming.placeNames},notes:{...current.notes,...incoming.notes},
-    books,savedViews,collections:combine(current.collections,incoming.collections)}
+  const favorites=[...new Set([...current.favorites,...incoming.favorites])]
+  if(favorites.length>1000)throw new Error('合并后收藏超过 1000 个，请先整理后再导入。')
+  const savedTopics=[...new Set([...current.savedTopics,...incoming.savedTopics])]
+  const readingProgress=mergeReadingProgress(current.readingProgress,incoming.readingProgress)
+  const placeNames={...incoming.placeNames,...current.placeNames}
+  if(savedTopics.length>1000)throw new Error('合并后收藏的专题超过 1000 个，未导入任何记录。')
+  if(Object.keys(placeNames).length>1000)throw new Error('合并后地点名称超过 1000 个，未导入任何记录。')
+  if(Object.keys(readingProgress).length>200)throw new Error('合并后阅读进度超过 200 条，未导入任何记录。')
+  return {...current,favorites,savedTopics,readingProgress,placeNames,notes:{...incoming.notes,...current.notes},
+    books,savedViews,collections:combine(current.collections,incoming.collections,'主题集合')}
 }
 
 export function createPreferenceWriter(initial:Preferences){

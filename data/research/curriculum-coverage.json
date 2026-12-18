@@ -28,8 +28,8 @@
     }
   },
   "purpose": "参考中国与世界地理公开课标主题检查知识缺口，继续服务个人自由探索，不强制教材章节或固定学习顺序；逐页主题对照基于已读取的2022官方PDF，2025日常修订另记录版本证据与待核限制。",
-  "scopeNote": "224张精选卡片、30种气候笔记与29个自由主题；只记录实际实现的精选内容，不声称全部教材或课标已覆盖。",
-  "contentCount": 224,
+  "scopeNote": "248张精选卡片、30种气候笔记与29个自由主题；只记录实际实现的精选内容，不声称全部教材或课标已覆盖。",
+  "contentCount": 248,
   "climateNoteCount": 30,
   "topicCount": 29,
   "statusDefinitions": {
@@ -152,10 +152,11 @@
       ],
       "implemented": [
         "七大洲与五大洋分别提供完整介绍及同口径面积图；解释传统四大洋划分、IHO 2023年南大洋决议与国家保留意见。碰撞、俯冲、离散、转换和热点案例区分地震火山机制与实时灾害预报。",
-        "中国近海篇沿大陆海岸比较四个海区、三个海峡和两座大岛。"
+        "中国近海篇沿大陆海岸比较四个海区、三个海峡和两座大岛。",
+        "地图可叠加 USGS 提供的 PB2002 板块边界线。点击海域地名可查看 Natural Earth 标注参考范围。"
       ],
       "remaining": [
-        "未绘制完整板块边界、全球地震点和海底地形专用数据层；案例点不是板块范围。"
+        "尚未提供全球地震目录和海底地形专用图层。板块边界线不能用来判断局地断层位置或地震危险性。"
       ]
     },
     {
@@ -242,7 +243,18 @@
         "gobi-desert",
         "atacama-desert",
         "namib-sand-sea",
-        "australia"
+        "australia",
+        "congo-river",
+        "niger-river",
+        "indus",
+        "murray-river",
+        "volga",
+        "ob-river",
+        "yenisei",
+        "lena",
+        "aral-sea",
+        "appalachians",
+        "great-dividing-range"
       ],
       "topicIds": [
         "china-rivers",
@@ -580,7 +592,20 @@
         "qinshui-coal",
         "hexi-renewables",
         "three-gorges-project",
-        "qarhan-resources"
+        "qarhan-resources",
+        "brahmaputra",
+        "huai-river",
+        "hai-river",
+        "liao-river",
+        "songhua-river",
+        "salween",
+        "hongze-lake",
+        "chao-lake",
+        "namtso",
+        "taihang",
+        "nanling",
+        "wuyi-mountains",
+        "altai"
       ],
       "topicIds": [
         "china-rivers",
@@ -870,7 +895,7 @@
     "method": "根据本轮实际精选卡片与主题逐条更新实现范围；此记录描述实现范围，不构成对课标全文逐项达标的认证。"
   },
   "readingExpansion": {
-    "version": "reading-2026-12-03",
+    "version": "reading-2026-12-12",
     "topicIds": [
       "world-continents",
       "world-oceans",

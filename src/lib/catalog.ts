@@ -1,16 +1,13 @@
-import pinyin from '../data/place-pinyin.json' with {type:'json'}
-import {riverNameSource} from './river-names'
-import raw from '../data/knowledge.json'
+import {cardSearchNames} from './card-search'
+import {riverNameNote,riverNameSource} from './river-names'
+import raw from '../data/place-index.json'
 import bindings from '../data/feature-bindings.json'
 import type { Category, Knowledge, GeoProperties } from '../types'
 import {createFeatureCardIndex,createSearchIndex} from './search'
 export const knowledge = raw as Knowledge[]
 export const cardsById=new Map(knowledge.map(card=>[card.id,card]))
 const featureCards = createFeatureCardIndex(knowledge, bindings)
-export const curatedSearchIndex = createSearchIndex(knowledge, k => {
-  const syllables=(pinyin as Record<string,string>)[k.id]?.split(' ')||[]
-  return [k.name.split('：')[0],k.name,k.englishName,...k.aliases,...(k.tags||[]),syllables.join(''),syllables.map(s=>s[0]).join('')]
-})
+export const curatedSearchIndex = createSearchIndex(knowledge,cardSearchNames)
 export const categoryInfo: Record<Category, { name: string; color: string; description: string }> = {
   mountains: { name: '山脉', color: '#846848', description: '观察山脉的走向与地形分界' },
   terrain: { name: '地形', color: '#63816b', description: '认识高原、平原、盆地与沙漠' },
@@ -56,6 +53,13 @@ export function dataCard(p: GeoProperties, coordinates: [number, number], source
     geometryNote: category==='language'?'Glottolog 5.3 语种参考点。':source === 'peaks' ? 'Natural Earth 山峰定位点。' : source === 'regions' ? 'Natural Earth 1:1000 万概化标注参考范围。' : 'Natural Earth 全球尺度概化地理数据。',
     sources: category==='language'?[{title:'Glottolog · 语言参考点与语系',url:'https://glottolog.org/meta/downloads'}]:[{title: source === 'peaks' ? 'Natural Earth · 山峰定位点' : source==='countries'||source==='provinces'?'Natural Earth · 区域参考范围':'Natural Earth · 自然地理矢量数据', url: source==='countries'?'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/':source==='provinces'?'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/':'https://www.naturalearthdata.com/downloads/10m-physical-vectors/'}],
   }
+  if(source==='marine-regions')return {...card,category:'regions',
+    summary:'海域数据概览。地图标出这片海域在周边大陆、岛屿间的位置。',
+    formation:'图中高亮部分是地图标注的参考范围，实际水面与相邻海域相通。',
+    connections:['沿海岸观察周边的半岛、海湾和海峡。'],
+    geometryNote:'Natural Earth 1:1000 万海域标注参考范围，不代表完整水面或法定海域界线。',
+    sources:[{title:'Natural Earth · 海洋地理标注范围',url:'https://www.naturalearthdata.com/downloads/10m-physical-vectors/'}],
+  }
   if(languageArea)return {...card,
     summary:`${p.name||p.nameEn}语言分布参考区（2007 年《世界语言地图集》），属${String(p.family||p.familyEn||'未分类')}。`,
     location:`Glottography 数字化参考范围；定位坐标取自 Glottolog 5.3（${coordinates[1].toFixed(2)}°，${coordinates[0].toFixed(2)}°）。`,
@@ -76,5 +80,11 @@ export function dataCard(p: GeoProperties, coordinates: [number, number], source
   }
   const nameSource=riverNameSource(p.id)
   if(nameSource)card.sources.push(nameSource)
+  const nameNote=riverNameNote(p.id)
+  if(nameNote)card.geometryNote=nameNote
+  if(p.id==='river-liao'){
+    card.summary='这条概化河线的下游沿旧道通向营口。今天的辽河干流经盘锦入海。'
+    card.geometryNote='Natural Earth 保留了通向营口的旧道，不能据此定位今天的辽河口。'
+  }
   return card
 }

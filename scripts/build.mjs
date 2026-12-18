@@ -13,9 +13,11 @@ function run(script, args = []) {
 
 run('scripts/prepare-notices.mjs')
 run('scripts/check-size.mjs')
+run('scripts/build-view-indexes.mjs', ['--check'])
 run('node_modules/typescript/bin/tsc', ['-b'])
 // Forward npm build flags to Vite, rather than the trailing size check.
-run('node_modules/vite/bin/vite.js', ['build', ...process.argv.slice(2)])
+run('node_modules/vite/bin/vite.js', ['build', ...process.argv.slice(2), '--manifest', '.reader-assets.json'])
 run('scripts/build-topic-pages.mjs')
 run('scripts/pack-geography.mjs')
+run('scripts/verify-site.mjs')
 run('scripts/check-size.mjs', ['--dist'])

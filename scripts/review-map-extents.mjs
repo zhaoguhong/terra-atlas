@@ -37,11 +37,11 @@ for(const decision of previous.decisions){
   decision.featureIds=current.featureIds
   decision.decision=current.representation==='concept'?'point':current.representation
 }
-previous.reviewedAt='2026-12-01'
+previous.reviewedAt='2026-12-12'
 previous.changedCards=previous.decisions.filter(row=>row.changed).length
 for(const prefix of ['data/research','public/data'])write(prefix+'/area-presentation-review.json',previous)
 const summary=Object.fromEntries(['area','line','point','concept','distribution'].map(kind=>[kind,decisions.filter(row=>row.representation===kind).length]))
-const review={reviewedAt:'2026-12-01',scope:'逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。',
+const review={reviewedAt:'2026-12-12',scope:'逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。',
   contentCount:cards.length,topicCount:topics.length,summary,
   inputs:['src/data/knowledge.json','src/data/feature-bindings.json','src/data/topics.json'].map(path=>({path,sha256:createHash('sha256').update(fs.readFileSync(path)).digest('hex')})),
   decisions,topics:topics.map(topic=>({id:topic.id,title:topic.title,members:topic.stops,
