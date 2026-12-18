@@ -1,0 +1,5 @@
+/* Older WebViews accept unknown units in custom properties, so test the unit first. */
+:root { --viewport-height: 100vh }
+@supports (height: 100dvh) {
+  :root { --viewport-height: 100dvh }
+}

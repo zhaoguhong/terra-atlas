@@ -153,9 +153,9 @@ export default function RoutePlanner({appearance,host,open=true,onCollapse}:Prop
       }catch{/* The active route can still be edited without browser storage. */}
       return
     }
-    const saved=new URLSearchParams()
-    if(points.some(Boolean)||points.length>2)saved.set('points',JSON.stringify(points))
-    const hash=saved.size?'#'+saved.toString():''
+    const hash=points.some(Boolean)||points.length>2
+      ?'#'+new URLSearchParams({points:JSON.stringify(points)}).toString()
+      :''
     if(location.hash!==hash)history.replaceState(history.state,'',location.pathname+location.search+hash)
   },[points,embedded])
   const samples=useMemo(()=>points.every((point):point is RoutePoint=>point!==null)?sampleRoute(points.map(point=>point.coordinate)):[],[points])

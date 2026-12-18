@@ -79,7 +79,7 @@ export default function TopicPanel({mapMode=false,scope,query,topic,library,grou
   const modules:NonNullable<Topic['modules']>=topic.modules?.length?topic.modules:[{id:'members',title:topic.kind==='distribution'?'分布中的阅读入口':'认识主题中的地方',description:topic.kind==='distribution'?'结合地图分布，打开具体解读继续观察。':'选择任一地点，阅读介绍并在地图上定位；不必按顺序阅读。',stops:topic.stops}]
   const showDetail=!!(selection&&detail)
   const cardSheetControls=<div className="topic-reader-sizes mobile-only" aria-label="知识卡片布局"><button aria-label={sheet==='full'?'返回地图与卡片':'卡片全屏'} onClick={()=>onSheet(sheet==='full'?'half':'full')}>{sheet==='full'?(landscape?'并排':'半屏'):'展开阅读'}</button><button className="topic-close-card" aria-label="关闭知识卡片" title="关闭地点，返回主题全览" onClick={onOverview}><X size={13}/></button></div>
-  return <div className="topic-reader" data-topic-id={topic.id} ref={panelRef}>
+  return <div className="topic-reader" data-topic-id={topic.id} data-detail={showDetail||undefined} ref={panelRef}>
     <div className="topic-sticky-nav">
       <div className="topic-reader-nav"><button onClick={onLibrary}><ArrowLeft size={14}/>返回主题列表</button><div className="topic-actions">{onShowMap&&<button className="topic-show-map" onClick={onShowMap} aria-label="查看主题地图" title="查看地图"><LocateFixed size={14}/><span>看地图</span></button>}<button onClick={onSave} aria-label="保存主题视图" title="保存主题视图"><Bookmark size={14}/></button><button onClick={onShare} aria-label="分享主题" title="分享主题"><Share2 size={14}/></button><button onClick={onExit} aria-label="退出主题" title="退出主题，回到自由探索"><X size={15}/><span>自由探索</span></button></div></div>
       {showDetail&&<>

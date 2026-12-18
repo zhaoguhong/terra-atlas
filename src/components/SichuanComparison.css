@@ -1,4 +1,4 @@
-.sichuan-comparison{width:min(680px,94vw);max-height:92dvh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fffdf7);color:var(--ink);box-sizing:border-box;margin:auto}
+.sichuan-comparison{width:min(680px,94vw);max-height:calc(var(--viewport-height) * .92);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fffdf7);color:var(--ink);box-sizing:border-box;margin:auto}
 .sichuan-comparison::backdrop{background:#17231db3}
 .sichuan-comparison header,.sichuan-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sichuan-comparison header h2{font-size:19px;margin:0 0 8px}

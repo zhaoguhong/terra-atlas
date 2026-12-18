@@ -2,6 +2,15 @@ import {test,expect} from '@playwright/test'
 import {stubInteractionTerrain} from './fixtures/interaction-terrain'
 
 test('a custom route combines place search, map picking and an editable profile',async({page},testInfo)=>{
+  if(testInfo.project.name==='mobile'){
+    await page.addInitScript(()=>{
+      Reflect.deleteProperty(AbortSignal,'any')
+      Reflect.deleteProperty(AbortSignal,'timeout')
+      Reflect.deleteProperty(AbortSignal.prototype,'throwIfAborted')
+      Reflect.deleteProperty(AbortSignal.prototype,'reason')
+      Reflect.deleteProperty(URLSearchParams.prototype,'size')
+    })
+  }
   await stubInteractionTerrain(page)
   await page.goto('./routes/')
   await expect(page.getByRole('heading',{name:'走路线'})).toBeVisible()

@@ -1,4 +1,5 @@
 import {greatCircleDistance, greatCircleSampler, type Coordinate} from './measure.ts'
+import {abortReason} from './abort.ts'
 
 export type RoutePoint = {name:string; coordinate:Coordinate}
 export type RouteSample = {km:number; coordinate:Coordinate; elevation:number|null}
@@ -82,6 +83,24 @@ function pixels([lon,lat]:Coordinate, zoom:number) {
 // 32 decoded 256×256 RGBA tiles occupy at most 8 MiB. Only successful
 // reads survive an edit. Missing tiles can be fetched again on explicit retry.
 const terrainTiles=new Map<string,Uint8ClampedArray>()
+// Keep the deadline active until the body is read, including in WebViews
+// that have AbortController but lack AbortSignal.any() and timeout().
+async function fetchTile(tile:string, signal:AbortSignal) {
+  if(signal.aborted)throw abortReason(signal)
+  const request=new AbortController()
+  const cancel=()=>request.abort()
+  signal.addEventListener('abort',cancel,{once:true})
+  const timeout=setTimeout(cancel,12000)
+  try {
+    const response=await fetch(`https://elevation-tiles-prod.s3.amazonaws.com/terrarium/${tile}.png`,{signal:request.signal})
+    if(!response.ok) throw Error('Elevation tile unavailable')
+    return await response.blob()
+  } finally {
+    clearTimeout(timeout)
+    signal.removeEventListener('abort',cancel)
+  }
+}
+
 async function loadTile(tile:string, signal:AbortSignal) {
   const cached=terrainTiles.get(tile)
   if(cached){
@@ -89,11 +108,7 @@ async function loadTile(tile:string, signal:AbortSignal) {
     terrainTiles.set(tile,cached)
     return cached
   }
-  const response = await fetch(`https://elevation-tiles-prod.s3.amazonaws.com/terrarium/${tile}.png`, {
-    signal:AbortSignal.any([signal,AbortSignal.timeout(12000)]),
-  })
-  if(!response.ok) throw Error('Elevation tile unavailable')
-  const bitmap=await createImageBitmap(await response.blob(),{colorSpaceConversion:'none'})
+  const bitmap=await createImageBitmap(await fetchTile(tile,signal),{colorSpaceConversion:'none'})
   try {
     if(bitmap.width!==tileSize||bitmap.height!==tileSize) throw Error('Invalid elevation tile')
     const canvas=document.createElement('canvas')
@@ -101,7 +116,7 @@ async function loadTile(tile:string, signal:AbortSignal) {
     const context=canvas.getContext('2d')!
     context.drawImage(bitmap,0,0)
     const pixels=context.getImageData(0,0,tileSize,tileSize).data
-    signal.throwIfAborted()
+    if(signal.aborted)throw abortReason(signal)
     terrainTiles.set(tile,pixels)
     if(terrainTiles.size>maxTiles)terrainTiles.delete(terrainTiles.keys().next().value!)
     return pixels
@@ -137,6 +152,6 @@ export async function readRouteTerrain(samples:RouteSample[],signal:AbortSignal)
       }
     }
   }))
-  signal.throwIfAborted()
+  if(signal.aborted)throw abortReason(signal)
   return samples.map(sample=>({...sample,elevation:sample.elevation??result.get(sample)??null}))
 }

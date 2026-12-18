@@ -1,3 +1,5 @@
+import {abortReason} from './abort.ts'
+
 // Only these two immutable, always-used geometries survive map unmount. Set a
 // decoded-input budget per entry and cancel a shared transfer when its last map leaves.
 const byteLimit = 1_048_576
@@ -5,7 +7,7 @@ type Entry = {controller:AbortController; users:number; promise:Promise<unknown>
 const cache = new Map<string,Entry>()
 
 export function readBaseGeometry(path:string, signal:AbortSignal, read:(signal:AbortSignal, size:(bytes:number)=>void)=>Promise<unknown>):Promise<unknown> {
-  signal.throwIfAborted()
+  if(signal.aborted)throw abortReason(signal)
   if(path!=='land.geojson' && path!=='countries.geojson')return read(signal,()=>{})
   let entry=cache.get(path)
   if (!entry) {
@@ -31,7 +33,7 @@ export function readBaseGeometry(path:string, signal:AbortSignal, read:(signal:A
         active.controller.abort()
       }
     }
-    function cancel(){release();reject(signal.reason)}
+    function cancel(){release();reject(abortReason(signal))}
     signal.addEventListener('abort',cancel,{once:true})
     active.promise.then(value=>{release();resolve(value)},reason=>{release();reject(reason)})
   })

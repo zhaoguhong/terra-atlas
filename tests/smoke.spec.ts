@@ -3,6 +3,42 @@ import { baseReady, mapSettled, selectedGeometry, sourceLoaded } from './map-rea
 import { chooseTheme } from './theme-controls'
 import { clickHeaderAction } from './header-actions'
 
+test('older WebViews can load the base map and fill the screen with the production styles', async ({ page, isMobile }) => {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(AbortSignal.prototype, 'throwIfAborted')
+    Reflect.deleteProperty(AbortSignal.prototype, 'reason')
+  })
+  // Exercise the minified CSS. A current browser with an old user agent still parses new syntax.
+  await page.route('**/*.css', async route => {
+    const response = await route.fetch()
+    const body = (await response.text())
+      .replace(/@media[^{]*[<>][^{]*\{/g, '@media not all{')
+      .replace(/(\d)[ds]vh\b/g, '$1unsupportedvh')
+      .replaceAll(':has(', ':unsupported-has(')
+    await route.fulfill({ response, body })
+  })
+  await page.goto('./')
+  await baseReady(page)
+  await mapSettled(page)
+  const layout = await page.evaluate(() => {
+    const canvas = window.__terraAtlas!.map.getCanvas().getBoundingClientRect()
+    const header = document.querySelector('.header')!.getBoundingClientRect()
+    return { top: canvas.top, headerBottom: header.bottom, bottom: canvas.bottom, screen: innerHeight }
+  })
+  expect(layout.top).toBeCloseTo(layout.headerBottom, 0)
+  expect(layout.bottom).toBeCloseTo(layout.screen, 0)
+  await expect(page.getByRole('combobox', { name: '搜索地理对象' })).toBeInViewport({ ratio: 1 })
+  if (isMobile) {
+    await expect(page.getByRole('button', { name: '更多操作' })).toBeInViewport({ ratio: 1 })
+    const topics = page.getByRole('button', { name: '打开主题探索', exact: true })
+    await expect(topics).toBeInViewport({ ratio: 1 })
+    await page.getByRole('button', { name: '展开图例' }).click()
+    await expect(topics).toBeHidden()
+    await page.getByRole('button', { name: '收起图例' }).click()
+    await expect(topics).toBeVisible()
+  }
+})
+
 test('static topic HTML renders lazy activities without server diagnostics', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false })
   try {

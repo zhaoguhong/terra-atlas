@@ -1,4 +1,4 @@
-.shape-comparison{width:min(660px,94vw);max-height:92dvh;margin:auto;box-sizing:border-box;padding:17px;border:1px solid var(--line);border-radius:12px;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--surface,#fffdf7)}
+.shape-comparison{width:min(660px,94vw);max-height:calc(var(--viewport-height) * .92);margin:auto;box-sizing:border-box;padding:17px;border:1px solid var(--line);border-radius:12px;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--surface,#fffdf7)}
 .shape-comparison::backdrop{background:#162421af}
 .shape-comparison header,.shape-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .shape-comparison header h2{font-size:20px;margin:0}

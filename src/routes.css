@@ -35,7 +35,7 @@
 .planner-waypoint-order button{padding:0 3px;display:grid;place-items:center;border:1px solid var(--route-line);border-radius:4px}
 .planner-prompt{font-size:13px;color:var(--route-muted);margin:6px 0 0}
 .planner-map-wrap{position:relative}
-.planner-map{height:clamp(270px,calc(100dvh - 146px),720px);background:var(--route-tint)}
+.planner-map{height:clamp(270px,calc(var(--viewport-height) - 146px),720px);background:var(--route-tint)}
 .planner-map-wrap[data-choosing=true] .maplibregl-canvas{cursor:crosshair}
 .planner-map-status,.planner .planner-map-center,.planner .planner-map-fit,.planner-map-pick,.planner-credit{position:absolute;background:var(--route-card);color:var(--route-ink);border:1px solid var(--route-line);border-radius:7px;padding:7px 10px;font-size:12px}
 .planner-map-status,.planner-map-pick,.planner .planner-map-fit{top:11px;left:11px}
@@ -97,7 +97,7 @@
 @media(min-width:761px) and (max-height:625px){
   .planner-main{padding-top:12px}
   .planner-layout{gap:10px}
-  .planner-map{height:clamp(240px,calc(100dvh - 134px),550px)}
+  .planner-map{height:clamp(240px,calc(var(--viewport-height) - 134px),550px)}
 }
 @media(max-width:760px){
   .planner-layout{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"controls" "map" "results";gap:12px}

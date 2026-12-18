@@ -1,6 +1,7 @@
+@import './viewport.css';
 :root{--route-paper:#f7f6ef;--route-ink:#223e33;--route-muted:#5c6a5f;--route-line:#d8dbcd;--route-green:#466449;--route-accent:#a74e2e;--route-card:#fffef8;--route-tint:#e9eee1;background:var(--route-paper);color:var(--route-ink)}
 :root[data-theme=dark]{--route-paper:#17211d;--route-ink:#e0e7d7;--route-muted:#afbbaa;--route-line:#3d4b3f;--route-green:#b7cd9f;--route-accent:#e7a17b;--route-card:#202d25;--route-tint:#303f32}
-.route-page{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;min-height:100svh}
+.route-page{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;min-height:100vh;min-height:100svh}
 .route-page *{box-sizing:border-box}
 .route-page :is(button,a){-webkit-tap-highlight-color:transparent}
 .route-page button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
@@ -82,7 +83,7 @@
 .route-observations .route-notes{position:static}
 @media(min-width:781px){
   .route-content{width:min(94%,1320px);padding-top:clamp(12px,2.5vh,30px)}
-  .route-layout{grid-template-columns:minmax(0,min(58%,calc((100dvh - 245px)*1.57))) minmax(0,1fr)}
+  .route-layout{grid-template-columns:minmax(0,min(58%,calc((var(--viewport-height) - 245px)*1.57))) minmax(0,1fr)}
   .route-visual{position:sticky;top:12px}
   .route-heading{padding-bottom:clamp(13px,2vh,23px)}
   .route-observations .qinling-profile-area{height:clamp(90px,14vh,145px)}
@@ -93,7 +94,7 @@
   .route-content{padding-top:8px}
   .route-heading{padding-bottom:8px}
   .route-heading h1{font-size:29px;margin:2px 0 0}
-  .route-layout{grid-template-columns:minmax(0,min(54%,max(310px,calc((100dvh - 159px)*1.57)))) minmax(0,1fr)}
+  .route-layout{grid-template-columns:minmax(0,min(54%,max(310px,calc((var(--viewport-height) - 159px)*1.57)))) minmax(0,1fr)}
   .route-visual .route-playbar{min-height:42px;padding:3px 9px}
   .route-observations{gap:12px}
 }

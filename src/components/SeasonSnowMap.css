@@ -1,4 +1,4 @@
-.season-snow-dialog{width:min(700px,94vw);max-height:92dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fffdf7);color:var(--ink)}
+.season-snow-dialog{width:min(700px,94vw);max-height:calc(var(--viewport-height) * .92);overflow:auto;box-sizing:border-box;margin:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fffdf7);color:var(--ink)}
 .season-snow-dialog::backdrop{background:#16261eb8}
 .season-snow-dialog header,.season-snow-controls,.season-snow-month,.season-snow-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .season-snow-dialog header h2{margin:0;font-size:21px}
