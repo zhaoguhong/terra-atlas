@@ -111,7 +111,9 @@ export default function TopicReader({seriesId,topic,initialArticle,visible,progr
       // Expanded inline maps keep their exact trigger in this document.
       if(marker?.isConnected&&panel.contains(marker)){
         const box=marker.getBoundingClientRect(),bounds=panel.getBoundingClientRect()
-        if(box.top<bounds.top||box.bottom>bounds.bottom)panel.scrollTop+=box.top-bounds.top-(panel.clientHeight-box.height)/2
+        // scrollTop can round to a whole pixel while the trigger retains
+        // fractional bounds. A subpixel overhang must not recenter the link.
+        if(box.top<bounds.top-1||box.bottom>bounds.bottom+1)panel.scrollTop+=box.top-bounds.top-(panel.clientHeight-box.height)/2
       }
       previous=panel.scrollTop
       paintProgress()

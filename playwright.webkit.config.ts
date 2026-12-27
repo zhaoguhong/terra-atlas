@@ -6,7 +6,7 @@ import base from './playwright.config'
 export default defineConfig({
   ...base,
   testMatch:[
-    '**/language-areas.spec.ts',
+    '**/language-areas.spec.ts','**/china-terrain-reading.spec.ts',
     '**/story-*.spec.ts','**/topic-library.spec.ts','**/world-globe.spec.ts','**/reading-lab-*.spec.ts',
     '**/route-*.spec.ts','**/map-route.spec.ts','**/natural-labels.spec.ts','**/marine-hydrology.spec.ts','**/mobile-header.spec.ts',
     '**/reading-continuity*.spec.ts','**/reading-map-controls.spec.ts','**/reading-reload.spec.ts','**/navigation-races.spec.ts','**/share-restoration.spec.ts','**/records-multitab.spec.ts',

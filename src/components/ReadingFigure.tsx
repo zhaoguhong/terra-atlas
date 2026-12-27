@@ -70,7 +70,13 @@ function Figure({id,compact=false,onExplore,selected,choose}:Props&{selected?:st
   const illustrated=item.kind==='illustration'
   function toggleMap(){if(!mapOpen)for(const close of closeFigureMaps)close();setMapOpen(!mapOpen)}
   function closeMap(){setMapOpen(false);mapButton.current?.focus({preventScroll:true})}
-  function enlarge(){setEnlarged(true);dialog.current?.showModal()}
+  function enlarge(event:React.MouseEvent<HTMLButtonElement>){
+    // WebKit does not focus a clicked button. Give the native dialog the
+    // correct return target, including the second button in the caption.
+    event.currentTarget.focus({preventScroll:true})
+    setEnlarged(true)
+    dialog.current?.showModal()
+  }
   return <figure className={`reading-figure${compact?' compact':''}${illustrated?' reading-illustration':''}`} data-media-id={id} data-reading-anchor={'figure-'+id}>
     {comparison&&alternate&&primary&&<div className="reading-time-pair">
       <h3>{comparison.title}</h3><p>{comparison.prompt}</p>
