@@ -12,6 +12,27 @@ const names={danjiangkou:'丹江口',xiangyang:'襄阳',wuhan:'武汉',yichang:'
 type Station=keyof typeof names
 type Reach=Feature<LineString,{river:string;from:Station;to:Station}>
 type Trace=FeatureCollection<Reach['geometry'],Reach['properties']>
+type TracePosition={from:Station;to:Station;up:boolean;progress:number}
+const traceKey='terra-atlas-river-trace-v1'
+let memoryPosition:TracePosition|null|undefined
+function readPosition():TracePosition|null{
+  if(memoryPosition!==undefined)return memoryPosition
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(traceKey)??'null')
+    // Only restore a leg if its endpoints still match the loaded river data.
+    if(saved&&typeof saved.up==='boolean'&&Number.isInteger(saved.progress)&&saved.progress>=0&&saved.progress<=100)
+      return {from:saved.from,to:saved.to,up:saved.up,progress:saved.progress}
+  }catch{/* Storage may be unavailable in a private window. */}
+  return null
+}
+function savePosition(value:TracePosition|null){
+  try{
+    if(value)sessionStorage.setItem(traceKey,JSON.stringify(value))
+    else sessionStorage.removeItem(traceKey)
+    memoryPosition=undefined
+  }catch{memoryPosition=value}
+}
+
 const junction:Camera={center:[114.29454,30.56782],zoom:7.2}
 const layers={...defaultLayers,mountains:false}
 const traceLayers={...layers,rivers:false}
@@ -38,24 +59,31 @@ function cursorOnLine(line:Coordinate[],distances:number[],fraction:number):Coor
   return [line[next-1][0]+t*(line[next][0]-line[next-1][0]),line[next-1][1]+t*(line[next][1]-line[next-1][1])]
 }
 
-export default function DiscoveryQuestionMap({question,appearance,onExplore,onTrace}:{
-  question:DiscoveryQuestion|null;appearance:ResolvedAppearance;onExplore:(camera:Camera)=>void;onTrace:()=>void
+export default function DiscoveryQuestionMap({question,appearance,onExplore,onTrace,fromJunction}:{
+  question:DiscoveryQuestion|null;appearance:ResolvedAppearance;onExplore:(camera:Camera)=>void;onTrace:()=>void;fromJunction:boolean
 }){
   const [atlas,setAtlas]=useState<AtlasHandle|null>(null)
   const [status,setStatus]=useState('loading'),[attempt,setAttempt]=useState(0)
   const [choice,choose]=useState<number|null>(null)
-  const [station,setStation]=useState<Station>('wuhan')
-  const [leg,setLeg]=useState<{reach:Reach;up:boolean}|null>(null)
-  const [progress,setProgress]=useState(100)
+  const zoomControls=useRef<HTMLDivElement>(null)
+  const [trace,setTrace]=useState<TracePosition|null>(()=>question||fromJunction?null:readPosition())
+  function updateTrace(value:TracePosition|null){
+    setTrace(value)
+    savePosition(value)
+  }
   const isRiver=!question||question.id==='wuhan'
   const reaches=useLocalJson<Trace>(isRiver?'data/river-trace/reaches.geojson':null)
+  const leg=trace&&reaches.data?.features.find(({properties})=>properties.from===trace.from&&properties.to===trace.to)
+  const up=trace?.up??false
+  const station=leg?(up?leg.properties.from:leg.properties.to):'wuhan'
+  const progress=trace?.progress??100
   const initial=question?.camera??junction
   const position=useRef<Camera>(initial)
   const line=useMemo(()=>{
     if(!leg)return []
-    const coordinates=leg.reach.geometry.coordinates as Coordinate[]
-    return leg.up?[...coordinates].reverse():coordinates
-  },[leg])
+    const coordinates=leg.geometry.coordinates as Coordinate[]
+    return up?[...coordinates].reverse():coordinates
+  },[leg,up])
   const distances=useMemo(()=>distanceAlong(line),[line])
   const stations=useMemo(()=>{
     const result=new Map<Station,Coordinate>()
@@ -111,12 +139,23 @@ export default function DiscoveryQuestionMap({question,appearance,onExplore,onTr
     return ()=>{for(const marker of markers)marker.remove()}
   },[atlas,stations,station,question])
   useEffect(()=>{
-    if(!atlas||!leg||!line.length)return
-    atlas.map.setFilter('guided-river-leg',['all',['==',['get','from'],leg.reach.properties.from],['==',['get','to'],leg.reach.properties.to]])
+    if(!atlas||question||!reaches.data)return
+    const map=atlas.map
+    if(!leg){
+      map.setFilter('guided-river-leg',['==',['get','from'],''])
+      map.jumpTo(junction)
+      return
+    }
+    map.setFilter('guided-river-leg',['all',['==',['get','from'],leg.properties.from],['==',['get','to'],leg.properties.to]])
     const bounds=new LngLatBounds()
     for(const point of line)bounds.extend(point)
-    atlas.map.fitBounds(bounds,{padding:45,duration:0})
-  },[atlas,leg,line])
+    // A station pin extends half its width to the left of its river coordinate.
+    const controls=zoomControls.current!
+    const pins=map.getContainer().querySelectorAll<HTMLElement>('.discovery-pin')
+    const pinWidth=Math.max(...Array.from(pins,pin=>pin.offsetWidth))
+    const left=Math.max(45,controls.offsetLeft+controls.offsetWidth+Math.ceil(pinWidth/2)+6)
+    map.fitBounds(bounds,{padding:{left,right:45,top:45,bottom:45},duration:0})
+  },[atlas,question,reaches.data,leg,line])
   useEffect(()=>{
     if(!atlas||!line.length)return
     const element=document.createElement('span')
@@ -125,9 +164,8 @@ export default function DiscoveryQuestionMap({question,appearance,onExplore,onTr
     return ()=>{marker.remove()}
   },[atlas,line,distances,progress])
   function travel(reach:Reach,up:boolean){
-    setLeg({reach,up})
-    setProgress(100)
-    setStation(up?reach.properties.from:reach.properties.to)
+    const {from,to}=reach.properties
+    updateTrace({from,to,up,progress:100})
   }
   const ready=!!atlas&&status==='ready'&&(!isRiver||!!reaches.data)
   function retry(){
@@ -140,7 +178,7 @@ export default function DiscoveryQuestionMap({question,appearance,onExplore,onTr
     <div className="discovery-map-stage" data-ready={ready} data-station={question?undefined:station}>
       <AtlasMap key={attempt} embedded appearance={appearance} camera={initial} display={defaultDisplay} layers={isRiver?traceLayers:layers} opacity={.48} selection={null}
         onReady={setAtlas} onStatus={setStatus} onCamera={camera=>{position.current=camera}} onCatalog={noop} onSelect={noop} onOnlineStatus={noop}/>
-      <div className="discovery-map-zoom"><button aria-label="放大观察地图" disabled={!atlas} onClick={()=>atlas?.map.zoomIn()}>＋</button>
+      <div ref={zoomControls} className="discovery-map-zoom"><button aria-label="放大观察地图" disabled={!atlas} onClick={()=>atlas?.map.zoomIn()}>＋</button>
         <button aria-label="缩小观察地图" disabled={!atlas} onClick={()=>atlas?.map.zoomOut()}>−</button></div>
     </div>
     {(reaches.error||status!=='ready'&&status!=='loading')?<p role="alert">{reaches.error||status} <button onClick={retry}>重试观察地图</button></p>:
@@ -150,13 +188,15 @@ export default function DiscoveryQuestionMap({question,appearance,onExplore,onTr
       {choice!==null&&<p role="status">{solved?question.explanation:`这里是${question.pins[choice].name}。再看看其他位置。`}</p>}
       {solved&&question.id==='wuhan'&&<button className="secondary-button" onClick={onTrace}>从两江交汇处追踪水路</button>}</>:
       <><h3>{names[station]}</h3><p>{notes[station]}</p>
-        {leg&&<><p className="discovery-distance">{names[leg.up?leg.reach.properties.to:leg.reach.properties.from]} → {names[station]} · 距本段起点约 {Math.round(distances.at(-1)!*progress/100)} / {Math.round(distances.at(-1)!)} 公里</p><label className="discovery-map-progress">{leg.up?'逆流':'顺流'}看这段水路
-          <input type="range" min="0" max="100" aria-label="沿当前河段移动" aria-valuetext={'本段 '+progress+'%'} value={progress} onChange={event=>setProgress(Number(event.target.value))}/></label></>}
+        {leg&&trace&&<><p className="discovery-distance">{names[up?leg.properties.to:leg.properties.from]} → {names[station]} · 距本段起点约 {Math.round(distances.at(-1)!*progress/100)} / {Math.round(distances.at(-1)!)} 公里</p><label className="discovery-map-progress">{up?'逆流':'顺流'}看这段水路
+          <input type="range" min="0" max="100" aria-label="沿当前河段移动" aria-valuetext={'本段 '+progress+'%'} value={progress} onChange={event=>updateTrace({...trace,progress:Number(event.target.value)})}/></label></>}
         <div className="discovery-choices" aria-label="选择水路">{reaches.data?.features.filter(reach=>reach.properties.from===station||reach.properties.to===station).map(reach=>{
           const up=reach.properties.to===station
           const to=up?reach.properties.from:reach.properties.to
           return <button key={to} disabled={!ready} onClick={()=>travel(reach,up)}>{up?'溯':'顺'}{reach.properties.river}至{names[to]}</button>
-        })}</div>
+        })}
+          {leg&&<button disabled={!ready} onClick={()=>updateTrace(null)}>从武汉重新开始</button>}
+        </div>
       </>}
     <div className="discovery-dialog-footer">
       {question?<a href={question.source.url} target="_blank" rel="noreferrer">{question.source.title} ↗</a>:<a href={import.meta.env.BASE_URL+'data/river-trace/sources.json'} target="_blank" rel="noreferrer">水道数据与来源 ↗</a>}

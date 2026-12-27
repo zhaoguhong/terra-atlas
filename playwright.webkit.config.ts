@@ -10,7 +10,7 @@ export default defineConfig({
     '**/story-*.spec.ts','**/topic-library.spec.ts','**/world-globe.spec.ts','**/reading-lab-*.spec.ts',
     '**/route-*.spec.ts','**/map-route.spec.ts','**/natural-labels.spec.ts','**/marine-hydrology.spec.ts','**/mobile-header.spec.ts',
     '**/reading-continuity*.spec.ts','**/reading-map-controls.spec.ts','**/reading-reload.spec.ts','**/navigation-races.spec.ts','**/share-restoration.spec.ts','**/records-multitab.spec.ts',
-    '**/study-dialog.spec.ts','**/place-notes.spec.ts','**/history-writes.spec.ts',
+    '**/discovery-questions.spec.ts','**/study-dialog.spec.ts','**/place-notes.spec.ts','**/history-writes.spec.ts',
   ],
   outputDir:process.env.EVIDENCE_DIR||'.local/verification/webkit/browser',
   reporter:[['list'],['json',{outputFile:process.env.RESULT_FILE||'.local/verification/webkit/results.json'}]],

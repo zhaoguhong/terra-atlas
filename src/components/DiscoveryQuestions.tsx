@@ -7,7 +7,7 @@ import {questions,visibleQuestions,type DiscoveryQuestion} from '../lib/discover
 import './DiscoveryQuestions.css'
 
 const DiscoveryMap=lazy(()=>import('./DiscoveryQuestionMap'))
-type Entry=DiscoveryQuestion|'trace'
+type Entry=DiscoveryQuestion|'trace'|'junction'
 type Props={appearance?:ResolvedAppearance;onExplore:(camera:Camera)=>void}
 
 function Launcher({bounds,center,traceOnly=false,appearance,onExplore}:Props&{bounds?:Bounds|null;center?:Camera['center'];traceOnly?:boolean}){
@@ -27,10 +27,10 @@ function Launcher({bounds,center,traceOnly=false,appearance,onExplore}:Props&{bo
         <button className="discovery-trace-link" aria-haspopup="dialog" onClick={()=>setEntry('trace')}><Route size={14}/>追踪汉江与长江</button>
       </section>}
     {entry&&<dialog className="discovery-dialog" ref={ref} aria-label="地图观察" onClose={()=>setEntry(null)}>
-      <header><h2>{entry==='trace'?'追踪汉江与长江':entry.title}</h2>
+      <header><h2>{typeof entry==='string'?'追踪汉江与长江':entry.title}</h2>
         <button className="icon-button" aria-label="关闭地图观察" onClick={()=>ref.current?.close()}><X size={20}/></button></header>
-      <Suspense fallback={<p role="status">正在打开地图…</p>}><DiscoveryMap key={entry==='trace'?'trace':entry.id} question={entry==='trace'?null:entry}
-        appearance={appearance??(document.documentElement.dataset.theme==='dark'?'dark':'light')} onTrace={()=>setEntry('trace')}
+      <Suspense fallback={<p role="status">正在打开地图…</p>}><DiscoveryMap key={typeof entry==='string'?'trace':entry.id} question={typeof entry==='string'?null:entry}
+        appearance={appearance??(document.documentElement.dataset.theme==='dark'?'dark':'light')} fromJunction={entry==='junction'} onTrace={()=>setEntry('junction')}
         onExplore={camera=>{ref.current?.close();onExplore(camera)}}/></Suspense>
     </dialog>}
   </>
