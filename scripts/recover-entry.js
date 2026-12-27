@@ -19,7 +19,7 @@
     }
   }
   function offerReload() {
-    const host = document.querySelector('.static-navigation, .story-bar')
+    const host = document.querySelector('.static-navigation, .story-bar') || document.querySelector('#root:empty')
     if (!host || host.querySelector('[data-reload]')) return
     const button = document.createElement('button')
     button.textContent = '页面功能未加载，点此刷新'

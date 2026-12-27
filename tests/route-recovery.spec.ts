@@ -262,3 +262,22 @@ test('the atlas restores the profile cursor after a WebGL interruption during in
   await expect(page.locator('.atlas-map .planner-pin')).toHaveCount(2)
   expect(errors).toEqual([])
 })
+
+for(const [path,bundle,ready] of [
+  ['routes/',/\/assets\/routes-[^/]+\.js$/,'.planner-points input'],
+  ['routes/qinling/',/\/assets\/qinling-[^/]+\.js$/,'.route-heading h1'],
+] as const){
+  test('entry script 503 offers a usable retry on '+path,async({page})=>{
+    await page.route(bundle,route=>route.fulfill({status:503,headers:{'cache-control':'no-store'}}))
+    const failed=page.waitForResponse(bundle)
+    await page.goto(path)
+    expect((await failed).status()).toBe(503)
+    const retry=page.getByRole('button',{name:'页面功能未加载，点此刷新'})
+    await expect(retry).toBeVisible()
+    await page.unroute(bundle)
+    await retry.click()
+    await expect(page.locator(ready).first()).toBeVisible()
+    await expect(retry).toHaveCount(0)
+    expect(new URL(page.url()).pathname).toBe('/'+path)
+  })
+}
