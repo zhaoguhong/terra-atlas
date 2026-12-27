@@ -48,6 +48,42 @@ test('the standalone map reserves its height while a reader presses the data dis
   await expect(details.getByRole('button',{name:/西安城区/})).toBeVisible()
 })
 
+test('the disclosure stays under a held pointer through both map loading states',async({page})=>{
+  let showControls!:()=>void,showAtlas!:()=>void
+  const controls=new Promise<void>(resolve=>{showControls=resolve})
+  const atlas=new Promise<void>(resolve=>{showAtlas=resolve})
+  await page.route(/\/(?:assets\/RoutePlannerMap-[^/]+\.js|src\/components\/RoutePlannerMap\.tsx)(?:\?.*)?$/,async route=>{await controls;await route.continue()})
+  await page.route(/\/(?:assets\/AtlasMap-[^/]+\.js|src\/components\/AtlasMap\.tsx)(?:\?.*)?$/,async route=>{await atlas;await route.continue()})
+  await page.route('**/terrarium/**',route=>route.fulfill({
+    headers,contentType:'image/png',path:resolve(folder,tileId(route.request().url())+'.png'),
+  }))
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('./')
+  await page.getByRole('button',{name:'画路线',exact:true}).click()
+  await page.getByRole('group',{name:'载入示例路线'}).getByRole('button',{name:'河西走廊'}).click()
+  const details=page.locator('.planner-details')
+  const summary=details.locator('summary')
+  const top=()=>summary.evaluate(el=>el.getBoundingClientRect().top)
+  try{
+    await expect(page.locator('.planner-map-panel > .planner-map-status')).toBeVisible()
+    await expect(summary).toContainText('高程样点 801 / 801')
+    await summary.hover()
+    const start=await top()
+    await page.mouse.down()
+    showControls()
+    await expect(page.locator('.planner-map-wrap .planner-map-status')).toBeVisible()
+    expect(Math.abs(await top()-start)).toBeLessThan(1)
+    showAtlas()
+    await expect(page.locator('.planner-map-fit')).toBeVisible()
+    expect(Math.abs(await top()-start)).toBeLessThan(1)
+  }finally{
+    showControls();showAtlas()
+    await page.mouse.up()
+  }
+  await expect(details).toHaveJSProperty('open',true)
+  await expect(details.getByRole('button',{name:/张掖/})).toBeVisible()
+})
+
 test('the data disclosure stays under the pointer when the first elevation tiles arrive',async({page})=>{
   let release!:()=>void
   const gate=new Promise<void>(resolve=>{release=resolve})
