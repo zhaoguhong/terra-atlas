@@ -1,6 +1,6 @@
 import {ExperimentScope,useLabState} from '../lib/lab-state'
 import {labScope,registerLab,setLabQuery} from '../lib/lab-link'
-import {lazy,Suspense,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {lazy as reactLazy,Suspense,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {Check,Link2} from 'lucide-react'
 import ShareLinkDialog from './ShareLinkDialog'
 import titles from '../../data/reading/explore/activities.json'
@@ -8,6 +8,17 @@ import type {TopicArticle} from '../types'
 import LoadBoundary from './LoadBoundary'
 import EarthLab from './EarthLab'
 import './ReadingActivity.css'
+
+// WebKit can cancel a pending module while navigating away, before
+// pagehide. Hand both success and failure to React on the next live frame
+// so a departing page never commits a new lab or its recovery UI.
+// The server has no frame loop. A restored page resumes its pending frame.
+const lazy:typeof reactLazy=load=>reactLazy(async()=>{
+  try{return await load()}
+  finally{
+    if(typeof window!=='undefined')await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+  }
+})
 
 const TopicClimateCompare=lazy(()=>import('./TopicClimateCompare'))
 const WorldGlobe=lazy(()=>import('./reading-labs/WorldGlobe'))
@@ -137,7 +148,10 @@ export default function ReadingActivity({kind,priority=false,behind=false,sectio
   useEffect(()=>{
     if(ready)return
     if(reveal){setReady(true);return}
-    const section=loading.current?.closest('[data-reading-section]')
+    // The province comparison shares large map layers. Wait until the
+    // experiment itself is visible, even if its long chapter is on screen.
+    const waitForLab=kind==='province-size'
+    const section=waitForLab?loading.current:loading.current?.closest('[data-reading-section]')
     if(!section||!('IntersectionObserver' in window)){setReady(true);return}
     // Prepare the chapter ahead. A link can land just below another long
     // experiment. Loading it behind the reader wastes data and shifts the
@@ -147,10 +161,10 @@ export default function ReadingActivity({kind,priority=false,behind=false,sectio
         observer.disconnect()
         setReady(true)
       }
-    },{root:section.closest('.reading-body'),rootMargin:'0px 0px 320px'})
+    },{root:section.closest('.reading-body'),rootMargin:waitForLab?'0px':'0px 0px 320px'})
     observer.observe(section)
     return ()=>observer.disconnect()
-  },[ready,reveal])
+  },[ready,reveal,kind])
   if(!ready)return <button className="reading-experiment reading-lab-start" ref={loading} onClick={()=>setReady(true)}>
     载入互动 · {titles[kind]}
   </button>

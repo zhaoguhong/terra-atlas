@@ -59,3 +59,19 @@ test('province areas: retry one missing layer while retaining the selected pair'
   await expect(lab.locator('.ps-values')).toContainText('新疆维吾尔自治区')
   await expect(lab.locator('.ps-values')).toContainText('伊朗')
 })
+
+test('province layers wait for the comparison to enter the viewport',async({page})=>{
+  const downloads:string[]=[]
+  page.on('request',request=>{
+    if(request.url().includes('learning-provinces.geojson'))downloads.push(request.url())
+  })
+  await page.goto('/topics/china-provinces/')
+  await articleReady(page,'china-provinces')
+  const anchor=page.locator('.app #section-1 .activity-anchor')
+  await expect(anchor).not.toBeInViewport()
+  await expect(anchor.locator('.reading-lab-start')).toBeVisible()
+  expect(downloads).toEqual([])
+  await anchor.scrollIntoViewIfNeeded()
+  await expect(anchor.locator('.ps-values')).toContainText('48.5 万平方千米')
+  expect(downloads).toHaveLength(1)
+})

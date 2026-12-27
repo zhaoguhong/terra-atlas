@@ -97,3 +97,24 @@ test('an inline landscape can open the full-size original, even if its small ren
   await expect.poll(current).toBe(original)
   await expect(figure.locator('.reading-image-error')).toHaveCount(0)
 })
+
+test('leaving an article while its activity module is pending produces no runtime errors',async({page})=>{
+  const errors:string[]=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  page.on('console',message=>{if(message.type()==='error')errors.push(message.text())})
+  const bundle=/\/(?:assets\/PopulationLanguageActivities-[^/]+\.js|src\/components\/PopulationLanguageActivities\.tsx)(?:\?.*)?$/
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route(bundle,async route=>{await gate;await route.continue()})
+  try{
+    const pending=page.waitForRequest(bundle)
+    await page.goto('./topics/population/',{waitUntil:'domcontentloaded'})
+    await articleReady(page,'map-population')
+    await pending
+    await page.goto('./topics/religion/',{waitUntil:'domcontentloaded'})
+  }finally{release()}
+  await articleReady(page,'map-religion')
+  await expect(page.locator('.app .topic-reading-page h1')).toHaveText('国家宗教构成')
+  await expect(page.locator('.load-recovery')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
