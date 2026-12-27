@@ -333,6 +333,10 @@ test('reader to story and back keeps the clicked link in place as the experiment
   await articleReady(page,'china-rivers')
   const chapter=reader(page).locator('[data-reading-section="'+waterChapter+'"]')
   await expect(chapter.locator('.reading-experiment')).toBeVisible()
+  // The Suspense placeholder is also a reading-experiment. Measure only
+  // once the actual widget is mounted, with its data request still held.
+  await expect(chapter.locator('.cr-widget .cr-status')).toContainText('正在加载河道节点')
+  await renderFrames(page)
   const shortcut=chapter.locator('.reading-stories a').first()
   await shortcut.scrollIntoViewIfNeeded()
   const offset=await shortcut.evaluate(n=>n.getBoundingClientRect().top)
@@ -467,4 +471,31 @@ test('series: zero inclination and the next experiment open their actual startin
   await page.locator('.story-series a[href*="activity=1"]').click()
   await articleReady(page,'sea-level')
   await nearTop(reader(page).locator('#tide-hours [data-reading-anchor="activity"]'))
+})
+
+test('late activity data waits for pageshow and still reports a real failure',async({page})=>{
+  await open(page)
+  let requests=0
+  await page.route('**/data/river-trace/reaches.geojson',route=>{
+    if(++requests===1)return route.fulfill({status:503})
+    return route.continue()
+  })
+  // WebKit can flush passive effects between pagehide and visibilitychange.
+  // Hide the document while the article is in flight, before its activity mounts.
+  await page.route('**/reading/topics/china-rivers.json',async route=>{
+    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})))
+    await route.continue()
+  })
+  await library(page).locator('[data-topic="china-rivers"] a[href$="/china-rivers/"]').first().click()
+  await articleReady(page,'china-rivers')
+  const lab=reader(page).locator('.cr-widget')
+  await expect(lab.locator('.cr-status')).toContainText('正在加载河道节点')
+  await renderFrames(page)
+  expect(requests).toBe(0)
+  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})))
+  await expect(lab.getByRole('alert')).toContainText('河道数据未能加载')
+  expect(requests).toBe(1)
+  await lab.getByRole('button',{name:'重试'}).click()
+  await expect(lab.locator('.ta-river-map')).toBeVisible()
+  expect(requests).toBe(2)
 })
