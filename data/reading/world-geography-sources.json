@@ -1,12 +1,12 @@
 {
-  "version": "world-geography-2026-12-01",
-  "reviewedAt": "2026-12-01",
+  "version": "world-geography-2026-12-26",
+  "reviewedAt": "2026-12-26",
   "topicIds": [
     "world-continents",
     "world-oceans",
     "world-regional-comparison"
   ],
-  "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。",
+  "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。 新增海底剖面取自 ETOPO 2022，海洋面积比较保留 ETOPO1 原表。",
   "licenses": "新增正文与图表编排采用CC BY 4.0；面积数字保留原始来源和统计口径。IHO文献仅作事实依据，不转载PDF或整段原文；海陆图沿用Natural Earth公共领域几何。",
   "sources": [
     {
@@ -70,6 +70,352 @@
       "version": "2026-12-01 查阅的机构科普网页",
       "scope": "核对澳大利亚南极计划对南大洋连接三大洋、环流总体自西向东及水团交汇的说明。",
       "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+    },
+    {
+      "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+      "url": "https://doi.org/10.25921/fd45-gt74",
+      "accessedAt": "2026-12-26",
+      "version": "ETOPO 2022 v1，60 角秒表面高程，EPSG:9518",
+      "scope": "核对西太平洋及北大西洋纬向剖面高程。",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "NOAA Ocean Exploration · 板块边界与海底地形",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/tectonic-features/",
+      "accessedAt": "2026-12-26",
+      "version": "2026-12-26 查阅的机构科普网页",
+      "scope": "核对海沟、俯冲及岛弧的关系。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+    },
+    {
+      "title": "NOAA Ocean Exploration · 海底的洋中脊",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/",
+      "accessedAt": "2026-12-26",
+      "version": "2026-12-26 查阅的机构科普网页",
+      "scope": "核对洋中脊地貌及其与海底扩张的关系。",
+      "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+    },
+    {
+      "title": "美国地质调查局 · 海沟和马里亚纳岛弧",
+      "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+      "accessedAt": "2026-12-26",
+      "scope": "以马里亚纳群岛为例，说明两侧都是大洋岩石圈的俯冲带怎样形成岛弧和海沟。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "美国气候预测中心 · ERSSTv6 海洋尼诺指数历史表",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/",
+      "accessedAt": "2026-12-26",
+      "scope": "1950 至 2025 年 Niño 3.4 区的海温冷暖变化，比较 1997 和 2015 年开始的两次暖峰。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "美国国家气象局 · 2026 年改用相对海洋尼诺指数",
+      "url": "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf",
+      "accessedAt": "2026-12-26",
+      "scope": "核对美国业务监测与预报由 ONI 改用 RONI 的生效日期。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "NASA 地球观测站 · 厄尔尼诺如何影响太平洋生物",
+      "url": "https://science.nasa.gov/earth/earth-observatory/el-nino-alters-marine-life-in-the-pacific/",
+      "accessedAt": "2026-12-26",
+      "scope": "核对上层暖水厚度、营养盐输送与浮游植物数量之间的联系。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "NASA 地球观测站 · 阿拉伯海上空的季风",
+      "url": "https://science.nasa.gov/earth/earth-observatory/asian-monsoon-strengthens-over-arabian-sea-6308/",
+      "accessedAt": "2026-12-26",
+      "scope": "印度洋北部季风转向及其带来的水汽。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "Spall · 北冰洋的环流与海水交换",
+      "url": "https://www2.whoi.edu/staff/mspall/wp-content/uploads/sites/162/2018/02/2013_Spall_OnTheCirculation.pdf#page=1",
+      "accessedAt": "2026-12-26",
+      "scope": "核对弗拉姆海峡、巴伦支海和白令海峡与北冰洋的盐度分层。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "美国国家冰雪数据中心 · 海水结冰和盐分变化",
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "accessedAt": "2026-12-26",
+      "scope": "核对海水结冰的排盐过程与海冰融化对表层水的影响。",
+      "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+    },
+    {
+      "title": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+      "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+      "accessedAt": "2026-12-26",
+      "scope": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "联合国人居署 · 《非洲城市状况》2008 年版，内罗毕的地理位置",
+      "url": "https://digitallibrary.un.org/record/781587/files/The%2520State%2520of%2520the%2520African%2520Cities%2520Report%25202008.pdf#page=140",
+      "accessedAt": "2026-12-26",
+      "scope": "联合国人居署 · 《非洲城市状况》2008 年版，内罗毕的地理位置",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "湄公河委员会 · 灌溉与湄公河三角洲旱季水稻种植",
+      "url": "https://www.mrcmekong.org/wp-content/uploads/2022/12/Guidance-for-Improving-Irrigation-Systems-to-Address-Climate-Change-and-Food-Security.pdf#page=25",
+      "accessedAt": "2026-12-26",
+      "scope": "湄公河委员会 · 灌溉与湄公河三角洲旱季水稻种植",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 越南南北两大稻作区与湄公河洪水",
+      "url": "https://science.nasa.gov/earth/earth-observatory/flooding-on-the-mekong-river-13982/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 越南南北两大稻作区与湄公河洪水",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "英国气象局 · 大西洋西风对英国冬季气候的影响",
+      "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons/winter/factors-that-influence-uk-winters",
+      "accessedAt": "2026-12-26",
+      "scope": "英国气象局 · 大西洋西风对英国冬季气候的影响",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 白尼罗河和青尼罗河在喀土穆汇合",
+      "url": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 白尼罗河和青尼罗河在喀土穆汇合",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 塔纳湖与埃塞俄比亚高原的青尼罗河水源",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lake-tana-and-the-ethiopian-highlands-148549/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 塔纳湖与埃塞俄比亚高原的青尼罗河水源",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "联合国数字图书馆 · 阿联酋饮用水与城市供水中的海水淡化",
+      "url": "https://digitallibrary.un.org/record/3866687/files/UAE_SDGs_Report_Full_English.pdf#page=40",
+      "accessedAt": "2026-12-26",
+      "scope": "联合国数字图书馆 · 阿联酋饮用水与城市供水中的海水淡化",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "世界银行 · 尼日利亚的气候与沿海雨季",
+      "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/2021-07/15918-WB_Nigeria%20Country%20Profile-WEB.pdf#page=9",
+      "accessedAt": "2026-12-26",
+      "scope": "世界银行 · 尼日利亚的气候与沿海雨季",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "日本气象厅 · 冬季风与日本海、太平洋两侧的降雪差异",
+      "url": "https://ds.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_japan.html",
+      "accessedAt": "2026-12-26",
+      "scope": "日本气象厅 · 冬季风与日本海、太平洋两侧的降雪差异",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "巴西地理统计局 · 2024 年 12 月农作物生产调查，各州粮食产量",
+      "url": "https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/42a86ef6d8cbdb0a25e13cdc830799e6.pdf#page=6",
+      "accessedAt": "2026-12-26",
+      "scope": "巴西地理统计局 · 2024 年 12 月农作物生产调查，各州粮食产量",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "澳大利亚气象局 · 北部季风与热带雨季",
+      "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+      "accessedAt": "2026-12-26",
+      "scope": "澳大利亚气象局 · 北部季风与热带雨季",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "新南威尔士州政府 · 大分水岭西侧的小麦种植带",
+      "url": "https://www.dpird.nsw.gov.au/dpi/climate/climate-vulnerability-assessment/broadacre-cropping/dryland-and-irrigated-wheat",
+      "accessedAt": "2026-12-26",
+      "scope": "新南威尔士州政府 · 大分水岭西侧的小麦种植带",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "鹿特丹港务局 · 连接欧洲腹地的内河航运",
+      "url": "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+      "accessedAt": "2026-12-26",
+      "scope": "鹿特丹港务局 · 连接欧洲腹地的内河航运",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "莱茵河航运中央委员会 · 枯水对航行与载货的影响",
+      "url": "https://www.ccr-zkr.org/en/low-water",
+      "accessedAt": "2026-12-26",
+      "scope": "莱茵河航运中央委员会 · 枯水对航行与载货的影响",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国能源信息署 · 世界油运通道与波斯湾通往东亚、欧洲的航线",
+      "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+      "accessedAt": "2026-12-26",
+      "scope": "美国能源信息署 · 世界油运通道与波斯湾通往东亚、欧洲的航线",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "西澳大利亚州交通部门 · 2024–2025 财年港口出口与目的地",
+      "url": "https://www.transport.wa.gov.au/getmedia/ba9576d0-ca47-4f58-a2bc-8b33922dbc62/DTMI_WAPortsInfographic26.pdf#page=2",
+      "accessedAt": "2026-12-26",
+      "scope": "西澳大利亚州交通部门 · 2024–2025 财年港口出口与目的地",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "冰岛气象局 · 北大西洋对冰岛冬季气候的影响",
+      "url": "https://en.vedur.is/weather/climate_in_iceland",
+      "accessedAt": "2026-12-26",
+      "scope": "冰岛气象局 · 北大西洋对冰岛冬季气候的影响",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "英国南极调查局 · 2026 年南极洲面积、海拔和冰厚对照",
+      "url": "https://www.bas.ac.uk/wp-content/uploads/2026/05/Antarctic-factsheet_A4_Feb26-1.pdf",
+      "accessedAt": "2026-12-26",
+      "scope": "英国南极调查局 · 2026 年南极洲面积、海拔和冰厚对照",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 鄂毕河和叶尼塞河流向喀拉海",
+      "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 鄂毕河和叶尼塞河流向喀拉海",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 雅鲁藏布江在喜马拉雅山东端的大拐弯",
+      "url": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 雅鲁藏布江在喜马拉雅山东端的大拐弯",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 本格拉寒流和纳米布沙漠沿海的雾",
+      "url": "https://science.nasa.gov/earth/earth-observatory/namibia-3464/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 本格拉寒流和纳米布沙漠沿海的雾",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 北美大平原的水汽来源",
+      "url": "https://pubs.usgs.gov/fs//fs-0059-99/",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 北美大平原的水汽来源",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家海洋和大气管理局 · 五大湖的冰川成因",
+      "url": "https://noaa.gov/education/resource-collections/freshwater/great-lakes-ecoregion",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家海洋和大气管理局 · 五大湖的冰川成因",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 亚马孙盆地的水汽和雨季",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-amazons-seasonal-secret/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 亚马孙盆地的水汽和雨季",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 马莫雷河的河弯移动和牛轭湖",
+      "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 马莫雷河的河弯移动和牛轭湖",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 秘鲁海岸低云与地形",
+      "url": "https://science.nasa.gov/earth/earth-observatory/ocean-clouds-meet-peru-83796/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 秘鲁海岸低云与地形",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 阿塔卡马沙漠、寒流与安第斯山脉",
+      "url": "https://science.nasa.gov/earth/earth-observatory/rare-snowfall-in-the-atacama-desert-154562/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 阿塔卡马沙漠、寒流与安第斯山脉",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 横贯南极山脉的冰面与高山",
+      "url": "https://science.nasa.gov/earth/earth-observatory/taking-measure-of-antarctic-terrain-144367/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 横贯南极山脉的冰面与高山",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "澳大利亚南极计划 · 沿海和内陆高原的积雪水当量",
+      "url": "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/",
+      "accessedAt": "2026-12-26",
+      "scope": "澳大利亚南极计划 · 沿海和内陆高原的积雪水当量",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "AntarcticGlaciers.org · 从粒雪压实成冰的过程和时间",
+      "url": "https://www.antarcticglaciers.org/glacier-processes/mass-balance/firn-and-firn-aquifers/",
+      "accessedAt": "2026-12-26",
+      "scope": "AntarcticGlaciers.org · 从粒雪压实成冰的过程和时间",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家冰雪数据中心 · 冰架形成、崩解及对冰流的阻挡",
+      "url": "https://nsidc.org/learn/parts-cryosphere/ice-shelves/quick-facts-about-ice-shelves",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家冰雪数据中心 · 冰架形成、崩解及对冰流的阻挡",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "太平洋区域环境规划署资料库 · 太平洋海岛的地下淡水与干旱",
+      "url": "https://library.sprep.org/sites/default/files/746.pdf#page=64",
+      "accessedAt": "2026-12-26",
+      "scope": "太平洋区域环境规划署资料库 · 太平洋海岛的地下淡水与干旱",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 珊瑚岛的淡水透镜体与海水影响",
+      "url": "https://cmgds.marine.usgs.gov/data/walrus/atolls/definitions.html",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 珊瑚岛的淡水透镜体与海水影响",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 塔克拉玛干沙漠南缘的和田绿洲与冰雪融水",
+      "url": "https://science.nasa.gov/earth/earth-observatory/spring-greening-in-the-taklamakan-desert-146660/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 塔克拉玛干沙漠南缘的和田绿洲与冰雪融水",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 河弯侵蚀、沉积与牛轭湖的形成",
+      "url": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-congaree-national-park",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 河弯侵蚀、沉积与牛轭湖的形成",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "南极条约秘书处 · 科学研究与国际合作",
+      "url": "https://www.ats.aq/e/science.html",
+      "accessedAt": "2026-12-26",
+      "scope": "南极条约秘书处 · 科学研究与国际合作",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA 地球观测 · 瓦胡岛迎风坡和背风坡的云雨差异",
+      "url": "https://science.nasa.gov/earth/earth-observatory/honolulu-and-waikiki-1979/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA 地球观测 · 瓦胡岛迎风坡和背风坡的云雨差异",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA · 新几内亚岛的高山",
+      "url": "https://science.nasa.gov/earth/glaciers-in-the-tropics-but-not-for-long/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA · 新几内亚岛的高山",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
     }
   ],
   "conflictingSources": [

@@ -19,10 +19,25 @@ export default function MapLegend({title,subtitle,sections,basinStatus,onRetryBa
   useEffect(()=>{
     if(expanded||!element.current)return
     const legend=element.current,stage=legend.parentElement
-    const resize=()=>stage?.style.setProperty('--map-legend-height',`${legend.getBoundingClientRect().height}px`)
-    resize()
-    const observer=new ResizeObserver(resize);observer.observe(legend)
-    return()=>observer.disconnect()
+    // Adjusting panel clearance affects the map layout too. Never write
+    // this value inside the observer's delivery cycle on a mobile rotation.
+    let frame=0
+    const schedule=()=>{
+      if(frame)return
+      frame=requestAnimationFrame(()=>{
+        frame=0
+        if(!stage||!legend.isConnected)return
+        const height=legend.getBoundingClientRect().height
+        const value=height+'px'
+        if(height>0&&stage.style.getPropertyValue('--map-legend-height')!==value){
+          stage.style.setProperty('--map-legend-height',value)
+        }
+      })
+    }
+    schedule()
+    const observer=new ResizeObserver(schedule)
+    observer.observe(legend)
+    return()=>{observer.disconnect();cancelAnimationFrame(frame)}
   },[expanded])
   useEffect(()=>{setExpanded(false);setQuery('')},[title])
   useEffect(()=>{

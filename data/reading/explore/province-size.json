@@ -1,0 +1,65 @@
+{
+  "title": "把一个省搬到世界另一边，它有多大？",
+  "pairs": [
+    {
+      "code": "51",
+      "country": "fra",
+      "label": "四川与法国",
+      "observation": "让四川省和法国欧洲大陆部分的轮廓叠在一起。西北角和南端各有一块伸到对方的边界外。"
+    },
+    {
+      "code": "33",
+      "country": "isl",
+      "label": "浙江与冰岛",
+      "observation": "冰岛比浙江靠北得多。在常见的网络地图上，越靠近两极，面积放得越大。把两地换到同一面积比例下，冰岛还大出很多吗？"
+    },
+    {
+      "code": "65",
+      "country": "irn",
+      "label": "新疆与伊朗",
+      "observation": "新疆和伊朗都有高山和内陆盆地。两地面积相近，轮廓却很不一样，试试把它们并排放。"
+    },
+    {
+      "code": "44",
+      "country": "ury",
+      "label": "广东与乌拉圭",
+      "observation": "乌拉圭在南美洲东南部。广东沿海岸伸得更长，把两个轮廓叠在一起，看看南北方向谁跨得更远。"
+    }
+  ],
+  "countries": [
+    "fra",
+    "isl",
+    "irn",
+    "ury",
+    "che",
+    "deu",
+    "sgp",
+    "jpn",
+    "ita",
+    "gbr",
+    "irl",
+    "pol",
+    "svn",
+    "egy",
+    "mng",
+    "grl"
+  ],
+  "processing": "使用本站 Natural Earth 1∶1,000 万省级轮廓和 1∶5,000 万世界轮廓。法国仅取面积最大的欧洲大陆多边形，其他对照对象保留原文件的全部多边形、岛屿和孔洞。以各个轮廓经纬包围盒的中点为中心，作球面兰伯特方位等面积投影，采用同一地球半径 6,371.0088 千米与同一缩放倍数。用相邻顶点和投影中心形成的球面三角形的有向立体角计算球面面积，扣除内环。叠合时只平移投影后的轮廓。数值只供图形比较，概化海岸、小岛和边界与行政面积统计有出入。",
+  "sources": [
+    {
+      "title": "Natural Earth · 省级行政区概化轮廓（1∶1,000 万）",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "license": "Public domain"
+    },
+    {
+      "title": "Natural Earth · 国家与地区概化轮廓（1∶5,000 万）",
+      "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
+      "license": "Public domain"
+    },
+    {
+      "title": "美国地质调查局 · 兰伯特方位等面积投影，Snyder《Map Projections》24 章",
+      "url": "https://pubs.usgs.gov/pp/1395/report.pdf#page=197",
+      "license": "美国地质调查局公开资料，公式据原文实现。"
+    }
+  ]
+}

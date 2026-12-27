@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build country language overview and exact language-display joins; no new geometry."""
 import colorsys
+import gzip
 import hashlib
 import json
 from pathlib import Path
 import urllib.request
 import xml.etree.ElementTree as ET
-from china_presentation import country_properties
+from china_presentation import PRESENTATION_NOTE, country_properties
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data/raw/language-areas'
@@ -40,7 +41,7 @@ def main():
  def normalize(code):
   code=aliases.get(code,code).split('_')[0]
   return macros.get(code,code)
- points=read('learning-languages.geojson')['features']
+ points=json.loads(gzip.decompress((PUBLIC/'learning-languages.geojson.gz').read_bytes()))['features']
  areas=read('language-areas-meta.json')['languages']
  area_ids={a['id'] for a in areas}
  members={}
@@ -65,7 +66,7 @@ def main():
   candidates=national or known
   ranked=sorted(candidates,key=lambda l:(-l['populationPercent'],l['code']))
   chosen=ranked[0] if ranked else None
-  countries.append(country_properties({'countryId':p['id'],'name':p['name'],'territory':territory,'displayId':chosen['displayId'] if chosen else None,'selectionBasis':'national-official' if national else 'largest-reported' if chosen else 'missing','languages':languages}))
+  countries.append(country_properties({'countryId':p['id'],'name':p.get('sourceName',p['name']),'territory':territory,'displayId':chosen['displayId'] if chosen else None,'selectionBasis':'national-official' if national else 'largest-reported' if chosen else 'missing','languages':languages}))
  codes={c['displayId'][6:] for c in countries if c['displayId']}
  codes.update(['zh','en','es','fr','pt','ru','de','hi','bn','ja','ar','ko','vi','th','tr','fa','id','ms','ta','te','ur','mr','kk','mn','bo','ug'])
  preferred=['zh','en','es','ar','fr','pt','ru','de','hi','bn','ja','ko','vi','th','tr','fa','id','ms']
@@ -79,10 +80,10 @@ def main():
   categories.append({'id':'group:'+code,'name':names.get(code,code),'color':color,'members':ids,'areaMembers':[c for c in ids if c in area_ids]})
  assert len({c['color'] for c in categories})==len(categories)
  note='按国家／地区显示主要通用语言：优先选CLDR记录的全国官方或事实官方语言中使用比例最高的一种；没有此类记录时选已报告比例最高的语言。多语国家的其他语言可点开查看。国家色面不表示每个地区或居民只使用该语言，也不是母语或方言边界。资料为CLDR 48汇编估计，调查年份不一，不代表2026年人口普查。'
- output={'sourceId':'unicode-cldr-48','version':'48','registryDate':'2026-09-17','note':note,'categories':categories,'countries':countries}
+ output={'sourceId':'unicode-cldr-48','version':'48','registryDate':'2026-09-17','note':note,'categories':categories,'countries':countries,'presentationNote':PRESENTATION_NOTE}
  write(PUBLIC/'language-overview.json',output)
  (ROOT/'public/licenses/Unicode-3.0.txt').write_bytes((RAW/'cldr48-LICENSE').read_bytes())
- source={'reviewedAt':'2026-10-24','sources':[{'id':'unicode-cldr-48','title':'Unicode CLDR 48 · 国家语言资料与中文名称','url':'https://github.com/unicode-org/cldr/tree/release-48','version':'48','license':'Unicode-3.0','licensePath':'/licenses/Unicode-3.0.txt','processing':note},{'id':'iana-language-subtags-2026-09-17','title':'IANA Language Subtag Registry · 宏语言归属','url':INPUTS['language-subtag-registry.txt'][0],'version':'File-Date: 2026-09-17','license':'IANA注册标识符与归属事实；登记规范RFC 5646，IETF Trust Legal Provisions','processing':'按ISO标识符与Macrolanguage字段精确连接Glottolog；汉语、阿拉伯语等在总览合并着色，保留原始语种ID与几何。未按名称或国家猜测细分语言范围。'},{'id':'hainan-chinese-survey-2024','title':'中国语言资源集·海南（汉语方言）调查成果','url':'https://www.hntou.edu.cn/xwzx/xshd/202403/t20240311_85004.html','version':'2024-03-11','license':'原文版权归发布方；仅核对事实，不复制文章或图像','processing':'核对海南闽语属于汉语方言；不将调查点扩成分布面。'}], 'inputs':inputs,'localInputs':[{'path':'public/data/'+name,'sha256':digest(PUBLIC/name)} for name in ['countries.geojson','learning-languages.geojson','language-areas-meta.json']], 'artifacts':[{'path':'/data/language-overview.json','sha256':digest(PUBLIC/'language-overview.json')}], 'validation':{'countryCount':len(countries),'mappedCountryCount':sum(c['displayId'] is not None for c in countries),'missingCountries':[c['countryId'] for c in countries if c['displayId'] is None],'categoryCount':len(categories),'countryCodeExceptions':{'source':'Natural Earth 50m ADM0_A3 and ISO_A2 / ISO_A2_EH fields','mapping':{'kos':'XK','sds':'SS','ald':'AX','psx':'PS','sah':'EH'}},'geometry':'Reuses unchanged Natural Earth country geometry only in country overview; language-area geometry unchanged.'}}
+ source={'reviewedAt':'2026-10-24','sources':[{'id':'unicode-cldr-48','title':'Unicode CLDR 48 · 国家语言资料与中文名称','url':'https://github.com/unicode-org/cldr/tree/release-48','version':'48','license':'Unicode-3.0','licensePath':'/licenses/Unicode-3.0.txt','processing':note},{'id':'iana-language-subtags-2026-09-17','title':'IANA Language Subtag Registry · 宏语言归属','url':INPUTS['language-subtag-registry.txt'][0],'version':'File-Date: 2026-09-17','license':'IANA注册标识符与归属事实；登记规范RFC 5646，IETF Trust Legal Provisions','processing':'按ISO标识符与Macrolanguage字段精确连接Glottolog；汉语、阿拉伯语等在总览合并着色，保留原始语种ID与几何。未按名称或国家猜测细分语言范围。'},{'id':'hainan-chinese-survey-2024','title':'中国语言资源集·海南（汉语方言）调查成果','url':'https://www.hntou.edu.cn/xwzx/xshd/202403/t20240311_85004.html','version':'2024-03-11','license':'原文版权归发布方；仅核对事实，不复制文章或图像','processing':'核对海南闽语属于汉语方言；不将调查点扩成分布面。'}], 'inputs':inputs,'localInputs':[{'path':'public/data/'+name,'sha256':digest(PUBLIC/name)} for name in ['countries.geojson','learning-languages.geojson.gz','language-areas-meta.json']], 'artifacts':[{'path':'/data/language-overview.json','sha256':digest(PUBLIC/'language-overview.json')}], 'validation':{'countryCount':len(countries),'mappedCountryCount':sum(c['displayId'] is not None for c in countries),'missingCountries':[c['countryId'] for c in countries if c['displayId'] is None],'categoryCount':len(categories),'countryCodeExceptions':{'source':'Natural Earth 50m ADM0_A3 and ISO_A2 / ISO_A2_EH fields','mapping':{'kos':'XK','sds':'SS','ald':'AX','psx':'PS','sah':'EH'}},'geometry':'Reuses unchanged Natural Earth country geometry only in country overview; language-area geometry unchanged.'}}
  for path in [ROOT/'data/research/language-overview-sources.json',PUBLIC/'language-overview-sources.json']:write(path,source)
  content=json.loads((ROOT/'data/research/content-sources.json').read_text());content['languageOverviewSourceManifest']='/data/language-overview-sources.json'
  for path in [ROOT/'data/research/content-sources.json',PUBLIC/'content-sources.json']:write(path,content)

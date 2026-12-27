@@ -1,0 +1,177 @@
+.reading-experiment.cst-lab {
+  --cst-red:#a43d1d;
+  --cst-land:#b8d4ab;
+  --cst-water:#8ab9d9;
+  --cst-window:#df8c292b;
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+:root[data-theme=dark] .cst-lab {
+  --cst-red:#ffb688;
+  --cst-land:#406449;
+  --cst-water:#386789;
+  --cst-window:#ffbf5c29;
+}
+.cst-lab :is(button,[role=slider],summary,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cst-lab button,.cst-footer>a {
+  display:inline-flex;
+  min-height:44px;
+  min-width:0;
+  padding:7px 12px;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font:inherit;
+  font-size:.88rem;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  cursor:pointer;
+}
+.cst-lab button:disabled{opacity:.4;cursor:default}
+.cst-lab button:hover:not(:disabled),.cst-footer>a:hover{border-color:var(--accent)}
+.cst-steps,.cst-limits,.cst-picker{display:grid;align-items:stretch;gap:7px}
+.cst-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cst-steps button{flex-flow:row wrap;gap:0 8px;line-height:1.55;padding:8px 4px}
+.cst-steps button[aria-pressed=true]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.cst-steps span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.81rem}
+.cst-steps span:last-child{flex-basis:100%;font-weight:600}
+.cst-steps b,.cst-marker-row b {
+  display:inline-grid;
+  place-content:center;
+  width:1.3em;
+  height:1.3em;
+  font:700 .77rem/1 system-ui,sans-serif;
+  border:1px solid currentColor;
+  border-radius:50%;
+}
+.cst-board {
+  margin-top:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 20px;
+  font-size:.855rem;
+}
+.cst-caption,.cst-x,.cst-limits button,.cst-station,.cst-footer,.cst-loading {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:0 10px;
+}
+.cst-caption span:first-child{font-weight:650}
+.cst-caption span:last-child,.cst-x,.cst-axis,.cst-count{color:var(--ink-muted)}
+.cst-scale{padding-top:6px}
+.cst-profile{padding:14px 0 0 3em;font-size:.78rem}
+.cst-plot {
+  position:relative;
+  height:132px;
+  cursor:crosshair;
+  touch-action:pan-y;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.cst-wide{padding-top:0}
+.cst-detail .cst-plot{height:90px}
+.cst-axis,.cst-water,.cst-window,.cst-cursor,.cst-plot svg {
+  position:absolute;
+  top:0;
+  bottom:0;
+  pointer-events:none;
+}
+.cst-axis{height:1px;left:0;right:0;background:var(--line)}
+.cst-axis>span{position:absolute;right:calc(100% + 6px);white-space:nowrap;transform:translateY(-50%)}
+.cst-water{background:var(--cst-water);opacity:.64}
+.cst-plot svg{display:block;width:100%;height:100%;left:0}
+.cst-land{fill:var(--cst-land)}
+.cst-crest{stroke:var(--accent);stroke-width:1.25px}
+.cst-window{outline:1px solid var(--cst-red);background:var(--cst-window)}
+.cst-marker-row{position:relative;height:42px}
+.cst-marker-row button {
+  position:absolute;
+  width:22%;
+  max-width:44px;
+  min-height:42px;
+  padding:0;
+  border:0;
+  color:var(--accent);
+  background:transparent;
+  transform:translateX(-50%);
+}
+.cst-marker-row button[aria-pressed=true] b{background:var(--accent);color:var(--on-accent)}
+.cst-marker-row button:hover b{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent)}
+.cst-cursor {
+  width:2px;
+  background:var(--cst-red);
+  box-shadow:0 0 0 1px var(--surface);
+  transform:translateX(-50%);
+}
+.cst-cursor b {
+  display:block;
+  position:absolute;
+  left:50%;
+  width:11px;
+  height:11px;
+  border:2px solid var(--surface);
+  box-shadow:0 0 0 1px var(--cst-red);
+  background:var(--cst-red);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+}
+.cst-x{padding-top:9px;gap:0 5px}
+.cst-x span:last-child{margin-left:auto}
+.cst-x .cst-width,.cst-x .cst-preview{margin-left:auto}
+.cst-x .cst-preview{display:none;color:var(--cst-red);font-weight:600}
+.cst-picker{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:center;margin:10px 0 6px}
+.cst-picker button{width:44px}
+.cst-position{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.cst-position strong{font-size:1.17rem;color:var(--cst-red)}
+.cst-difference,.cst-count{text-align:center;text-wrap:balance}
+.cst-count{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 14px;font-size:.8rem}
+.cst-difference strong{color:var(--cst-red)}
+.cst-limits{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 5px}
+.cst-limits button{justify-content:center;gap:0 8px;color:var(--green);background:var(--surface-raised)}
+.cst-station{margin-top:12px;gap:8px 12px;font-size:.89rem}
+.cst-station .cst-compare{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.cst-lab .cst-station p{margin:0 0 7px;font-size:.89rem}
+.cst-footer{gap:4px 10px}
+.cst-footer>a{color:var(--green);font-weight:650;text-decoration:none}
+.cst-notes{font-size:.86rem;max-width:100%}
+.cst-notes[open]{flex-basis:100%}
+.cst-notes summary{cursor:pointer;padding:11px 0}
+.cst-notes div{display:flex;flex-wrap:wrap;gap:0 12px}
+.cst-notes a{padding:7px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.cst-loading{min-height:170px;justify-content:center}
+@media(max-width:570px){.reading-experiment.cst-lab{padding:12px}}
+@container (max-width:460px) {
+  .cst-steps button{flex-direction:column;padding:6px 1px;font-size:.85rem}
+  .cst-steps span:last-child{flex-basis:auto}
+  .cst-board{padding:10px 12px}
+  .cst-steps,.cst-limits,.cst-picker{gap:5px}
+  .cst-limits button{padding:5px}
+  .cst-station button,.cst-footer>a{width:100%}
+  .cst-lab .cst-notes{flex-basis:100%}
+}
+@container (max-width:21rem) {
+  .cst-x .cst-width{display:none}
+  .cst-steps b{display:none}
+  .cst-steps span:first-child{font-size:.76rem}
+}
+@container (max-width:14rem) {
+  .cst-steps {grid-template-columns:minmax(0,1fr)}
+  .cst-steps button{flex-direction:row}
+}
+@media(max-height:500px) {
+  .cst-plot{height:95px}
+  .cst-detail .cst-plot{height:72px}
+  @container (min-width:22rem) {
+    .cst-x .cst-preview{display:inline}
+    .cst-x .cst-width{display:none}
+  }
+}

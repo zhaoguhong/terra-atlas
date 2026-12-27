@@ -1,0 +1,743 @@
+{
+  "article": {
+    "id": "japan-arc",
+    "title": "日本为什么多火山和地震？",
+    "presentation": "essay",
+    "updatedAt": "2026-12-26",
+    "introduction": "日本本州东北部，藏王山的火山口和 2011 年那场大地震的震中，纬度只差约 0.04 度。顺着这个纬度向东走，山在内陆，震中在太平洋上，还得再走近 100 千米才到日本海沟的沟底。火山、地震和海沟都与同一块向下沉的岩石圈有关，为什么彼此离得这么远？",
+    "sections": [
+      {
+        "id": "trenches",
+        "title": "从本州望出去，太平洋的海底去了哪里？",
+        "caseIds": [
+          "japan",
+          "japan-trench"
+        ],
+        "paragraphs": [
+          "站在本州的太平洋岸边，只能看见海平面。倘若能把海水移开，向东就能看见一道南北延伸的深槽。它从房总半岛外海一直伸向青森县东面的海域，叫作日本海沟。沿岩手山所在的纬度向东量，沟底有一处水深约 7400 米。越过它继续向东，海底又抬高了。",
+          "太平洋的海底也在移动。海底的地壳连同下面一层坚硬的上地幔，合在一起构成岩石圈。地球表面的岩石圈分成若干块，叫作板块。这里的太平洋板块从东边过来，在海沟一带向下弯，斜着插入本州下方。这个过程叫俯冲。已沉入地下的那一段，地质学家称作板片。",
+          "把视野拉到整个日本列岛，还能看到另一处弯折。沿纪伊半岛、四国南面的南海海槽，向日本西南部下方俯冲的是菲律宾海板块。海面上弯曲的岛链和外海的沟槽大致相伴。这样的岛链称为岛弧。日本列岛跨过几段岛弧，海底向下弯的方向也随之改变。",
+          "翻开不同的板块图，海沟陆地一侧的名字有时会换。一幅世界图可以把日本东北部归到北美板块一侧，西南部归到欧亚板块一侧。研究者细看各地测站的相对位移，又提出把东北部所在的鄂霍次克板块、西南部所在的阿穆尔板块单独划出来。陆地上有些地方相对运动很慢，画在哪里算分界，各种模型的判断并不完全相同。站在本州东北部看海，几种画法都得解释同一件事——太平洋板块正在这里向西俯冲。"
+        ]
+      },
+      {
+        "id": "rupture",
+        "title": "牡鹿半岛的测站为什么向海移动了五米？",
+        "caseIds": [
+          "tohoku-2011",
+          "japan-trench"
+        ],
+        "paragraphs": [
+          "日本国土地理院在宫城县牡鹿半岛设有一座卫星定位观测站。2011 年 3 月 11 日地震发生时，测站跟着脚下的地面一起移了位置。研究人员取回记录，算出“牡鹿”站向东南偏东移动约 5.3 米，同时下沉约 1.2 米。太平洋板块明明向西钻，为什么岸上的测站却向东走？",
+          "俯冲的板片贴着上方的岩石滑过。接触面上有些部位摩擦力很大，两侧暂时卡在一起。板块仍以每年几厘米的速度相对移动，卡住的地方牵着上方的岩石一起变形。等到接触面突然滑动，原先变形的岩石向回弹，积蓄的能量有一部分以地震波的形式传出去。这一次，岸上的观测站记录下了陆侧地壳向海一侧的回弹。",
+          "日本气象厅把这次地震的震源定在三陆近海，深约 24 千米，矩震级为 9.0。震源是断层开始破裂的地方。把它竖直投到地表，得到的那个点叫震中。破裂从震源附近向海沟一侧扩展，又沿岛弧向南北延伸。日本气象厅的分析显示，破裂花了约 160 秒才传到断层南端，整个震源区从岩手县外海延伸到茨城县外海，长约 450 千米。",
+          "所以，图上一个小小的震中符号，标的是一场长达数百千米的破裂从哪里开始。海沟附近的海底也随这场破裂发生了大幅度的升降，带动上方的海水，形成海啸。岸上一个测站的位移、海底各处的起伏、两块岩石沿断层错开的距离，量的是三个不同的量。"
+        ]
+      },
+      {
+        "id": "depth",
+        "title": "同在宫城县一带，震源能相差多深？",
+        "caseIds": [
+          "tohoku-2011",
+          "japan"
+        ],
+        "paragraphs": [
+          "2003 年 5 月 26 日，宫城县近海发生了一场地震。两个月后的 7 月 26 日，宫城县北部又发生了地震。前一次的震源深 72 千米，后一次只有 12 千米。",
+          "5 月的破裂发生在已经沉下去的太平洋板片内部，7 月的破裂发生在上方较浅的陆地地壳里。那里也有断层，周围岩石在挤压下变形，断层两侧会突然错动。再把 2011 年的地震加进来，第三个能发生破裂的地方就在这两层之间的接触面上。",
+          "“浅”和“深”描述的是离地表多远，“板块之间”和“板块内部”描述的是哪一部分岩石发生了错动。常用的三分法以约 70 千米、300 千米为界，依次分为浅源、中源和深源地震。深 12 千米与深 24 千米的两场地震都算浅源，破裂的位置却分属陆地地壳和板块接触面。",
+          "把北纬 38° 到 40° 之间的本州东北部和近海横切一刀，许多次地震就能拼出另一幅图景。美国地质调查局 2015 至 2024 年的记录里，东经 143° 到 144° 这一段有 96 次震级达到 4.5 的地震，震源深度的中位数约为 22 千米。往西到东经 141° 至 142°，109 次地震的中位深度增至约 57 千米。西边仍有浅震，深处的震源却明显多了。",
+          "再向南到小笠原群岛，2015 年 5 月 30 日发生在群岛西侧海域的一场地震，日本气象厅给出的震源深度达 682 千米。下沉的板片比周围地幔冷，地震波穿过它的速度也有差别。研究者利用这种差别追踪板片的形状，把这场深源地震定位在太平洋板片深部弯折的位置。从本州附近的几十千米深处到小笠原群岛附近的数百千米深处，地震记录让人看到了俯冲板片延伸到多深。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "同一片宫城海岸附近，三种不同的破裂位置",
+            "columns": [
+              "发震日期",
+              "震中所在区域",
+              "震源深度",
+              "在哪里破裂"
+            ],
+            "rows": [
+              [
+                "2003 年 7 月 26 日",
+                "宫城县北部",
+                "12 千米",
+                "陆地一侧的浅层地壳内"
+              ],
+              [
+                "2011 年 3 月 11 日",
+                "三陆近海",
+                "24 千米",
+                "板块接触面上"
+              ],
+              [
+                "2003 年 5 月 26 日",
+                "宫城县近海",
+                "72 千米",
+                "俯冲的太平洋板片内"
+              ]
+            ],
+            "note": "据日本气象厅及仙台管区气象台的地震记录，按震源由浅到深排列。三次地震的震中各不相同。"
+          }
+        ],
+        "mediaIds": [
+          "tohoku-depth"
+        ],
+        "mediaAfterParagraph": {
+          "tohoku-depth": 3
+        }
+      },
+      {
+        "id": "magma",
+        "title": "海沟在外海，岩浆为什么在内陆生成？",
+        "caseIds": [
+          "japan-trench",
+          "iwate-volcano",
+          "tohoku-2011"
+        ],
+        "paragraphs": [
+          "从日本海沟往西，越过海岸和北上山地，到了本州东北部纵贯南北的奥羽山脉，活火山才密集起来。八甲田山、岩手山、栗驹山、藏王山大致排成一列。地质学家把这样一片火山分布区靠近海沟的边缘称为火山前缘。为什么靠海沟更近的地方，反倒缺了这一列火山？",
+          "答案藏在沉下去的岩石里。海洋板块能把水带进地球深处。含水矿物把氢、氧锁在晶体结构里，随板片一道下沉。板片越沉越深，温度、压力随之改变，原来的矿物转化成别的矿物，含水的流体就从岩石中释放出来。有的水还会先进入上方的岩石，形成新的含水矿物，继续被带往深处。",
+          "倾斜的板片和上方地壳之间，夹着一块楔形的地幔，叫作地幔楔。水进入足够热的地幔，能降低岩石开始熔融所需的温度。岩石的一部分熔成液体，另一部分仍是固体。熔体逐渐汇集，便有了岩浆。在靠近海沟的一侧，板片埋得浅，上方还缺少这样又热又有水参与的熔融条件。",
+          "日本东北大学的研究人员曾把穿过鸟海山和栗驹山附近的地震波记录拼在一起。在速度图上，较冷的板片呈现为向西倾斜的高速带，它上方另有一条斜向的低速带。研究者把低速带解释为地幔里较热的上升流。一部分岩浆随上升流斜着走，接近地壳后再上升。另一些岩浆中途离开这股上升流，在火山前缘更西边也能形成火山。",
+          "岩木山就比八甲田山偏西。日本气象厅为这两处活火山列出的代表点，纬度只差 11 角秒，南北相差约 340 米。用同一行海底地形格网量到日本海沟，东西方向的距离却差了将近 50 千米。沿岛弧能追出一条火山前缘，整片火山带却有明显的宽度。"
+        ],
+        "activity": "japan-arc"
+      },
+      {
+        "id": "eruptions",
+        "title": "一座火山，可以从不同山坡喷发",
+        "caseIds": [
+          "iwate-volcano",
+          "fujisan"
+        ],
+        "paragraphs": [
+          "岩手山在图上只占一个三角。走到山脚下，东边和西边的山体年龄不同，连坡面的模样也不同。西侧较老，流水已经在山坡上切出沟谷。东侧较新的喷发物覆盖了许多旧地形，坡面要平顺得多。",
+          "1732 年，东岩手山的东北山腰涌出熔岩，沿坡流了约 3.4 千米，留下今天的烧走熔岩流。1919 年 7 月 15 日，喷发地点换到了西岩手山的大地狱谷。这次是水蒸气喷发，地下水受热后压力升高，突然膨胀的蒸汽把碎石抛到了山路上。这样的喷发能把旧岩石带出地面，喷出物中却可以找不到新岩浆。",
+          "往南看富士山。河口湖边看到的是一座轮廓匀称的山锥。过去一千多年里，两次改变山脚景观的喷发却发生在山顶两侧，隔着整座山。",
+          "公元 864 年开始的贞观喷发，熔岩从西北山坡的裂隙涌出，流进山脚的湖里，把一片水面隔开，形成今天的西湖和精进湖。1707 年 12 月 16 日，宝永喷发从东南坡开始。上午先喷出浅色的浮石，当天下午转为黑色的火山渣。",
+          "日本气象厅把大约过去一万年里喷发过的火山，以及现在仍有活跃喷气活动的火山，都列为活火山。这个名称容得下几百年的沉寂。从空中望向富士山西北麓，两面湖水之间的陆地，至今还留着熔岩流过的形状。"
+        ],
+        "mediaIds": [
+          "volcano-photo"
+        ],
+        "mediaAfterParagraph": {
+          "volcano-photo": 2
+        }
+      }
+    ],
+    "questions": [
+      {
+        "question": "为什么日本海沟和本州东北部的火山带相隔数百千米？",
+        "answer": "太平洋板块在海沟一带向下弯，斜着深入本州下方。板片释放的水进入足够热的地幔，能促使岩石部分熔融。这样的温度和水分条件在离海沟较远的地下才会相遇。"
+      },
+      {
+        "question": "能从地震的深浅判断它是否发生在板块接触面上吗？",
+        "answer": "单凭深度分不出来。宫城县北部深约 12 千米的地震发生在陆侧地壳里，2011 年深约 24 千米的地震发生在板块接触面上，两者都属于浅源地震。"
+      },
+      {
+        "question": "地图上一个三角形标出的是火山的哪个部位？",
+        "answer": "这幅图取日本气象厅列出的代表点。一座火山可能有多处喷发口。岩手山两次有记录的喷发，一个在东北山腰，另一个在西侧山谷。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "日本气象厅 · 东北地方的活火山及代表点坐标",
+        "url": "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html"
+      },
+      {
+        "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+        "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4"
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74"
+      },
+      {
+        "title": "日本气象厅 · 地震如何发生",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html"
+      },
+      {
+        "title": "日本气象厅 · 日本海沟、千岛海沟的位置与地震类型",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html"
+      },
+      {
+        "title": "日本气象厅 · 南海海槽的位置与俯冲过程",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nteq/nteq.html"
+      },
+      {
+        "title": "日本地震预知联络会 · 日本列岛周边的板块运动与分区模型",
+        "url": "https://cais.gsi.go.jp/YOCHIREN/activity/203/image203/010-011.pdf"
+      },
+      {
+        "title": "日本国土地理院 · 2011 年地震时牡鹿半岛的地面位移",
+        "url": "https://www.gsi.go.jp/chibankansi/chikakukansi_tohoku2.html"
+      },
+      {
+        "title": "日本气象厅仙台管区气象台 · 宫城县主要历史地震",
+        "url": "https://www.data.jma.go.jp/sendai/knowledge/earthquake/higai.html"
+      },
+      {
+        "title": "美国地质调查局 · 地震的深度分组",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake"
+      },
+      {
+        "title": "日本气象厅 · 日本及周边显著地震的震源参数",
+        "url": "https://www.data.jma.go.jp/eqev/data/sourceprocess/"
+      },
+      {
+        "title": "日本海洋研究开发机构 · 小笠原群岛西侧深源地震与太平洋板片",
+        "url": "https://www.jamstec.go.jp/j/pr/topics/quest-20170223/"
+      },
+      {
+        "title": "日本地质调查综合中心 · 含水矿物与岛弧下方的深部流体",
+        "url": "https://www.gsj.jp/Muse/exhibition/archives/src/2024crufluid_book.pdf#page=18"
+      },
+      {
+        "title": "日本地质调查综合中心 · 岛弧岩浆的形成条件",
+        "url": "https://www.gsj.jp/data/openfile/no0560/gsj_openfile_560.pdf#page=41"
+      },
+      {
+        "title": "日本东北大学 · 俯冲带的结构和岩浆上升路径",
+        "url": "https://www.aob.gp.tohoku.ac.jp/about-us/group/inland/seika2/"
+      },
+      {
+        "title": "日本国土地理院 · 岩手山和东北地方的火山前缘",
+        "url": "https://www.gsi.go.jp/common/000265787.pdf#page=9"
+      },
+      {
+        "title": "日本气象厅 · 什么是活火山",
+        "url": "https://www.jma.go.jp/jma/kishou/know/kazan/katsukazan_toha/katsukazan_toha.html"
+      },
+      {
+        "title": "日本气象厅 · 岩手山有记录以来的火山活动",
+        "url": "https://www.data.jma.go.jp/vois/data/sendai/207_Iwatesan/207_history.html"
+      },
+      {
+        "title": "日本气象厅大阪管区气象台 · 火山喷发的类型",
+        "url": "https://www.data.jma.go.jp/osaka/jishinkazan/hitokuchi/155_VolcanicEruption_201804.pdf"
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山的喷发记录",
+        "url": "https://gbank.gsj.jp/volcano/Quat_Vol/volcano_data/F01.html"
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山宝永喷发的过程",
+        "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万山峰点，岩手山",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson"
+      },
+      {
+        "title": "美国地质调查局（USGS）· 综合地震目录 ComCat",
+        "url": "https://doi.org/10.5066/F7MS3QZH"
+      }
+    ]
+  },
+  "guide": {
+    "summary": "从日本海沟向西，先经过 2011 年地震的震中，再到本州的火山带。一块斜着下沉的板片把三处相隔很远的地方连在了一起。",
+    "sections": [
+      {
+        "title": "海底在这里弯下去",
+        "sectionId": "trenches",
+        "body": "本州东北外海有一道深槽，沿着岛弧延伸数百千米。太平洋板块在日本海沟一带向西弯入列岛下方。转到四国以南，沿南海海槽向下俯冲的则是菲律宾海板块。"
+      },
+      {
+        "title": "海上的一个点",
+        "sectionId": "rupture",
+        "body": "板块接触面上有些地方会卡住，周围的岩石随之变形，突然滑动时就会发生地震。2011 年 3 月 11 日，破裂从三陆近海约 24 千米深处开始，最后沿岛弧延伸约 450 千米。震中只标出破裂从哪里开始。"
+      },
+      {
+        "title": "火山长在内陆",
+        "sectionId": "magma",
+        "body": "岩手山向东到海沟沟底约有 280 千米。板片斜着沉入本州下方，岩石中的含水矿物释放出水。水进入炽热的地幔，能让部分岩石熔融。岩浆从深处上升，沿本州的山脉形成一列火山。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "japan-trench",
+        "prompt": "日本海沟的这个沟底样点在本州的哪一侧？"
+      },
+      {
+        "id": "tohoku-2011",
+        "prompt": "从震中分别向东和向西看，海沟与本州海岸各在哪个方向？"
+      },
+      {
+        "id": "iwate-volcano",
+        "prompt": "从岩手山向东到太平洋，还要穿过哪些山地和低地？"
+      }
+    ]
+  },
+  "group": "earth",
+  "region": "world",
+  "keywords": [
+    "日本列岛",
+    "日本海沟",
+    "岛弧",
+    "火山前缘",
+    "岩手山",
+    "富士山",
+    "俯冲带",
+    "地幔楔",
+    "震源深度",
+    "三陆近海",
+    "太平洋板块",
+    "菲律宾海板块"
+  ],
+  "aliases": {
+    "trenches": [
+      "板块命名",
+      "鄂霍次克板块",
+      "阿穆尔板块",
+      "南海海槽",
+      "日本海沟",
+      "菲律宾海板块"
+    ],
+    "rupture": [
+      "东日本大地震",
+      "三陆近海",
+      "震中与震源",
+      "海啸",
+      "地壳变动"
+    ],
+    "depth": [
+      "深源地震",
+      "中源地震",
+      "浅源地震",
+      "深发地震",
+      "宫城县",
+      "小笠原群岛",
+      "板内地震"
+    ],
+    "magma": [
+      "火山弧",
+      "活火山分布",
+      "部分熔融",
+      "地幔楔",
+      "奥羽山脉",
+      "八甲田山",
+      "岩木山",
+      "藏王山"
+    ],
+    "eruptions": [
+      "水蒸气喷发",
+      "富士山宝永喷发",
+      "烧走熔岩流",
+      "贞观喷发",
+      "火山口",
+      "精进湖",
+      "西湖"
+    ]
+  },
+  "coverId": "tohoku-depth",
+  "relatedTopicIds": [
+    "world-tectonics",
+    "earth-map-reading",
+    "earth-hazards"
+  ],
+  "layers": [
+    "terrain",
+    "borders",
+    "mountains",
+    "plates"
+  ],
+  "geometryNote": "岩手山沿用 Natural Earth 的山峰点。日本海沟只标一个地形格网样点，地震只标震中。地图上的板块边界是全球尺度的概化线，岛弧实验独立采用日本气象厅的坐标与 NOAA 地形格网。",
+  "places": [
+    {
+      "id": "japan-trench",
+      "name": "日本海沟",
+      "englishName": "Japan Trench",
+      "aliases": [
+        "日本海溝",
+        "Nihon Kaiko"
+      ],
+      "category": "terrain",
+      "featureIds": [],
+      "coordinates": [
+        144.3083333,
+        39.8583333
+      ],
+      "mapZoom": 5.5,
+      "geometryNote": "只标出 NOAA ETOPO 2022 的一个沟底格网中心。取岩手山所在的纬度带，在东经 142° 至 146° 间选最低格。点位不代表海沟范围或完整轴线。",
+      "location": "日本本州东北部以东的太平洋海底，南起房总半岛外海，向北延伸到青森县东面的海域。",
+      "summary": "从岩手山向东跨过海岸，海底一路降到七千多米深。再向东走，海底又抬升了。夹在两边的这条深槽叫日本海沟。",
+      "formation": "太平洋板块在这里向西俯冲到日本列岛下方。海底向下弯折，形成了一条沿岛弧延伸的深槽。",
+      "sections": [
+        [
+          "沟底离火山多远",
+          "沿岩手山所在的纬度向东，约 283 千米才到图上标出的沟底样点。接近海沟时板片埋得还浅，往西钻到本州下方才逐渐变深。"
+        ],
+        [
+          "海沟和震中各在哪里",
+          "2011 年东北地方太平洋近海地震的震中在沟底以西。破裂从地下的板块接触面开始，随后向海沟一侧和南北两边扩展。"
+        ]
+      ],
+      "facts": [
+        [
+          "样点水深",
+          "约 7380 米"
+        ],
+        [
+          "俯冲的板块",
+          "太平洋板块"
+        ]
+      ],
+      "relatedIds": [
+        "tohoku-2011",
+        "iwate-volcano",
+        "japan"
+      ],
+      "tags": [
+        "海沟",
+        "岛弧",
+        "太平洋板块",
+        "俯冲"
+      ],
+      "questions": [
+        "从沟底往东走，海水会一直变深吗？",
+        "日本海沟和本州的火山列为什么相隔这么远？"
+      ],
+      "sources": [
+        {
+          "title": "日本气象厅 · 日本海沟、千岛海沟的位置与地震类型",
+          "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html"
+        },
+        {
+          "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+          "url": "https://doi.org/10.25921/fd45-gt74"
+        },
+        {
+          "title": "日本气象厅 · 东北地方的活火山及代表点坐标",
+          "url": "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html"
+        },
+        {
+          "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+          "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "iwate-volcano",
+      "name": "岩手山",
+      "englishName": "Mount Iwate",
+      "aliases": [
+        "岩手火山",
+        "Iwatesan",
+        "Iwate-san"
+      ],
+      "category": "mountains",
+      "featureIds": [
+        "peak-1159105549"
+      ],
+      "coordinates": [
+        140.9895,
+        39.8599
+      ],
+      "mapZoom": 8,
+      "geometryNote": "地图沿用 Natural Earth 山峰点 peak-1159105549。文中测距采用日本气象厅的火山代表点，两点相距约 1.3 千米。峰点不表示山体范围。",
+      "location": "日本本州东北部岩手县，盛冈市区西北方，奥羽山脉一带。",
+      "summary": "岩手山位于本州东北部的火山前缘。西侧较老的山体已经被沟谷切开，东侧的喷发物覆盖了旧地形，山坡相对平顺。",
+      "formation": "俯冲板片带来的水参与地幔岩石的部分熔融。岩浆上升，多次喷发的熔岩和碎屑逐渐堆成山体。",
+      "sections": [
+        [
+          "向北和向南看",
+          "岩手山以北有八幡平、八甲田山，以南有栗驹山、藏王山。这列火山向南北延伸，西边靠日本海的一侧还能找到岩木山和鸟海山。"
+        ],
+        [
+          "两次喷发留下的东西",
+          "1732 年东北山腰的熔岩沿坡流了约 3.4 千米，留下烧走熔岩流。1919 年西侧的大地狱谷发生水蒸气喷发，蒸汽将碎石抛出。"
+        ]
+      ],
+      "facts": [
+        [
+          "山峰海拔",
+          "2038 米"
+        ],
+        [
+          "烧走熔岩流长度",
+          "约 3.4 千米"
+        ]
+      ],
+      "relatedIds": [
+        "japan-trench",
+        "tohoku-2011",
+        "fujisan"
+      ],
+      "tags": [
+        "岩手县",
+        "奥羽山脉",
+        "活火山",
+        "火山前缘"
+      ],
+      "questions": [
+        "岩手山东西两侧的坡面为什么看起来不同？",
+        "两次喷发都流出了熔岩吗？"
+      ],
+      "sources": [
+        {
+          "title": "日本气象厅 · 东北地方的活火山及代表点坐标",
+          "url": "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html"
+        },
+        {
+          "title": "日本国土地理院 · 岩手山和东北地方的火山前缘",
+          "url": "https://www.gsi.go.jp/common/000265787.pdf#page=9"
+        },
+        {
+          "title": "日本气象厅 · 岩手山有记录以来的火山活动",
+          "url": "https://www.data.jma.go.jp/vois/data/sendai/207_Iwatesan/207_history.html"
+        },
+        {
+          "title": "日本地质调查综合中心 · 岛弧岩浆的形成条件",
+          "url": "https://www.gsj.jp/data/openfile/no0560/gsj_openfile_560.pdf#page=41"
+        },
+        {
+          "title": "Natural Earth · 1∶1000 万山峰点，岩手山",
+          "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson"
+        }
+      ]
+    },
+    {
+      "id": "tohoku-2011",
+      "name": "2011 年日本东北地震震中",
+      "englishName": "2011 Tohoku earthquake epicenter",
+      "aliases": [
+        "2011 年日本东北地方太平洋近海地震震中",
+        "2011 年三陆近海地震",
+        "东北地方太平洋冲地震",
+        "东日本大地震",
+        "Tohoku-oki"
+      ],
+      "category": "terrain",
+      "featureIds": [],
+      "coordinates": [
+        142.861,
+        38.1035
+      ],
+      "mapZoom": 6,
+      "geometryNote": "日本气象厅给出的震中坐标为北纬 38°06.21′、东经 142°51.66′，转为十进制度。点位表示初始破裂处的地表投影，不表示断层破裂范围。",
+      "location": "日本本州东北部三陆近海，牡鹿半岛东南偏东约 130 千米。",
+      "summary": "日本当地时间 2011 年 3 月 11 日 14 时 46 分，日本东北地方外海发生大地震。地图上的震中是断层开始破裂处正上方的一个点。",
+      "formation": "太平洋板块向西俯冲，板块接触面上原本卡住的部位突然滑动。破裂继续向外扩展，释放出地震波。",
+      "sections": [
+        [
+          "一个点和一片断层",
+          "破裂从深约 24 千米的震源开始，扩展到了海沟附近。日本气象厅的分析显示，整个震源区从岩手县外海延伸到茨城县外海，长约 450 千米。"
+        ],
+        [
+          "岸上的测站动了",
+          "牡鹿半岛上的卫星定位观测站向东南偏东移动约 5.3 米，同时下沉约 1.2 米。这个数值记录了半岛上一处地面的移动，沿海其他地方的移动量各不相同。"
+        ]
+      ],
+      "facts": [
+        [
+          "震源深度",
+          "约 24 千米"
+        ],
+        [
+          "矩震级",
+          "9.0（日本气象厅）"
+        ]
+      ],
+      "relatedIds": [
+        "japan-trench",
+        "iwate-volcano",
+        "japan"
+      ],
+      "tags": [
+        "震中",
+        "三陆近海",
+        "板块交界",
+        "牡鹿半岛"
+      ],
+      "questions": [
+        "一个震中符号能表示多大一片断层的破裂吗？",
+        "牡鹿半岛的测站为什么向太平洋一侧移动？"
+      ],
+      "sources": [
+        {
+          "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+          "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4"
+        },
+        {
+          "title": "日本气象厅 · 日本及周边显著地震的震源参数",
+          "url": "https://www.data.jma.go.jp/eqev/data/sourceprocess/"
+        },
+        {
+          "title": "日本国土地理院 · 2011 年地震时牡鹿半岛的地面位移",
+          "url": "https://www.gsi.go.jp/chibankansi/chikakukansi_tohoku2.html"
+        },
+        {
+          "title": "日本气象厅 · 地震如何发生",
+          "url": "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "日本气象厅 · 地震如何发生",
+      "url": "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "地震発生のしくみ",
+      "processing": "核对岩石圈、板块相对运动、陆侧与海侧板块及板内地震。"
+    },
+    {
+      "title": "日本气象厅 · 日本海沟、千岛海沟的位置与地震类型",
+      "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "千島海溝地震、日本海溝地震とは",
+      "processing": "核对日本海沟位置及太平洋板块俯冲方向。"
+    },
+    {
+      "title": "日本气象厅 · 南海海槽的位置与俯冲过程",
+      "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nteq/nteq.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "南海トラフ地震のメカニズム",
+      "processing": "核对菲律宾海板块、海槽位置和板块接触面锁定造成的变形。"
+    },
+    {
+      "title": "日本地震预知联络会 · 日本列岛周边的板块运动与分区模型",
+      "url": "https://cais.gsi.go.jp/YOCHIREN/activity/203/image203/010-011.pdf",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "第 203 次会议，日本列島とその周辺のプレート運動",
+      "processing": "比较北美、欧亚板块简化模型与鄂霍次克、阿穆尔板块假说。"
+    },
+    {
+      "title": "日本国土地理院 · 2011 年地震时牡鹿半岛的地面位移",
+      "url": "https://www.gsi.go.jp/chibankansi/chikakukansi_tohoku2.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "2011 年 3 月 19 日地壳变动分析",
+      "processing": "核对牡鹿连续观测站在地震时的水平位移与沉降。"
+    },
+    {
+      "title": "日本气象厅仙台管区气象台 · 宫城县主要历史地震",
+      "url": "https://www.data.jma.go.jp/sendai/knowledge/earthquake/higai.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "宮城県に被害を及ぼした主な地震･津波",
+      "processing": "采用事后汇编中 2003 年 5 月下旬和 7 月下旬主震的时间、深度和成因。"
+    },
+    {
+      "title": "美国地质调查局 · 地震的深度分组",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "Determining the Depth of an Earthquake",
+      "processing": "采用约 70 和 300 千米两道分界，区分浅源、中源和深源。"
+    },
+    {
+      "title": "日本气象厅 · 日本及周边显著地震的震源参数",
+      "url": "https://www.data.jma.go.jp/eqev/data/sourceprocess/",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "震源過程解析結果，2011、2015 年事件",
+      "processing": "核对 2011 年的矩震级与震源深度、2015 年小笠原群岛西侧地震的震源深度。"
+    },
+    {
+      "title": "日本海洋研究开发机构 · 小笠原群岛西侧深源地震与太平洋板片",
+      "url": "https://www.jamstec.go.jp/j/pr/topics/quest-20170223/",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "2017 年 2 月，2015 年 5 月 30 日小笠原群岛西侧地震研究解读",
+      "processing": "核对低温下沉板片与这次深源地震的空间关系。"
+    },
+    {
+      "title": "日本地质调查综合中心 · 含水矿物与岛弧下方的深部流体",
+      "url": "https://www.gsj.jp/Muse/exhibition/archives/src/2024crufluid_book.pdf#page=18",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "地质标本馆 2024 年深部流体展册",
+      "processing": "对比日本东北、西南两地俯冲板片释放水和岩浆生成的条件。"
+    },
+    {
+      "title": "日本地质调查综合中心 · 岛弧岩浆的形成条件",
+      "url": "https://www.gsj.jp/data/openfile/no0560/gsj_openfile_560.pdf#page=41",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "研究资料集 560，岛弧下的物质循环",
+      "processing": "解释水降低地幔岩石起始熔融温度、部分熔融与地幔流动。"
+    },
+    {
+      "title": "日本东北大学 · 俯冲带的结构和岩浆上升路径",
+      "url": "https://www.aob.gp.tohoku.ac.jp/about-us/group/inland/seika2/",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "沈み込み帯の構造とマグマ生成・上昇",
+      "processing": "引用鸟海山和栗驹山一带的地震波速度成像解释，区分观测与模型。"
+    },
+    {
+      "title": "日本国土地理院 · 岩手山和东北地方的火山前缘",
+      "url": "https://www.gsi.go.jp/common/000265787.pdf#page=9",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "岩手火山地形资料，第 3 图及相关正文",
+      "processing": "核对岩手山位置、东部与西部地形、沿岛弧的火山分布。"
+    },
+    {
+      "title": "日本气象厅 · 什么是活火山",
+      "url": "https://www.jma.go.jp/jma/kishou/know/kazan/katsukazan_toha/katsukazan_toha.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "2003 年修订的活火山定义",
+      "processing": "解释约一万年的时间跨度和活跃喷气活动。"
+    },
+    {
+      "title": "日本气象厅 · 岩手山有记录以来的火山活动",
+      "url": "https://www.data.jma.go.jp/vois/data/sendai/207_Iwatesan/207_history.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "岩手山 有史以降の火山活動",
+      "processing": "核对 1732 年岩浆喷发、烧走熔岩流长度和 1919 年水蒸气喷发。"
+    },
+    {
+      "title": "日本气象厅大阪管区气象台 · 火山喷发的类型",
+      "url": "https://www.data.jma.go.jp/osaka/jishinkazan/hitokuchi/155_VolcanicEruption_201804.pdf",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "地震一口メモ，第 155 期",
+      "processing": "说明水受热汽化、膨胀和喷出碎石的过程。"
+    },
+    {
+      "title": "日本地质调查综合中心 · 富士山的喷发记录",
+      "url": "https://gbank.gsj.jp/volcano/Quat_Vol/volcano_data/F01.html",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "第四纪火山数据库 F01",
+      "processing": "核对贞观喷发的时间、方位、熔岩流和湖泊分隔。"
+    },
+    {
+      "title": "日本地质调查综合中心 · 富士山宝永喷发的过程",
+      "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者，仅据事实独立撰写。",
+      "inputVersion": "喷发过程数据库，Fuji 1707",
+      "processing": "核对 1707 年 12 月 16 日喷发的火口位置、浮石和火山渣。"
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万山峰点，岩手山",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "inputVersion": "ca96624a56bd078437bca8184e78163e5039ad19",
+      "processing": "沿用山峰要素 peak-1159105549 的本站坐标，仅定位山峰。",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "sha256": "f98a16867867146ec4146d6d4b18c823eeedb2825947de666116cf9a4e3f43cb"
+    },
+    {
+      "title": "美国地质调查局（USGS）· 综合地震目录 ComCat",
+      "url": "https://doi.org/10.5066/F7MS3QZH",
+      "inputVersion": "ComCat · reviewed · 2015—2024 UTC",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "processing": "北纬 38°—40°、东经 138°—146°，震级至少 4.5。379 次中限于定位和震级均由 USGS 提供的 378 次，包含 mb、mww、mwr 等震级类型。按左闭右开经度区间取深度中位数。选样受震级标度、定位误差和监测能力影响，仅比较这一批记录。",
+      "downloadUrl": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01T00:00:00&endtime=2024-12-31T23:59:59.999&minlatitude=38&maxlatitude=40&minlongitude=138&maxlongitude=146&minmagnitude=4.5&eventtype=earthquake&reviewstatus=reviewed&orderby=time-asc"
+    }
+  ]
+}

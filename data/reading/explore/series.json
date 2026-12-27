@@ -1,0 +1,433 @@
+[
+  {
+    "id": "china",
+    "title": "中国地理的底层逻辑",
+    "question": "从一条横穿中国的高程剖面出发，顺着地势看河流，再去平原上找粮田和城市。",
+    "items": [
+      {
+        "title": "从青藏高原到东海，地势怎样一级级降下来？",
+        "topic": "china-terrain",
+        "chapter": "part-china-relief-steps",
+        "story": "transect"
+      },
+      {
+        "title": "翻过秦岭，就到了南方吗？",
+        "topic": "china-regions",
+        "chapter": "part-china-north-south",
+        "story": "qinling"
+      },
+      {
+        "title": "河流把哪些地方连在了一起？",
+        "topic": "china-rivers",
+        "chapter": "china-rivers-section-1",
+        "story": "yangtze"
+      },
+      {
+        "title": "西北的绿洲从哪里得到水？",
+        "topic": "drylands",
+        "chapter": "part-china-dry-water",
+        "story": "hexi"
+      },
+      {
+        "title": "四川盆地和川西高原，哪里住的人多？",
+        "topic": "map-population",
+        "chapter": "map-population-module-module-2",
+        "story": "sichuan"
+      },
+      {
+        "title": "从哈尔滨到广州，庄稼哪几个月下地？",
+        "topic": "china-regions",
+        "chapter": "china-north-south-section-2",
+        "story": "grain"
+      },
+      {
+        "title": "铁路怎样穿过重重山岭？",
+        "topic": "transport-trade",
+        "chapter": "china-transport-section-2",
+        "story": "rail",
+        "hash": "a=131645&b=138294&layer=1"
+      }
+    ]
+  },
+  {
+    "id": "traverse",
+    "title": "沿着一条线看中国",
+    "question": "越过秦岭，沿着祁连山找绿洲，再顺长江到海边。最后从漠河到三亚，看雨季怎样随纬度变化。",
+    "items": [
+      {
+        "title": "西安到汉中，找出分水岭",
+        "topic": "china-terrain",
+        "chapter": "china-mountain-ranges-section-4",
+        "story": "qinling",
+        "hash": "step=4"
+      },
+      {
+        "title": "武威到敦煌，绿洲为什么排成一串？",
+        "topic": "china-provinces",
+        "chapter": "province-gansu",
+        "story": "hexi",
+        "hash": "stop=zhangye"
+      },
+      {
+        "title": "成都向西，盆地怎样接上高原？",
+        "topic": "china-regions",
+        "chapter": "china-north-south-module-south",
+        "story": "sichuan",
+        "hash": "at=danba&view=terrain"
+      },
+      {
+        "title": "过了理塘，量一量金沙江两岸有多高",
+        "topic": "sichuan-tibet",
+        "chapter": "measure-valley",
+        "activity": "sichuan-tibet"
+      },
+      {
+        "title": "穿出三峡，江面为什么宽了？",
+        "topic": "china-rivers",
+        "chapter": "china-water-journey-section-2",
+        "story": "yangtze",
+        "hash": "stop=wuxia"
+      },
+      {
+        "title": "从长江口到象山港，怎样量弯曲的海岸？",
+        "topic": "china-near-seas",
+        "chapter": "yangtze-zhoushan",
+        "story": "yangtze",
+        "hash": "stop=estuary"
+      },
+      {
+        "title": "从漠河到三亚，雨量高峰在几月？",
+        "topic": "china-seasons",
+        "chapter": "rain-calendar",
+        "story": "china-seasons",
+        "hash": "city=sanya&month=9&mode=rain"
+      }
+    ]
+  },
+  {
+    "id": "water",
+    "title": "一滴水的旅行",
+    "question": "同一场雨，可以冲进河道，可以渗入石灰岩，也可以在没有出海口的湖盆中留下盐。",
+    "items": [
+      {
+        "title": "空气里的水汽怎样变成雨？",
+        "topic": "weather-systems",
+        "chapter": "section-4",
+        "activity": "weather-front-lab"
+      },
+      {
+        "title": "雨落到不同的地面，会去哪里？",
+        "topic": "water-cycle",
+        "chapter": "section-2",
+        "activity": "water-balance-lab"
+      },
+      {
+        "title": "桂林的河流为什么能钻进地下？",
+        "topic": "landform-landscapes",
+        "chapter": "karst"
+      },
+      {
+        "title": "两路江水在武汉相遇",
+        "topic": "china-rivers",
+        "chapter": "china-water-journey-section-3",
+        "story": "yangtze",
+        "hash": "stop=wuhan"
+      },
+      {
+        "title": "从汉江调来的水，怎样存进密云水库？",
+        "topic": "beijing-water",
+        "chapter": "canal"
+      },
+      {
+        "title": "没有出水口，青海湖的水怎样离开？",
+        "topic": "water-cycle",
+        "chapter": "module-case-qinghai-lake"
+      }
+    ]
+  },
+  {
+    "id": "latitude",
+    "title": "同纬度的世界",
+    "question": "从武汉向西，沿途有低地、高原，也有荒漠。相近的日照条件下，是什么拉开了气温和雨量的差距？",
+    "items": [
+      {
+        "title": "武汉、成都与拉萨的七月",
+        "topic": "china-regions",
+        "chapter": "china-regions-section-1",
+        "activity": "china-climate-compare"
+      },
+      {
+        "title": "沿同一条纬线，雨量为什么差这么多？",
+        "topic": "map-climate",
+        "chapter": "world-latitude-height-section-2",
+        "story": "latitude",
+        "hash": "a=xian&b=los-angeles"
+      },
+      {
+        "title": "尼罗河怎样穿过撒哈拉？",
+        "topic": "world-rivers",
+        "chapter": "world-river-contrast-section-2",
+        "story": "latitude",
+        "hash": "a=wuhan&b=cairo"
+      },
+      {
+        "title": "紧挨着大海的沙漠",
+        "topic": "drylands",
+        "chapter": "world-deserts-module-coastal"
+      },
+      {
+        "title": "自己选两个地方，比较一年冷暖",
+        "topic": "world-regional-comparison",
+        "chapter": "world-regional-comparison-section-2",
+        "story": "latitude"
+      }
+    ]
+  },
+  {
+    "id": "earth",
+    "title": "地球怎样运转",
+    "question": "把一天、一年和漫长的地质年代放在一起，看看太阳照亮的这颗行星。",
+    "items": [
+      {
+        "title": "四季从何而来？",
+        "topic": "earth-seasons",
+        "chapter": "section-2",
+        "story": "seasons"
+      },
+      {
+        "title": "从赤道向北，白昼有多长？",
+        "topic": "earth-seasons",
+        "chapter": "module-seasons",
+        "story": "seasons",
+        "hash": "place=arctic&date=06-21"
+      },
+      {
+        "title": "两极的积雪怎样进退？",
+        "topic": "world-polar-comparison",
+        "chapter": "section-4",
+        "activity": "polar-ice"
+      },
+      {
+        "title": "海底怎样裂开，山脉怎样升起？",
+        "topic": "world-tectonics",
+        "chapter": "world-tectonics-section-1"
+      },
+      {
+        "title": "从山坡到河口，岩石去了哪里？",
+        "topic": "landform-processes",
+        "chapter": "transport"
+      }
+    ]
+  },
+  {
+    "id": "cities",
+    "title": "城市为什么在这里",
+    "question": "武汉、重庆、兰州和上海都沿大河生长，河道与两岸地形却给了它们不同的伸展余地。",
+    "items": [
+      {
+        "title": "武汉，汉江与长江之间的三镇",
+        "topic": "china-provinces",
+        "chapter": "province-hubei",
+        "story": "yangtze",
+        "hash": "stop=wuhan"
+      },
+      {
+        "title": "重庆，两江环抱的山城",
+        "topic": "china-provinces",
+        "chapter": "province-chongqing",
+        "story": "sichuan",
+        "hash": "at=chongqing&view=compare"
+      },
+      {
+        "title": "兰州与河西走廊，甘肃的两种水源",
+        "topic": "china-provinces",
+        "chapter": "province-gansu",
+        "story": "hexi",
+        "hash": "stop=wuwei"
+      },
+      {
+        "title": "上海，河口与海港",
+        "topic": "china-provinces",
+        "chapter": "province-shanghai",
+        "story": "yangtze",
+        "hash": "stop=wusong"
+      },
+      {
+        "title": "无锡和苏州，湖岸上的供水网",
+        "topic": "china-city-environment",
+        "chapter": "module-lake-region",
+        "story": "transect",
+        "hash": "scene=7&lat=31&lon=120.25&zoom=6"
+      }
+    ]
+  },
+  {
+    "id": "orbit",
+    "title": "从太空看地球",
+    "question": "同一片土地换了季节、年份或拍摄波段，看起来就会不一样。哪一些变化真的发生在地面？",
+    "items": [
+      {
+        "title": "卫星图里的森林为什么是红色？",
+        "topic": "earth-map-reading",
+        "chapter": "earth-image-reading-section-2"
+      },
+      {
+        "title": "在沙漠边缘寻找塔里木河",
+        "topic": "drylands",
+        "chapter": "china-dry-water-module-basin-river",
+        "story": "satellite",
+        "hash": "site=tarim"
+      },
+      {
+        "title": "马莫雷河的旧河弯到哪里去了？",
+        "topic": "world-rivers",
+        "chapter": "world-river-contrast-module-module-2",
+        "story": "satellite",
+        "hash": "site=mamore"
+      },
+      {
+        "title": "把一年的积雪连起来",
+        "topic": "world-polar-comparison",
+        "chapter": "section-4",
+        "activity": "polar-ice"
+      },
+      {
+        "title": "两张影像能证明什么？",
+        "topic": "earth-map-reading",
+        "chapter": "earth-image-reading-section-4",
+        "story": "satellite",
+        "hash": "site=aral"
+      }
+    ]
+  },
+  {
+    "id": "passages",
+    "title": "改变世界的通道",
+    "question": "一船货离开码头之后，还要经过哪些窄水道？把港口、海峡、运河和内陆的生产地连起来。",
+    "items": [
+      {
+        "title": "宁波舟山与天津，港口怎样借地形？",
+        "topic": "transport-trade",
+        "chapter": "china-transport-module-ports"
+      },
+      {
+        "title": "台湾海峡和外海有多大不同？",
+        "topic": "china-near-seas",
+        "chapter": "taiwan-strait",
+        "activity": "strait-crossing"
+      },
+      {
+        "title": "马六甲海峡的两端连着哪里？",
+        "topic": "transport-trade",
+        "chapter": "world-sea-connections-section-1",
+        "story": "passage",
+        "hash": "port=singapore"
+      },
+      {
+        "title": "苏伊士运河省下哪一段路？",
+        "topic": "transport-trade",
+        "chapter": "world-sea-connections-section-2",
+        "story": "passage"
+      },
+      {
+        "title": "巴拿马运河为什么要用船闸？",
+        "topic": "transport-trade",
+        "chapter": "world-sea-connections-module-module-3"
+      },
+      {
+        "title": "顺着莱茵河走进欧洲内陆",
+        "topic": "energy-industry",
+        "chapter": "world-energy-industry-module-networks"
+      }
+    ]
+  },
+  {
+    "id": "world",
+    "title": "世界为什么长这样？",
+    "question": "从撒哈拉的雨量筒出发，沿尼罗河寻找洪水的来路，再去大西洋两岸和太平洋沿岸，看看海流、山脉和板块怎样影响人们住的地方。",
+    "items": [
+      {
+        "title": "为什么撒哈拉是沙漠，亚马孙却是雨林？",
+        "topic": "sahara-amazon",
+        "chapter": "seasons",
+        "activity": "sahara-amazon"
+      },
+      {
+        "title": "哪一条支流把洪峰送进沙漠？",
+        "topic": "nile-desert",
+        "chapter": "flood-pulse",
+        "activity": "nile-desert"
+      },
+      {
+        "title": "北大西洋两岸，冬天的海水差几度？",
+        "topic": "atlantic-winter",
+        "chapter": "seasonal-store",
+        "story": "ocean",
+        "hash": "pair=atlantic&month=1"
+      },
+      {
+        "title": "南美洲西岸，海雾为什么难变成雨？",
+        "topic": "atacama-coast",
+        "chapter": "transect",
+        "story": "ocean",
+        "hash": "pair=chile&month=8"
+      },
+      {
+        "title": "从日本海沟向西，火山为什么出现在岛上？",
+        "topic": "japan-arc",
+        "chapter": "magma",
+        "activity": "japan-arc"
+      },
+      {
+        "title": "在澳大利亚，离海多远还算沿海？",
+        "topic": "australia-coast",
+        "chapter": "coast-band",
+        "activity": "australia-coast"
+      }
+    ]
+  },
+  {
+    "id": "laboratory",
+    "title": "地球实验室",
+    "question": "把地轴扶正，让海水升高一米，再把一场雨落到不同的城市地面上。每次只改一个条件，看哪些结果跟着变。",
+    "items": [
+      {
+        "title": "如果地球没有倾斜，北极圈还有极昼吗？",
+        "topic": "earth-seasons",
+        "chapter": "module-seasons",
+        "story": "seasons",
+        "hash": "place=arctic&date=06-21&tilt=0"
+      },
+      {
+        "title": "海面升高一米，多少个小时超过参考线？",
+        "topic": "sea-level",
+        "chapter": "tide-hours",
+        "activity": "sea-level"
+      },
+      {
+        "title": "同一场暴雨落在草地和硬地上",
+        "topic": "china-city-environment",
+        "chapter": "section-3",
+        "activity": "urban-rain"
+      },
+      {
+        "title": "格陵兰在世界地图上为什么那么大？",
+        "topic": "earth-map-reading",
+        "chapter": "earth-map-reading-module-coordinates",
+        "activity": "map-projection"
+      },
+      {
+        "title": "把一个省搬到世界另一边，它有多大？",
+        "topic": "china-provinces",
+        "chapter": "section-1",
+        "activity": "province-size"
+      },
+      {
+        "title": "海拔相近的两个站，隔座山能差多少雨？",
+        "topic": "mountain-rain",
+        "chapter": "compare",
+        "activity": "mountain-rain"
+      }
+    ]
+  }
+]

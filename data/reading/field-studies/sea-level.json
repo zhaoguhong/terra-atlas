@@ -1,0 +1,938 @@
+{
+  "article": {
+    "id": "sea-level",
+    "title": "如果海平面升高一米，海岸会怎样？",
+    "presentation": "essay",
+    "updatedAt": "2026-12-26",
+    "introduction": "同样升高一米，海水在码头墙上留下一道更高的水迹，在缓坡上却能向岸里走出几十米。还有一种变化，不用等水漫过堤顶就能看见。过去偶尔才能涨到的刻度，如今要被潮水碰到多少回？",
+    "sections": [
+      {
+        "id": "pier",
+        "title": "海面升高，岸边哪一条线先变？",
+        "caseIds": [
+          "san-francisco-gauge",
+          "pacific-ocean"
+        ],
+        "paragraphs": [
+          "金门大桥南端的岸边，一座白墙红顶的小屋架在水面上。栈桥通向沙滩，站房下的木桩伸进海里。浪顺着沙坡往上跑，退潮以后，滩上又露出一段沙地。小屋里的仪器却能把水面的升降同岸上一枚小小的金属标志联系起来。",
+          "旧金山湾一带的验潮记录可以追溯到 1854 年。一个多世纪里，仪器换过，观测位置也变过。要让前后两代人读到的数能比较，就得在换仪器、挪测点时，量清新旧刻度的零点各自离岸上的水准标志有多高。标志也可能移动，附近还要设好几处，定期复测它们之间的高差。",
+          "一小时一小时地记下去，最显眼的是涨落的潮水。取足够长一段时间的平均，潮水起伏的影响就小得多。如果这个平均水面相对同一段岸抬高一米，栈桥底下给水面留下的空隙就少了一米。过去一年只有几次高潮能够到的位置，往后普通的涨潮也可能够得着。",
+          "走到沙滩上，同样一米的高度差又成了另一个问题。假设沙坡笔直，每往岸上走 20 米，地面就升高 1 米。海水静下来，坡形也不变，水面升高一米，水边便向陆地移了 20 米。换成竖直的码头墙，水迹沿着墙往上爬，水边几乎没有横着移动。"
+        ],
+        "mediaIds": [
+          "san-francisco-gauge-photo"
+        ],
+        "mediaAfterParagraph": {
+          "san-francisco-gauge-photo": 0
+        }
+      },
+      {
+        "id": "moving-land",
+        "title": "在朱诺和格兰德岛，岸也在动",
+        "caseIds": [
+          "juneau-gauge",
+          "grand-isle-gauge",
+          "antarctica"
+        ],
+        "paragraphs": [
+          "从卫星上量海面，参照的是地球整体。大洋上空反复测出的海面高度，按所代表的海域面积加权，能看出全球平均海平面怎样变化。政府间气候变化专门委员会综合多种观测资料估计，1901 至 2018 年间，全球平均海平面升高了约 20 厘米，估计范围为 15 至 25 厘米。",
+          "海水变暖，体积会膨胀。山地冰川和格陵兰、南极洲的陆地冰盖失去冰，水流进海里或冰块滑入海中，海洋也多了一份水。连冰盖对海水的吸引力都会跟着变。巨大的冰盖原先把一部分海水吸引到身边，质量减小后，这种吸引减弱，水便重新分布。冰盖附近的海面甚至可能下降。",
+          "验潮站还多了一件事。它的尺子跟着脚下的地面一起动。假定一段时间里，海面相对地心升高 10 厘米，码头所在的陆地又下沉 5 厘米，站上读出的相对升幅就有 15 厘米。要是陆地反而抬高了 15 厘米，站上读到的就是海面相对下降 5 厘米。",
+          "阿拉斯加东南部的朱诺就在一条狭长水道旁。冰川消退后，压在陆地上的重量减轻，地面还在回升。美国国家海洋和大气管理局（NOAA）整理的长期记录里，朱诺站的相对海平面向下走。到了密西西比河三角洲附近，路易斯安那州的格兰德岛站却记录到明显的相对上升。三角洲不断积下泥沙，下部松软的沉积层承受重量，孔隙缩小，地面随之下沉。"
+        ]
+      },
+      {
+        "id": "higher-high",
+        "title": "两座港口，两个零点",
+        "caseIds": [
+          "san-francisco-gauge",
+          "boston-gauge",
+          "atlantic-ocean"
+        ],
+        "paragraphs": [
+          "从旧金山向东横穿北美大陆，到了大西洋边的波士顿，港里也有一座验潮站。月球和太阳对地球近侧和远侧的引力有差别，海水在这种引潮力作用下起伏。月球绕着地球公转，地球自转一周，还得再多转一点，同一地点才会重新对着月球。这样的一天叫太阴日，平均约 24 小时 50 分钟。",
+          "一个太阴日里，这两座港口通常都能见到两次高潮和两次低潮。两次高潮往往一高一低，旧金山湾里的两次低潮也常差得很远。两次高潮里较高的那一次，叫作“高高潮”。把许多个太阴日的高高潮高度取平均，就得到平均高高潮面，英文缩写 MHHW。",
+          "两站在这次对照中用的都是 1983 至 2001 年这 19 年的基准。同一批年份里，如果把涨潮、退潮时的每个整点都纳入平均，得到的则是当地平均海平面。旧金山站的平均高高潮面比平均海平面高 82.9 厘米，波士顿站高出 154.5 厘米。",
+          "潮汐波从外海传到近岸，大陆架的水深、海湾的形状和入口的宽窄都会改变它的起伏。波士顿站的平均潮差接近旧金山站的 2.3 倍。在两站各自的平均高高潮面上方再画一条线，即使往上量的距离相同，这段距离放进两座港口的涨落幅度里，分量也很不一样。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "两站的潮差和平均高高潮面",
+            "columns": [
+              "验潮站",
+              "平均潮差（厘米）",
+              "平均高高潮面高出平均海平面（厘米）"
+            ],
+            "rows": [
+              [
+                "旧金山",
+                "124.8",
+                "82.9"
+              ],
+              [
+                "波士顿",
+                "289.3",
+                "154.5"
+              ]
+            ],
+            "note": "NOAA 1983–2001 年当地潮位基准。平均潮差是所有高潮的平均高度减去所有低潮的平均高度。两站的平均高高潮面各自作零点，彼此没有对齐到同一个海拔高度。"
+          }
+        ]
+      },
+      {
+        "id": "high-water",
+        "title": "水位比预报高一米，怎么还在低潮附近？",
+        "caseIds": [
+          "boston-gauge",
+          "san-francisco-gauge"
+        ],
+        "paragraphs": [
+          "2022 年 1 月 29 日 19 时，波士顿港的水面比天文潮预报整整高出 108.3 厘米。全年 8760 个整点，实测高出预报最多的就是这一刻。可当时水面仍比当地平均高高潮面低了两米多。下面的时刻都按格林尼治时间（GMT）计算。",
+          "天文潮预报抓住了潮水的周期。月球和太阳的位置不断变化，在港口留下许多快慢不同的起伏。把多年记录里可以辨认的周期分开，分别算出每一种起伏有多大、什么时候到顶，再按选定的时刻叠起来，就能算出那一刻的天文潮高。1 月 29 日 19 时，预报水面还在零点以下 321.1 厘米。即使往上加了 108.3 厘米，也只到零点以下 212.8 厘米。",
+          "海面还要受天气摆布。持续吹向岸边的风会把表层海水推向陆地，气压偏低也有利于水面升高。风暴经过时，海水由此抬升，形成风暴增水。平日的洋流变化和潮汐预报本身的偏差，也会出现在实测与预报的差值里。单凭这个差值，拆不出风和气压各占多少。",
+          "同年 12 月 23 日 15 时，实测比预报高出 68.2 厘米，这回却赶上了高潮。预报水面已经在零点以上 36.7 厘米，两项相加，波士顿站录得全年最高的整点水位，达到零点以上 104.9 厘米。浪花冲上岸坡还能爬得更高，这段高度不在验潮站的读数里。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "波士顿站的两个整点",
+            "columns": [
+              "2022 年（GMT）",
+              "天文潮预报",
+              "实测高出预报",
+              "实测水位"
+            ],
+            "rows": [
+              [
+                "1 月 29 日 19 时",
+                "−321.1",
+                "108.3",
+                "−212.8"
+              ],
+              [
+                "12 月 23 日 15 时",
+                "+36.7",
+                "68.2",
+                "+104.9"
+              ]
+            ],
+            "note": "单位为厘米。实测与预报都以本站平均高高潮面为零点。正号表示高于零点，负号表示低于零点。"
+          }
+        ]
+      },
+      {
+        "id": "tide-hours",
+        "title": "把同一年的潮水整体抬高",
+        "caseIds": [
+          "san-francisco-gauge",
+          "boston-gauge"
+        ],
+        "paragraphs": [
+          "给旧金山和波士顿的验潮尺各画一条参考线，位置定在当地平均高高潮面以上 30 厘米。这条线只用来做实验。2022 年，两站各有 8760 条核验过的整点读数。严格超过参考线的，旧金山有 56 个，波士顿有 128 个。",
+          "现在让每个整点的水面都高出 40 厘米，参考线留在原处。原来比零点低 10 厘米的读数，正好碰到参考线。旧金山站 3 月 20 日 08 时的水位恰好如此。再抬高一厘米，这个整点就会被计入。",
+          "一厘米能添上多少个整点，取决于这一小段刻度里原先挤着多少读数。从抬高 40 厘米改到 41 厘米，新增的恰是原先比零点低 10 厘米至不足 11 厘米的那一批。旧金山原本还比波士顿少 4 个越线整点，加上这一厘米，反而多出了 6 个。",
+          "把水位抬足一米，原先离零点往下不到 70 厘米的水面也能越过参考线。旧金山的潮差较小，许多涨潮途中、落潮途中的读数都落进了这段距离。两地抬高的幅度相同，结果却相差一千多个整点。每个港口的潮差、潮形和这一年的天气都留在了这些数字里。"
+        ],
+        "activity": "sea-level"
+      },
+      {
+        "id": "way-in",
+        "title": "海水从哪儿进，雨水又往哪儿出？",
+        "caseIds": [
+          "san-francisco-gauge",
+          "rotterdam-port"
+        ],
+        "paragraphs": [
+          "沿着海岸走，越过一排沙丘，背后可能有一片低于高潮水面的洼地。只要沙丘连成一道完整的脊，潮水还够不到脊顶，就没法从地表直接漫进来。要是沙丘尽头有条潮沟绕到洼地背后，水便有了另一条路。潮沟多宽、多深，高潮维持多久，又会影响能进去多少水。",
+          "把低于某个高度的地方全涂成蓝色，最容易漏掉这一道脊和那一条沟。给海岸画淹水图，要先把地面高程和水位换到同一把尺子上，再找哪些低地和海相连。一格地形图就可能比整道堤还宽，堤顶的窄脊、桥底的过水口和埋在道路下面的管道都容易看漏。",
+          "在通往荷兰鹿特丹港的新水道上，连不连通还得看闸门。平时航道敞开，远洋船可以驶过。马仕朗防潮闸关闭时，两扇各宽 210 米的闸门移进水道，灌水下沉，挡住从北海向内陆涌来的高水位。",
+          "海堤把海水挡在外面，堤里的雨却仍要往外排。潮位低时，雨水能顺着管道流出去。外面水高了，管道两头的水位差变小，水流就慢下来，甚至掉头。止回阀关上能拦住倒灌，留在里面的雨水就要暂存，等落潮再排，或靠泵抽出去。沿海的浅层地下水也可能随着海面一起升高。",
+          "回到旧金山湾的验潮屋。水面抬高一米，木桩上只要向上量一米，就能找到新的水迹。要找它在岸上能走到哪里，得沿着沙滩、堤脚和每个排水口，一路找到水能通过的地方。"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "全球平均海平面升高一米，各地验潮站也都会升高一米吗？",
+        "answer": "温度、洋流和冰盖引力的变化会让海水重新分布。验潮站的尺子还会跟着岸一起升降。地面下沉，相对水位就会多升一截。岸抬得足够快，相对水位甚至能下降。"
+      },
+      {
+        "question": "在两站同一年的逐时水位上都加一米，为什么越过参考线的整点数会差这么多？",
+        "answer": "参考线固定在各站平均高高潮面以上 30 厘米。抬高一米后，原始读数大于负 70 厘米的整点都算越线。2022 年旧金山有 4186 个这样的整点，波士顿有 2691 个。波士顿平均潮差较大，水面落到这段刻度以下的时间也较多。"
+      },
+      {
+        "question": "能把这些越线整点相加，当作岸边街道的淹水小时数吗？",
+        "answer": "一条记录只说明那一刻验潮站的水位。相邻整点之间的变化、海浪能爬多高、海水从哪里进街道、排水口开不开，都会影响积水持续多久。实验的参考线也没有对应到任何一条街道的高程。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NOAA CO-OPS · 验潮数据产品",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/"
+      },
+      {
+        "title": "NOAA CO-OPS · 逐时数据与质量标志",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 各潮位基准的定义",
+        "url": "https://tidesandcurrents.noaa.gov/datum_options.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 如何推算天文潮",
+        "url": "https://tidesandcurrents.noaa.gov/about_harmonic_constituents"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站已核验逐时水位",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站逐时天文潮预报",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站潮位基准",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站已核验逐时水位",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站逐时天文潮预报",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站潮位基准",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970/datums.json?units=metric"
+      },
+      {
+        "title": "NOAA · 旧金山验潮站与水位观测",
+        "url": "https://oceanservice.noaa.gov/facts/tide-gauge.html"
+      },
+      {
+        "title": "NOAA · 旧金山湾验潮屋与码头",
+        "url": "https://farallones.noaa.gov/about/pier.html"
+      },
+      {
+        "title": "NOAA · 全球海平面与沿岸相对海平面",
+        "url": "https://oceanservice.noaa.gov/facts/sealevel-global-local.html"
+      },
+      {
+        "title": "政府间气候变化专门委员会 · 全球平均海平面的观测变化",
+        "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/"
+      },
+      {
+        "title": "NOAA · 追踪海面的上升与下降",
+        "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall"
+      },
+      {
+        "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+        "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf"
+      },
+      {
+        "title": "NOAA · 两个高潮之间隔多久",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+      },
+      {
+        "title": "NOAA · 岸线、风和气压怎样影响潮位",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+      },
+      {
+        "title": "NOAA · 风暴增水与风暴期间的潮位",
+        "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 验潮仪记录的极端水位",
+        "url": "https://www.tidesandcurrents.noaa.gov/faq.html"
+      },
+      {
+        "title": "NOAA 海岸管理办公室 · 海水能否到达低地",
+        "url": "https://coast.noaa.gov/data/digitalcoast/pdf/slr-inundation-methods.pdf"
+      },
+      {
+        "title": "NOAA 海岸管理办公室 · 海岸排水与防潮设施",
+        "url": "https://coast.noaa.gov/stormwater-floods/explore/"
+      },
+      {
+        "title": "美国地质调查局 · 海平面变化与浅层地下水",
+        "url": "https://www.usgs.gov/centers/pcmsc/science/cosmos-groundwater"
+      },
+      {
+        "title": "荷兰公共工程与水管理总局 · 马仕朗防潮闸",
+        "url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier"
+      },
+      {
+        "title": "荷兰公共工程与水管理总局 · 新水道上的活动闸门",
+        "url": "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/8443970.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 朱诺验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/9452210.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 格兰德岛验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/8761724.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 朱诺验潮站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9452210.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 格兰德岛验潮站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8761724.json"
+      },
+      {
+        "title": "国际海道测量组织 · 潮位基准术语",
+        "url": "https://iho.int/uploads/user/pubs/standards/s-128/S-128_Ed1.0.0_CN_Version.pdf"
+      },
+      {
+        "title": "NOAA CO-OPS · 验潮基准的测量和应用",
+        "url": "https://tidesandcurrents.noaa.gov/publications/tidal_datums_and_their_applications.pdf"
+      }
+    ]
+  },
+  "guide": {
+    "summary": "一把验潮尺跟着岸上的地面升降。把它放到冰川消退的海岸、泥沙堆出的三角洲和潮差不同的两座港口，刻度上的变化各有来由。",
+    "sections": [
+      {
+        "title": "一米能走多远",
+        "sectionId": "pier",
+        "body": "旧金山湾的验潮屋一面靠着海滩，一面伸向海水。水面抬高一米，直墙上的水迹往上走一米。换成每走 20 米才升高一米的平直沙坡，静水的边缘就向岸里移了 20 米。"
+      },
+      {
+        "title": "脚下的海岸也在动",
+        "sectionId": "moving-land",
+        "body": "阿拉斯加东南部的朱诺，冰川消退后陆地仍在抬升，验潮站记录的相对海平面长期下降。到了密西西比河三角洲附近，沉积物慢慢压实，地面的下沉又加大了格兰德岛站读到的相对升幅。"
+      },
+      {
+        "title": "潮水够得着几次",
+        "sectionId": "tide-hours",
+        "body": "旧金山和波士顿的平均潮差分别约为 1.25 米和 2.89 米。把两站 2022 年的整点水位都抬高一米，超过各自平均高高潮面 30 厘米的整点，旧金山有 4186 个，波士顿有 2691 个。水能不能漫上街道，还得沿潮沟、海堤和排水口去找来路。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "san-francisco-gauge",
+        "prompt": "从湾口往里看，金门海峡的两岸和湾内的岸线形状有什么不同？"
+      },
+      {
+        "id": "juneau-gauge",
+        "prompt": "沿朱诺附近狭长的海岸往内陆看，冰川曾经压在什么地形上？"
+      },
+      {
+        "id": "grand-isle-gauge",
+        "prompt": "从格兰德岛向密西西比河口看，泥沙堆出来的低平岸线和阿拉斯加东南岸有何不同？"
+      }
+    ]
+  },
+  "group": "water",
+  "region": "world",
+  "keywords": [
+    "海平面上升",
+    "相对海平面",
+    "验潮站",
+    "地面沉降",
+    "地壳回升",
+    "平均高高潮面",
+    "风暴增水",
+    "潮差",
+    "天文潮",
+    "高水位",
+    "海岸防护",
+    "防潮闸",
+    "海水倒灌",
+    "海岸线",
+    "海平面升高一米"
+  ],
+  "aliases": {
+    "pier": [
+      "水准标志",
+      "金门大桥",
+      "水边后退多远",
+      "旧金山湾"
+    ],
+    "moving-land": [
+      "全球平均海平面",
+      "冰川消退",
+      "冰后回弹",
+      "三角洲沉降",
+      "格陵兰冰盖",
+      "地面抬升",
+      "热膨胀"
+    ],
+    "higher-high": [
+      "MHHW",
+      "平均较高潮面",
+      "太阴日",
+      "平均潮差",
+      "潮位基准",
+      "平均海平面"
+    ],
+    "high-water": [
+      "天文潮预报",
+      "低潮",
+      "高潮",
+      "风暴潮",
+      "波士顿港",
+      "极端水位"
+    ],
+    "tide-hours": [
+      "验潮尺",
+      "水位上移",
+      "越线时长",
+      "越线次数",
+      "潮位实验"
+    ],
+    "way-in": [
+      "淹没范围",
+      "海水倒灌",
+      "挡潮闸",
+      "防潮堤",
+      "连通性",
+      "鹿特丹港",
+      "马仕朗防潮闸",
+      "地下水位",
+      "止回阀"
+    ]
+  },
+  "coverId": "san-francisco-gauge-photo",
+  "relatedTopicIds": [
+    "world-oceans",
+    "climate-change",
+    "water-cycle",
+    "earth-hazards"
+  ],
+  "layers": [
+    "terrain",
+    "borders",
+    "rivers",
+    "lakes"
+  ],
+  "geometryNote": "四座验潮站按 NOAA 公布的位置标点。旧金山与波士顿有逐时对照，朱诺与格兰德岛说明陆地升降。图中没有推算海水淹没的范围。",
+  "places": [
+    {
+      "id": "san-francisco-gauge",
+      "name": "旧金山验潮站",
+      "englishName": "San Francisco Tide Station",
+      "aliases": [
+        "旧金山湾验潮站",
+        "旧金山潮位站",
+        "金门海峡验潮站",
+        "9414290"
+      ],
+      "featureIds": [],
+      "category": "human",
+      "mapZoom": 9,
+      "coordinates": [
+        -122.46589,
+        37.806305
+      ],
+      "geometryNote": "采用 NOAA CO-OPS 9414290 站的官方定位点，仅标验潮站位置。",
+      "location": "美国加利福尼亚州旧金山湾口，金门大桥南端以东。栈桥把验潮屋同南岸连在一起。",
+      "summary": "金门海峡把太平洋的潮汐带进旧金山湾。南岸这座红顶站房的下方，海水每天涨落。岸上分散的水准标志让相隔多年的潮高记录有了可比的刻度。",
+      "formation": "港湾在潮汐作用下反复进水、退水。验潮站追踪的是水面相对岸上标志的高度，仪器更新时，还得把新旧水尺的高度差量清楚。",
+      "sections": [
+        [
+          "跨过一个多世纪的刻度",
+          "旧金山湾一带从 1854 年起就留下了验潮记录。这期间站址和设备都发生过变化。把水面读数和岸上的水准标志联系起来，才能把不同时期的记录接在一起。"
+        ],
+        [
+          "碰线和越线",
+          "2022 年 3 月 20 日 08 时（GMT），这座站的水面比平均高高潮面低 10 厘米。若把它抬高 40 厘米，水面恰好碰到教学用的 30 厘米参考线。再加一厘米，它就越过去了。"
+        ]
+      ],
+      "facts": [
+        [
+          "NOAA 站号",
+          "9414290"
+        ],
+        [
+          "平均潮差",
+          "124.8 厘米，1983–2001 年"
+        ]
+      ],
+      "relatedIds": [
+        "boston-gauge",
+        "juneau-gauge",
+        "pacific-ocean"
+      ],
+      "tags": [
+        "旧金山湾",
+        "金门海峡",
+        "潮汐",
+        "水准标志"
+      ],
+      "questions": [
+        "在岸上固定一把尺，陆地下沉会怎样改变读数？",
+        "同一个高潮时刻，水尺能量出海浪冲上沙滩有多远吗？"
+      ],
+      "sources": [
+        {
+          "title": "NOAA · 旧金山验潮站与水位观测",
+          "url": "https://oceanservice.noaa.gov/facts/tide-gauge.html"
+        },
+        {
+          "title": "NOAA · 旧金山湾验潮屋与码头",
+          "url": "https://farallones.noaa.gov/about/pier.html"
+        },
+        {
+          "title": "NOAA CO-OPS · 旧金山站位置",
+          "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json"
+        },
+        {
+          "title": "NOAA CO-OPS · 旧金山站潮位基准",
+          "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric"
+        },
+        {
+          "title": "NOAA CO-OPS · 旧金山站已核验逐时水位",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+        },
+        {
+          "title": "NOAA CO-OPS · 验潮基准的测量和应用",
+          "url": "https://tidesandcurrents.noaa.gov/publications/tidal_datums_and_their_applications.pdf"
+        }
+      ]
+    },
+    {
+      "id": "boston-gauge",
+      "name": "波士顿验潮站",
+      "englishName": "Boston Tide Station",
+      "aliases": [
+        "波士顿港验潮站",
+        "波士顿潮位站",
+        "8443970"
+      ],
+      "featureIds": [],
+      "category": "human",
+      "mapZoom": 9,
+      "coordinates": [
+        -71.05028,
+        42.35389
+      ],
+      "geometryNote": "采用 NOAA CO-OPS 8443970 站的官方定位点，仅标验潮站位置。",
+      "location": "美国马萨诸塞州波士顿港，北大道桥西北端附近。",
+      "summary": "波士顿港的平均潮差接近三米。风把海水推向岸边时，遇到的是低潮还是高潮，能让最后读到的水位相差好几米。",
+      "formation": "波士顿面向大西洋，潮汐波经过大陆架传入海湾。潮汐之外，风和气压也能改变港内水位。只看天文潮预报，画不出所有整点的实际起伏。",
+      "sections": [
+        [
+          "大幅偏差遇上低潮",
+          "2022 年 1 月 29 日 19 时（GMT），预报的水面在平均高高潮面以下 321.1 厘米。实测比预报高出 108.3 厘米，却还没有回到平均高高潮面。"
+        ],
+        [
+          "小一些的偏差遇上高潮",
+          "12 月 23 日 15 时（GMT），预报的水面已高出平均高高潮面 36.7 厘米。实测又高出预报 68.2 厘米，成为这一年全站整点读数中的最高值。"
+        ]
+      ],
+      "facts": [
+        [
+          "NOAA 站号",
+          "8443970"
+        ],
+        [
+          "平均潮差",
+          "289.3 厘米，1983–2001 年"
+        ]
+      ],
+      "relatedIds": [
+        "san-francisco-gauge",
+        "grand-isle-gauge",
+        "atlantic-ocean"
+      ],
+      "tags": [
+        "波士顿港",
+        "天文潮",
+        "高潮",
+        "风暴增水"
+      ],
+      "questions": [
+        "实测偏离预报最多的那一刻，水面一定最高吗？",
+        "如果涨潮前后连着四个整点越线，能算作四次高潮吗？"
+      ],
+      "sources": [
+        {
+          "title": "NOAA CO-OPS · 波士顿验潮站水准标志",
+          "url": "https://tidesandcurrents.noaa.gov/benchmarks/8443970.html"
+        },
+        {
+          "title": "NOAA CO-OPS · 波士顿站位置",
+          "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970.json"
+        },
+        {
+          "title": "NOAA CO-OPS · 波士顿站潮位基准",
+          "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970/datums.json?units=metric"
+        },
+        {
+          "title": "NOAA CO-OPS · 波士顿站已核验逐时水位",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+        },
+        {
+          "title": "NOAA CO-OPS · 波士顿站逐时天文潮预报",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+        },
+        {
+          "title": "NOAA · 岸线、风和气压怎样影响潮位",
+          "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+        }
+      ]
+    },
+    {
+      "id": "juneau-gauge",
+      "name": "朱诺验潮站",
+      "englishName": "Juneau Tide Station",
+      "aliases": [
+        "朱诺潮位站",
+        "阿拉斯加朱诺验潮站",
+        "9452210"
+      ],
+      "featureIds": [],
+      "category": "human",
+      "mapZoom": 9,
+      "coordinates": [
+        -134.4106,
+        58.2988
+      ],
+      "geometryNote": "采用 NOAA CO-OPS 9452210 站的官方定位点，仅标验潮站位置。",
+      "location": "美国阿拉斯加东南部，朱诺城边的加斯蒂诺水道。",
+      "summary": "冰川消退以后，岸上卸去了一部分重量。朱诺的陆地仍在抬升，验潮记录中当地的相对海平面反而呈长期下降趋势。",
+      "formation": "冰压下的地壳在冰量减少后逐渐回升。岸上的测量标志也随着地面抬升，海面相对这个标志就会变低。",
+      "sections": [
+        [
+          "港边的参照物",
+          "朱诺站的潮位记录要和附近水准标志对照。即便仪器运转正常，读数也会随整片海岸的升降而变，因为固定仪器的码头和这些标志可能一起升降。"
+        ],
+        [
+          "冰川留下的影响",
+          "阿拉斯加东南部有些海岸仍在响应冰川的消退。朱诺站记录的长期相对海平面下降，说明在这段观测时期，岸上升得比当地水面还快。"
+        ]
+      ],
+      "facts": [
+        [
+          "NOAA 站号",
+          "9452210"
+        ],
+        [
+          "水道",
+          "加斯蒂诺水道"
+        ]
+      ],
+      "relatedIds": [
+        "grand-isle-gauge",
+        "san-francisco-gauge",
+        "pacific-ocean"
+      ],
+      "tags": [
+        "朱诺",
+        "冰川消退",
+        "地壳回升",
+        "相对海平面"
+      ],
+      "questions": [
+        "冰川融水流入大海，附近水尺的读数为什么反而能下降？",
+        "怎样区分岸在升高，还是海水本身在降低？"
+      ],
+      "sources": [
+        {
+          "title": "NOAA CO-OPS · 朱诺验潮站位置",
+          "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9452210.json"
+        },
+        {
+          "title": "NOAA CO-OPS · 朱诺验潮站水准标志",
+          "url": "https://tidesandcurrents.noaa.gov/benchmarks/9452210.html"
+        },
+        {
+          "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+          "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf"
+        },
+        {
+          "title": "NOAA · 追踪海面的上升与下降",
+          "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall"
+        }
+      ]
+    },
+    {
+      "id": "grand-isle-gauge",
+      "name": "格兰德岛验潮站",
+      "englishName": "Grand Isle Tide Station",
+      "aliases": [
+        "格兰德艾尔验潮站",
+        "路易斯安那格兰德岛",
+        "Grand Isle, East Point",
+        "8761724"
+      ],
+      "featureIds": [],
+      "category": "human",
+      "mapZoom": 9,
+      "coordinates": [
+        -89.9567,
+        29.2633
+      ],
+      "geometryNote": "采用 NOAA CO-OPS 8761724 站的官方定位点，仅标验潮站位置。",
+      "location": "美国路易斯安那州南部，密西西比河三角洲附近的格兰德岛东端。",
+      "summary": "在河流堆出的三角洲海岸，脚下的沉积层还会慢慢压实。格兰德岛验潮站记录到的相对海平面长期上升，里面也有陆地下沉的影响。",
+      "formation": "泥沙一层层积起来，重力让下层沉积物的孔隙逐渐缩小。地面往下走时，海面即使维持原来的高度，岸上读到的水位也会升高。",
+      "sections": [
+        [
+          "从水面量到岸边",
+          "验潮屋旁的水面和岸上的测量标志之间，有一段可以反复量出的高差。如果标志跟着地面沉下去，相同的潮水就会碰到水尺上更高的刻度。"
+        ],
+        [
+          "和朱诺相反的变化",
+          "NOAA 整理的长期记录中，格兰德岛和阿拉斯加的朱诺站呈现相反的变化方向。前者所在的三角洲有沉降，后者所在的冰川海岸还在抬升。"
+        ]
+      ],
+      "facts": [
+        [
+          "NOAA 站号",
+          "8761724"
+        ],
+        [
+          "所在州",
+          "路易斯安那州"
+        ]
+      ],
+      "relatedIds": [
+        "juneau-gauge",
+        "boston-gauge",
+        "atlantic-ocean"
+      ],
+      "tags": [
+        "格兰德岛",
+        "密西西比河三角洲",
+        "沉降",
+        "相对海平面"
+      ],
+      "questions": [
+        "同样的海面升幅，陆地也在下沉时，水尺上读到的升幅会更大还是更小？",
+        "远离河口的一段岩岸，地下也有同样厚的松软泥沙吗？"
+      ],
+      "sources": [
+        {
+          "title": "NOAA CO-OPS · 格兰德岛验潮站位置",
+          "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8761724.json"
+        },
+        {
+          "title": "NOAA CO-OPS · 格兰德岛验潮站水准标志",
+          "url": "https://tidesandcurrents.noaa.gov/benchmarks/8761724.html"
+        },
+        {
+          "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+          "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf"
+        },
+        {
+          "title": "NOAA · 追踪海面的上升与下降",
+          "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA · 旧金山验潮站与水位观测",
+      "url": "https://oceanservice.noaa.gov/facts/tide-gauge.html",
+      "inputVersion": "What is a tide gauge?",
+      "processing": "核对金门海峡旁站房的位置、验潮仪测量的对象。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA · 旧金山湾验潮屋与码头",
+      "url": "https://farallones.noaa.gov/about/pier.html",
+      "inputVersion": "Pier & Tide Gauge House",
+      "processing": "核对旧金山湾验潮历史、站点迁移和岸上水准标志的作用。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA · 全球海平面与沿岸相对海平面",
+      "url": "https://oceanservice.noaa.gov/facts/sealevel-global-local.html",
+      "inputVersion": "What is the difference between local sea level and global sea level?",
+      "processing": "区分卫星测高和相对当地陆地的验潮记录。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "政府间气候变化专门委员会 · 全球平均海平面的观测变化",
+      "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
+      "inputVersion": "第六次评估报告综合报告，2023，决策者摘要",
+      "processing": "引用 1901 至 2018 年的全球平均升幅与不确定性范围。",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归 IPCC。仅引用历史统计值。"
+    },
+    {
+      "title": "NOAA · 追踪海面的上升与下降",
+      "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall",
+      "inputVersion": "Tracking sea level rise ... and fall",
+      "processing": "说明海水热膨胀、陆冰融化、引力改变和陆地升降对不同地点的影响。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+      "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf",
+      "inputVersion": "技术报告 NOS CO-OPS 068，2014 年 3 月，图 5 及相邻正文",
+      "processing": "核查两地长期相对海面的变化方向、冰川消退后的陆地回升与沉积物压实。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA · 两个高潮之间隔多久",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+      "inputVersion": "Frequency of Tides – The Lunar Day",
+      "processing": "解释太阴日约为 24 小时 50 分。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA · 岸线、风和气压怎样影响潮位",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html",
+      "inputVersion": "What Affects Tides in Addition to the Sun and Moon?",
+      "processing": "核对岸线形状、海湾、向岸风、离岸风和气压的作用。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA · 风暴增水与风暴期间的潮位",
+      "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+      "inputVersion": "Storm surge and storm tide",
+      "processing": "说明风暴作用与天文潮的叠加。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA CO-OPS · 验潮仪记录的极端水位",
+      "url": "https://www.tidesandcurrents.noaa.gov/faq.html",
+      "inputVersion": "Tides & Currents 常见问题，极端水位",
+      "processing": "说明验潮仪没有计入浪沿岸坡向上冲的高度。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA 海岸管理办公室 · 海水能否到达低地",
+      "url": "https://coast.noaa.gov/data/digitalcoast/pdf/slr-inundation-methods.pdf",
+      "inputVersion": "Detailed Method for Mapping Sea Level Rise Inundation，2017 年 1 月",
+      "processing": "核对高程基准转换、地形与水面相交、连通性和孤立低地的区别。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA 海岸管理办公室 · 海岸排水与防潮设施",
+      "url": "https://coast.noaa.gov/stormwater-floods/explore/",
+      "inputVersion": "Adapting Stormwater Management for Coastal Floods，Take Action",
+      "processing": "说明海堤、防潮门、防倒灌装置与抽排的分工。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "美国地质调查局 · 海平面变化与浅层地下水",
+      "url": "https://www.usgs.gov/centers/pcmsc/science/cosmos-groundwater",
+      "inputVersion": "CoSMoS-Groundwater",
+      "processing": "说明沿海浅层地下水位也可能随海平面升高。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "title": "荷兰公共工程与水管理总局 · 马仕朗防潮闸",
+      "url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+      "inputVersion": "Maeslant Barrier",
+      "processing": "核对工程与鹿特丹港的关系、两扇闸门的宽度和下沉关闸过程。",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者。仅引用工程事实与尺度。"
+    },
+    {
+      "title": "荷兰公共工程与水管理总局 · 新水道上的活动闸门",
+      "url": "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering",
+      "inputVersion": "Deltawerk Maeslantkering",
+      "processing": "核对新水道、两岸闸门和航道的位置关系。",
+      "accessedAt": "2026-12-26",
+      "license": "原文权利归原发布者。仅引用工程事实。"
+    },
+    {
+      "title": "NOAA CO-OPS · 波士顿验潮站水准标志",
+      "url": "https://tidesandcurrents.noaa.gov/benchmarks/8443970.html",
+      "inputVersion": "8443970 Published Bench Mark Sheet",
+      "processing": "核对站房位置及附近测量标志。地图定位另取站点元数据。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA CO-OPS · 朱诺验潮站水准标志",
+      "url": "https://tidesandcurrents.noaa.gov/benchmarks/9452210.html",
+      "inputVersion": "9452210 Published Bench Mark Sheet",
+      "processing": "核对站房位置及附近测量标志。地图定位另取站点元数据。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA CO-OPS · 格兰德岛验潮站水准标志",
+      "url": "https://tidesandcurrents.noaa.gov/benchmarks/8761724.html",
+      "inputVersion": "8761724 Published Bench Mark Sheet",
+      "processing": "核对站房位置及附近测量标志。地图定位另取站点元数据。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA CO-OPS · 朱诺验潮站位置",
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9452210.json",
+      "inputVersion": "9452210 station metadata / 2026-12-26",
+      "processing": "取站点经纬度作为验潮站定位点。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "NOAA CO-OPS · 格兰德岛验潮站位置",
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8761724.json",
+      "inputVersion": "8761724 station metadata / 2026-12-26",
+      "processing": "取站点经纬度作为验潮站定位点。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    },
+    {
+      "title": "国际海道测量组织 · 潮位基准术语",
+      "url": "https://iho.int/uploads/user/pubs/standards/s-128/S-128_Ed1.0.0_CN_Version.pdf",
+      "inputVersion": "S-128 第 1.0.0 版中文本，水位基准面表第 21 项",
+      "processing": "核对 Mean Higher High Water（MHHW）的中文术语。",
+      "accessedAt": "2026-12-26",
+      "license": "国际海道测量组织保留版权。仅核对术语。"
+    },
+    {
+      "title": "NOAA CO-OPS · 验潮基准的测量和应用",
+      "url": "https://tidesandcurrents.noaa.gov/publications/tidal_datums_and_their_applications.pdf",
+      "inputVersion": "Tidal Datums and Their Applications，第 B 节 Bench Marks and Differential Leveling",
+      "processing": "核对验潮站附近设置水准标志、反复测量高差的方法。",
+      "accessedAt": "2026-12-26",
+      "license": "Public domain",
+      "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html"
+    }
+  ]
+}

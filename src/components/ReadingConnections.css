@@ -1,0 +1,16 @@
+.reading-stories,.reading-next-in-series {display:grid;gap:7px;margin:18px 0}
+.reading-stories a,.reading-next-in-series a {
+  display:flex;align-items:center;gap:14px;color:var(--accent);font-size:15px;line-height:1.6;text-decoration:none;
+  background:var(--surface-raised);padding:14px 16px;border-radius:9px
+}
+.reading-stories span {flex:1;font-weight:600}
+.reading-stories svg,.reading-next-in-series svg {flex-shrink:0}
+.reading-stories small {display:block;color:var(--ink-muted);font-weight:400;letter-spacing:.04em;font-size:12px;margin-bottom:3px}
+.reading-next-in-series {padding:12px 0;border-block:1px solid var(--line)}
+.reading-next-in-series a {justify-content:space-between}
+.reading-next-in-series a:first-child {background:none;font-size:13px;min-height:36px;padding:2px 0}
+.reading-stories a:hover,.reading-next-in-series a:hover {background:var(--surface-alt);text-decoration:underline;text-underline-offset:4px}
+.topic-reader .reading-stories a {font-size:14px;gap:10px;padding:11px 12px}
+.knowledge-panel .place-stories {margin:12px 0;gap:5px}
+.knowledge-panel .place-stories a {font-size:13px;gap:8px;padding:9px 11px}
+.activity-anchor {display:flow-root}

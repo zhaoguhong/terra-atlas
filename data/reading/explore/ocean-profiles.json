@@ -1,0 +1,94 @@
+{
+  "title": "从近岸浅海到海沟和洋脊",
+  "shelf": {
+    "title": "往东多远，水深才到平均值？",
+    "lead": "从每条剖面的西端向东拖动测点。虚线表示整个海区的平均水深，海底在哪儿第一次达到或超过这个深度？",
+    "areas": [
+      {
+        "id": "bohai",
+        "name": "渤海",
+        "mean": 18,
+        "scale": 60,
+        "note": "这条线从渤海湾向东延伸。过了 18 米的虚线，前方的海底还会有起伏。到接近渤海海峡的东端，这条线仍浅于 50 米。"
+      },
+      {
+        "id": "yellow",
+        "name": "黄海",
+        "mean": 44,
+        "scale": 120,
+        "note": "从山东半岛以南的浅海向东，水深先增大。到了黄海东部的深槽，海底比西侧陆架低得多。再向朝鲜半岛西岸走，海水又变浅了。"
+      },
+      {
+        "id": "east",
+        "name": "东海",
+        "mean": 370,
+        "scale": 1600,
+        "note": "西侧宽阔的大陆架上，走到一半水深也只有一百多米。靠近冲绳海槽，海底才陡然降到上千米深。东海的平均水深把这两种地形合在了一起。"
+      },
+      {
+        "id": "south",
+        "name": "南海",
+        "mean": 1212,
+        "scale": 4500,
+        "note": "从海南岛东南方向出发，越过陆架和大陆坡，水深很快超过千米。剖面中段有一大片深达三四千米的海盆。"
+      }
+    ]
+  },
+  "strait": {
+    "title": "从台湾岛两岸各往外走同样远",
+    "lead": "这条纬线横穿台湾海峡、台湾岛和西太平洋。从岛的东西两岸同时向外移动测点，读一读两边的水深。",
+    "note": "西侧是连向福建的浅海陆架。东侧的海底坡降很大，沿同一纬线走出几十公里，就到了几千米深的水域。海底也有山脊和谷地，离岸更远的地方有时反倒浅一些。",
+    "method": "以岛上连续的非负高程格与两侧相邻海水格的中心中点近似表示岸线。两边各取相同格数，离岸距离以半格为起点。海岸附近的第一个读数已经离岸约 850 米。"
+  },
+  "ocean": {
+    "title": "一条是海沟，一条是洋脊",
+    "lead": "两条线都从西向东，水深用同一把刻度尺。先看海底在中段怎样起伏，猜猜哪条线经过板块分开的地方。",
+    "atlantic": "北大西洋中部的海底隆起成一条宽阔的山脉。两侧板块逐渐分离，下方的岩浆上升、冷却，形成新的洋壳。即便站在这条剖面最高的山头，头顶仍有两千多米海水。",
+    "pacific": "这条线穿过马里亚纳海沟南段。太平洋板块在这里弯曲，向西俯冲到相邻板块之下，海底随之下弯。剖面最低的格子超过一万米深，位置和深度都只代表这条线上取到的格子。",
+    "method": "两条线的长度不同，为便于对照，分别铺满图宽。可以直接比水深，不能凭图上的斜率比较实际坡度。"
+  },
+  "sources": [
+    {
+      "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+      "url": "https://doi.org/10.25921/fd45-gt74",
+      "version": "ETOPO 2022 v1，60 角秒表面高程，EPSG:9518",
+      "accessedAt": "2026-12-26",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputUrl": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+      "credit": "NOAA National Centers for Environmental Information. 2022. ETOPO 2022 15 Arc-Second Global Relief Model. 60 arc-second surface elevation subset."
+    },
+    {
+      "title": "Natural Earth · 陆地轮廓",
+      "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+      "license": "Public domain",
+      "processing": "裁切本站已概化的陆地面，仅作剖面位置参考。"
+    },
+    {
+      "title": "自然资源部 · 2023 年中国海洋生态预警监测公报",
+      "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
+    },
+    {
+      "title": "NOAA Ocean Exploration · 板块边界与海底地形",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/tectonic-features/"
+    },
+    {
+      "title": "NOAA Ocean Exploration · 海底的洋中脊",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/"
+    },
+    {
+      "title": "NOAA NCEI · 数据版本与使用条件",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022"
+    }
+  ],
+  "processing": "沿 7 条纬线截取 NOAA ETOPO 2022 的 1 角分网格中心高程，按米取整。把 EGM2008 大地水准面近似为海面，负高程的绝对值表示近似水深。相邻样点按 WGS 84 椭球上的纬圈弧长计算距离。近海四条线的样点逐一核对本站 Natural Earth 海域参考面。所选线段只覆盖海区的一部分。图中纵向放大，地形格网会平滑细小起伏，未计潮汐，不能用于航行。",
+  "inputs": {
+    "data/raw/etopo/ETOPO_2022_v1_60s_N90W180_surface.tif": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e",
+    "public/data/land.geojson": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524",
+    "public/data/marine-reference-regions.geojson": "c2cb091727a0ba97dae68fc0c3f146354df14422991459307ec155984d0f065c",
+    "scripts/build-seafloor.py": "f77a5ed73d22032b7543eb16a9b0441652e45bf8294eb5c48a4659b9328fe98b"
+  },
+  "outputs": {
+    "src/components/reading-labs/seafloor.json": "e466ac65938a8b1a539ed59c5380168d94ef9fe9777a423f7fa7da9f5264956d"
+  }
+}

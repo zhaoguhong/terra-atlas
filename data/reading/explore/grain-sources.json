@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "scripts/grain-inputs.lock.json": "4b550c9eebe6d076bd2bb83a14a62f2f5396bc4c443c63c4b6b70f6e697f9fa2",
+    "public/data/learning-provinces.geojson": "5ad64c1b66842805f34345f0d588530b5b029f57b4ef92a5f860414fdd2a8d20",
+    "src/data/feature-bindings.json": "febf969bd93a8d09ef35c4854c8d26925da54d99fbada005ad79668507560ca2",
+    "data/raw/grain/2020.html": "597708ce817e28c495c999ca8f5cb7196401d0d4210a1f2f32b57b9c11db3304",
+    "data/raw/grain/2021.html": "a57fabffebb90e0b0dcee3fbc2bb5c9484a5d46a793b9a051b11004bdb0746fb",
+    "data/raw/grain/2022.html": "6fe0cb3e9df8bbb3b406bd53521d524b526772a574aab16dc786810eeec92cac",
+    "data/raw/grain/2023.html": "8bfd118826a9e16e4b0188be7a5f397e15e3db8988c0c0fb8f97d4da7e8af451",
+    "data/raw/grain/2024.html": "6a8d9ba764a4051d09bf04fcf6bf0aefc8b3735e6c9d629d6fc37e68ae921775",
+    "data/raw/grain/2025.html": "e4493c32608a48dc4c4090d03f0a02298fc2dd12cac3205c36501a483a85f968",
+    "data/raw/grain/2026.html": "967e98846132428dadb0fa75fe1bf205fca7bb0e04f9de2542d534937d077714"
+  },
+  "outputs": {
+    "data/reading/explore/grain-stats.json": "255f166c23604b436fe656faf6411abfc2ade4304a3d178ecc823b7414900daa"
+  },
+  "sources": [
+    {
+      "title": "国家统计局 · 2020 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900927.html"
+    },
+    {
+      "title": "国家统计局 · 2021 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901294.html"
+    },
+    {
+      "title": "国家统计局 · 2022 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901673.html"
+    },
+    {
+      "title": "国家统计局 · 2023 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202312/t20231211_1945417.html"
+    },
+    {
+      "title": "国家统计局 · 2024 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/zwfwck/sjfb/202412/t20241213_1957744.html"
+    },
+    {
+      "title": "国家统计局 · 2025 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202512/t20251212_1962049.html"
+    },
+    {
+      "title": "国家统计局 · 2026 年粮食产量数据公告",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html"
+    },
+    {
+      "title": "Natural Earth · 省级参考轮廓",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public domain"
+    }
+  ],
+  "scope": "国家统计局各年公告表 1 和表 2。按年度公告的原始精度记录，不混用后续修订版。表 2 涵盖 31 个省级行政区。香港、澳门和台湾无对应数值。",
+  "processing": "仅提取统计事实，保留原始单位。按公告地区短名逐一核对本站省级要素和知识卡片的 ID。全国值取自原表，省级加总、面积与单产乘积均按原表精度检查舍入误差。图中按指标对全部年份使用同一组阈值。",
+  "script": "scripts/build-grain-data.py"
+}

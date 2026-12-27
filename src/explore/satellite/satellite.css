@@ -1,0 +1,327 @@
+.sat-story {
+  --sat-yellow: #ffdc51;
+  width: min(1360px,94%);
+  margin: 0 auto;
+  padding: 8px 0 32px;
+  font-variant-numeric: tabular-nums;
+}
+.sat-story button, .sat-story a { touch-action: manipulation }
+.sat-story button:disabled { opacity: .42 }
+.sat-story button { -webkit-user-select: none; user-select: none }
+.sat-hidden {
+  position: absolute;
+  clip: rect(0,0,0,0);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+.sat-sites {
+  display: flex;
+  gap: clamp(18px,4vw,64px);
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.sat-sites button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 0 16px;
+  color: var(--ink-muted);
+}
+.sat-sites button span { font-size: 12px; font-weight: 650 }
+.sat-sites button strong { font-weight: 600; font-size: 16px }
+.sat-sites button small { font-size: 12px }
+.sat-sites button:hover, .sat-sites button[aria-current] { color: var(--accent) }
+.sat-sites button[aria-current]::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+}
+.sat-sites button[aria-current] strong { font-weight: 700 }
+.sat-work {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(338px,31vw,432px);
+  column-gap: clamp(20px,3.7vw,64px);
+  padding-right: min(16px,1vw);
+}
+.sat-heading { grid-column: 2; align-self: end }
+.sat-heading small { display: block; font-size: 13px; color: var(--accent); margin: 0 0 10px; font-weight: 600 }
+.sat-heading h2 {
+  font: 700 clamp(25px,2.28vw,35px)/1.37 var(--font-title);
+  text-wrap: balance;
+  margin: 0 0 18px;
+}
+.sat-view {
+  align-self: center;
+  grid-column: 1;
+  grid-row: 1/3;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  justify-self: center;
+}
+.sat-plane {
+  isolation: isolate;
+  background: #253430;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sat-image, .sat-year, .sat-seam, .sat-reticle, .sat-knob, .sat-status { position: absolute }
+.sat-image, .sat-year, .sat-seam { pointer-events: none }
+.sat-image { inset: 0; height: 100%; width: 100% }
+.sat-seam {
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: white;
+  box-shadow: 0 0 0 1px #172c3280,0 0 4px #14242b55;
+}
+.sat-status {
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #fff;
+  background: #273b3a;
+  font-size: 14px;
+}
+.sat-status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 7px;
+  background: #fff;
+  color: #273b3a;
+}
+.sat-year {
+  top: 14px;
+  background: #15221fd6;
+  font-weight: 650;
+  color: #fff;
+  letter-spacing: .05em;
+  font-size: 14px;
+  border-radius: 6px;
+  padding: 6px 11px;
+}
+.sat-first { left: 15px }
+.sat-last { right: 15px }
+.sat-story .sat-reticle, .sat-knob {
+  transform: translate(-50%,-50%);
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  z-index: 2;
+}
+.sat-story .sat-reticle {
+  position: absolute;
+  border: 1px solid var(--sat-yellow);
+  box-shadow: 0 0 0 1px #292e25aa, inset 0 0 0 1px #292e2588;
+  cursor: grab;
+}
+.sat-reticle::before { content:""; width: 100%; height: 100%; min-width: 44px; min-height: 44px; position: absolute }
+.sat-reticle:active { cursor: grabbing }
+.sat-reticle span {
+  position: absolute;
+  height: min(15px,32%);
+  width: min(15px,32%);
+  border: 0 solid var(--sat-yellow);
+  filter: drop-shadow(0 0 2px #1b1512a6);
+}
+.sat-reticle span:first-child { top: -2px; left: -2px; border-top-width: 4px; border-left-width: 4px }
+.sat-reticle span:nth-child(2) { top: -2px; right: -2px; border-top-width: 4px; border-right-width: 4px }
+.sat-reticle span:nth-child(3) { bottom: -2px; left: -2px; border-bottom-width: 4px; border-left-width: 4px }
+.sat-reticle span:last-child { bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px }
+.sat-reticle:focus-visible, .sat-knob:focus-visible { outline: 3px solid white; outline-offset: 4px }
+.sat-knob { cursor: ew-resize; width: 48px; height: 48px; border-radius: 50% }
+.sat-knob span {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #153e3a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #13252760, 0 3px 11px #18272655;
+}
+.sat-knob:hover span, .sat-knob:active span { transform: scale(1.1) }
+.sat-knob[data-edge]:not(:focus-visible) { opacity: 0; pointer-events: none }
+.sat-mode, .sat-timeline, .sat-spots, .sat-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sat-mode, .sat-spots { background: var(--surface-raised); padding: 4px; border-radius: 11px }
+.sat-mode { margin: 12px 0; align-self: stretch }
+.sat-mode button, .sat-timeline button, .sat-spots button, .sat-zoom button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  font-weight: 550;
+  border-radius: 8px;
+  flex: 1;
+  padding: 3px;
+  font-size: 14px;
+  white-space: nowrap;
+  gap: 7px;
+}
+.sat-mode button:last-child, .sat-zoom button { flex: 0 0 39px; min-width: 39px }
+.sat-mode button:hover, .sat-spots button:hover, .sat-timeline button:hover, .sat-zoom button:enabled:hover { background: var(--surface-alt) }
+.sat-mode button[aria-pressed=true], .sat-timeline button[aria-pressed=true], .sat-spots button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.sat-hints, .sat-hints span, .sat-notes aside a { display: flex; align-items: center; gap: 6px }
+.sat-hints { justify-content: space-between; color: var(--ink-muted); flex-wrap: wrap; font-size: 13px }
+.sat-timeline { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px }
+.sat-timeline>span { color: var(--ink-muted); margin-right: 8px; font-weight: 550 }
+.sat-view figcaption { padding: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-muted) }
+.sat-inspector { grid-column: 2; align-self: start; min-width: 0 }
+.sat-spots { margin: 0 0 14px }
+.sat-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.sat-pair figure { margin: 0 }
+.sat-pair figure div { aspect-ratio: 1; position: relative; border-radius: 9px; overflow: hidden; background: #273b3a }
+.sat-pair img { position: absolute; display: block; max-width: none; pointer-events: none }
+.sat-pair figcaption { text-align: center; font-size: 13px; margin-top: 6px; font-weight: 550 }
+.sat-zoom { margin-top: 6px; padding: 5px 0; border-bottom: 1px solid var(--line); gap: 2px }
+.sat-zoom span { margin-right: auto; font-size: 13px; color: var(--ink-muted) }
+.sat-words { padding-top: 14px }
+.sat-words p, .sat-notes article p { margin: 0; font-size: 15px; line-height: 1.85; text-wrap: pretty }
+.sat-words p+p, .sat-notes article p+p { margin-top: 8px }
+.sat-notes { margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line) }
+.sat-read {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(310px,31vw,432px);
+  gap: clamp(20px,3.7vw,64px);
+  margin-bottom: 16px;
+}
+.sat-read article { max-width: 840px }
+.sat-read aside a { width: fit-content; font-size: 14px; line-height: 1.7; font-weight: 550 }
+.sat-read aside a + a { margin-top: 10px }
+.sat-read svg { flex-shrink: 0 }
+.sat-mobile-caption { display: none }
+.sat-notes details { max-width: 854px; color: var(--ink-muted); line-height: 1.8; font-size: 13px }
+.sat-notes summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0 }
+.sat-notes details p { margin: 8px 0 }
+.sat-notes details ul { margin: 6px 0 14px; padding-left: 20px }
+.sat-notes details li { margin-bottom: 6px; overflow-wrap: anywhere }
+
+@media (min-width: 901px) {
+  .sat-story[data-site=aral] .sat-view { max-width: min(710px,max(480px,calc(100vh - 278px))) }
+  .sat-story[data-site=aral] .sat-work { max-width: 1170px; margin: auto }
+}
+@media (min-width: 901px) and (max-height: 830px) {
+  .sat-story { width: min(1240px,94%); padding-top: 1px }
+  .sat-sites { margin-bottom: 15px }
+  .sat-heading h2 { font-size: 26px; margin-bottom: 12px }
+  .sat-heading small { margin-bottom: 8px }
+  .sat-mode { margin: 8px 0 }
+  .sat-view figcaption { padding-top: 6px }
+  .sat-words p { font-size: 14px; line-height: 1.7 }
+  .sat-words { padding-top: 12px }
+  .sat-spots { margin-bottom: 9px }
+}
+@media (max-width: 1100px) {
+  .sat-work { padding-right: 0 }
+  .sat-hints { font-size: 12px }
+  .sat-sites { gap: 26px }
+}
+@media (max-width: 900px) and (min-height: 521px), (max-width: 739px) {
+  .sat-story { width: min(680px,94%); padding-top: 2px }
+  .sat-sites { gap: 5px; justify-content: space-between; margin-bottom: 11px }
+  .sat-sites button { padding: 11px 1px 12px; gap: 3px }
+  .sat-sites button strong { font-size: 14px }
+  .sat-sites button small, .sat-sites button span { display: none }
+  .sat-work { display: flex; flex-direction: column }
+  .sat-heading { align-self: stretch }
+  .sat-heading small { display: none }
+  .sat-heading h2 { font-size: clamp(18px,5vw,22px); margin-bottom: 10px }
+  .sat-plane { border-radius: 9px }
+  .sat-mode { margin: 8px 0 }
+  .sat-hints { font-size: 12px; gap: 5px; line-height: 1.6 }
+  .sat-timeline { margin-top: 7px; padding-top: 7px; font-size: 12px }
+  .sat-timeline button { font-size: 12px }
+  .sat-timeline>span { margin-right: 3px }
+  .sat-view figcaption { display: none }
+  .sat-inspector { width: 100%; padding-top: 12px }
+  .sat-spots { margin-bottom: 9px }
+  .sat-pair figcaption { margin-top: 4px; font-size: 12px }
+  .sat-zoom { padding: 3px 0; margin-top: 2px }
+  .sat-words { padding-top: 10px }
+  .sat-read { display: block; margin-bottom: 10px }
+  .sat-read aside { margin-top: 12px }
+  .sat-mobile-caption { display: block; margin: 8px 0 12px; font-size: 12px; color: var(--ink-muted); line-height: 1.65 }
+  .sat-read aside a { font-size: 13px }
+  .sat-notes { margin-top: 14px; padding-top: 13px }
+  .sat-words p, .sat-notes article p { font-size: 14px; line-height: 1.75 }
+}
+@media (max-width: 739px), (max-height: 520px) {
+  .sat-year { top: 7px; font-size: 11px; padding: 4px 8px }
+  .sat-first { left: 7px }
+  .sat-last { right: 7px }
+  .sat-knob span { width: 31px; height: 31px }
+  .sat-seam { width: 2px; margin-left: -1px }
+  .sat-mode, .sat-spots { padding: 3px; gap: 2px }
+  .sat-mode button, .sat-spots button { font-size: 13px; min-height: 34px; gap: 4px }
+  .sat-mode button:last-child { flex-basis: 34px; min-width: 34px }
+  .sat-reticle span:first-child { border-width: 3px 0 0 3px }
+  .sat-reticle span:nth-child(2) { border-width: 3px 3px 0 0 }
+  .sat-reticle span:nth-child(3) { border-width: 0 0 3px 3px }
+  .sat-reticle span:last-child { border-width: 0 3px 3px 0 }
+}
+@media (max-width: 365px) {
+  .sat-mode button { font-size: 12px }
+  .sat-mode button:nth-child(2) svg { display: none }
+  .sat-sites button strong { font-size: 13px }
+  .sat-hints { font-size: 11px }
+}
+@media (min-width: 740px) and (max-width: 1000px) and (max-height: 520px) {
+  .sat-story { width: 96%; padding-top: 0 }
+  .sat-sites { margin-bottom: 12px; justify-content: space-between }
+  .sat-sites button { padding: 7px 0; gap: 6px }
+  .sat-sites button strong { font-size: 13px }
+  .sat-sites button small { font-size: 11px }
+  .sat-work { grid-template-columns: 1.25fr 1fr; column-gap: 18px }
+  .sat-view { align-self: start }
+  .sat-story[data-site=aral] .sat-view { max-width: 320px }
+  .sat-heading { align-self: start }
+  .sat-heading small { display: none }
+  .sat-heading h2 { font-size: 18px; margin-bottom: 9px }
+  .sat-spots { margin-bottom: 8px }
+  .sat-words { padding-top: 8px }
+  .sat-words p, .sat-notes article p { font-size: 13px; line-height: 1.65 }
+  .sat-view figcaption { font-size: 11px; padding-top: 5px }
+  .sat-hints { font-size: 11px }
+  .sat-mode { margin: 7px 0 }
+  .sat-pair figcaption { font-size: 11px; margin-top: 2px }
+  .sat-zoom { padding: 2px 0; margin-top: 0 }
+}
+
+[data-story-text] .sat-story :is(.sat-sites,.sat-spots,.sat-timeline,.sat-zoom,.sat-mode){flex-wrap:wrap}
+[data-story-text] .sat-sites button{justify-content:center;flex:1 0 auto}
+[data-story-text] .sat-mode button,[data-story-text] .sat-spots button{flex:1 0 auto}
+@media(max-width:560px){
+  [data-story-text] .sat-sites,[data-story-text] .sat-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  [data-story-text] .sat-sites button{padding-block:7px}
+  [data-story-text] .sat-mode button{min-height:42px}
+  [data-story-text] .sat-mode button:nth-child(3){grid-area:1/2}
+}

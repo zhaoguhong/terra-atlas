@@ -1,3 +1,4 @@
+import {pageHistory} from './lib/page-history'
 import {createRoot} from 'react-dom/client'
 import {useEffect, useRef, useState} from 'react'
 import {ArrowRight, BookOpen, Check, ChevronRight, Info, MapPin, Mountain, Pause, Play, RotateCcw, X} from 'lucide-react'
@@ -16,12 +17,12 @@ const stops=[
 ]
 type DivideTrial={fraction:number; revealed:boolean}
 function restoreTrial():DivideTrial|null {
-  const trial=history.state?.qinling?.trial
+  const trial=pageHistory.state?.qinling?.trial
   return Number.isFinite(trial?.fraction)&&trial.fraction>=0&&trial.fraction<=1&&typeof trial.revealed==='boolean'?trial:null
 }
 type Answer='黄河'|'长江'|''
 function readEntry(){
-  const entry=history.state?.qinling
+  const entry=pageHistory.state?.qinling
   return {position:Number.isFinite(entry?.position)?Math.max(0,Math.min(1,entry.position as number)):0,
     answer:(entry?.answer==='黄河'||entry?.answer==='长江'?entry.answer:'') as Answer}
 }
@@ -47,7 +48,7 @@ function QinlingJourney(){
   const saveTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined)
   function remember(){
     clearTimeout(saveTimer.current)
-    history.replaceState({...history.state,qinling:{position:current.current,answer:savedAnswer.current,trial:savedTrial.current}},'')
+    pageHistory.replace({...pageHistory.state,qinling:{position:current.current,answer:savedAnswer.current,trial:savedTrial.current}})
   }
   function updateTrial(value:DivideTrial|null, dragging=false){
     savedTrial.current=value
@@ -96,8 +97,8 @@ function QinlingJourney(){
   const selected=nearDivide?1:position>=.995?2:position<.01?0:-1
   const stop=stops[selected]
   const next=position<divide-.0001?1:2
-  const liveTitle=stop?.land??(position<divide?'进入秦岭北坡':'沿南坡走向汉中')
-  const narrative=stop?.note??(position<divide?'剖面每抬高一次，线就越过一道山脊；每落下一段，便切入一条谷地。沿着山间的水往下追，这一侧的溪流属于渭河水系。':'过了两大流域的分界，往汉中仍要翻过几重山岭。脚下的水却已经换了去向，顺着南侧的支流便能找到汉江。')
+  const liveTitle=stop?.land??(position*data.distanceKm<43?'关中平原与山前':position<divide?'进入秦岭北坡':'沿南坡走向汉中')
+  const narrative=stop?.note??(position*data.distanceKm<43?'沿线前 40 公里，样点多在海拔 400 多米。再往前，剖面才会从平原陡然升入山地。':position<divide?'从距西安 43 公里到 55 公里，地面升高约 1,460 米。越过这段陡坡，还要翻过几道山脊才到两大水系的分界。':'过了两大流域的分界，往汉中仍要翻过几重山岭。脚下的水却已经换了去向，顺着南侧的支流便能找到汉江。')
   function scrollToPart(id:string){
     document.getElementById(id)?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
@@ -121,7 +122,7 @@ function QinlingJourney(){
         <div className="qinling-experiment">
           <QinlingRouteProfile progress={picking?trial.fraction:position} picking={picking} guess={trial?.revealed?trial.fraction:undefined} onSeek={inspectPosition} onCommit={remember}/>
           <div className="divide-actions">
-            {trial?<><p>{trial.revealed?`你的落点距西安约 ${Math.round(trial.fraction*data.samples.at(-1)!.km)} 公里。流域数据给出的分界约在 ${Math.round(data.samples[data.divideIndex].km)} 公里处，北侧经渭河入黄河，南侧经汉江入长江。`:'拖动剖面上的标记，选出你认为雨水去向发生变化的山脊。'}</p>
+            {trial?<><p>{trial.revealed?`你的落点距西安约 ${Math.round(trial.fraction*data.samples.at(-1)!.km)} 公里。图上分界在约 ${data.divide.km.toFixed(1)} 公里处，最近的高程样点在 ${data.samples[data.divideIndex].km.toFixed(1)} 公里处。北侧经渭河入黄河，南侧经汉江入长江。`:'拖动剖面上的标记，选出你认为雨水去向发生变化的山脊。'}</p>
               {picking?<button onClick={()=>{seek(divide);updateTrial({...trial,revealed:true})}}>揭示分水岭</button>:<button onClick={beginTrial}>再试一次</button>}
               <button onClick={()=>updateTrial(null)}>结束对照</button></>:<button onClick={beginTrial}>在剖面上找分水岭</button>}
           </div>
@@ -139,9 +140,9 @@ function QinlingJourney(){
     </main>
     <dialog ref={dialog} className="route-dialog" aria-labelledby="route-method" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
       <article><div><h2 id="route-method">这条剖面怎么读</h2><button aria-label="关闭资料" onClick={()=>dialog.current?.close()}><X size={20}/></button></div>
-        <p>连接西安和汉中城区代表点，沿地球表面最短路径取 201 个样点，相邻约 1.1 公里。剖面显示沿线的地面起伏；公路、铁路各有自己的走向。</p>
-        <p>高程与晕渲图采用 Mapzen / Tilezen 地形数据（USGS 等）。图上河道采用 Natural Earth 1∶1000 万河流线。</p>
-        <p>约 102 公里处的流域分界依据 BasinATLAS v1.0 第三级几何估算（Linke 等，2019，CC BY 4.0）。观察点取靠近边界的采样位置。</p>
+        <p>西安和汉中城区代表点之间，沿 WGS84 椭球大地线取 201 个样点，相邻约 1.1 公里。相邻样点间用直线连接，公路与铁路另有走向。</p>
+        <p>剖面采用 Mapzen / Tilezen 第 7 级高程瓦片（USGS 等）。「画路线」中的西安至汉中样线沿球面分段取 553 个样点，读取第 11 级瓦片。格网越粗，山脊和峡谷的起伏越容易被平滑。图上河道采用 Natural Earth 1∶1000 万河流线。</p>
+        <p>距西安约 102.4 公里处的流域分界依据 BasinATLAS v1.0 第三级几何估算（Linke 等，2019，CC BY 4.0）。观察点取距西安 102.7 公里处的邻近样点。</p>
         <footer>{[['地形数据','https://registry.opendata.aws/terrain-tiles/'],['河流数据','https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/'],['流域数据','https://www.hydrosheds.org/hydroatlas'],['秦岭与两大水系','https://xadfz.xa.gov.cn/xadq/stxa/6257d106f8fd1c0bdc8eaf90.html']].map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer">{label}<ArrowRight size={12}/></a>)}</footer>
       </article></dialog>
   </div>

@@ -1,0 +1,5733 @@
+{
+  "reviewedAt": "2026-12-26",
+  "scope": "记录正文和地图导读引用的资料与章节。existing 标记文章已有的来源，其余资料在阅读编辑核对前加入。文末编号按正文来源的原始顺序生成。互动输入版本、处理方法与文件校验见 explore-sources.json。",
+  "topics": {
+    "weather-systems": [
+      {
+        "title": "NOAA · 雷暴云的生长和消散",
+        "url": "https://www.weather.gov/spotterguide/life",
+        "sections": [
+          "section-1",
+          "section-3"
+        ]
+      },
+      {
+        "title": "NOAA · 云滴怎样形成",
+        "url": "https://www.noaa.gov/jetstream/clouds/how-clouds-form",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "NOAA · 热带气旋的风眼、眼墙和雨带",
+        "url": "https://www.noaa.gov/jetstream/tropical/tropical-cyclone-introduction/tropical-cyclone-structure",
+        "sections": [
+          "section-5"
+        ]
+      },
+      {
+        "title": "美国国家飓风中心 · 2003 年伊莎贝尔飓风报告",
+        "url": "https://www.nhc.noaa.gov/data/tcr/AL132003_Isabel.pdf",
+        "sections": [
+          "section-5"
+        ]
+      },
+      {
+        "title": "Beck 等（2023）· Köppen–Geiger 气候分类与全球数据",
+        "url": "https://www.nature.com/articles/s41597-023-02549-6",
+        "sections": [
+          "section-1",
+          "module-case-beijing",
+          "module-case-indian-monsoon"
+        ]
+      },
+      {
+        "title": "印度气象局 · 西南季风常见问题及季风中断",
+        "url": "https://mausam.imd.gov.in/imd_latest/contents/pdf/monsoonfaq.pdf",
+        "sections": [
+          "module-case-indian-monsoon"
+        ]
+      }
+    ],
+    "earth-map-reading": [
+      {
+        "title": "日本国土地理院 · 富士山最高点和三角点",
+        "url": "https://web2.gsi.go.jp/WNEW/PRESS-RELEASE/keikaku61003.html",
+        "sections": [
+          "earth-map-reading-section-3",
+          "earth-map-reading-module-relief"
+        ]
+      },
+      {
+        "title": "日本国土地理院 · 等高线与地形剖面",
+        "url": "https://www.gsi.go.jp/common/000256487.pdf",
+        "sections": [
+          "earth-map-reading-section-3"
+        ]
+      },
+      {
+        "title": "USGS · 数字高程模型的格网和高程值",
+        "url": "https://pubs.usgs.gov/dds/dds-81/Intro/TopographicData/DEM/DEM.html",
+        "sections": [
+          "earth-map-reading-module-relief"
+        ]
+      },
+      {
+        "title": "2020 珠峰高程测量 · 雪面高程怎样测出来",
+        "url": "https://m.12371.gov.cn/app/template/displayTemplate/news/newsDetail/50601.html",
+        "sections": [
+          "earth-map-reading-module-relief"
+        ]
+      },
+      {
+        "title": "Esri · 墨卡托投影的性质与变形",
+        "url": "https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/mercator.htm",
+        "sections": [
+          "earth-map-reading-section-2",
+          "earth-map-reading-module-coordinates"
+        ]
+      }
+    ],
+    "earth-seasons": [
+      {
+        "title": "故宫博物院 · 圭表",
+        "url": "https://www.dpm.org.cn/lemmas/239748.html",
+        "sections": [
+          "module-rotation"
+        ]
+      },
+      {
+        "title": "中国科学院紫金山天文台 · 逐日南澳，立竿无影",
+        "url": "https://pmo.cas.cn/xwdt2019/kpdt2019/201909/t20190915_5385997.html",
+        "sections": [
+          "module-rotation"
+        ]
+      },
+      {
+        "title": "美国海军天文台 · 真太阳时、平太阳时与均时差",
+        "url": "https://aa.usno.navy.mil/faq/eqtime",
+        "sections": [
+          "module-rotation",
+          "section-4",
+          "module-time"
+        ]
+      },
+      {
+        "title": "国家市场监督管理总局 · 中国标准时间与北京时间",
+        "url": "https://www.samr.gov.cn/xw/zj/art/2025/art_216d51935cb545a6bbbd68989ced5925.html",
+        "sections": [
+          "section-4",
+          "module-time"
+        ]
+      },
+      {
+        "title": "中国民用航空局 · 地球上的时间",
+        "url": "https://www.caac.gov.cn/GYMH/MHBK/KZJT/201509/t20150923_1889.html",
+        "sections": [
+          "section-4",
+          "module-time"
+        ]
+      },
+      {
+        "title": "香港天文台 · 天文年历，真太阳时与世界时区图",
+        "url": "https://www.weather.gov.hk/tc/gts/astron2022/files/HKO_almanac_2022.pdf#page=25",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "NASA NSIDC · Terra 卫星 MODIS 月平均积雪覆盖率，第 61 版",
+        "url": "https://nsidc.org/data/mod10cm/versions/61",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "NASA · 地球表面吸收和释放的能量",
+        "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/",
+        "sections": [
+          "section-3"
+        ]
+      }
+    ],
+    "water-cycle": [
+      {
+        "title": "美国陆军工程兵团 HEC-HMS · 土层缺水量与恒定下渗率",
+        "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/deficit-and-constant-loss-model",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "美国陆军工程兵团 HEC-HMS · 线性水库与基流",
+        "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/baseflow/linear-reservoir-model",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 岩溶含水层的地下通道与泉水",
+        "url": "https://pubs.usgs.gov/circ/1355/pdf/circ1355.pdf#page=31",
+        "sections": [
+          "module-case-guilin-karst"
+        ]
+      },
+      {
+        "title": "中国科学院新疆生态与地理研究所 · 塔里木河输水与台特玛湖",
+        "url": "https://egi.cas.cn/xwdt/mtsm/202212/t20221205_6566328.html",
+        "sections": [
+          "module-case-tarim-river"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 抽取地下水对河流流量的影响",
+        "url": "https://pubs.usgs.gov/circ/1376/",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 地下水开采与地层压密",
+        "url": "https://www.usgs.gov/centers/land-subsidence-in-california/science/aquifer-compaction-due-groundwater-pumping",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "Beck 等 · 1991–2020 年月气温和降水量格网，V3",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "module-case-guilin-karst",
+          "module-case-tarim-river",
+          "module-case-qinghai-lake"
+        ]
+      }
+    ],
+    "world-rivers": [
+      {
+        "title": "美国地质调查局 · 大盐湖的蒸发与盐分积累",
+        "url": "https://pubs.usgs.gov/publication/fs20223023",
+        "sections": [
+          "world-lakes-section-2"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 大盐湖的水量、盐量与水位变化",
+        "url": "https://pubs.usgs.gov/publication/wri994189",
+        "sections": [
+          "world-lakes-section-2"
+        ]
+      },
+      {
+        "title": "NASA · 马瑙斯两河交汇处的水色",
+        "url": "https://science.nasa.gov/earth/earth-observatory/meeting-of-the-waters-79111/",
+        "sections": [
+          "world-river-contrast-module-module-2"
+        ]
+      },
+      {
+        "title": "NASA · 恒河、布拉马普特拉河和梅克纳河汇流与洪水",
+        "url": "https://science.nasa.gov/earth/earth-observatory/flooding-in-bangladesh-5941/",
+        "sections": [
+          "world-river-contrast-module-module-3"
+        ]
+      },
+      {
+        "title": "USGS · 洪峰沿河道传播时为什么会变宽、变低",
+        "url": "https://www.usgs.gov/water-science-school/science/water-qa-floods",
+        "sections": [
+          "world-river-contrast-section-3",
+          "world-river-contrast-module-module-4"
+        ]
+      },
+      {
+        "title": "USGS · 密西西比河干流与流域的地理范围，2024 年",
+        "url": "https://pubs.usgs.gov/publication/ofr20241053/full",
+        "sections": [
+          "world-river-contrast-module-module-4",
+          "world-river-contrast-section-4"
+        ]
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 尼罗河流域覆盖的十一个国家",
+        "url": "https://nilebasin.org/sites/default/files/2026-12/NBI_Climate_Action_Strategy_2025-2035.pdf#page=8",
+        "sections": [
+          "world-river-contrast-section-4"
+        ]
+      },
+      {
+        "title": "NOAA · 营养盐输入与水体缺氧",
+        "url": "https://oceanservice.noaa.gov/facts/deadzone.html",
+        "sections": [
+          "world-river-contrast-section-4",
+          "world-lakes-section-4"
+        ]
+      },
+      {
+        "title": "美国国家标准与技术研究院 · 世界湖泊蓄水量对照",
+        "url": "https://www.nist.gov/pml/owm/si-units-volume",
+        "sections": [
+          "part-world-lakes",
+          "world-lakes-section-3"
+        ]
+      },
+      {
+        "title": "联合国粮农组织 · 坦噶尼喀湖的面积和深度",
+        "url": "https://www.fao.org/fishery/static/LTR/GEN.HTM",
+        "sections": [
+          "world-lakes-module-rift"
+        ]
+      },
+      {
+        "title": "威斯康星大学 · 坦噶尼喀湖水体分层和深水缺氧",
+        "url": "https://asset.library.wisc.edu/1711.dl/WKBTZM7XRK72Z82/R/file-1b9f8.pdf#page=52",
+        "sections": [
+          "world-lakes-module-rift"
+        ]
+      },
+      {
+        "title": "密歇根大学水研究中心 · 麦基诺水道的双向水流",
+        "url": "https://graham.umich.edu/media/files/mackinac-report.pdf#page=2",
+        "sections": [
+          "part-world-lakes",
+          "world-lakes-module-glacial"
+        ]
+      },
+      {
+        "title": "美国环保署 · 五大湖的面积、水面高程和平均滞留时间",
+        "url": "https://www.epa.gov/greatlakes/physical-features-great-lakes",
+        "sections": [
+          "part-world-lakes",
+          "world-lakes-module-glacial",
+          "world-lakes-section-4"
+        ]
+      },
+      {
+        "title": "NASA · 里海的盐度和南北水深",
+        "url": "https://science.nasa.gov/earth/earth-observatory/ice-on-the-caspian-sea-80745/",
+        "sections": [
+          "part-world-lakes",
+          "world-lakes-module-closed"
+        ]
+      },
+      {
+        "title": "NASA · 死海湖水的盐度",
+        "url": "https://science.nasa.gov/photojournal/the-dead-sea/",
+        "sections": [
+          "part-world-lakes",
+          "world-lakes-module-closed"
+        ]
+      }
+    ],
+    "map-population": [
+      {
+        "title": "澳大利亚统计局 · 2024 年 6 月全国与城市内部人口密度",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2023-24",
+        "sections": [
+          "part-map-population"
+        ]
+      },
+      {
+        "title": "世界银行 · 人口总量与年中估计的口径",
+        "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL",
+        "sections": [
+          "part-map-population",
+          "map-population-section-2",
+          "map-population-section-3"
+        ]
+      },
+      {
+        "title": "世界银行 · 按各国定义统计的城镇人口占比",
+        "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.URB.TOTL.IN.ZS",
+        "sections": [
+          "part-map-population",
+          "map-population-section-3"
+        ]
+      },
+      {
+        "title": "上海市人民政府 · 嘉定与昆山的跨省公共交通",
+        "url": "https://www.shanghai.gov.cn/nw15343/20251111/53241649699148af92479a1c2f4e570a.html",
+        "sections": [
+          "people-migration-module-case-shanghai"
+        ]
+      },
+      {
+        "title": "印度财政部 · 2016—2017 年度经济调查第十二章，跨邦迁移的估算",
+        "url": "https://indiabudget.gov.in/budget2017-2018/es2016-17/echap12.pdf",
+        "sections": [
+          "people-migration-module-case-india-population"
+        ]
+      },
+      {
+        "title": "印度德里政府统计部门 · 各邦总和生育率，表 3.11",
+        "url": "https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/abstract_final.pdf",
+        "sections": [
+          "people-migration-module-case-india-population"
+        ]
+      },
+      {
+        "title": "挪威统计局 · Statbank 表 06913，年初人口与全年人口变动",
+        "url": "https://www.ssb.no/en/statbank/table/06913/",
+        "sections": [
+          "people-migration-section-1"
+        ]
+      },
+      {
+        "title": "挪威统计局 · 跨市镇及国际迁移的统计口径",
+        "url": "https://www.ssb.no/en/befolkning/flytting/statistikk/flyttinger",
+        "sections": [
+          "people-migration-section-1"
+        ]
+      },
+      {
+        "title": "挪威统计局 · 登记人口与人口增减的核算差异",
+        "url": "https://www.ssb.no/en/befolkning/folketall/statistikk/befolkning",
+        "sections": [
+          "people-migration-section-1"
+        ]
+      },
+      {
+        "title": "挪威统计局 · 开放数据与 CC BY 4.0 许可",
+        "url": "https://www.ssb.no/en/api",
+        "sections": [
+          "people-migration-section-1"
+        ]
+      },
+      {
+        "title": "欧洲委员会联合研究中心 · GHS-POP R2023A 人口格网的估算方法，第 2.5 节",
+        "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133256/JRC133256_01.pdf#page=50",
+        "sections": [
+          "map-population-module-module-1"
+        ]
+      }
+    ],
+    "energy-industry": [
+      {
+        "title": "美国能源部 · Advanced Conductor Scan Report，第 6 页，电流、电压与导线发热损耗",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=22",
+        "sections": [
+          "china-energy-resources-section-3"
+        ]
+      },
+      {
+        "title": "密歇根州立大学 · 高压直流输电，送端电压与线路压降",
+        "url": "https://web.pa.msu.edu/people/schwier/courses/2014SpringPhy184/lecture20.pdf#page=15",
+        "sections": [
+          "china-energy-resources-section-3"
+        ]
+      },
+      {
+        "title": "甘肃日报 · 祁韶直流线路与风光火电外送",
+        "url": "https://ydyl.gansu.gov.cn/gsydyl/gswt/sslt/202501/t20250106_24516.html",
+        "sections": [
+          "china-energy-resources-section-3"
+        ]
+      },
+      {
+        "title": "《华润电力（温州）有限公司航道 IP2 切角改造项目环境影响报告书》表 3.2-1，苍南电厂运煤线路",
+        "url": "https://www.cncn.gov.cn/module/download/downfile.jsp?classid=0&filename=6bffd53feb564d759a22867e666ab2cb.pdf#page=26",
+        "sections": [
+          "china-energy-resources-section-3"
+        ]
+      },
+      {
+        "title": "美国能源部 · 风机传动系统与不同发电机的选择",
+        "url": "https://www.energy.gov/cmei/wind/articles/advanced-wind-turbine-drivetrain-trends-and-opportunities",
+        "sections": [
+          "part-china-energy-resources",
+          "china-energy-resources-section-1"
+        ]
+      },
+      {
+        "title": "青海省交通运输厅 · 察尔汗盐田的光卤石与老卤利用",
+        "url": "https://jtyst.qinghai.gov.cn/jtyst/2020-08/20/article_2022121414515748242.html",
+        "sections": [
+          "china-energy-resources-module-minerals"
+        ]
+      },
+      {
+        "title": "中国长江三峡集团 · 145 米至 175 米之间的防洪库容",
+        "url": "https://www.ctg.com.cn/sxjt/xwzx55/dmtj31/2024081108572851974/index.html",
+        "sections": [
+          "china-energy-resources-module-renewables"
+        ]
+      },
+      {
+        "title": "美国能源部 · 风力发电机组的启动与停机风速",
+        "url": "https://www.energy.gov/cmei/systems/explore-wind-turbine-text-version",
+        "sections": [
+          "part-china-energy-resources"
+        ]
+      },
+      {
+        "title": "智利国家铜业公司 · 铜精矿、浮选和尾矿术语表",
+        "url": "https://www.codelco.com/nosotros/preguntas-frecuentes/glosario",
+        "sections": [
+          "part-world-energy-industry"
+        ]
+      },
+      {
+        "title": "国家发展改革委 · 2020 年电解铝行业平均综合交流电耗",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202108/t20210827_1294977.html",
+        "sections": [
+          "world-energy-industry-section-1"
+        ]
+      },
+      {
+        "title": "国家标准 GB/T 17766—2020《固体矿产资源储量分类》",
+        "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3F98C03DE9AB232432B3732A491983E7&refer=outter",
+        "sections": [
+          "world-energy-industry-section-2"
+        ]
+      },
+      {
+        "title": "美国能源信息署 · 液化天然气的制备和运输",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php",
+        "sections": [
+          "world-energy-industry-module-resources"
+        ]
+      },
+      {
+        "title": "必和必拓 · 埃斯孔迪达矿区海水淡化厂与供水管线",
+        "url": "https://www.bhp.com/news/media-centre/releases/2021/05/2500ls-plant-is-the-largest-in-latin-america",
+        "sections": [
+          "world-energy-industry-module-resources"
+        ]
+      },
+      {
+        "title": "必和必拓 2025 年度报告 · 科洛索港的精矿输送、过滤和装船设施",
+        "url": "https://www.bhp.com/-/media/documents/investors/annual-reports/2025/bhpform20f2025.pdf#page=994",
+        "sections": [
+          "world-energy-industry-module-resources"
+        ]
+      },
+      {
+        "title": "鹿特丹港务局 · 铁矿石码头和莱茵河推驳船队",
+        "url": "https://www.portofrotterdam.com/en/logistics/cargo/dry-bulk/iron-ore",
+        "sections": [
+          "part-world-energy-industry",
+          "world-energy-industry-section-4",
+          "world-energy-industry-module-networks"
+        ]
+      },
+      {
+        "title": "鹿特丹港务局 · 原油储存、加工与输送",
+        "url": "https://www.portofrotterdam.com/en/logistics/cargo/liquid-bulk/crude-oil",
+        "sections": [
+          "world-energy-industry-module-networks"
+        ]
+      },
+      {
+        "title": "山西省沁水县 · 煤层气勘查项目报告中的排水降压工艺",
+        "url": "https://xxgk.qinshui.gov.cn/xzf/qszsj/fdzdgknr/zdxm_xxzspj/xjzdgcxm_xxzspj/pzfwxx_xszspj/202512/P020260209648792630671.pdf#page=57",
+        "sections": [
+          "china-energy-resources-module-fossil"
+        ]
+      },
+      {
+        "title": "美国能源部 · 水电出力与流量、水头的关系",
+        "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+        "sections": [
+          "china-energy-resources-section-2",
+          "china-energy-resources-module-renewables"
+        ]
+      },
+      {
+        "title": "美国能源信息署 · 发电厂的空气冷却与用水",
+        "url": "https://www.eia.gov/TODAYinENERGY/detail.php?id=36773",
+        "sections": [
+          "china-energy-resources-section-4"
+        ]
+      },
+      {
+        "title": "鲁尔博物馆 · 设在旧洗煤厂的博物馆",
+        "url": "https://ruhrmuseum.de/en/locations/locations-at-zollverein/ruhr-museum-in-the-coal-washing-plant",
+        "sections": [
+          "world-energy-industry-module-transition"
+        ]
+      },
+      {
+        "title": "鲁尔博物馆 · 沿原煤运输路线布置的常设展览",
+        "url": "https://ruhrmuseum.de/en/exhibitions/current/permanent-exhibition-nature-culture-history-of-the-ruhr-area",
+        "sections": [
+          "world-energy-industry-module-transition"
+        ]
+      },
+      {
+        "title": "力拓集团 · 皮尔巴拉铁矿区的铁路和海港",
+        "url": "https://www.riotinto.com/operations/anz/western-australia",
+        "sections": [
+          "world-energy-industry-section-4"
+        ]
+      }
+    ],
+    "map-climate": [
+      {
+        "title": "Beck 等 · V3 逐月气候数据与官方分类格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "map-climate-section-1",
+          "map-climate-module-module-1",
+          "map-climate-section-4",
+          "map-climate-section-3",
+          "climate-causes-module-case-atacama-desert",
+          "climate-causes-module-case-deccan-plateau",
+          "climate-causes-module-case-indian-monsoon"
+        ]
+      },
+      {
+        "title": "Seager 等（2002）· 冬季海洋放热与北大西洋两岸的气温",
+        "url": "https://ocp.ldeo.columbia.edu/res/div/ocp/gs/pubs/Seager_etal_QJ_2002.pdf",
+        "sections": [
+          "climate-causes-section-4",
+          "climate-causes-module-case-gulf-stream"
+        ]
+      },
+      {
+        "title": "Palter（2015）· 墨西哥湾流在欧洲气候中的作用",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-marine-010814-015656",
+        "sections": [
+          "climate-causes-module-case-gulf-stream"
+        ]
+      },
+      {
+        "title": "NOAA · 海盆两侧的边界流",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html",
+        "sections": [
+          "climate-causes-module-case-gulf-stream"
+        ]
+      },
+      {
+        "title": "NOAA 地球流体动力学实验室 · 海洋中尺度涡",
+        "url": "https://www.gfdl.noaa.gov/ocean-mesoscale-eddies/",
+        "sections": [
+          "climate-causes-module-case-gulf-stream"
+        ]
+      },
+      {
+        "title": "美国气象学会 · 阿塔卡马沙漠降雨的形成条件",
+        "url": "https://journals.ametsoc.org/view/journals/mwre/149/1/mwr-d-20-0038.1.xml",
+        "sections": [
+          "climate-causes-module-case-atacama-desert"
+        ]
+      },
+      {
+        "title": "NASA · 阿塔卡马的雨后植被",
+        "url": "https://science.nasa.gov/earth/earth-observatory/atacama-greening-144989/",
+        "sections": [
+          "climate-causes-module-case-atacama-desert"
+        ]
+      },
+      {
+        "title": "印度气象局 · 西高止山与浦那的季风降雨",
+        "url": "https://mausamjournal.imd.gov.in/Vol13spl.pdf#page=73",
+        "sections": [
+          "climate-causes-module-case-deccan-plateau",
+          "climate-causes-module-case-indian-monsoon",
+          "climate-causes-section-3"
+        ]
+      },
+      {
+        "title": "印度气象局 · 西南季风与东北季风",
+        "url": "https://mausam.imd.gov.in/met-oly/Met-Olympiad-Study-Material-Senior.pdf#page=37",
+        "sections": [
+          "climate-causes-module-case-indian-monsoon"
+        ]
+      },
+      {
+        "title": "中国气象局 · 2000 年以来我国长江中游区域暴雨研究进展",
+        "url": "https://www.cma.gov.cn/en/SciandTech/201406/P020140613589770509066.pdf#page=1",
+        "sections": [
+          "climate-causes-section-1"
+        ]
+      },
+      {
+        "title": "美国气象学会 · 东非降水的季节变化",
+        "url": "https://journals.ametsoc.org/view/journals/clim/28/6/jcli-d-14-00484.1.pdf#page=1",
+        "sections": [
+          "world-latitude-height-section-2"
+        ]
+      },
+      {
+        "title": "NASA · 亚马孙雨林上空的午后云层",
+        "url": "https://science.nasa.gov/earth/earth-observatory/afternoon-clouds-over-the-amazon-rainforest-39936/",
+        "sections": [
+          "world-latitude-height-module-module-1"
+        ]
+      },
+      {
+        "title": "NSIDC · 降雪、消融与冰川形成",
+        "url": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers",
+        "sections": [
+          "world-latitude-height-section-3"
+        ]
+      },
+      {
+        "title": "NSIDC · 南极洲与格陵兰的冰盖",
+        "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets",
+        "sections": [
+          "world-latitude-height-module-module-2"
+        ]
+      }
+    ],
+    "map-religion": [
+      {
+        "title": "皮尤研究中心 · 2023 年东亚及越南的宗教身份与家庭习俗调查",
+        "url": "https://www.pewresearch.org/religion/2024/06/17/religion-and-spirituality-in-east-asian-societies/",
+        "sections": [
+          "section-1",
+          "module-module-3"
+        ]
+      },
+      {
+        "title": "皮尤研究中心 · 2020 年中东和北非各宗教人口及其占比",
+        "url": "https://www.pewresearch.org/religion/2025/06/09/religion-in-the-middle-east-and-north-africa/",
+        "sections": [
+          "section-1",
+          "module-module-2"
+        ]
+      },
+      {
+        "title": "皮尤研究中心 · 2010–2020 年犹太人口的分布与变化",
+        "url": "https://www.pewresearch.org/religion/2025/06/09/jewish-population-change/",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "联合国教科文组织 · 丝绸之路上的旅行、商贸与宗教传播",
+        "url": "https://www.unesco.org/en/silk-roads/about-silk-roads",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "联合国教科文组织世界遗产中心 · 毛里求斯的契约劳工入境地",
+        "url": "https://whc.unesco.org/en/list/1227",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "皮尤研究中心 · 2010–2020 年美国与加拿大的宗教人口变化",
+        "url": "https://www.pewresearch.org/religion/2025/06/09/religion-in-north-america/",
+        "sections": [
+          "module-module-3"
+        ]
+      },
+      {
+        "title": "皮尤研究中心 · 2010–2020 年欧洲的宗教人口变化",
+        "url": "https://www.pewresearch.org/religion/2025/06/09/religion-in-europe/",
+        "sections": [
+          "module-module-3"
+        ]
+      },
+      {
+        "title": "《世界概况》历史资料镜像 · 伊拉克宗教构成原始条目",
+        "url": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/iz.json",
+        "sections": [
+          "section-1",
+          "module-module-1"
+        ]
+      },
+      {
+        "title": "《世界概况》历史资料镜像 · 中国大陆宗教构成原始条目",
+        "url": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/ch.json",
+        "sections": [
+          "section-1",
+          "module-module-1"
+        ]
+      },
+      {
+        "title": "《世界概况》历史资料镜像 · 新加坡宗教构成原始条目",
+        "url": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/sn.json",
+        "sections": [
+          "section-1",
+          "module-module-1"
+        ]
+      }
+    ],
+    "map-language": [
+      {
+        "title": "杭州师范大学人文学院 · 汉语方言的地域分布和语音、词汇、语法差异",
+        "url": "https://rwxy.hznu.edu.cn/c/2026-04-24/3194005.shtml",
+        "sections": [
+          "section-1"
+        ]
+      },
+      {
+        "title": "华盛顿大学 · 拉丁语和英语的三个辅音对应例子",
+        "url": "https://faculty.washington.edu/ogihara/L400/historical2.pdf#page=8",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "加州州立大学北岭分校 · 日耳曼语族的辅音演变与同源词",
+        "url": "https://www.csun.edu/~sk36711/WWW/400/gmcsoundchanges.pdf#page=2",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "剑桥大学语言中心 · 越南语的谱系与书写系统",
+        "url": "https://resources.langcen.cam.ac.uk/langv/vietnamese.html",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "联合国 · 国际手语日与手语的语言特点",
+        "url": "https://www.un.org/observances/sign-languages-day",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "澳大利亚国立大学出版社 · 新几内亚岛上的语言多样性",
+        "url": "https://press-files.anu.edu.au/downloads/press/n12254/html/ch08.xhtml",
+        "sections": [
+          "module-module-1"
+        ]
+      },
+      {
+        "title": "联合国教科文组织 · 巴布亚新几内亚的语言和文化遗产",
+        "url": "https://whc.unesco.org/en/news/2949/",
+        "sections": [
+          "module-module-1"
+        ]
+      },
+      {
+        "title": "马克斯·普朗克进化人类学研究所 · Glottolog 5.3 数据库归档",
+        "url": "https://zenodo.org/records/18840935",
+        "sections": [
+          "section-4",
+          "section-7"
+        ]
+      },
+      {
+        "title": "美国国家地理学会 · 南美洲的语言与殖民历史",
+        "url": "https://education.nationalgeographic.org/resource/south-america-human-geography/",
+        "sections": [
+          "module-module-2"
+        ]
+      },
+      {
+        "title": "美洲国家组织资料库 · 巴拉圭宪法第 140 条，官方语言",
+        "url": "https://www.oas.org/juridico/spanish/mesicic2_pry_anexo3.pdf",
+        "sections": [
+          "module-module-2"
+        ]
+      },
+      {
+        "title": "开罗美国大学 · 现代标准阿拉伯语和埃及口语的使用场合",
+        "url": "https://www.aucegypt.edu/academics/arabic-language-and-culture-program/FAQ",
+        "sections": [
+          "section-5"
+        ]
+      },
+      {
+        "title": "埃默里大学语言中心 · 波斯语的谱系和书写系统",
+        "url": "https://languagecenter.emory.edu/languages/persian.html",
+        "sections": [
+          "section-5"
+        ]
+      },
+      {
+        "title": "美国国家地理学会 · 东非斯瓦希里海岸的居民、商贸与语言",
+        "url": "https://education.nationalgeographic.org/resource/people-coast/",
+        "sections": [
+          "section-6"
+        ]
+      },
+      {
+        "title": "巴塞罗那大学 · Lloret（2023）论名词类别和词形变化，斯瓦希里语借词例",
+        "url": "https://diposit.ub.edu/server/api/core/bitstreams/9e3d1b40-ca7b-4c55-ae01-5e651ef37bd1/content#page=7",
+        "sections": [
+          "section-6"
+        ]
+      },
+      {
+        "title": "NASA 地球观测 · 马达加斯加西北海岸与莫桑比克海峡",
+        "url": "https://science.nasa.gov/earth/earth-observatory/estuaries-northwest-coast-of-madagascar-50958/",
+        "sections": [
+          "section-7"
+        ]
+      },
+      {
+        "title": "澳大利亚国立大学出版社 · 马达加斯加语与婆罗洲巴里托河流域语言的亲缘",
+        "url": "https://press.anu.edu.au/downloads/press/p69411/mobile/ch04s02.html",
+        "sections": [
+          "section-7"
+        ]
+      },
+      {
+        "title": "联合国教科文组织 · 语言活力与代际传承",
+        "url": "https://ich.unesco.org/doc/src/00120-EN.pdf#page=10",
+        "sections": [
+          "section-8"
+        ]
+      }
+    ],
+    "china-city-environment": [
+      {
+        "title": "北京市政府 · 房山区的位置和地形",
+        "url": "https://www.beijing.gov.cn/renwen/bjgk/fsgk/sy/202604/t20260402_4573408.html",
+        "sections": [
+          "section-1",
+          "module-municipalities"
+        ]
+      },
+      {
+        "title": "北京市园林绿化局 · 房山区十渡一带的拒马河谷",
+        "url": "https://yllhj.beijing.gov.cn/ggfw/gyfjqyl/tj/2016sxbs/202206/t20220620_2746749.shtml",
+        "sections": [
+          "section-1",
+          "module-municipalities"
+        ]
+      },
+      {
+        "title": "北京市政府 · 门头沟区地形与永定河",
+        "url": "https://www.beijing.gov.cn/renwen/bjgk/mtggk/index.html",
+        "sections": [
+          "section-1",
+          "module-municipalities"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 上海防汛设施与雨水泵站",
+        "url": "https://swj.sh.gov.cn/swj-fxzz/20250913/1cdd1765b3294d948e77233116d3581d.html",
+        "sections": [
+          "module-municipalities",
+          "section-3"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 黄浦江高潮位与低洼地区防汛",
+        "url": "https://swj.sh.gov.cn/cmsres/93/93ca96d18ee14c0cb29c90f66c04fb82/61cd6708be11e1a562f023fedbffa744.pdf#page=2",
+        "sections": [
+          "module-municipalities",
+          "section-3"
+        ]
+      },
+      {
+        "title": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "module-municipalities"
+        ]
+      },
+      {
+        "title": "北京市水务局 · 丹江口来水和密云水库调蓄",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202412/t20241230_3976684.html",
+        "sections": [
+          "section-2",
+          "section-4"
+        ]
+      },
+      {
+        "title": "北京市水务局 · 京密引水渠的输水方向与九级泵站",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202606/t20260610_4693988.html",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "益阳市疾控中心 · 自来水厂的混凝、沉淀、过滤与消毒",
+        "url": "https://www.yiyang.gov.cn/sjkzx/4505/40973/content_1940138.html",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 雨水调蓄池运行维护导则（试行）",
+        "url": "https://swj.sh.gov.cn/cmsres/06/067f827777cc4fbb8621c86c9a7022bc/0976644512819e531cfe37c32b2b645c.pdf",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "北京市水务局 · 2024 年北京市水资源公报，再生水利用",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202504/P020250428362976968562.pdf",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "苏州市水务局 · 太湖金墅港水源地",
+        "url": "https://water.suzhou.gov.cn/slj/szs/202512/e3e1175cf2e04fd99aa9c8e69218c085.shtml",
+        "sections": [
+          "module-lake-region"
+        ]
+      },
+      {
+        "title": "无锡市政府 · 2007 年贡湖湾水源地事件及太湖治理",
+        "url": "https://www.wuxi.gov.cn/doc/2024/05/22/4332327.shtml",
+        "sections": [
+          "module-lake-region"
+        ]
+      },
+      {
+        "title": "中国科学院南京地理与湖泊研究所 · 太湖悬浮颗粒物与氮磷释放",
+        "url": "https://niglas.cas.cn/xwdt_1_1/yjjz/202511/t20251125_8016591.html",
+        "sections": [
+          "module-lake-region"
+        ]
+      },
+      {
+        "title": "江苏省水利厅 · 太湖流域治理与望虞河引水",
+        "url": "https://jswater.jiangsu.gov.cn/art/2025/7/9/art_54095_134.html",
+        "sections": [
+          "module-lake-region"
+        ]
+      },
+      {
+        "title": "北京市政府 · 京粮集团在东北等产地的粮食采购",
+        "url": "https://www.beijing.gov.cn/shipin/index.php?id=12364&option=spbj%2Cview",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "北京市农业农村局 · 2025 年北京菜篮子产品市场监测",
+        "url": "https://nyncj.beijing.gov.cn/nyj/sjfb/clz90/743906761/index.html",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "北京市发展改革委 · 张家口风电与张北输电通道",
+        "url": "https://fgw.beijing.gov.cn/gzdt/fgzs/mtbdx/bzwlxw/202307/t20230711_3160147.htm",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "上海市政府 · 长江集装箱支线与太仓至洋山的江海联运",
+        "url": "https://www.shanghai.gov.cn/cmsres/77/7763cc7f34b347ecb202b7f7a41ffd9e/60d8ff4e89167b8a245c55c4765c053e.pdf#page=2",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "广州市生态环境局 · 武江与浈江在韶关汇合为北江",
+        "url": "https://sthjj.gz.gov.cn/hbyd/zjhjb/content/post_9577197.html",
+        "sections": [
+          "module-province-background"
+        ]
+      }
+    ],
+    "world-regional-comparison": [
+      {
+        "title": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "world-regional-comparison-section-2",
+          "world-regional-comparison-module-broad-regions",
+          "world-regional-comparison-module-countries"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国人居署 · 《非洲城市状况》2008 年版，内罗毕的地理位置",
+        "url": "https://digitallibrary.un.org/record/781587/files/The%2520State%2520of%2520the%2520African%2520Cities%2520Report%25202008.pdf#page=140",
+        "sections": [
+          "world-regional-comparison-section-1",
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "湄公河委员会 · 灌溉与湄公河三角洲旱季水稻种植",
+        "url": "https://www.mrcmekong.org/wp-content/uploads/2022/12/Guidance-for-Improving-Irrigation-Systems-to-Address-Climate-Change-and-Food-Security.pdf#page=25",
+        "sections": [
+          "part-world-regional-comparison",
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 越南南北两大稻作区与湄公河洪水",
+        "url": "https://science.nasa.gov/earth/earth-observatory/flooding-on-the-mekong-river-13982/",
+        "sections": [
+          "part-world-regional-comparison"
+        ],
+        "existing": true
+      },
+      {
+        "title": "英国气象局 · 大西洋西风对英国冬季气候的影响",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons/winter/factors-that-influence-uk-winters",
+        "sections": [
+          "world-regional-comparison-section-2",
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 白尼罗河和青尼罗河在喀土穆汇合",
+        "url": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "sections": [
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 塔纳湖与埃塞俄比亚高原的青尼罗河水源",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-tana-and-the-ethiopian-highlands-148549/",
+        "sections": [
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国数字图书馆 · 阿联酋饮用水与城市供水中的海水淡化",
+        "url": "https://digitallibrary.un.org/record/3866687/files/UAE_SDGs_Report_Full_English.pdf#page=40",
+        "sections": [
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "世界银行 · 尼日利亚的气候与沿海雨季",
+        "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/2021-07/15918-WB_Nigeria%20Country%20Profile-WEB.pdf#page=9",
+        "sections": [
+          "world-regional-comparison-module-broad-regions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 冬季风与日本海、太平洋两侧的降雪差异",
+        "url": "https://ds.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_japan.html",
+        "sections": [
+          "world-regional-comparison-module-countries"
+        ],
+        "existing": true
+      },
+      {
+        "title": "巴西地理统计局 · 2024 年 12 月农作物生产调查，各州粮食产量",
+        "url": "https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/42a86ef6d8cbdb0a25e13cdc830799e6.pdf#page=6",
+        "sections": [
+          "world-regional-comparison-module-countries"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 北部季风与热带雨季",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "sections": [
+          "world-regional-comparison-module-countries"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新南威尔士州政府 · 大分水岭西侧的小麦种植带",
+        "url": "https://www.dpird.nsw.gov.au/dpi/climate/climate-vulnerability-assessment/broadacre-cropping/dryland-and-irrigated-wheat",
+        "sections": [
+          "world-regional-comparison-module-countries"
+        ],
+        "existing": true
+      },
+      {
+        "title": "鹿特丹港务局 · 连接欧洲腹地的内河航运",
+        "url": "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+        "sections": [
+          "world-regional-comparison-module-broad-regions",
+          "world-regional-comparison-section-3",
+          "world-regional-comparison-section-4"
+        ],
+        "existing": true
+      },
+      {
+        "title": "莱茵河航运中央委员会 · 枯水对航行与载货的影响",
+        "url": "https://www.ccr-zkr.org/en/low-water",
+        "sections": [
+          "world-regional-comparison-section-3",
+          "world-regional-comparison-section-4"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国能源信息署 · 世界油运通道与波斯湾通往东亚、欧洲的航线",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "sections": [
+          "world-regional-comparison-module-broad-regions",
+          "world-regional-comparison-section-4"
+        ],
+        "existing": true
+      },
+      {
+        "title": "西澳大利亚州交通部门 · 2024–2025 财年港口出口与目的地",
+        "url": "https://www.transport.wa.gov.au/getmedia/ba9576d0-ca47-4f58-a2bc-8b33922dbc62/DTMI_WAPortsInfographic26.pdf#page=2",
+        "sections": [
+          "world-regional-comparison-section-4"
+        ],
+        "existing": true
+      },
+      {
+        "title": "冰岛气象局 · 北大西洋对冰岛冬季气候的影响",
+        "url": "https://en.vedur.is/weather/climate_in_iceland",
+        "sections": [
+          "world-regional-comparison-section-2"
+        ],
+        "existing": true
+      }
+    ],
+    "world-continents": [
+      {
+        "title": "英国南极调查局 · 2026 年南极洲面积、海拔和冰厚对照",
+        "url": "https://www.bas.ac.uk/wp-content/uploads/2026/05/Antarctic-factsheet_A4_Feb26-1.pdf",
+        "sections": [
+          "continents-overview",
+          "antarctica"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "africa",
+          "north-america",
+          "south-america",
+          "europe",
+          "oceania"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 鄂毕河和叶尼塞河流向喀拉海",
+        "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/",
+        "sections": [
+          "asia"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 雅鲁藏布江在喜马拉雅山东端的大拐弯",
+        "url": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/",
+        "sections": [
+          "asia"
+        ],
+        "existing": true
+      },
+      {
+        "title": "湄公河委员会 · 灌溉与湄公河三角洲旱季水稻种植",
+        "url": "https://www.mrcmekong.org/wp-content/uploads/2022/12/Guidance-for-Improving-Irrigation-Systems-to-Address-Climate-Change-and-Food-Security.pdf#page=25",
+        "sections": [
+          "asia"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国人居署 · 《非洲城市状况》2008 年版，内罗毕的地理位置",
+        "url": "https://digitallibrary.un.org/record/781587/files/The%2520State%2520of%2520the%2520African%2520Cities%2520Report%25202008.pdf#page=140",
+        "sections": [
+          "africa"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 白尼罗河和青尼罗河在喀土穆汇合",
+        "url": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "sections": [
+          "africa"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 塔纳湖与埃塞俄比亚高原的青尼罗河水源",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-tana-and-the-ethiopian-highlands-148549/",
+        "sections": [
+          "africa"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 本格拉寒流和纳米布沙漠沿海的雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/namibia-3464/",
+        "sections": [
+          "africa"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 北美大平原的水汽来源",
+        "url": "https://pubs.usgs.gov/fs//fs-0059-99/",
+        "sections": [
+          "north-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家海洋和大气管理局 · 五大湖的冰川成因",
+        "url": "https://noaa.gov/education/resource-collections/freshwater/great-lakes-ecoregion",
+        "sections": [
+          "north-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 亚马孙盆地的水汽和雨季",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-amazons-seasonal-secret/",
+        "sections": [
+          "south-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 马莫雷河的河弯移动和牛轭湖",
+        "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+        "sections": [
+          "south-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 秘鲁海岸低云与地形",
+        "url": "https://science.nasa.gov/earth/earth-observatory/ocean-clouds-meet-peru-83796/",
+        "sections": [
+          "south-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 阿塔卡马沙漠、寒流与安第斯山脉",
+        "url": "https://science.nasa.gov/earth/earth-observatory/rare-snowfall-in-the-atacama-desert-154562/",
+        "sections": [
+          "south-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 横贯南极山脉的冰面与高山",
+        "url": "https://science.nasa.gov/earth/earth-observatory/taking-measure-of-antarctic-terrain-144367/",
+        "sections": [
+          "antarctica"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚南极计划 · 沿海和内陆高原的积雪水当量",
+        "url": "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/",
+        "sections": [
+          "antarctica"
+        ],
+        "existing": true
+      },
+      {
+        "title": "AntarcticGlaciers.org · 从粒雪压实成冰的过程和时间",
+        "url": "https://www.antarcticglaciers.org/glacier-processes/mass-balance/firn-and-firn-aquifers/",
+        "sections": [
+          "antarctica"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家冰雪数据中心 · 冰架形成、崩解及对冰流的阻挡",
+        "url": "https://nsidc.org/learn/parts-cryosphere/ice-shelves/quick-facts-about-ice-shelves",
+        "sections": [
+          "continents-overview",
+          "antarctica"
+        ],
+        "existing": true
+      },
+      {
+        "title": "英国气象局 · 大西洋西风对英国冬季气候的影响",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons/winter/factors-that-influence-uk-winters",
+        "sections": [
+          "europe"
+        ],
+        "existing": true
+      },
+      {
+        "title": "鹿特丹港务局 · 连接欧洲腹地的内河航运",
+        "url": "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+        "sections": [
+          "europe"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 北部季风与热带雨季",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "sections": [
+          "oceania"
+        ],
+        "existing": true
+      },
+      {
+        "title": "太平洋区域环境规划署资料库 · 太平洋海岛的地下淡水与干旱",
+        "url": "https://library.sprep.org/sites/default/files/746.pdf#page=64",
+        "sections": [
+          "oceania"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 珊瑚岛的淡水透镜体与海水影响",
+        "url": "https://cmgds.marine.usgs.gov/data/walrus/atolls/definitions.html",
+        "sections": [
+          "oceania"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 塔克拉玛干沙漠南缘的和田绿洲与冰雪融水",
+        "url": "https://science.nasa.gov/earth/earth-observatory/spring-greening-in-the-taklamakan-desert-146660/",
+        "sections": [
+          "asia"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 河弯侵蚀、沉积与牛轭湖的形成",
+        "url": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-congaree-national-park",
+        "sections": [
+          "south-america"
+        ],
+        "existing": true
+      },
+      {
+        "title": "南极条约秘书处 · 科学研究与国际合作",
+        "url": "https://www.ats.aq/e/science.html",
+        "sections": [
+          "antarctica"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测 · 瓦胡岛迎风坡和背风坡的云雨差异",
+        "url": "https://science.nasa.gov/earth/earth-observatory/honolulu-and-waikiki-1979/",
+        "sections": [
+          "oceania"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA · 新几内亚岛的高山",
+        "url": "https://science.nasa.gov/earth/glaciers-in-the-tropics-but-not-for-long/",
+        "sections": [
+          "oceania"
+        ],
+        "existing": true
+      }
+    ],
+    "transport-trade": [
+      {
+        "title": "重庆市政府口岸物流办 · 重庆港至宁波舟山港的江海直达运输",
+        "url": "https://zfkawlb.cq.gov.cn/ztzl/yshj/202606/t20260605_15733431_wap.html",
+        "sections": [
+          "part-china-transport",
+          "china-transport-module-inland-water"
+        ]
+      },
+      {
+        "title": "交通运输部 · 重庆至宁波舟山港集装箱铁水联运线路",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/syj/202510/P020251030612919870942.pdf#page=17",
+        "sections": [
+          "part-china-transport",
+          "china-transport-module-inland-water"
+        ]
+      },
+      {
+        "title": "郑州市人民政府 · 郑州普速铁路与高铁枢纽",
+        "url": "https://www.zhengzhou.gov.cn/news1/9400954.jhtml",
+        "sections": [
+          "china-transport-module-land",
+          "china-transport-section-3"
+        ]
+      },
+      {
+        "title": "国家铁路局 · 在郑州北站完成编组的货物列车",
+        "url": "https://www.nra.gov.cn/xwzx/tpsp/tpxx/202302/t20230228_339841.shtml",
+        "sections": [
+          "china-transport-module-land",
+          "china-transport-section-3"
+        ]
+      },
+      {
+        "title": "联合国贸发会议 · 全球货物贸易中海运的份额与口径",
+        "url": "https://unctad.org/news/shipping-data-unctad-releases-new-seaborne-trade-statistics",
+        "sections": [
+          "part-world-sea-connections"
+        ]
+      },
+      {
+        "title": "苏伊士运河管理局 · 经苏伊士运河与好望角的港间海程表",
+        "url": "https://www.suezcanal.gov.eg/English/About/Pages/WhySuezCanal.aspx",
+        "sections": [
+          "world-sea-connections-section-2",
+          "world-sea-connections-section-3"
+        ]
+      },
+      {
+        "title": "NASA 地球观测站 · 苏伊士运河通航与扩建",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-new-suez-canal-87948/",
+        "sections": [
+          "world-sea-connections-module-module-2",
+          "world-sea-connections-section-2"
+        ]
+      },
+      {
+        "title": "美国国家海洋和大气管理局 · 海里和节的定义",
+        "url": "https://oceanservice.noaa.gov/facts/nautical-mile-knot.html",
+        "sections": [
+          "world-sea-connections-section-2",
+          "world-sea-connections-section-3"
+        ]
+      },
+      {
+        "title": "巴拿马运河管理局 · 加通湖与查格雷斯河上的水坝",
+        "url": "https://pancanal.com/wp-content/uploads/2021/08/annual-report-2007-1.pdf#page=37",
+        "sections": [
+          "world-sea-connections-module-module-3",
+          "world-transport-trade-module-barriers"
+        ]
+      },
+      {
+        "title": "巴拿马运河管理局 · 原有船闸的位置、数量和设计",
+        "url": "https://pancanal.com/en/design-of-the-locks/",
+        "sections": [
+          "world-sea-connections-module-module-3"
+        ]
+      },
+      {
+        "title": "巴拿马运河管理局 · 2016 年扩建航道通航",
+        "url": "https://pancanal.com/en/discover-the-expanded-canal/",
+        "sections": [
+          "world-sea-connections-module-module-3"
+        ]
+      },
+      {
+        "title": "巴拿马运河管理局 · 新船闸的三级闸室和节水池",
+        "url": "https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/",
+        "sections": [
+          "world-sea-connections-module-module-3"
+        ]
+      },
+      {
+        "title": "云南省交通运输厅 · 鲜切花的空运保障",
+        "url": "https://jtyst.yn.gov.cn/html/2026/xingyexinwen_0521/3137083.html",
+        "sections": [
+          "china-transport-section-1"
+        ]
+      },
+      {
+        "title": "福建省政府 · 江船和海船的吃水与抗风浪要求",
+        "url": "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/hyjj/202310/t20231014_6273242.htm",
+        "sections": [
+          "china-transport-module-inland-water"
+        ]
+      },
+      {
+        "title": "江苏省交通运输厅 · 苏北运河承担的煤炭、建材运输",
+        "url": "https://jtyst.jiangsu.gov.cn/art/2024/12/24/art_41904_11454870.html",
+        "sections": [
+          "china-transport-module-inland-water"
+        ]
+      },
+      {
+        "title": "天津经开区 · 天津港大港港区航道的回淤和疏浚",
+        "url": "https://www.teda.gov.cn/contents/21/27936.html",
+        "sections": [
+          "china-transport-module-ports"
+        ]
+      },
+      {
+        "title": "鹿特丹港务局 · 铁矿石码头和莱茵河推驳船队",
+        "url": "https://www.portofrotterdam.com/en/logistics/cargo/dry-bulk/iron-ore",
+        "sections": [
+          "world-transport-trade-section-3",
+          "world-transport-trade-module-ports"
+        ]
+      },
+      {
+        "title": "鹿特丹港务局 · 原油储存、加工与输送",
+        "url": "https://www.portofrotterdam.com/en/logistics/cargo/liquid-bulk/crude-oil",
+        "sections": [
+          "world-transport-trade-module-ports"
+        ]
+      },
+      {
+        "title": "三门峡市人民政府 · 豫西铁路和陇海线",
+        "url": "https://www.smx.gov.cn/4210/615635136/766450.html",
+        "sections": [
+          "china-transport-section-2"
+        ]
+      },
+      {
+        "title": "美国能源信息署 · 马六甲海峡及绕行印度尼西亚群岛的航路",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+        "sections": [
+          "world-sea-connections-section-1",
+          "world-transport-trade-module-strait"
+        ]
+      },
+      {
+        "title": "NASA · The Strait of Gibraltar",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-strait-of-gibraltar-151478/",
+        "sections": [
+          "world-sea-connections-section-3"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Panama Canal Authority · History and how the canal works",
+        "url": "https://pancanal.com/en/history-of-the-panama-canal/",
+        "sections": [
+          "world-sea-connections-section-3"
+        ],
+        "existing": true
+      }
+    ],
+    "china-regions": [
+      {
+        "title": "Beck 等 · V3 版 1991—2020 年逐月格网气温和降水",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "part-china-regions",
+          "china-regions-section-1",
+          "china-regions-section-2",
+          "china-regions-module-south",
+          "china-regions-module-northwest",
+          "china-regions-module-xilingol-pasture",
+          "china-north-south-section-2",
+          "china-north-south-section-3",
+          "china-north-south-module-south"
+        ]
+      },
+      {
+        "title": "北京市农业农村局 · 冬小麦的返青、起身和拔节期管理",
+        "url": "https://nyncj.beijing.gov.cn/nyj/zwgk/ztgk/nyjstgqk/436305678/index.html",
+        "sections": [
+          "china-regions-section-2",
+          "china-north-south-section-3"
+        ]
+      },
+      {
+        "title": "北京市人民政府 · 京郊冬小麦成熟与夏收季节",
+        "url": "https://www.beijing.gov.cn/ywdt/gzdt/202405/t20240529_3698392.html",
+        "sections": [
+          "china-regions-section-2",
+          "china-north-south-module-north"
+        ]
+      },
+      {
+        "title": "广西人大网 · 龙胜龙脊梯田的灌溉水源",
+        "url": "https://www.gxrd.gov.cn/html/art184455.html",
+        "sections": [
+          "china-regions-module-south"
+        ]
+      },
+      {
+        "title": "西藏自治区农业农村厅 · 藏中南河谷农业区和藏北牧区",
+        "url": "https://njhs.moa.gov.cn/qcjxhtjxd/202304/t20230410_6424928.htm",
+        "sections": [
+          "china-regions-module-plateau"
+        ]
+      },
+      {
+        "title": "湖北省自然资源厅 · 江汉平原四月的油菜田",
+        "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202604/t20260415_5915096.shtml",
+        "sections": [
+          "part-china-regions",
+          "china-regions-module-south"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 圩区排涝与河网布局",
+        "url": "https://swj.sh.gov.cn/cmsres/99/992cbce4ba2642c3967d88333026eca1/c023e713ac1a9ff924a1f925b2ccd1a8.pdf#page=10",
+        "sections": [
+          "china-regions-module-south"
+        ]
+      },
+      {
+        "title": "锡林郭勒盟 · 秋季打草与牲畜越冬",
+        "url": "https://www.wlgglq.gov.cn/wlgglq/ywdt44/mnyw/2025090910501610184/index.html",
+        "sections": [
+          "china-regions-module-xilingol-pasture"
+        ]
+      },
+      {
+        "title": "中国科学院地理资源所 · 雅鲁藏布大峡谷",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "sections": [
+          "china-regions-section-3"
+        ]
+      },
+      {
+        "title": "汉中市经济合作局 · 秦岭与汉中的气候",
+        "url": "https://jhj.hanzhong.gov.cn/hzjhjwz/zrdl/201506/t20150618_210836.shtml",
+        "sections": [
+          "china-north-south-section-1",
+          "china-north-south-module-mountain"
+        ]
+      },
+      {
+        "title": "广东省农业农村厅 · 早稻、晚稻的熟期与种植安排",
+        "url": "https://www.heyuan.gov.cn/hysnyj/gkmlpt/content/0/617/post_617273.html",
+        "sections": [
+          "china-north-south-module-south",
+          "china-north-south-section-4"
+        ]
+      },
+      {
+        "title": "湛江市农业农村局 · 雷州半岛的早稻、晚稻和马铃薯轮作",
+        "url": "https://nyncj.zhanjiang.gov.cn/xwzx/content/post_1156027.html",
+        "sections": [
+          "china-north-south-module-south"
+        ]
+      }
+    ],
+    "china-rivers": [
+      {
+        "title": "济宁市自然资源和规划局 · 中国河流的内外流分类与入海去向",
+        "url": "https://nrp.jining.gov.cn/art/2020/6/29/art_60669_2562739.html",
+        "sections": [
+          "part-china-rivers",
+          "china-rivers-module-gorges"
+        ]
+      },
+      {
+        "title": "昌都市人民政府 · 澜沧江、怒江和金沙江水系",
+        "url": "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml",
+        "sections": [
+          "part-china-rivers",
+          "china-rivers-module-southern"
+        ]
+      },
+      {
+        "title": "新疆维吾尔自治区水利厅 · 塔里木河生态输水与恢复",
+        "url": "https://slt.xinjiang.gov.cn/xjslt/c114431/202311/3554ce296a6c424e908082053ee5e588.shtml",
+        "sections": [
+          "part-china-rivers",
+          "china-rivers-module-northeast-inland"
+        ]
+      },
+      {
+        "title": "广东省交通运输厅 · 西江、北江、东江与珠江三角洲河网",
+        "url": "https://td.gd.gov.cn/attachment/0/212/212144/2621989.pdf#page=18",
+        "sections": [
+          "china-rivers-module-southern"
+        ]
+      },
+      {
+        "title": "国家林业和草原局西北院 · 青海湖 1964 至 2022 年的水面面积和水位变化",
+        "url": "https://www.forestry.gov.cn/c/xby/ynyw/571694.jhtml",
+        "sections": [
+          "china-lakes-module-closed"
+        ]
+      },
+      {
+        "title": "中国科学院新疆分院 · 塔里木河流域的山区水源与绿洲用水",
+        "url": "https://www.xjb.cas.cn/gbxwdt/gbcmsj/202308/t20230814_6859238.html",
+        "sections": [
+          "china-rivers-module-northeast-inland"
+        ]
+      },
+      {
+        "title": "外交部 · 澜沧江—湄公河沿岸六国与上下游河名",
+        "url": "https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/qz2018lmzhdsljx_691954/bjzl_691960/201803/t20180322_9279100.shtml",
+        "sections": [
+          "part-china-rivers",
+          "china-rivers-module-southern"
+        ]
+      },
+      {
+        "title": "威海市发展改革委转载 · 黄河小浪底水利枢纽运行后的下游主河槽变化",
+        "url": "https://fgw.weihai.gov.cn/art/2024/10/8/art_4178_5007108.html",
+        "sections": [
+          "china-rivers-module-large-rivers",
+          "china-rivers-section-4"
+        ]
+      },
+      {
+        "title": "江苏省委新闻网 · 太湖的湿地修复、入河排污治理与清淤",
+        "url": "https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202208/t20220801_7638778.shtml",
+        "sections": [
+          "china-lakes-section-4",
+          "china-lakes-module-shallow-network"
+        ]
+      },
+      {
+        "title": "四川省政府 · 宜宾历史文化名城保护规划说明书，长江分段名称",
+        "url": "https://www.sc.gov.cn/10462/10778/10876/2023/1/16/1235a74c94284404979250f4308dabec/files/%E5%AE%9C%E5%AE%BE%E5%B8%82%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E5%90%8D%E5%9F%8E%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92-%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf#page=21",
+        "sections": [
+          "part-china-water-journey",
+          "china-water-journey-section-1"
+        ]
+      },
+      {
+        "title": "中国科学院青藏高原研究所 · 第三极地区径流监测及长江源区冰雪融水贡献估算",
+        "url": "https://www.cas.cn/cm/202106/t20210602_4790988.shtml",
+        "sections": [
+          "china-water-journey-module-headwaters"
+        ]
+      },
+      {
+        "title": "中国地质调查局 · 长江三峡峭壁与河流下切",
+        "url": "https://www.cgs.gov.cn/kpzs/202512/t20251206_845907.html",
+        "sections": [
+          "china-water-journey-section-2"
+        ]
+      },
+      {
+        "title": "南京市地方志工作办公室 · 南京潮水位站",
+        "url": "https://dfz.nanjing.gov.cn/gzdt/202408/t20240830_4753193.html",
+        "sections": [
+          "china-water-journey-section-4",
+          "china-water-journey-module-estuary"
+        ]
+      },
+      {
+        "title": "上海市政府 · 崇明岛的成陆过程与岸滩湿地",
+        "url": "https://www.shanghai.gov.cn/cmsres/27/27d2c91c06aa4360bbedcb76d07b9e32/884f49ff94ef0a0dca6ef67f03eec182.pdf#page=15",
+        "sections": [
+          "china-water-journey-section-4"
+        ]
+      },
+      {
+        "title": "NASA 地球观测站 · 2024 年 2 月江苏近海卫星影像及冬季泥沙扩散",
+        "url": "https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/",
+        "sections": [
+          "china-water-journey-section-4"
+        ]
+      },
+      {
+        "title": "上海市崇明区水利规划征求意见稿 · 长江口的分汊与潮汐",
+        "url": "https://www.shcm.gov.cn/shcm/92d53057-0dda-49a4-8228-e601d2d59c7c/60afd932-a941-4415-a08e-40e0ce0fd3ec/%E5%B4%87%E6%98%8E%E5%8C%BA%E6%B0%B4%E5%88%A9%E8%A7%84%E5%88%92%E6%96%87%E6%9C%AC%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%29%281%29.pdf#page=8",
+        "sections": [
+          "china-water-journey-module-estuary"
+        ]
+      },
+      {
+        "title": "水利部太湖流域管理局 · 2022 年太湖流域及东南诸河水资源公报",
+        "url": "https://www.tba.gov.cn/slbthlyglj/thyw/content/bd64b98e-8425-4e25-9b83-7178fb0de5b4.html",
+        "sections": [
+          "china-water-journey-module-estuary"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 青草沙水源地 2022 年夏季咸潮和应对措施",
+        "url": "https://swj.sh.gov.cn/cmsres/5a/5aede6613a7346c69e9d6b4d7728bee8/d8574e112bc6507f6266f338789c7870.pdf#page=12",
+        "sections": [
+          "china-water-journey-module-estuary"
+        ]
+      }
+    ],
+    "china-terrain": [
+      {
+        "title": "生态环境部 · 中国地势的三级阶梯与海拔分布",
+        "url": "https://www.mee.gov.cn/xxgk/hjyw/202312/W020231229717234502302.pdf#page=9",
+        "sections": [
+          "part-china-relief-steps",
+          "china-relief-steps-section-1",
+          "china-relief-steps-section-2",
+          "china-relief-steps-module-high-plateau",
+          "china-relief-steps-module-plateaus-basins",
+          "china-relief-steps-module-eastern-lowlands"
+        ]
+      },
+      {
+        "title": "泰安市林业局 · 泰山国家森林公园，玉皇顶海拔",
+        "url": "https://lyj.taian.gov.cn/art/2019/4/18/art_47483_5432880.html",
+        "sections": [
+          "china-relief-steps-section-2"
+        ]
+      },
+      {
+        "title": "云南党史网 · 云南石鼓镇附近金沙江的转向",
+        "url": "https://www.ynds.yn.gov.cn/html/dangshiyanjiu/2016/10/22/680462a0-eea3-40d1-9676-3d4eeb8bfaf6.html",
+        "sections": [
+          "china-relief-steps-section-3"
+        ]
+      },
+      {
+        "title": "美国国家气象局 · 上升空气的干绝热和湿绝热递减率",
+        "url": "https://forecast.weather.gov/glossary.php?word=lapse+rate",
+        "sections": [
+          "china-mountain-ranges-section-3",
+          "china-plateaus-section-3"
+        ]
+      },
+      {
+        "title": "英国气象局 · 迎风坡的凝结与越山气流的下沉增温",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+        "sections": [
+          "china-mountain-ranges-section-3"
+        ]
+      },
+      {
+        "title": "外交部 · 中国与尼泊尔共同公布珠穆朗玛峰雪面高程",
+        "url": "https://www.fmprc.gov.cn/wjdt_674879/wjbxw_674885/202012/t20201208_7785457.shtml",
+        "sections": [
+          "china-mountain-ranges-module-plateau-edge"
+        ]
+      },
+      {
+        "title": "湖南省林业局 · 天山北坡雪岭云杉林的垂直分布",
+        "url": "https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2612836.html",
+        "sections": [
+          "china-mountain-ranges-module-inland"
+        ]
+      },
+      {
+        "title": "张掖市林草局 · 河西走廊三大内陆河的水源",
+        "url": "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842_ghb.html",
+        "sections": [
+          "part-china-mountain-ranges",
+          "china-mountain-ranges-module-inland"
+        ]
+      },
+      {
+        "title": "甘肃人大网 · 党河流域的补给和敦煌绿洲用水",
+        "url": "https://www.gsrdw.gov.cn/html/2018/yjjy_0125/16737.html",
+        "sections": [
+          "china-mountain-ranges-module-inland"
+        ]
+      },
+      {
+        "title": "中国科学院转载 · 大兴安岭西麓的林草交错带",
+        "url": "https://www.cas.cn/cm/202109/t20210928_4807426.shtml",
+        "sections": [
+          "part-china-mountain-ranges",
+          "china-mountain-ranges-module-transition"
+        ]
+      },
+      {
+        "title": "西藏自治区科技厅 · 喜马拉雅山的三叠纪海相沉积与鱼龙化石",
+        "url": "https://sti.xizang.gov.cn/xwzx/qnkjdt/202406/t20240606_420299.html",
+        "sections": [
+          "china-mountain-ranges-section-2"
+        ]
+      },
+      {
+        "title": "中国地质调查局 · 秦岭、祁连山与昆仑山结合部的多期造山过程",
+        "url": "https://www.cgs.gov.cn/ywdt/dwdt/201908/t20190801_831016.html",
+        "sections": [
+          "china-mountain-ranges-module-plateau-edge"
+        ]
+      },
+      {
+        "title": "中国科学院 · 季风爆发前喜马拉雅山南坡的水汽输送",
+        "url": "https://www.cas.cn/syky/202406/t20240619_5022051.shtml",
+        "sections": [
+          "part-china-mountain-ranges",
+          "china-mountain-ranges-section-3"
+        ]
+      },
+      {
+        "title": "Beck 等 · V3 版 1991—2020 年逐月格网气温和降水",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "china-plateaus-section-3",
+          "china-plateaus-module-loess",
+          "china-plateaus-module-inner-mongolia",
+          "china-plateaus-module-yunnan-guizhou",
+          "part-china-basins",
+          "china-basins-section-2",
+          "china-basins-module-tarim",
+          "china-basins-module-junggar",
+          "china-basins-module-qaidam",
+          "china-basins-module-sichuan",
+          "part-china-plains",
+          "china-plains-section-2",
+          "china-plains-module-north",
+          "china-plains-module-northeast"
+        ]
+      },
+      {
+        "title": "西藏自治区农业农村厅 · 雅鲁藏布江等高原河谷的农业",
+        "url": "https://njhs.moa.gov.cn/qcjxhtjxd/202304/t20230410_6424928.htm",
+        "sections": [
+          "china-plateaus-section-4"
+        ]
+      },
+      {
+        "title": "NASA 地球观测站 · 2008 年 12 月 18 日的青藏高原南部卫星影像",
+        "url": "https://science.nasa.gov/earth/earth-observatory/tibet-36252/",
+        "sections": [
+          "china-plateaus-module-qinghai-tibet"
+        ]
+      },
+      {
+        "title": "中国科学院地质地球所 · 藏南拉萨地块的地壳厚度",
+        "url": "https://igg.cas.cn/xwzx/yjcg/201209/t20120907_3639973.html",
+        "sections": [
+          "china-plateaus-module-qinghai-tibet"
+        ]
+      },
+      {
+        "title": "中国科学院地理资源所 · 雅鲁藏布大峡谷",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "sections": [
+          "china-plateaus-module-qinghai-tibet"
+        ]
+      },
+      {
+        "title": "靖边新闻网 · 绥德试验区的梯田、沟坡植被和淤地坝",
+        "url": "https://www.jbxc.gov.cn/xwjj/ssxw/1805941855871938562.html",
+        "sections": [
+          "china-plateaus-module-loess"
+        ]
+      },
+      {
+        "title": "中国地质调查局 · 乌蒙山区云贵交界处的地表径流和地下水",
+        "url": "https://www.cgs.gov.cn/ywdt/dwdt/201906/t20190617_830814.html",
+        "sections": [
+          "china-plateaus-section-1",
+          "china-plateaus-section-2",
+          "china-plateaus-module-yunnan-guizhou"
+        ]
+      },
+      {
+        "title": "Mapzen、Tilezen · Terrarium 地形瓦片和高程资料",
+        "url": "https://registry.opendata.aws/terrain-tiles/",
+        "sections": [
+          "part-china-relief-steps",
+          "china-relief-steps-section-4"
+        ]
+      },
+      {
+        "title": "中国科学院地质地球所 · 青藏高原东缘与龙门山",
+        "url": "https://www.igg.cas.cn/xwzx/yjcg/201603/t20160316_4551315.html",
+        "sections": [
+          "part-china-relief-steps"
+        ]
+      },
+      {
+        "title": "六安市林业局 · 大别山与江淮分水岭",
+        "url": "https://lyj.luan.gov.cn/public/6608341/10277277.html",
+        "sections": [
+          "part-china-relief-steps",
+          "china-relief-steps-section-4"
+        ]
+      },
+      {
+        "title": "云南人大网 · 昆明城区所在的滇池坝子",
+        "url": "https://www.ynrd.gov.cn/html/2023/daibiaofengcai_0614/22799.html",
+        "sections": [
+          "china-plateaus-section-4"
+        ]
+      },
+      {
+        "title": "中国科学院地理资源所 · 塔里木盆地面积及地貌分带",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692553.html",
+        "sections": [
+          "part-china-basins",
+          "china-basins-section-4",
+          "china-basins-module-tarim"
+        ]
+      },
+      {
+        "title": "新疆维吾尔自治区水利厅 · 塔里木河生态输水与恢复",
+        "url": "https://slt.xinjiang.gov.cn/xjslt/c114431/202311/3554ce296a6c424e908082053ee5e588.shtml",
+        "sections": [
+          "china-basins-section-1",
+          "china-basins-module-tarim"
+        ]
+      },
+      {
+        "title": "中国科学院新疆分院 · 塔里木河流域的山区水源与绿洲用水",
+        "url": "https://www.xjb.cas.cn/gbxwdt/gbcmsj/202308/t20230814_6859238.html",
+        "sections": [
+          "china-mountain-ranges-module-inland",
+          "china-basins-section-2",
+          "china-basins-module-tarim"
+        ]
+      },
+      {
+        "title": "国家林业和草原局 · 古尔班通古特沙漠的水分和植被",
+        "url": "https://www.forestry.gov.cn/lyj/1/hmgzdt/20260519/671469.html",
+        "sections": [
+          "part-china-basins",
+          "china-basins-module-junggar"
+        ]
+      },
+      {
+        "title": "国家林业局 · 国家沙漠公园发展规划，古尔班通古特沙漠的春季植物",
+        "url": "https://www.forestry.gov.cn/uploadfile/main/2016-10/file/2016-10-10-eba250343a044284a53750beec6d4cfa.pdf#page=33",
+        "sections": [
+          "china-basins-module-junggar"
+        ]
+      },
+      {
+        "title": "中国科学院青海盐湖研究所 · 内陆盐湖的形成",
+        "url": "https://isl.cas.cn/kxcbn/kpwz/200906/t20090609_6796777.html",
+        "sections": [
+          "china-basins-section-3",
+          "china-basins-module-qaidam"
+        ]
+      },
+      {
+        "title": "中国科学院地理资源所 · 风力吹蚀形成的雅丹丘陵",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692567.html",
+        "sections": [
+          "china-basins-module-qaidam"
+        ]
+      },
+      {
+        "title": "青海省贵南县政府 · 察尔汗盐湖与万丈盐桥",
+        "url": "https://www.guinan.gov.cn/lnb/zc1__zwgk/zc/aztfl/smhgly/content_18609304",
+        "sections": [
+          "part-china-basins",
+          "china-basins-module-qaidam"
+        ]
+      },
+      {
+        "title": "中国科学院 · 东北典型黑土成土起始年代研究",
+        "url": "https://www.cas.cn/syky/202308/t20230817_4964348.shtml",
+        "sections": [
+          "china-plains-module-northeast"
+        ]
+      },
+      {
+        "title": "中国科学院地质地球所 · 风尘加积与东北黑土主要发育期",
+        "url": "https://igg.cas.cn/xwzx/gzjz/202601/t20260108_8098977.html",
+        "sections": [
+          "china-plains-module-northeast"
+        ]
+      },
+      {
+        "title": "中国科学院地理资源所 · 东北黑土区耕地侵蚀与秸秆覆盖",
+        "url": "https://igsnrr.cas.cn/sourcedb/zw/lw/202504/t20250409_7591763.html",
+        "sections": [
+          "china-plains-module-northeast"
+        ]
+      },
+      {
+        "title": "北京市水务局 · 华北治理区 2020 至 2025 年的地下水位变化",
+        "url": "https://swj.beijing.gov.cn/swdt/ztzl/sstxczl/sstzx/202601/t20260123_4459742.html",
+        "sections": [
+          "china-plains-module-north"
+        ]
+      },
+      {
+        "title": "湖北省天门市政府 · 2026 年 5 月沉湖五七泵站的自流排水与抽排",
+        "url": "https://www.tianmen.gov.cn/zwgk/bmhxzxxgkml/bm/sslhhbj/zfxxgk/fdzdgknr/gzdt/202605/t20260521_5940889.shtml",
+        "sections": [
+          "china-plains-section-3",
+          "china-plains-section-4",
+          "china-plains-module-yangtze"
+        ]
+      },
+      {
+        "title": "湖北省自然资源厅 · 江汉平原四月的油菜田",
+        "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202604/t20260415_5915096.shtml",
+        "sections": [
+          "part-china-plains"
+        ]
+      },
+      {
+        "title": "北京市农业农村局 · 冬小麦返青和拔节期的灌溉",
+        "url": "https://nyncj.beijing.gov.cn/nyj/zwgk/ztgk/nyjstgqk/436305678/index.html",
+        "sections": [
+          "part-china-plains",
+          "china-plains-section-2",
+          "china-plains-module-north"
+        ]
+      }
+    ],
+    "earth-hazards": [
+      {
+        "title": "pubs.usgs.gov · fs 2004 3072",
+        "url": "https://pubs.usgs.gov/fs/2004/3072/fs-2004-3072.html",
+        "sections": [
+          "section-2"
+        ],
+        "existing": true
+      },
+      {
+        "title": "undrr.org · disaster risk",
+        "url": "https://www.undrr.org/terminology/disaster-risk",
+        "sections": [
+          "section-1"
+        ],
+        "existing": true
+      },
+      {
+        "title": "usgs.gov · floods and recurrence intervals",
+        "url": "https://www.usgs.gov/water-science-school/science/floods-and-recurrence-intervals",
+        "sections": [
+          "section-3"
+        ],
+        "existing": true
+      },
+      {
+        "title": "USGS · Seismicity of the Earth: Himalaya and vicinity",
+        "url": "https://www.usgs.gov/publications/seismicity-earth-1900-2010-himalaya-and-vicinity",
+        "sections": [
+          "module-case-himalayas"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地质地球所 · 黄土形成与物源",
+        "url": "https://www.igg.cas.cn/xwzx/cutting_edge/202005/t20200508_5576578.html",
+        "sections": [
+          "module-case-loess-plateau"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地球环境所 · 河谷砂黄土风—水过程",
+        "url": "https://ieexa.cas.cn/news/kydt/202410/t20241016_7400821.html",
+        "sections": [
+          "module-case-loess-plateau"
+        ],
+        "existing": true
+      },
+      {
+        "title": "USGS · Parkfield: Tectonic Setting",
+        "url": "https://earthquake.usgs.gov/learn/parkfield/geology.php",
+        "sections": [
+          "module-case-san-andreas-fault"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 降雨诱发滑坡的过程",
+        "url": "https://www.usgs.gov/programs/landslide-hazards/science/overview-rainfall-induced-landslides",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 地震预警能提前多久",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-fine-tuning-best-alerts",
+        "sections": [
+          "module-case-san-andreas-fault"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 汶川地震后的唐家山堰塞湖",
+        "url": "https://www.usgs.gov/publications/landslide-dammed-lake-tangjiashan-sichuan-province-china-triggered-wenchuan-earthquake",
+        "sections": [
+          "section-4"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 上海防汛设施与雨水泵站",
+        "url": "https://swj.sh.gov.cn/swj-fxzz/20250913/1cdd1765b3294d948e77233116d3581d.html",
+        "sections": [
+          "module-case-yangtze-delta"
+        ]
+      }
+    ],
+    "climate-change": [
+      {
+        "title": "NASA · Causes of Climate Change",
+        "url": "https://science.nasa.gov/climate-change/causes/",
+        "sections": [
+          "section-2"
+        ],
+        "existing": true
+      },
+      {
+        "title": "IPCC · AR6 Synthesis Report, Summary for Policymakers (2023)",
+        "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
+        "sections": [
+          "section-1",
+          "section-5",
+          "section-6"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · What are El Niño and La Niña?",
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+        "sections": [
+          "section-3"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院青藏高原研究所 · 从青藏高原到第三极和泛第三极",
+        "url": "https://www.itpcas.cas.cn/kxcb/kpwz/201712/t20171206_4907477.html",
+        "sections": [
+          "module-case-tibetan-plateau"
+        ],
+        "existing": true
+      },
+      {
+        "title": "IPCC 第六次评估报告 · 海洋、冰冻圈与海平面变化",
+        "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/",
+        "sections": [
+          "section-4",
+          "section-5"
+        ]
+      },
+      {
+        "title": "IPCC 第六次评估报告 · 水循环的变化",
+        "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/",
+        "sections": [
+          "module-case-tibetan-plateau"
+        ]
+      },
+      {
+        "title": "美国国家冰雪数据中心 · 海冰指数 G02135 第 4 版",
+        "url": "https://doi.org/10.7265/a98x-0f50",
+        "sections": [
+          "module-case-arctic-region"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 青草沙水源地 2022 年夏季咸潮和应对措施",
+        "url": "https://swj.sh.gov.cn/cmsres/5a/5aede6613a7346c69e9d6b4d7728bee8/d8574e112bc6507f6266f338789c7870.pdf#page=12",
+        "sections": [
+          "module-case-yangtze-delta"
+        ]
+      },
+      {
+        "title": "上海市水务局 · 上海防汛设施与雨水泵站",
+        "url": "https://swj.sh.gov.cn/swj-fxzz/20250913/1cdd1765b3294d948e77233116d3581d.html",
+        "sections": [
+          "section-6"
+        ]
+      }
+    ],
+    "china-provinces": [
+      {
+        "title": "山西省测量资料 · 山西省域与相邻省份",
+        "url": "https://www.changzhi.gov.cn/xxgkml/zfxxgkml/szfgzbm/sgtzyj/czsrmzf/zfwj_3465/202306/P020230629624916317388.pdf#page=10",
+        "sections": [
+          "section-1",
+          "province-hebei",
+          "province-shanxi"
+        ]
+      },
+      {
+        "title": "山东省政府 · 山东概况，位置及相邻省份",
+        "url": "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/151bb03cd99a4b9f8fecd661c14f0a5e.pdf#page=1",
+        "sections": [
+          "section-1",
+          "province-shandong"
+        ]
+      },
+      {
+        "title": "景德镇市昌江区政府 · 三闾庙古码头的瓷器运输",
+        "url": "https://www.jdzcjq.gov.cn/zwgk/fdzdgknr/zdly/shgysy/wh/t1054585.shtml",
+        "sections": [
+          "section-3",
+          "province-jiangxi"
+        ]
+      },
+      {
+        "title": "郑州市政府 · 郑州的铁路交会与高铁线路",
+        "url": "https://www.zhengzhou.gov.cn/news1/9400954.jhtml",
+        "sections": [
+          "section-3",
+          "province-henan"
+        ]
+      },
+      {
+        "title": "北京市文物局 · 白浮泉、通惠河与元代漕运",
+        "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738090/wwgs/623057/index.html",
+        "sections": [
+          "province-beijing"
+        ]
+      },
+      {
+        "title": "北京市密云区政府 · 古北口、喜峰口和山海关三处古道",
+        "url": "https://www.bjmy.gov.cn/ywdt/rdgz/mtgz/202507/t20250724_504760.html",
+        "sections": [
+          "module-north-northeast",
+          "province-hebei"
+        ]
+      },
+      {
+        "title": "张北县 · 坝上气候与马铃薯种植",
+        "url": "https://www.zbwmsj.gov.cn/news/detail/877.html",
+        "sections": [
+          "province-hebei"
+        ]
+      },
+      {
+        "title": "信用中国 · 清代平遥日昇昌票号与异地汇兑",
+        "url": "https://credit.leshan.gov.cn/credit/cxdg/202402/769b9ebd79aa42f28a8b5c009bece28e.shtml",
+        "sections": [
+          "province-shanxi"
+        ]
+      },
+      {
+        "title": "巴彦淖尔市水利局 · 河套灌区排水排盐工程",
+        "url": "https://slj.bynr.gov.cn/xxgk_6286/zdgk/jytabl/rdjybl/202607/t20260729_487991.html",
+        "sections": [
+          "province-inner-mongolia"
+        ]
+      },
+      {
+        "title": "锡林郭勒盟 · 秋季打草与牲畜越冬",
+        "url": "https://www.wlgglq.gov.cn/wlgglq/ywdt44/mnyw/2025090910501610184/index.html",
+        "sections": [
+          "province-inner-mongolia"
+        ]
+      },
+      {
+        "title": "陕西地方志 · 汉中市志，汉中归属陕西的沿革",
+        "url": "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/hzs_16205/201405/P020240923623093011396.pdf#page=33",
+        "sections": [
+          "section-1",
+          "province-shaanxi"
+        ]
+      },
+      {
+        "title": "大同市政府 · 大秦铁路西起大同、东抵秦皇岛",
+        "url": "https://www.dt.gov.cn/dtszf/sxyw/202611/e64d88fd5c0143d8aeb34290cbc5ace2.shtml",
+        "sections": [
+          "province-hebei",
+          "province-shanxi"
+        ]
+      },
+      {
+        "title": "长白山管委会 · 二道白河及周边主要河流",
+        "url": "https://www.changbaishan.gov.cn/zjzbs/zrzy/201612/t20161229_208384.html",
+        "sections": [
+          "province-jilin"
+        ]
+      },
+      {
+        "title": "中国科学院东北地理所 · 三江平原湿地开垦与植被恢复",
+        "url": "https://neigae.cas.cn/news/cmsm/202109/t20210902_6185354.html",
+        "sections": [
+          "province-heilongjiang"
+        ]
+      },
+      {
+        "title": "上海市政府 · 上海概览，洋山深水港区与东海大桥",
+        "url": "https://www.shanghai.gov.cn/shanghai/newshanghai/%E4%B8%8A%E6%B5%B7%E6%A6%82%E8%A7%88.pdf#page=25",
+        "sections": [
+          "province-shanghai"
+        ]
+      },
+      {
+        "title": "江苏省广播电视局 · 江苏南北的主要山地",
+        "url": "https://jsgd.jiangsu.gov.cn/art/2026/7/13/art_91546_11803192.html",
+        "sections": [
+          "province-jiangsu"
+        ]
+      },
+      {
+        "title": "景德镇市政府 · 青花瓷的釉下彩绘与施釉顺序",
+        "url": "https://jdz.gov.cn/zwzx/jrcd/t1082692.shtml",
+        "sections": [
+          "province-jiangxi"
+        ]
+      },
+      {
+        "title": "济南市政府 · 济南市名泉保护总体规划（2025—2035年）",
+        "url": "https://www.jinan.gov.cn/col126669/art/2025/art_126669_5030535.html",
+        "sections": [
+          "province-shandong"
+        ]
+      },
+      {
+        "title": "江门市水利局 · 灵渠的开凿与后世增建的陡门",
+        "url": "https://www.jiangmen.gov.cn/bmpd/jmsslj/zjsl/content/post_1485701.html",
+        "sections": [
+          "province-guangxi"
+        ]
+      },
+      {
+        "title": "湖南省政府 · 洞庭湖水位与垸内排水",
+        "url": "https://hunan.gov.cn/topic/fx2024/xqbb24/202407/t20240718_33357656.html",
+        "sections": [
+          "province-hunan"
+        ]
+      },
+      {
+        "title": "深圳市发展改革委 · 电子市场、硬件研发和打样",
+        "url": "https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwzl/content/post_12962797.html",
+        "sections": [
+          "province-guangdong"
+        ]
+      },
+      {
+        "title": "中国地质调查局 · 乌蒙山区地表径流与落水洞",
+        "url": "https://www.cgs.gov.cn/ywdt/dwdt/201906/t20190617_830814.html",
+        "sections": [
+          "province-guizhou"
+        ]
+      },
+      {
+        "title": "云南人大网 · 昆明城区在滇池坝子的位置与海拔",
+        "url": "https://www.ynrd.gov.cn/html/2023/daibiaofengcai_0614/22799.html",
+        "sections": [
+          "province-yunnan"
+        ]
+      },
+      {
+        "title": "西藏自治区农业农村厅 · 雅鲁藏布江中游与藏北的农牧分布",
+        "url": "https://njhs.moa.gov.cn/qcjxhtjxd/202304/t20230410_6424928.htm",
+        "sections": [
+          "province-xizang"
+        ]
+      },
+      {
+        "title": "中国科学院地理资源所 · 雅鲁藏布大峡谷的水汽通道",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "sections": [
+          "province-xizang"
+        ]
+      },
+      {
+        "title": "云南省商务厅 · 斗南鲜切花的交易、分拣和物流",
+        "url": "https://swt.yn.gov.cn/swxx/202606/t20260625_3218172.html",
+        "sections": [
+          "province-yunnan"
+        ]
+      },
+      {
+        "title": "西藏自治区水利厅 · 拉萨河与年楚河流域概况",
+        "url": "https://slt.xizang.gov.cn/slxw/slyw/202212/t20221229_335538.html",
+        "sections": [
+          "province-xizang"
+        ]
+      },
+      {
+        "title": "张掖市林草局 · 河西走廊三大内陆河的水源",
+        "url": "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842_ghb.html",
+        "sections": [
+          "module-northwest",
+          "province-gansu"
+        ]
+      },
+      {
+        "title": "甘肃人大网 · 党河流域的补给和敦煌绿洲用水",
+        "url": "https://www.gsrdw.gov.cn/html/2018/yjjy_0125/16737.html",
+        "sections": [
+          "province-gansu"
+        ]
+      },
+      {
+        "title": "中国科学院青藏高原研究所 · 长江源区冰雪融水与土壤冻融模拟",
+        "url": "https://www.cas.cn/cm/202106/t20210602_4790988.shtml",
+        "sections": [
+          "province-qinghai"
+        ]
+      },
+      {
+        "title": "宁夏三农信息服务平台 · 宁夏引黄灌区的水稻种植",
+        "url": "https://12316.nynct.nx.gov.cn/ncpdlbz/6659.jhtml",
+        "sections": [
+          "section-2",
+          "province-ningxia"
+        ]
+      },
+      {
+        "title": "教育部转载 · 西夏陵的帝陵与陪葬墓",
+        "url": "https://www.moe.gov.cn/jyb_xwfb/s5147/202507/t20250712_1197372.html",
+        "sections": [
+          "province-ningxia"
+        ]
+      },
+      {
+        "title": "Natural Earth · 省级行政区概化轮廓（1∶1,000 万）",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+        "sections": [
+          "section-1"
+        ]
+      },
+      {
+        "title": "Natural Earth · 国家与地区概化轮廓（1∶5,000 万）",
+        "url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
+        "sections": [
+          "section-1"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 兰伯特方位等面积投影，Snyder《Map Projections》24 章",
+        "url": "https://pubs.usgs.gov/pp/1395/report.pdf#page=197",
+        "sections": [
+          "section-1"
+        ]
+      },
+      {
+        "title": "农田水利署 · 嘉南大圳 1920 至 1930 年的建设",
+        "url": "https://www.ia.gov.tw/zh-TW/fun/articles?a=1943",
+        "sections": [
+          "province-taiwan-province"
+        ]
+      },
+      {
+        "title": "台湾历史博物馆 · 嘉南大圳工程和早期轮作",
+        "url": "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2001.008.1192",
+        "sections": [
+          "province-taiwan-province"
+        ]
+      },
+      {
+        "title": "香港水务署 · 将军澳海水化淡厂的启用日期",
+        "url": "https://www.wsd.gov.hk/sc/core-businesses/water-resources/desalination/",
+        "sections": [
+          "province-hong-kong"
+        ]
+      },
+      {
+        "title": "香港政府新闻网 · 本地集水、东江水和海水淡化",
+        "url": "https://www.news.gov.hk/chi/2024/02/20240204/20240204_111703_280.html",
+        "sections": [
+          "province-hong-kong"
+        ]
+      },
+      {
+        "title": "香港民政事务总署 · 葵青区的货柜码头",
+        "url": "https://www.gohk.gov.hk/tc/districts/ki.php",
+        "sections": [
+          "province-hong-kong"
+        ]
+      },
+      {
+        "title": "澳门公共建设局 · 氹仔与路环之间的公路与填海地",
+        "url": "https://www.dsop.gov.mo/construction/4/52/",
+        "sections": [
+          "province-macao"
+        ]
+      },
+      {
+        "title": "Beck 等 · V3 版 1991—2020 年逐月格网气温和降水",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "section-2",
+          "province-beijing",
+          "province-inner-mongolia",
+          "province-liaoning",
+          "province-heilongjiang",
+          "province-shanghai",
+          "province-jiangsu",
+          "province-fujian",
+          "province-shandong",
+          "province-hubei",
+          "province-guangdong",
+          "province-hainan-province",
+          "province-chongqing",
+          "province-sichuan",
+          "province-yunnan",
+          "province-xizang",
+          "province-shaanxi",
+          "province-gansu",
+          "province-qinghai",
+          "province-ningxia",
+          "province-xinjiang",
+          "province-taiwan-province",
+          "province-hong-kong"
+        ]
+      },
+      {
+        "title": "张掖市政府 · 甘州制种玉米的父母本播种和隔离区管理",
+        "url": "https://www.zhangye.gov.cn/dzdt/xqdt/gzq_2543/202505/t20250508_1397795_ghb.html",
+        "sections": [
+          "province-gansu"
+        ]
+      },
+      {
+        "title": "河南省文化资料 · 安阳殷墟考古发掘和甲骨卜辞",
+        "url": "https://ytsc.rootinhenan.gov.cn/sitesources/ytsc/page_pc/hnly/xsgq/articlea75bcf027a674182ac7819b8dabbe9a0.html",
+        "sections": [
+          "province-henan"
+        ]
+      },
+      {
+        "title": "澎湖县政府 · 玄武岩台地与岛屿地形",
+        "url": "https://www.penghu.gov.tw/ch/home.jsp?id=10008",
+        "sections": [
+          "province-taiwan-province"
+        ]
+      },
+      {
+        "title": "嘉南平原的水资源 · 乌山头水库与三年轮作灌溉",
+        "url": "https://www.moa.gov.tw/theme_data.php?id=2663&sub_theme=agri&theme=news",
+        "sections": [
+          "province-taiwan-province"
+        ]
+      },
+      {
+        "title": "天津市地方史资料 · 三岔河口与南北运河",
+        "url": "https://www.tjjw.gov.cn/lswh/2020/06/21/detail_2020062134163.html",
+        "sections": [
+          "province-tianjin"
+        ]
+      },
+      {
+        "title": "济南市生态环境局公示资料 · 济南岩溶地下水的补给与出露",
+        "url": "https://jnepb.jinan.gov.cn/jnhbj/150/11046/%E5%8D%8E%E6%B6%A6F4%E5%9C%B0%E5%9D%97%E6%AD%A3%E6%96%87%E9%83%A8%E5%88%861.pdf#page=21",
+        "sections": [
+          "province-shandong"
+        ]
+      },
+      {
+        "title": "农业农村部 · 汉中盆地的稻油轮作",
+        "url": "https://zzys.moa.gov.cn/gdxw/202502/t20250224_6470402.htm",
+        "sections": [
+          "province-shaanxi"
+        ]
+      }
+    ],
+    "drylands": [
+      {
+        "title": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "sections": [
+          "world-deserts-module-coastal"
+        ]
+      },
+      {
+        "title": "张掖市林草局 · 祁连山与河西走廊三大内陆河",
+        "url": "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842.html",
+        "sections": [
+          "part-china-dry-water"
+        ]
+      },
+      {
+        "title": "USGS · 灌溉取水与回归水",
+        "url": "https://www.usgs.gov/mission-areas/water-resources/science/irrigation-water-use/",
+        "sections": [
+          "china-dry-water-section-3"
+        ]
+      },
+      {
+        "title": "生态环境部公开材料 · 塔里木河干流与源流，第 4.1.1.1 节",
+        "url": "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201805/W020180511520958543861.pdf#page=150",
+        "sections": [
+          "china-dry-water-module-basin-river"
+        ]
+      },
+      {
+        "title": "新疆维吾尔自治区水利厅 · 塔里木河过流与台特玛湖补水",
+        "url": "https://slt.xinjiang.gov.cn/xjslt/c114425/202409/b69bf275c16a4e069e7810982aafc70b.shtml",
+        "sections": [
+          "china-dry-water-module-basin-river"
+        ]
+      },
+      {
+        "title": "新疆维吾尔自治区人民政府 · 第 27 次向塔里木河下游生态输水启动",
+        "url": "https://www.xinjiang.gov.cn/xinjiang/bmdt/202603/898a8ad00c7245b4b8b695f693d745a9.shtml",
+        "sections": [
+          "china-dry-water-module-basin-river"
+        ]
+      },
+      {
+        "title": "内蒙古日报 · 河套灌区秋浇与三盛公水利枢纽",
+        "url": "https://www.zxbq.gov.cn/zxbq/xwdt/zyxw/2025101708582856976/index.html",
+        "sections": [
+          "china-dry-water-module-hetao-irrigation"
+        ]
+      },
+      {
+        "title": "西藏自治区水利厅 · 青海湖水量来源与蒸发",
+        "url": "https://slt.xizang.gov.cn/slxw/slyw/201612/t20161201_231532.html",
+        "sections": [
+          "china-dry-water-module-regional-comparison"
+        ]
+      },
+      {
+        "title": "Beck 等 · 1991—2020 年月气温和降水量格网，V3",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "part-world-deserts",
+          "world-deserts-section-1",
+          "world-deserts-module-interior",
+          "world-deserts-module-regional",
+          "world-deserts-section-2",
+          "world-deserts-section-3",
+          "world-deserts-module-coastal",
+          "china-dry-water-section-2",
+          "china-dry-water-module-mountain-water",
+          "china-dry-water-module-hetao-irrigation"
+        ]
+      }
+    ],
+    "landform-processes": [
+      {
+        "title": "美国地质调查局 · 黑曜岩和岩浆的快速冷却",
+        "url": "https://volcanoes.usgs.gov/volcanic_ash/glossary/obsidian.html",
+        "sections": [
+          "rocks"
+        ],
+        "existing": true
+      },
+      {
+        "title": "詹姆斯麦迪逊大学 · 变质岩中矿物的定向排列",
+        "url": "https://csmgeo.csm.jmu.edu/geollab/fichter/metarx/metatexture.html",
+        "sections": [
+          "rocks"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 板块的相对运动和典型地形",
+        "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "sections": [
+          "uplift"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 谢南多厄河谷的褶皱、岩性和侵蚀",
+        "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+        "sections": [
+          "uplift"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 岩石风化和侵蚀",
+        "url": "https://www.nps.gov/articles/000/weathering-erosion.htm",
+        "sections": [
+          "weathering"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 洪水中泥沙的搬运",
+        "url": "https://www.usgs.gov/media/images/sediment-movement-during-high-flow",
+        "sections": [
+          "transport"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA · 两个年份的马莫雷河河道",
+        "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+        "sections": [
+          "transport"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 用切割关系判断地质事件的先后",
+        "url": "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm",
+        "sections": [
+          "history"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 地层叠覆关系和原始水平原理",
+        "url": "https://www.nps.gov/articles/geologic-principles-superposition-and-original-horizontality.htm",
+        "sections": [
+          "uplift",
+          "history"
+        ],
+        "existing": true
+      }
+    ],
+    "landform-landscapes": [
+      {
+        "title": "美国国家公园管理局 · 洞穴滴水和方解石沉积",
+        "url": "https://www.nps.gov/wica/learn/nature/cave-formations-speleothems.htm",
+        "sections": [
+          "karst"
+        ],
+        "existing": true
+      },
+      {
+        "title": "丹霞山风景名胜区 · 近水平红层、流水侵蚀与崩塌",
+        "url": "https://dxs.sg.gov.cn/lyfw/jqjs/dxwh/content/post_2650246.html",
+        "sections": [
+          "redbeds-sandstone"
+        ],
+        "existing": true
+      },
+      {
+        "title": "UNESCO · 黄山地质公园的花岗岩和节理",
+        "url": "https://www.unesco.org/en/iggp/huangshan-unesco-global-geopark",
+        "sections": [
+          "granite"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 冲积扇上的水流与洪水",
+        "url": "https://pubs.usgs.gov/pp/0732b/report.pdf#page=6",
+        "sections": [
+          "rivers"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 风蚀与风积作用",
+        "url": "https://pubs.usgs.gov/gip/deserts/eolian/",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 白沙地区的沙丘迁移",
+        "url": "https://www.nps.gov/im/chdn/dune-dynamics.htm",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "西藏自治区自然资源厅 · 敦煌雅丹的河湖沉积与风蚀",
+        "url": "https://zrzyt.xizang.gov.cn/dt/xzzrzygk/201907/t20190731_90672.html",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "国家发展改革委 · 黄土高原地区综合治理规划大纲",
+        "url": "https://www.ndrc.gov.cn/fzggw/jgsj/njs/sjdt/201101/W020240430572756442125.pdf#page=11",
+        "sections": [
+          "loess"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NSIDC · 冰川的形成、流动和进退",
+        "url": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers",
+        "sections": [
+          "glaciers"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 冰川侵蚀和冰碛地貌",
+        "url": "https://www.nps.gov/mora/learn/nature/glacier-features.htm",
+        "sections": [
+          "glaciers"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 岩浆的黏度和气体释放",
+        "url": "https://pubs.usgs.gov/gip/hawaii/page26.html",
+        "sections": [
+          "volcanoes"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+        "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "sections": [
+          "volcanoes"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 火山口和破火山口的成因",
+        "url": "https://www.usgs.gov/observatories/yvo/news/caldera-or-craterwhats-difference",
+        "sections": [
+          "volcanoes"
+        ],
+        "existing": true
+      },
+      {
+        "title": "吉林省地震局 · 长白山天池火山地理",
+        "url": "https://dzj.jl.gov.cn/ztzl/cbshsztbd/zbstchsdl/",
+        "sections": [
+          "volcanoes"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 马扎马火山塌陷和火山口湖的形成",
+        "url": "https://www.nps.gov/crla/learn/nature/crater-lake.htm",
+        "sections": [
+          "volcanoes"
+        ],
+        "existing": true
+      },
+      {
+        "title": "文化和旅游部 · 五大连池火山喷发和堰塞湖",
+        "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34841",
+        "sections": [
+          "volcanoes"
+        ],
+        "existing": true
+      },
+      {
+        "title": "维多利亚州公园管理局 · 十二使徒岩的石灰岩海岸及岩柱坍塌",
+        "url": "https://www.parks.vic.gov.au/get-into-nature/conservation-and-science/our-amazing-diversity/virtual-exploration/fly-over-the-twelve-apostles",
+        "sections": [
+          "coasts"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家公园管理局 · 沿岸输沙、沙嘴和沙坝",
+        "url": "https://www.nps.gov/articles/low-relief-depostional-shoreline.htm",
+        "sections": [
+          "coasts"
+        ],
+        "existing": true
+      },
+      {
+        "title": "江苏省人民政府 · 江苏沿海滩地的冲刷与淤积",
+        "url": "https://www.jiangsu.gov.cn/art/2026/7/23/art_59167_11875186.html",
+        "sections": [
+          "coasts"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 红树林的根、泥沙与潮汐",
+        "url": "https://oceanservice.noaa.gov/facts/mangroves.html",
+        "sections": [
+          "coasts"
+        ],
+        "existing": true
+      }
+    ],
+    "world-ecosystems": [
+      {
+        "title": "宾夕法尼亚州立大学 · 土壤中氮的固定与矿化",
+        "url": "https://extension.psu.edu/immobilization-and-mineralization-of-nitrogen-in-agricultural-soils",
+        "sections": [
+          "part-soil-land",
+          "soil-land-section-2"
+        ]
+      },
+      {
+        "title": "北卡罗来纳州立大学 · 土壤氧化还原条件、铁锰迁移和颜色变化",
+        "url": "https://content.ces.ncsu.edu/redoximorphic-features-for-identifying-aquic-conditions",
+        "sections": [
+          "soil-land-section-3",
+          "soil-land-module-case-rice-farming"
+        ]
+      },
+      {
+        "title": "联合国粮农组织 · 稻田整地、渗漏和灌溉用水",
+        "url": "https://www.fao.org/4/T7202E/t7202e07.htm",
+        "sections": [
+          "soil-land-module-case-rice-farming"
+        ]
+      },
+      {
+        "title": "美国太平洋西北国家实验室 · 用水汽追踪研究亚马孙的降水循环",
+        "url": "https://www.pnnl.gov/publications/amazonian-moisture-recycling-revisited-using-wrf-water-vapor-tracers",
+        "sections": [
+          "world-ecosystems-module-forests"
+        ]
+      },
+      {
+        "title": "NOAA · 红树林的根、泥沙与潮汐",
+        "url": "https://oceanservice.noaa.gov/facts/mangroves.html",
+        "sections": [
+          "world-ecosystems-module-wetlands"
+        ]
+      },
+      {
+        "title": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "sections": [
+          "world-ecosystems-module-dry-life"
+        ]
+      },
+      {
+        "title": "Henschel 等 · 纳米布千岁兰的根系分布与水分来源",
+        "url": "https://doi.org/10.1002/eco.2039",
+        "sections": [
+          "world-ecosystems-module-dry-life"
+        ]
+      },
+      {
+        "title": "加州大学 · 土壤孔隙、持水量与根系吸水",
+        "url": "https://ipm.ucanr.edu/home-and-landscape/soil-properties-and-water-availability-to-roots/",
+        "sections": [
+          "soil-land-section-1"
+        ]
+      },
+      {
+        "title": "PMC · 亚马孙流域洪泛林和食果鱼类的多样性",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11761662/",
+        "sections": [
+          "world-ecosystems-section-3"
+        ]
+      },
+      {
+        "title": "宾夕法尼亚州立大学 · 土壤团粒、有机质保留与保护性耕作",
+        "url": "https://extension.psu.edu/managing-soil-health-concepts-and-practices",
+        "sections": [
+          "part-soil-land",
+          "soil-land-section-1",
+          "soil-land-section-4",
+          "soil-land-module-case-northeast-blacksoil"
+        ]
+      },
+      {
+        "title": "犹他州立大学 · 火和食草动物怎样影响东非稀树草原",
+        "url": "https://digitalcommons.usu.edu/etd/7498/",
+        "sections": [
+          "world-ecosystems-section-1",
+          "world-ecosystems-module-forests",
+          "world-ecosystems-module-grasslands"
+        ]
+      },
+      {
+        "title": "Beck 等 · 1991—2020 年月气温和降水量格网，V3",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "soil-land-module-case-northeast-blacksoil",
+          "soil-land-module-case-loess-plateau",
+          "part-world-ecosystems",
+          "world-ecosystems-module-forests",
+          "world-ecosystems-module-forest-coffee",
+          "world-ecosystems-module-grasslands",
+          "world-ecosystems-module-wetlands",
+          "world-ecosystems-module-dry-life"
+        ]
+      }
+    ],
+    "world-polar-comparison": [
+      {
+        "title": "全球变化数据学报 · 2015 年全球岛礁、陆地面积与海岸线，表 7",
+        "url": "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
+        "sections": [
+          "module-south"
+        ]
+      },
+      {
+        "title": "澳大利亚南极计划 · 极圈与日照时数",
+        "url": "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/sunlight-hours/",
+        "sections": [
+          "module-north",
+          "module-south"
+        ]
+      },
+      {
+        "title": "NSIDC · 冰架怎样影响冰川流速和海平面",
+        "url": "https://nsidc.org/learn/parts-cryosphere/ice-shelves/why-ice-shelves-matter",
+        "sections": [
+          "section-1"
+        ]
+      },
+      {
+        "title": "NSIDC · 海水冻结和盐分的变化",
+        "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+        "sections": [
+          "module-north",
+          "section-1"
+        ]
+      },
+      {
+        "title": "NASA · 两极的海陆位置、海拔与气温",
+        "url": "https://science.nasa.gov/kids/earth/which-pole-is-colder/",
+        "sections": [
+          "section-2"
+        ]
+      },
+      {
+        "title": "澳大利亚南极计划 · 帝企鹅在海冰上的繁殖周期",
+        "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 2008 年波弗特海一头雌性北极熊的长距离游泳记录",
+        "url": "https://pubs.usgs.gov/publication/70036174",
+        "sections": [
+          "section-3"
+        ]
+      },
+      {
+        "title": "英国南极调查局 · 海冰提前破裂对帝企鹅繁殖的影响",
+        "url": "https://www.bas.ac.uk/news/loss-of-sea-ice-causes-catastrophic-breeding-failure-for-emperor-penguins/",
+        "sections": [
+          "section-3"
+        ]
+      }
+    ],
+    "world-tectonics": [
+      {
+        "title": "辛格维利尔国家公园 · 地堑宽度、断层和板块张裂",
+        "url": "https://www.thingvellir.is/en/education/nature/tectonic-movements",
+        "sections": [
+          "part-world-tectonics",
+          "world-tectonics-module-opening",
+          "landform-volcanoes-module-case-iceland-rift"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 震级、震中距、场地和建筑物对震害的影响",
+        "url": "https://www.usgs.gov/faqs/what-magnitude-does-damage-begin-occur-earthquake",
+        "sections": [
+          "world-tectonics-section-4"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 地震预警、概率与预报",
+        "url": "https://www.usgs.gov/faqs/what-difference-between-earthquake-early-warning-earthquake-forecasts-earthquake-probabilities",
+        "sections": [
+          "world-tectonics-section-4",
+          "landform-structures-module-case-san-andreas-fault"
+        ]
+      },
+      {
+        "title": "NASA · 珠穆朗玛峰的石灰岩和海洋化石",
+        "url": "https://science.nasa.gov/earth/earth-observatory/mt-everest/",
+        "sections": [
+          "world-tectonics-module-convergence",
+          "landform-structures-module-case-himalayas"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 安第斯的火山带和俯冲角度",
+        "url": "https://pubs.usgs.gov/publication/70033968",
+        "sections": [
+          "world-tectonics-module-convergence"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 卡里佐平原地质图和华莱士溪的错移",
+        "url": "https://pubs.usgs.gov/of/1999/of99-014/",
+        "sections": [
+          "world-tectonics-module-other-motion"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 莫纳罗亚火山 2022 年喷发回顾",
+        "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-four-years-later-remembering-mauna-loas-2022-eruption",
+        "sections": [
+          "world-tectonics-module-other-motion"
+        ]
+      },
+      {
+        "title": "美国国家公园管理局 · 褶皱类型和岩层的新老关系",
+        "url": "https://www.nps.gov/articles/tectonic-folding.htm",
+        "sections": [
+          "part-landform-structures",
+          "landform-structures-section-1"
+        ]
+      },
+      {
+        "title": "美国国家公园管理局 · 谢南多厄河谷的褶皱、岩性和侵蚀",
+        "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+        "sections": [
+          "landform-structures-section-2"
+        ]
+      },
+      {
+        "title": "美国国家公园管理局 · 正断层、逆断层与走滑断层",
+        "url": "https://www.nps.gov/articles/faults-and-fractures.htm",
+        "sections": [
+          "landform-structures-section-3",
+          "landform-structures-section-4"
+        ]
+      },
+      {
+        "title": "许昌市防震减灾中心 · 名山大川与地震的关系",
+        "url": "https://dzj.xuchang.gov.cn/jcyb/20210511/ae669f7b-e201-4e66-b984-d079ee226125.html",
+        "sections": [
+          "landform-structures-section-3"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 喜马拉雅山的地质分区和主要逆冲断层",
+        "url": "https://pubs.usgs.gov/of/1991/0117/report.pdf#page=8",
+        "sections": [
+          "landform-structures-module-case-himalayas"
+        ]
+      },
+      {
+        "title": "西藏自治区科学技术厅 · 中国科大揭秘青藏高原夏季水循环特征",
+        "url": "https://sti.xizang.gov.cn/xwzx/gnkjdt/202203/t20220322_289454.html",
+        "sections": [
+          "landform-structures-module-case-himalayas"
+        ]
+      },
+      {
+        "title": "联合国粮农组织 · 坦噶尼喀湖的面积和深度",
+        "url": "https://www.fao.org/fishery/static/LTR/GEN.HTM",
+        "sections": [
+          "landform-structures-module-case-east-african-rift"
+        ]
+      },
+      {
+        "title": "NASA · 坦噶尼喀湖和鲁夸湖的深度与水质",
+        "url": "https://science.nasa.gov/earth/earth-observatory/a-tale-of-contrasting-rift-valley-lakes-145194/",
+        "sections": [
+          "landform-structures-module-case-east-african-rift"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 帕克菲尔德地震观测和 2004 年地震",
+        "url": "https://earthquake.usgs.gov/learn/parkfield/",
+        "sections": [
+          "landform-structures-module-case-san-andreas-fault"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 圣安德烈亚斯断层沿线的历史破裂",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/science/back-future-san-andreas-fault",
+        "sections": [
+          "landform-structures-module-case-san-andreas-fault"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 科切拉谷地的古地震记录",
+        "url": "https://pubs.usgs.gov/publication/70035815",
+        "sections": [
+          "landform-structures-module-case-san-andreas-fault"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 岩浆的黏度和气体释放",
+        "url": "https://pubs.usgs.gov/gip/hawaii/page26.html",
+        "sections": [
+          "part-landform-volcanoes",
+          "landform-volcanoes-section-1"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 复合火山的结构和喷出物",
+        "url": "https://volcanoes.usgs.gov/vsc/glossary/stratovolcano.html",
+        "sections": [
+          "landform-volcanoes-section-1"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 火山口和破火山口的成因",
+        "url": "https://www.usgs.gov/observatories/yvo/news/caldera-or-craterwhats-difference",
+        "sections": [
+          "landform-volcanoes-section-2"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 基拉韦厄火山 2018 年东裂谷带喷发和山顶塌陷",
+        "url": "https://www.usgs.gov/volcanoes/kilauea/kilauea-2018-summit-collapse-and-lower-east-rift-zone-eruption",
+        "sections": [
+          "landform-volcanoes-section-2"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 印度中西部的德干暗色岩和阶梯地形",
+        "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-volcanoes-acting-locally-causes-effects-globally",
+        "sections": [
+          "landform-volcanoes-section-3",
+          "landform-volcanoes-module-case-deccan-plateau"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 岩浆与水相互作用引发的爆炸",
+        "url": "https://volcanoes.usgs.gov/vsc/glossary/phreatomagmatic_eruption.html",
+        "sections": [
+          "landform-volcanoes-section-4"
+        ]
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+        "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "sections": [
+          "world-tectonics-module-convergence",
+          "part-landform-volcanoes",
+          "landform-volcanoes-section-1",
+          "landform-volcanoes-module-case-fujisan"
+        ]
+      },
+      {
+        "title": "日本国土交通省富士砂防事务所 · 富士山大泽崩的测量记录",
+        "url": "https://www.cbr.mlit.go.jp/fujisabo/db/db-kisya/11121601.pdf",
+        "sections": [
+          "landform-volcanoes-module-case-fujisan"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 夏威夷群岛各岛主要熔岩流的年龄",
+        "url": "https://pubs.usgs.gov/gip/117/gip117.pdf#page=16",
+        "sections": [
+          "world-tectonics-section-3",
+          "world-tectonics-module-other-motion",
+          "landform-volcanoes-module-case-hawaii-hotspot"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 火山岛的生长、侵蚀与沉降",
+        "url": "https://www.usgs.gov/observatories/hvo/evolution-hawaiian-volcanoes",
+        "sections": [
+          "landform-volcanoes-module-case-hawaii-hotspot"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 海底钻探和夏威夷热点向南移动的证据",
+        "url": "https://pubs.usgs.gov/publication/70029418",
+        "sections": [
+          "landform-volcanoes-module-case-hawaii-hotspot"
+        ]
+      },
+      {
+        "title": "马哈拉施特拉邦政府 · 台地黑棉土的性质",
+        "url": "https://maharashtrasadan.maharashtra.gov.in/en/geographical-profile/",
+        "sections": [
+          "landform-volcanoes-module-case-deccan-plateau"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 洛纳尔陨石坑底部的撞击角砾岩",
+        "url": "https://pubs.usgs.gov/publication/70202247",
+        "sections": [
+          "landform-volcanoes-module-case-deccan-plateau"
+        ]
+      },
+      {
+        "title": "NOAA · 从海底到山顶测量莫纳克亚山",
+        "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+        "sections": [
+          "landform-volcanoes-section-4"
+        ]
+      },
+      {
+        "title": "Schoene 等 · 德干玄武岩的喷发时期和多次活动",
+        "url": "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2",
+        "sections": [
+          "landform-volcanoes-section-3"
+        ]
+      }
+    ],
+    "world-terrain": [
+      {
+        "title": "瑞士资讯 · 圣哥达基线隧道与越岭铁路",
+        "url": "https://www.swissinfo.ch/eng/politics/why-is-the-gotthard-base-tunnel-so-important/48756122",
+        "sections": [
+          "world-mountain-ranges-section-1"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 阿巴拉契亚山地的碰撞和侵蚀",
+        "url": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-great-smoky-mountains-national-park",
+        "sections": [
+          "world-mountain-ranges-section-2"
+        ]
+      },
+      {
+        "title": "智利大学 · 巴塔哥尼亚的西风、安第斯山雨影与降水",
+        "url": "https://dgf.uchile.cl/rene/PUBS/LS_PatagoniaClimate_JClimate_2013#page=1",
+        "sections": [
+          "world-mountain-ranges-section-3"
+        ]
+      },
+      {
+        "title": "NASA · 安第斯山西侧的阿塔卡马旱区",
+        "url": "https://science.nasa.gov/earth/earth-observatory/looking-down-on-the-andes-151670/",
+        "sections": [
+          "world-mountain-ranges-section-3"
+        ]
+      },
+      {
+        "title": "美国能源部 · 河流流量、落差和水力发电",
+        "url": "https://www.energy.gov/cmei/water/how-hydropower-works",
+        "sections": [
+          "world-mountain-ranges-section-4"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 冲积扇上的水流与洪水",
+        "url": "https://pubs.usgs.gov/pp/0732b/report.pdf#page=6",
+        "sections": [
+          "world-mountain-ranges-section-4"
+        ]
+      },
+      {
+        "title": "NASA · 珠穆朗玛峰的石灰岩和海洋化石",
+        "url": "https://science.nasa.gov/earth/earth-observatory/mt-everest/",
+        "sections": [
+          "world-mountain-ranges-module-asia"
+        ]
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+        "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "sections": [
+          "world-mountain-ranges-module-asia"
+        ]
+      },
+      {
+        "title": "NASA · 安第斯山脉的走向和长度",
+        "url": "https://www.nasa.gov/image-article/chilean-andes/",
+        "sections": [
+          "world-mountain-ranges-module-americas"
+        ]
+      },
+      {
+        "title": "美国国家公园管理局 · 拉拉米德造山运动与浅角度俯冲",
+        "url": "https://www.nps.gov/articles/nps-geodiversity-atlas-colorado-national-monument-colorado.htm",
+        "sections": [
+          "world-mountain-ranges-module-americas"
+        ]
+      },
+      {
+        "title": "美国国家公园管理局 · 三分水峰的三条水路",
+        "url": "https://www.nps.gov/places/triple-divide-exhibit-geology-tour.htm",
+        "sections": [
+          "world-mountain-ranges-module-americas"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 蒸发盐盆地与乌拉尔山西麓的钾盐",
+        "url": "https://pubs.usgs.gov/of/1967/0113/report.pdf#page=23",
+        "sections": [
+          "world-mountain-ranges-module-europe"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 印度中西部的德干暗色岩和阶梯地形",
+        "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-volcanoes-acting-locally-causes-effects-globally",
+        "sections": [
+          "part-world-plateaus-plains",
+          "world-plateaus-plains-section-2",
+          "world-plateaus-plains-module-highlands"
+        ]
+      },
+      {
+        "title": "NASA · 青藏高原湖群的水源和水量变化",
+        "url": "https://science.nasa.gov/earth/earth-observatory/a-proliferation-of-lakes-on-the-tibetan-plateau-154011/",
+        "sections": [
+          "part-world-plateaus-plains",
+          "world-plateaus-plains-module-highlands"
+        ]
+      },
+      {
+        "title": "联合国粮农组织 · 印度河与恒河平原的稻麦轮作",
+        "url": "https://www.fao.org/conservation-agriculture/in-practice/indo-gangetic-plains/en",
+        "sections": [
+          "world-plateaus-plains-section-3",
+          "world-plateaus-plains-module-plains"
+        ]
+      },
+      {
+        "title": "美国地质调查局 · 普拉特河中游平原灌溉的水源和方式",
+        "url": "https://pubs.usgs.gov/publication/sir20235024/full",
+        "sections": [
+          "world-plateaus-plains-section-3",
+          "world-plateaus-plains-module-plains"
+        ]
+      },
+      {
+        "title": "马哈拉施特拉邦政府 · 台地黑棉土的性质",
+        "url": "https://maharashtrasadan.maharashtra.gov.in/en/geographical-profile/",
+        "sections": [
+          "world-plateaus-plains-module-highlands"
+        ]
+      },
+      {
+        "title": "北达科他州立大学 · 2024—2025 年度当地冬小麦种植与品种试验",
+        "url": "https://www.ndsu.edu/agriculture/extension/publications/north-dakota-hard-red-winter-wheat-variety-trial-results-2025-and-selection",
+        "sections": [
+          "world-plateaus-plains-module-plains"
+        ]
+      },
+      {
+        "title": "萨斯喀彻温省政府 · 冬小麦的种植和越冬",
+        "url": "https://www.saskatchewan.ca/Business/Agriculture-Natural-Resources-and-Industry/Agribusiness-Farmers-and-Ranchers/Crops-and-Irrigation/Field-Crops/Cereals-Barley-Wheat-Oats-Triticale/Wheat-Winter-Wheat",
+        "sections": [
+          "world-plateaus-plains-module-plains"
+        ]
+      },
+      {
+        "title": "NASA · 马瑙斯两河交汇处的水色",
+        "url": "https://science.nasa.gov/earth/earth-observatory/meeting-of-the-waters-79111/",
+        "sections": [
+          "world-plateaus-plains-module-basin"
+        ]
+      },
+      {
+        "title": "史密森热带研究所 · 安第斯隆起和亚马孙河网的演变",
+        "url": "https://stri-apps.si.edu/docs/publications/pdfs/STRI-W_Jaramillo_2010_et-al_Amazonia_Science.pdf#page=1",
+        "sections": [
+          "world-plateaus-plains-module-basin"
+        ]
+      },
+      {
+        "title": "NASA · 喜马拉雅和喀喇昆仑的八千米主峰",
+        "url": "https://science.nasa.gov/earth/earth-observatory/8000-meter-peaks-of-the-himalaya-and-karakoram-82581/",
+        "sections": [
+          "part-world-high-peaks",
+          "world-high-peaks-section-1",
+          "world-high-peaks-section-2",
+          "world-high-peaks-section-4",
+          "world-high-peaks-module-karakoram",
+          "world-high-peaks-module-himalaya"
+        ]
+      },
+      {
+        "title": "美国国家公园管理局 · 迪纳利国家公园的麦金利山",
+        "url": "https://www.nps.gov/places/dena-stony-hill-overlook.htm",
+        "sections": [
+          "part-world-high-peaks"
+        ]
+      },
+      {
+        "title": "国家体育总局 · 2020 年公布的珠穆朗玛峰高程",
+        "url": "https://www.sport.gov.cn/n315/n20067006/c20257594/content.html",
+        "sections": [
+          "world-high-peaks-section-2",
+          "world-high-peaks-module-himalaya"
+        ]
+      },
+      {
+        "title": "Bolch 等 · 季风和西风对喜马拉雅与喀喇昆仑冰川的影响",
+        "url": "https://web-static-aws.seas.harvard.edu/climate/eli/Courses/global-change-debates/Sources/Mountain-glaciers/1-Bolch_2012-Himalaya-vs-Karakoram-glaciers.pdf#page=2",
+        "sections": [
+          "world-high-peaks-section-4",
+          "world-high-peaks-module-karakoram"
+        ]
+      },
+      {
+        "title": "欧洲空间局 · 巴尔托洛冰川的主流和支流",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2015/11/Baltoro_glacier",
+        "sections": [
+          "world-high-peaks-module-karakoram"
+        ]
+      },
+      {
+        "title": "国家体育总局 · 布洛阿特峰的高度与位置",
+        "url": "https://www.sport.gov.cn/n20001280/n20745751/n20767274/c21989068/content.html",
+        "sections": [
+          "world-high-peaks-module-karakoram"
+        ]
+      },
+      {
+        "title": "日喀则市委 · 希夏邦马峰的高度和位置",
+        "url": "https://rikaze.xzdw.gov.cn/xwzx_455/qnyw/202410/t20241012_516288.html",
+        "sections": [
+          "world-high-peaks-module-himalaya"
+        ]
+      },
+      {
+        "title": "Beck 等 · 1991—2020 年月气温和降水量格网，V3",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "world-high-peaks-section-3"
+        ]
+      }
+    ],
+    "atacama-coast": [
+      {
+        "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+        "url": "https://www.mdpi.com/2071-1050/15/22/15720",
+        "sections": [
+          "nets"
+        ],
+        "existing": true
+      },
+      {
+        "title": "智利天主教大学阿塔卡马沙漠中心 · 阿尔托帕塔切的海雾",
+        "url": "https://cda.uc.cl/wp-content/uploads/2024/02/Guia_AltoPatache_2019_compressed.pdf#page=10",
+        "sections": [
+          "nets"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 全球降水观测计划 · 云滴怎样长到足以落下",
+        "url": "https://gpm.nasa.gov/resources/faq/what-causes-precipitation-fall",
+        "sections": [
+          "clouds"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA 美国国家海洋局 · 沿岸涌升流怎样形成",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+        "sections": [
+          "clouds"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/",
+        "sections": [
+          "clouds"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NCEI · 安托法加斯塔站探空记录",
+        "url": "https://doi.org/10.7289/V5X63K0Q",
+        "sections": [
+          "inversion"
+        ],
+        "existing": true
+      },
+      {
+        "title": "英国气象局 · 大气中的逆温",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/temperature-inversion",
+        "sections": [
+          "inversion"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Rutllant 等 · 伊基克和帕波索的沿海探空观测",
+        "url": "https://acp.copernicus.org/articles/13/3409/2013/",
+        "sections": [
+          "inversion"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "transect"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74",
+        "sections": [
+          "transect"
+        ],
+        "existing": true
+      },
+      {
+        "title": "智利气象局 · 伊基克机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/200006",
+        "sections": [
+          "transect"
+        ],
+        "existing": true
+      },
+      {
+        "title": "智利气象局 · 卡拉马机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/220002",
+        "sections": [
+          "transect"
+        ],
+        "existing": true
+      },
+      {
+        "title": "智利气象局 · 安托法加斯塔机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/230001",
+        "sections": [
+          "transect"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+        "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf",
+        "sections": [
+          "rain-shadow"
+        ],
+        "existing": true
+      },
+      {
+        "title": "智利气象局 · 塞罗莫雷诺机场站历年月降水",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/aguaCaidaHistoricaMensual/230001",
+        "sections": [
+          "storm"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Bozkurt 等 · 2015 年 3 月阿塔卡马强降水的成因",
+        "url": "https://repositorio.uchile.cl/bitstream/handle/2250/145520/Impact-of-Warmer-Eastern.pdf?isAllowed=y&sequence=1",
+        "sections": [
+          "storm"
+        ],
+        "existing": true
+      }
+    ],
+    "atlantic-winter": [
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "two-shores",
+          "inland"
+        ],
+        "existing": true
+      },
+      {
+        "title": "巴斯克港市镇 · 纽芬兰岛西南岸的位置与交通",
+        "url": "https://www.portauxbasques.ca/wp-content/uploads/2022/04/Business-Information-Guide.pdf",
+        "sections": [
+          "two-shores"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Marine Atlantic · 北悉尼至巴斯克港的全年渡轮航线",
+        "url": "https://www.marineatlantic.ca/about-us",
+        "sections": [
+          "two-shores"
+        ],
+        "existing": true
+      },
+      {
+        "title": "洛里昂城市圈 · 河口、港池与格鲁瓦岛航线",
+        "url": "https://www.lorient-agglo.bzh/actus/agenda/evenement/news/une-application-numerique-pour-redecouvrir-la-rade-autrement/",
+        "sections": [
+          "two-shores"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA POWER · 逐月气候平均值接口",
+        "url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA POWER · MERRA-2 气象资料与格距",
+        "url": "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "加拿大海岸警卫队 · 加拿大东部冬季风向、海冰与洋流",
+        "url": "https://www.canada.ca/en/canadian-coast-guard/corporate/publications/ice-navigation-in-canadian-waters/chapter-3-ice-climatology-environmental-conditions.html",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "爱尔兰气象局 · 大西洋、气团和爱尔兰气候",
+        "url": "https://www.met.ie/climate/climate-of-ireland",
+        "sections": [
+          "wind"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Seager 等（2002）· 盛行风、季节储热与大西洋两岸冬温差",
+        "url": "https://ocp.ldeo.columbia.edu/res/div/ocp/gs/pubs/Seager_etal_QJ_2002.pdf",
+        "sections": [
+          "seasonal-store"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Stewart · 《物理海洋学导论》第五章，海水热容量与海面热收支",
+        "url": "https://www.whoi.edu/science/PO/people/jprice/class/miscart/Stewart2006.pdf#page=60",
+        "sections": [
+          "seasonal-store"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Huang 等（2020）· NOAA 每日最优插值海面温度 OISST v2.1",
+        "url": "https://doi.org/10.25921/RE9P-PT57",
+        "sections": [
+          "seasonal-store"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA PSL · OISST 1991—2020 年月平均海面温度",
+        "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+        "sections": [
+          "seasonal-store"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Palter（2015）· 墨西哥湾流怎样影响欧洲气候",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-marine-010814-015656",
+        "sections": [
+          "ocean-heat"
+        ],
+        "existing": true
+      },
+      {
+        "title": "RAPID 观测计划 · 大西洋向北的热输送，2004 年 4 月至 2024 年 11 月",
+        "url": "https://rapid.ac.uk/data/heat-transport-data",
+        "sections": [
+          "ocean-heat"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 大西洋经向翻转环流",
+        "url": "https://oceanservice.noaa.gov/facts/amoc.html",
+        "sections": [
+          "ocean-heat"
+        ],
+        "existing": true
+      },
+      {
+        "title": "加拿大政府 · 古斯贝与梅尔维尔湖的位置",
+        "url": "https://canadabuys.canada.ca/documents/pub/att/2020/02/25/4022cacbb7f3ac12ba34f0db276b5f4f/sow_-_w6369-170006_b_-_goose_bay_site_support_services.pdf#page=3",
+        "sections": [
+          "inland"
+        ],
+        "existing": true
+      },
+      {
+        "title": "爱尔兰气象局 · 1991—2020 年降水的东西差别",
+        "url": "https://www.met.ie/climate/what-we-measure/rainfall",
+        "sections": [
+          "inland"
+        ],
+        "existing": true
+      },
+      {
+        "title": "爱尔兰气象局 · 2018 年 2 月底至 3 月初的寒潮和风暴“艾玛”",
+        "url": "https://www.met.ie/cms/assets/uploads/2019/02/EmmaReport2019.pdf",
+        "sections": [
+          "cold-spells"
+        ],
+        "existing": true
+      }
+    ],
+    "australia-coast": [
+      {
+        "title": "澳大利亚统计局 · 2001 年各州和领地的沿海人口",
+        "url": "https://www.abs.gov.au/ausstats/abs%40.nsf/0/0ec9360424ea347eca256dea00053a70",
+        "sections": [
+          "coastal-count"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚统计局 · 2025 年首府都市区常住人口",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25",
+        "sections": [
+          "coastal-count"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚统计局 · 首府都市区怎样划分",
+        "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+        "sections": [
+          "coastal-count"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 降水分布与季节变化",
+        "url": "https://www.bom.gov.au/climate/maps/averages/rainfall/?period=an&region=aus",
+        "sections": [
+          "dry-centre"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 副热带高压脊",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/subtropical-ridge",
+        "sections": [
+          "dry-centre"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 墨累—达令流域的降水和河流",
+        "url": "https://www.bom.gov.au/water/nwa/2024/mdb/climateandwater/climateandwater.shtml",
+        "sections": [
+          "dry-centre"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 墨累—达令流域的土地利用和调水",
+        "url": "https://www.bom.gov.au/water/nwa/2024/mdb/regiondescription/geographicinformation.shtml",
+        "sections": [
+          "dry-centre"
+        ],
+        "existing": true
+      },
+      {
+        "title": "南澳大利亚州环境与水务厅 · 墨累河下游的灌溉和用水",
+        "url": "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray",
+        "sections": [
+          "dry-centre"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚气象局 · 北部季风的起落",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "sections": [
+          "tropical-port"
+        ],
+        "existing": true
+      },
+      {
+        "title": "澳大利亚政府 · 北部地区的发展与交通条件",
+        "url": "https://www.infrastructure.gov.au/territories-regions/regional-australia/office-northern-australia/northern-australia-action-plan-2024-2029/policy-statement-northern-australia",
+        "sections": [
+          "tropical-port"
+        ],
+        "existing": true
+      },
+      {
+        "title": "达尔文市政府 · 拉拉基亚人的贸易与城市沿革",
+        "url": "https://www.darwin.nt.gov.au/community/about-darwin/history",
+        "sections": [
+          "tropical-port"
+        ],
+        "existing": true
+      },
+      {
+        "title": "达尔文市政府 · 深水港与货运设施",
+        "url": "https://discover.darwin.nt.gov.au/invest/infrastructure",
+        "sections": [
+          "tropical-port"
+        ],
+        "existing": true
+      },
+      {
+        "title": "悉尼市政府 · 杰克逊港南岸的加迪加尔人",
+        "url": "https://www.cityofsydney.nsw.gov.au/history/aboriginal-histories",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "悉尼水务 · 坦克溪和早期供水",
+        "url": "https://www.sydneywater.com.au/about/who-we-are/heritage-conservation.html",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新南威尔士州港口运营方 NSW Ports · 博塔尼港",
+        "url": "https://www.nswports.com.au/port-botany",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "维多利亚州立图书馆 · 从铁路码头进入墨尔本",
+        "url": "https://blogs.slv.vic.gov.au/our-stories/the-gateway-to-melbourne-station-pier/",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "维多利亚州立图书馆 · 雅拉河上的女王码头",
+        "url": "https://blogs.slv.vic.gov.au/such-was-life/queens-wharf/",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "墨尔本港 · 斯旺森船坞的兴建",
+        "url": "https://www.portofmelbourne.com/about-us/port-history/swanson-dock-history/",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新南威尔士州立图书馆 · 第一舰队与两座海湾",
+        "url": "https://guides.sl.nsw.gov.au/convicts-bound-for-australia/first_fleet",
+        "sections": [
+          "rail-pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "珀斯市政府 · 天鹅河与沿岸聚落",
+        "url": "https://perth.wa.gov.au/council/about-council/history-of-the-council",
+        "sections": [
+          "swan-river"
+        ],
+        "existing": true
+      },
+      {
+        "title": "西澳大利亚州政府 Culture WA · 弗里曼特尔港与金矿区输水工程",
+        "url": "https://culture.wa.gov.au/feature/c-y-oconnor/",
+        "sections": [
+          "swan-river"
+        ],
+        "existing": true
+      },
+      {
+        "title": "西澳大利亚水务公司 · 珀斯一个世纪的供水变化",
+        "url": "https://pw-cdn.watercorporation.com.au/our-water/perths-water-supply/how-our-water-sources-have-changed",
+        "sections": [
+          "swan-river"
+        ],
+        "existing": true
+      },
+      {
+        "title": "欧洲委员会联合研究中心 JRC · Schiavina、Freire、MacManus 等，GHS-POP R2023A，2020 年人口",
+        "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+        "sections": [
+          "coast-band"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万一级行政区",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+        "sections": [
+          "coast-band"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落代表点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "sections": [
+          "coast-band"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Beck 等（2023）· 1991–2020 年月降水量集合均值，V3，0.5°",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "coast-band"
+        ],
+        "existing": true
+      }
+    ],
+    "beijing-water": [
+      {
+        "title": "北京市水务局 · 2025 年度水资源公报，第 12～13 页",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202605/P020260520541745105564.pdf",
+        "sections": [
+          "mountains",
+          "allocation"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 密云水库的两座主坝和建库历程",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202008/t20200819_1985953.html",
+        "sections": [
+          "mountains",
+          "reservoirs"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 永定河上的官厅水库",
+        "url": "https://swj.beijing.gov.cn/bmxx/shms/agzyjyjd/202306/t20230627_3147482.html",
+        "sections": [
+          "mountains",
+          "reservoirs"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 京密引水渠的线路与供水历程",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202606/t20260610_4693988.html",
+        "sections": [
+          "canal",
+          "reservoirs"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市人民政府 · 从丹江口水库到团城湖",
+        "url": "https://www.beijing.gov.cn/ywdt/gzdt/202306/t20230622_3143285.html",
+        "sections": [
+          "canal"
+        ],
+        "existing": true
+      },
+      {
+        "title": "水利部淮河水利委员会 · 南水北调中线陶岔渠首工程",
+        "url": "https://www.hrc.gov.cn/u/cms/www/201804/20084421efll.pdf#page=1",
+        "sections": [
+          "canal"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市人民政府 · 当密云水库遇上“南水”",
+        "url": "https://www.beijing.gov.cn/ywdt/gzdt/202411/t20241126_3949726.html",
+        "sections": [
+          "canal"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 2025 年 7 月密云水库泄流调度",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202507/t20250730_4161981.html",
+        "sections": [
+          "reservoirs"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 2025 年北京市水务统计年鉴，表 1 及指标解释",
+        "url": "https://swj.beijing.gov.cn/zwgk/swtjnj/202608/P020260812621092343468.pdf",
+        "sections": [
+          "allocation"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 碧水再生水厂与玉带河",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250917_4203862.html",
+        "sections": [
+          "allocation"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 如何补给密怀顺地下水源地",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202412/t20241202_3954537.html",
+        "sections": [
+          "aquifer"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 2021 年度水资源公报，第 12～13 页",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202304/P020230725429520428983.pdf",
+        "sections": [
+          "aquifer"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 2022 年度水资源公报，第 12～13 页",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202307/P020230725429321354629.pdf",
+        "sections": [
+          "aquifer"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 2023 年度水资源公报，第 12～13 页",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202404/P020240430629863402602.pdf",
+        "sections": [
+          "aquifer"
+        ],
+        "existing": true
+      },
+      {
+        "title": "北京市水务局 · 2024 年度水资源公报，第 12～13 页",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202504/P020250428362976968562.pdf",
+        "sections": [
+          "aquifer"
+        ],
+        "existing": true
+      }
+    ],
+    "china-near-seas": [
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74",
+        "sections": [
+          "four-seas"
+        ],
+        "existing": true
+      },
+      {
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报",
+        "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf",
+        "sections": [
+          "four-seas"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国海洋大学 · 中国的管辖海域（渤海、黄海、东海地理概况）",
+        "url": "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm",
+        "sections": [
+          "four-seas",
+          "hainan-and-south-china-sea"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 渤海",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html",
+        "sections": [
+          "bohai-gateway"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 中国的海峡",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html",
+        "sections": [
+          "bohai-gateway",
+          "taiwan-strait"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NGA GEOnet Names Server · 渤海海峡（UFI −1899028）",
+        "url": "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028",
+        "sections": [
+          "bohai-gateway"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA Earth Observatory · World of Change: Yellow River Delta",
+        "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/yellow-river-delta/",
+        "sections": [
+          "yellow-sea-flats"
+        ],
+        "existing": true
+      },
+      {
+        "title": "UNESCO 世界遗产中心 · 中国黄（渤）海候鸟栖息地",
+        "url": "https://whc.unesco.org/en/list/1606/",
+        "sections": [
+          "yellow-sea-flats"
+        ],
+        "existing": true
+      },
+      {
+        "title": "盐城市人民政府 · 条子泥湿地迁徙监测",
+        "url": "https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html",
+        "sections": [
+          "yellow-sea-flats"
+        ],
+        "existing": true
+      },
+      {
+        "title": "舟山市政协 · 舟山简介",
+        "url": "https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html",
+        "sections": [
+          "yangtze-zhoushan"
+        ],
+        "existing": true
+      },
+      {
+        "title": "交通运输部 · “舟山—宜昌”粮食江海直达航线开通",
+        "url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261210_4229588.html",
+        "sections": [
+          "yangtze-zhoushan"
+        ],
+        "existing": true
+      },
+      {
+        "title": "钱塘观潮 · 杭州湾地形和钱塘江涌潮",
+        "url": "https://swlgbj.yancheng.gov.cn/art/2014/9/15/art_23602_3345847.html",
+        "sections": [
+          "yangtze-zhoushan"
+        ],
+        "existing": true
+      },
+      {
+        "title": "基于测绘学角度探讨海岸线及其测定方法",
+        "url": "https://www.ams-journal.org.cn/website/article/doi/10.12362/j.issn.1671-6647.20240102001",
+        "sections": [
+          "taiwan-strait"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Natural Earth · 1:1000 万陆地轮廓与主要岛屿",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+        "sections": [
+          "taiwan-strait"
+        ],
+        "existing": true
+      },
+      {
+        "title": "PROJ · 椭球面上两点之间的测地线",
+        "url": "https://proj.org/en/stable/geodesic.html",
+        "sections": [
+          "taiwan-strait"
+        ],
+        "existing": true
+      },
+      {
+        "title": "海南省人民政府 · 海南省概况（地理位置）",
+        "url": "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf",
+        "sections": [
+          "hainan-and-south-china-sea"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Natural Earth · 海洋与海峡标注参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "sections": [
+          "hainan-and-south-china-sea"
+        ],
+        "existing": true
+      }
+    ],
+    "china-seasons": [
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "winter-gap",
+          "island-rains"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NCEI · 全球综合地面气象资料 ISD",
+        "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+        "sections": [
+          "winter-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NCEI · ISD 站点名录，漠河 501360-99999",
+        "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv",
+        "sections": [
+          "winter-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国驻立陶宛代办处 · 中国的冬季风与夏季风",
+        "url": "https://lt.china-office.gov.cn/ljzg/zgjk/zrdl/200405/t20040528_2910225.htm",
+        "sections": [
+          "winter-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "漠河市人民政府 · 漠河的地理位置与旱田作物",
+        "url": "https://mohe.gov.cn/mohe/c101079/202408/c13_290762.shtml",
+        "sections": [
+          "winter-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "香港天文台 · 二十四节气与太阳黄经",
+        "url": "https://www.hko.gov.hk/sc/gts/time/24solarterms.htm",
+        "sections": [
+          "paired-terms"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国海军天文台 · 黄经与太阳赤纬的换算",
+        "url": "https://aa.usno.navy.mil/faq/sun_approx",
+        "sections": [
+          "paired-terms"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA 全球监测实验室 · 太阳高度与日出时角",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "sections": [
+          "paired-terms"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家气象局 · 太阳高度、日照与季节性气温滞后",
+        "url": "https://www.weather.gov/cle/seasons",
+        "sections": [
+          "paired-terms"
+        ],
+        "existing": true
+      },
+      {
+        "title": "国家标准 GB/T 42074—2022《气候季节划分》",
+        "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2CC96F656DE7E1641FEA09766A87FDD3",
+        "sections": [
+          "spring"
+        ],
+        "existing": true
+      },
+      {
+        "title": "黑龙江省人民政府 · 2025 年 4 月 3 日松花江干流哈尔滨段开江",
+        "url": "https://www.hlj.gov.cn/hlj/c107856/202504/c00_31827274.shtml",
+        "sections": [
+          "spring"
+        ],
+        "existing": true
+      },
+      {
+        "title": "黑龙江省人民政府 · 2025 年 4 月 14 日松花江干流全线开江",
+        "url": "https://www.hlj.gov.cn/hlj/c107857/202504/c00_31830520.shtml",
+        "sections": [
+          "spring"
+        ],
+        "existing": true
+      },
+      {
+        "title": "《大气科学进展》· 北京 48 种木本植物的始花期，1963—2007 年",
+        "url": "https://doi.org/10.1007/s00376-010-9219-8",
+        "sections": [
+          "spring"
+        ],
+        "existing": true
+      },
+      {
+        "title": "黑龙江省气象局 · 2010 年 4 月低温和暴雪对松花江冰情的影响",
+        "url": "https://www.weather.com.cn/heilongjiang/qxfw/qhfwcp/yqhyxpj/05/449000.shtml",
+        "sections": [
+          "spring"
+        ],
+        "existing": true
+      },
+      {
+        "title": "《气候杂志》· 东亚夏季风与雨带的季节性移动",
+        "url": "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml",
+        "sections": [
+          "rain-calendar"
+        ],
+        "existing": true
+      },
+      {
+        "title": "武汉市人民政府 · 武汉地理位置与水系",
+        "url": "https://www.wuhan.gov.cn/zjwh/whgk/202003/t20200316_976488.shtml",
+        "sections": [
+          "rain-calendar"
+        ],
+        "existing": true
+      },
+      {
+        "title": "武汉市水务局 · 武汉常年的入梅、出梅时间",
+        "url": "https://swj.wuhan.gov.cn/tzdt/gzdt/202606/t20260604_2773311.html",
+        "sections": [
+          "rain-calendar"
+        ],
+        "existing": true
+      },
+      {
+        "title": "广州市人民政府 · 广州汛期的降雨特点",
+        "url": "https://www.gz.gov.cn/gkmlpt/content/9/9758/post_9758695.html",
+        "sections": [
+          "rain-calendar"
+        ],
+        "existing": true
+      },
+      {
+        "title": "《气候杂志》· 海南岛九月、十月降水的年际变化",
+        "url": "https://journals.ametsoc.org/view/journals/clim/26/22/jcli-d-12-00728.1.xml",
+        "sections": [
+          "island-rains"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 2020 年 5 月海南岛上空的云团",
+        "url": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/",
+        "sections": [
+          "island-rains"
+        ],
+        "existing": true
+      },
+      {
+        "title": "三亚市自然资源和规划局 · 三亚的季风与干湿季",
+        "url": "https://zgj.sanya.gov.cn/zgjsite/gzdt/201206/0369a6a1336d4c1da0d3084675380afe.shtml",
+        "sections": [
+          "island-rains"
+        ],
+        "existing": true
+      }
+    ],
+    "japan-arc": [
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74",
+        "sections": [
+          "trenches"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 日本海沟、千岛海沟的位置与地震类型",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html",
+        "sections": [
+          "trenches"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 南海海槽的位置与俯冲过程",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nteq/nteq.html",
+        "sections": [
+          "trenches"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本地震预知联络会 · 日本列岛周边的板块运动与分区模型",
+        "url": "https://cais.gsi.go.jp/YOCHIREN/activity/203/image203/010-011.pdf",
+        "sections": [
+          "trenches"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+        "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4",
+        "sections": [
+          "rupture"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 地震如何发生",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html",
+        "sections": [
+          "rupture"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本国土地理院 · 2011 年地震时牡鹿半岛的地面位移",
+        "url": "https://www.gsi.go.jp/chibankansi/chikakukansi_tohoku2.html",
+        "sections": [
+          "rupture"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅仙台管区气象台 · 宫城县主要历史地震",
+        "url": "https://www.data.jma.go.jp/sendai/knowledge/earthquake/higai.html",
+        "sections": [
+          "rupture"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 地震的深度分组",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake",
+        "sections": [
+          "depth"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 日本及周边显著地震的震源参数",
+        "url": "https://www.data.jma.go.jp/eqev/data/sourceprocess/",
+        "sections": [
+          "depth"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本海洋研究开发机构 · 小笠原群岛西侧深源地震与太平洋板片",
+        "url": "https://www.jamstec.go.jp/j/pr/topics/quest-20170223/",
+        "sections": [
+          "depth"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局（USGS）· 综合地震目录 ComCat",
+        "url": "https://doi.org/10.5066/F7MS3QZH",
+        "sections": [
+          "depth"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本地质调查综合中心 · 含水矿物与岛弧下方的深部流体",
+        "url": "https://www.gsj.jp/Muse/exhibition/archives/src/2024crufluid_book.pdf#page=18",
+        "sections": [
+          "magma"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本地质调查综合中心 · 岛弧岩浆的形成条件",
+        "url": "https://www.gsj.jp/data/openfile/no0560/gsj_openfile_560.pdf#page=41",
+        "sections": [
+          "magma"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本东北大学 · 俯冲带的结构和岩浆上升路径",
+        "url": "https://www.aob.gp.tohoku.ac.jp/about-us/group/inland/seika2/",
+        "sections": [
+          "magma"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本国土地理院 · 岩手山和东北地方的火山前缘",
+        "url": "https://www.gsi.go.jp/common/000265787.pdf#page=9",
+        "sections": [
+          "magma"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 什么是活火山",
+        "url": "https://www.jma.go.jp/jma/kishou/know/kazan/katsukazan_toha/katsukazan_toha.html",
+        "sections": [
+          "eruptions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅 · 岩手山有记录以来的火山活动",
+        "url": "https://www.data.jma.go.jp/vois/data/sendai/207_Iwatesan/207_history.html",
+        "sections": [
+          "eruptions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本气象厅大阪管区气象台 · 火山喷发的类型",
+        "url": "https://www.data.jma.go.jp/osaka/jishinkazan/hitokuchi/155_VolcanicEruption_201804.pdf",
+        "sections": [
+          "eruptions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山的喷发记录",
+        "url": "https://gbank.gsj.jp/volcano/Quat_Vol/volcano_data/F01.html",
+        "sections": [
+          "eruptions"
+        ],
+        "existing": true
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山宝永喷发的过程",
+        "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "sections": [
+          "eruptions"
+        ],
+        "existing": true
+      }
+    ],
+    "mountain-rain": [
+      {
+        "title": "新西兰地球科学研究院 · 1991—2020 年月雨量和降水日数",
+        "url": "https://niwa.co.nz/climate-and-weather/climate-data-and-activities",
+        "sections": [
+          "coasts",
+          "compare",
+          "scale"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰地球科学研究院 · 南岛西海岸的气候",
+        "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/west-coast",
+        "sections": [
+          "coasts"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰地球科学研究院 · 坎特伯雷的高山和雨影",
+        "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/canterbury",
+        "sections": [
+          "coasts",
+          "compare"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰百科全书 Te Ara · 降水和南阿尔卑斯山",
+        "url": "https://teara.govt.nz/en/diagram/7750/rainfall-and-the-southern-alps",
+        "sections": [
+          "coasts"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰地球科学研究院 · 南岛西部的山地降水",
+        "url": "https://niwa.co.nz/sites/default/files/West_Coast_Climatology_NIWA_web.pdf",
+        "sections": [
+          "lift"
+        ],
+        "existing": true
+      },
+      {
+        "title": "英国气象局 · 焚风的形成",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+        "sections": [
+          "lift"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家气象局 · 空气越过山地时的温度和湿度",
+        "url": "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds",
+        "sections": [
+          "lift"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰百科全书 Te Ara · 麦肯齐盆地和山谷中的湖泊",
+        "url": "https://teara.govt.nz/en/south-canterbury-region/print",
+        "sections": [
+          "compare"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰百科全书 Te Ara · 坎特伯雷平原的风与雨",
+        "url": "https://teara.govt.nz/en/canterbury-region/page-4",
+        "sections": [
+          "compare"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "scale"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74",
+        "sections": [
+          "scale"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Sinclair 等 · 1994 年 11 月南阿尔卑斯山的跨山降水",
+        "url": "https://journals.ametsoc.org/abstract/journals/apme/36/5/1520-0450_1997_036_0428_fatdas_2.0.co_2.xml",
+        "sections": [
+          "storm"
+        ],
+        "existing": true
+      },
+      {
+        "title": "新西兰地球科学研究院 · 分水岭上的雨与山下的河水",
+        "url": "https://webstatic.niwa.co.nz/library/NIWAsts68.pdf",
+        "sections": [
+          "rivers"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 从太空看南岛山地两侧",
+        "url": "https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/",
+        "sections": [
+          "rivers"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 怀马卡里里河与坎特伯雷平原",
+        "url": "https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/",
+        "sections": [
+          "rivers"
+        ],
+        "existing": true
+      }
+    ],
+    "nile-desert": [
+      {
+        "title": "RivDIS · 青尼罗河喀土穆站月均流量",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.219385",
+        "sections": [
+          "one-second",
+          "flood-pulse"
+        ],
+        "existing": true
+      },
+      {
+        "title": "RivDIS · 白尼罗河杰贝勒奥利亚坝站月均流量",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.218698",
+        "sections": [
+          "one-second",
+          "flood-pulse"
+        ],
+        "existing": true
+      },
+      {
+        "title": "PANGAEA · RivDIS 汇编与版本说明",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.859439",
+        "sections": [
+          "one-second"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 2013 年 4 月 26 日，喀土穆的两河汇流口",
+        "url": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "sections": [
+          "one-second"
+        ],
+        "existing": true
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 《尼罗河流域状况报告》第二章，河网、苏德湿地与水量",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf",
+        "sections": [
+          "lake-chain",
+          "last-tributary"
+        ],
+        "existing": true
+      },
+      {
+        "title": "朱巴市议会 · 山地尼罗河畔的河港",
+        "url": "https://jcc.gov.ss/en/about-juba",
+        "sections": [
+          "lake-chain"
+        ],
+        "existing": true
+      },
+      {
+        "title": "《湿地公约》秘书处 · 苏德湿地的洪水、草场与生计",
+        "url": "https://www.ramsar.org/news/sudans-designation-sudd-marshes-world-environment-day-2006",
+        "sections": [
+          "lake-chain"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 维多利亚湖水位与出口调节",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-victorias-falling-waters/",
+        "sections": [
+          "lake-chain"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "highland-rains"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国教科文组织 · 塔纳湖生物圈保护区与巴赫达尔",
+        "url": "https://www.unesco.org/en/mab/lake-tana",
+        "sections": [
+          "highland-rains"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 埃塞俄比亚高原的雨季与塔纳湖入湖河流",
+        "url": "https://science.nasa.gov/earth/earth-observatory/floods-across-africas-sahel-17207/",
+        "sections": [
+          "highland-rains"
+        ],
+        "existing": true
+      },
+      {
+        "title": "RivDIS · 尼罗河栋古拉站月均流量",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.218558",
+        "sections": [
+          "flood-pulse"
+        ],
+        "existing": true
+      },
+      {
+        "title": "RivDIS · 尼罗河阿斯旺坝站月均流量",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.218345",
+        "sections": [
+          "flood-pulse"
+        ],
+        "existing": true
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 白尼罗河上的杰贝勒奥利亚坝与汛期调蓄",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/WRM-WBS-2022-01-Nile%2520Baisn%2520Wetlands%2520Inventory_FULL.pdf#page=201",
+        "sections": [
+          "flood-pulse"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国粮农组织 · 洪水调蓄对河流的影响与杰贝勒奥利亚坝资料",
+        "url": "https://www.fao.org/4/y2785c/y2785c03.pdf#page=22",
+        "sections": [
+          "flood-pulse"
+        ],
+        "existing": true
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 《尼罗河流域水资源图集》第七章，纳赛尔湖蒸发量估算",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520Basin%2520Water%2520Resources%2520Atlas_chapter%25207.pdf#page=31",
+        "sections": [
+          "last-tributary"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国粮农组织 · 《非洲灌溉统计》苏丹篇，尼罗河干流与阿特巴拉河",
+        "url": "https://www.fao.org/4/A0232E/a0232e.pdf#page=544",
+        "sections": [
+          "last-tributary"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 阿斯旺低坝的建成与加高",
+        "url": "https://pubs.usgs.gov/circ/1964/0483/report.pdf#page=21",
+        "sections": [
+          "aswan-dam"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国粮农组织 · 地表水库的蒸发与阿斯旺高坝开始蓄水的时间",
+        "url": "https://www.fao.org/4/v5400e/v5400e0c.htm",
+        "sections": [
+          "aswan-dam"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 阿斯旺高坝的建设与位置",
+        "url": "https://science.nasa.gov/earth/earth-observatory/aswan-high-dam-85992/",
+        "sections": [
+          "aswan-dam"
+        ],
+        "existing": true
+      },
+      {
+        "title": "联合国粮农组织 · 纳赛尔湖水位的年内变化与发电、灌溉放水",
+        "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/a0844t/docrep/008/AD795B/AD795B14.htm",
+        "sections": [
+          "aswan-dam"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 纳赛尔湖与埃及农田灌溉",
+        "url": "https://science.nasa.gov/earth/earth-observatory/fueled-by-the-nile-146932/",
+        "sections": [
+          "aswan-dam"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 尼罗河泥沙输送与三角洲岸线变化",
+        "url": "https://pubs.usgs.gov/of/1993/0381/report.pdf#page=58",
+        "sections": [
+          "aswan-dam"
+        ],
+        "existing": true
+      }
+    ],
+    "sahara-amazon": [
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "sections": [
+          "rain-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "阿尔及利亚国家旅游局 · 因萨拉赫绿洲",
+        "url": "https://ont.dz/en/destination/in-salah-wilaya/",
+        "sections": [
+          "rain-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Remini 和 Achour · 因萨拉赫的地下引水渠",
+        "url": "https://asjp.cerist.dz/en/article/54966",
+        "sections": [
+          "rain-gap"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+        "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+        "sections": [
+          "circulation",
+          "inflow"
+        ],
+        "existing": true
+      },
+      {
+        "title": "英国气象局 · 哈德莱环流和信风",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns",
+        "sections": [
+          "circulation"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家气象局 · 空气升降时的气温和湿度变化",
+        "url": "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds",
+        "sections": [
+          "circulation"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 热带辐合带的季节移动",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-intertropical-convergence-zone-703/",
+        "sections": [
+          "seasons"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Schepanski 等 · 撒哈拉夏季热低压和西非季风",
+        "url": "https://acp.copernicus.org/articles/17/10223/2017/",
+        "sections": [
+          "seasons"
+        ],
+        "existing": true
+      },
+      {
+        "title": "英国气象局哈德莱中心等 · 萨赫勒地区的西非季风",
+        "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/government/sahel-climate-risk-report-final.pdf",
+        "sections": [
+          "seasons"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家气象局 · 整层可降水量",
+        "url": "https://forecast.weather.gov/glossary.php?word=precipitable+water",
+        "sections": [
+          "inflow"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家气象局 · 气压坐标里的垂直速度",
+        "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/Miscellaneous/omega/omega.html",
+        "sections": [
+          "inflow"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 植物蒸腾和水循环",
+        "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+        "sections": [
+          "recycling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Dominguez 等 · 追踪亚马孙流域蒸发的水去了哪里",
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JD035259",
+        "sections": [
+          "recycling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Wright 等 · 亚马孙南部雨季来临前的森林蒸腾",
+        "url": "https://doi.org/10.1073/pnas.1621516114",
+        "sections": [
+          "recycling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 用氢的同位素区分水汽来源",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-amazon-makes-its-own-wet-season-91161/",
+        "sections": [
+          "recycling"
+        ],
+        "existing": true
+      }
+    ],
+    "sea-level": [
+      {
+        "title": "NOAA CO-OPS · 验潮数据产品",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+        "sections": [
+          "pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 旧金山验潮站与水位观测",
+        "url": "https://oceanservice.noaa.gov/facts/tide-gauge.html",
+        "sections": [
+          "pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 旧金山湾验潮屋与码头",
+        "url": "https://farallones.noaa.gov/about/pier.html",
+        "sections": [
+          "pier"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 全球海平面与沿岸相对海平面",
+        "url": "https://oceanservice.noaa.gov/facts/sealevel-global-local.html",
+        "sections": [
+          "moving-land"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 追踪海面的上升与下降",
+        "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall",
+        "sections": [
+          "moving-land"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+        "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf",
+        "sections": [
+          "moving-land"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 朱诺验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/9452210.html",
+        "sections": [
+          "moving-land"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 格兰德岛验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/8761724.html",
+        "sections": [
+          "moving-land"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 各潮位基准的定义",
+        "url": "https://tidesandcurrents.noaa.gov/datum_options.html",
+        "sections": [
+          "higher-high"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站潮位基准",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+        "sections": [
+          "higher-high"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站潮位基准",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970/datums.json?units=metric",
+        "sections": [
+          "higher-high"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 两个高潮之间隔多久",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+        "sections": [
+          "higher-high"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 如何推算天文潮",
+        "url": "https://tidesandcurrents.noaa.gov/about_harmonic_constituents",
+        "sections": [
+          "high-water"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 岸线、风和气压怎样影响潮位",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html",
+        "sections": [
+          "high-water"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 风暴增水与风暴期间的潮位",
+        "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+        "sections": [
+          "high-water"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 验潮仪记录的极端水位",
+        "url": "https://www.tidesandcurrents.noaa.gov/faq.html",
+        "sections": [
+          "high-water"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 逐时数据与质量标志",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html",
+        "sections": [
+          "tide-hours"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站已核验逐时水位",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "sections": [
+          "tide-hours"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站逐时天文潮预报",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "sections": [
+          "tide-hours"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站已核验逐时水位",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "sections": [
+          "tide-hours"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站逐时天文潮预报",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "sections": [
+          "tide-hours"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA 海岸管理办公室 · 海水能否到达低地",
+        "url": "https://coast.noaa.gov/data/digitalcoast/pdf/slr-inundation-methods.pdf",
+        "sections": [
+          "way-in"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA 海岸管理办公室 · 海岸排水与防潮设施",
+        "url": "https://coast.noaa.gov/stormwater-floods/explore/",
+        "sections": [
+          "way-in"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 海平面变化与浅层地下水",
+        "url": "https://www.usgs.gov/centers/pcmsc/science/cosmos-groundwater",
+        "sections": [
+          "way-in"
+        ],
+        "existing": true
+      },
+      {
+        "title": "荷兰公共工程与水管理总局 · 马仕朗防潮闸",
+        "url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+        "sections": [
+          "way-in"
+        ],
+        "existing": true
+      },
+      {
+        "title": "荷兰公共工程与水管理总局 · 新水道上的活动闸门",
+        "url": "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering",
+        "sections": [
+          "way-in"
+        ],
+        "existing": true
+      }
+    ],
+    "sichuan-tibet": [
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "sections": [
+          "basin-rim",
+          "measure-valley"
+        ],
+        "existing": true
+      },
+      {
+        "title": "四川省生态环境厅 · 成都平原的冲积扇与地貌",
+        "url": "https://sthjt.sc.gov.cn/sthjt/c104183/2022/9/21/8b555493b0db4411b734cc78785c349d/files/%E5%BC%95%E5%A4%A7%E6%B5%8E%E5%B2%B7%E5%B7%A5%E7%A8%8B%E5%8F%97%E6%B0%B4%E5%8C%BA%E6%B0%B4%E6%B1%A1%E6%9F%93%E9%98%B2%E6%B2%BB%E8%A7%84%E5%88%92%EF%BC%882020-2050%E5%B9%B4%EF%BC%89-20230227145321853.pdf#page=6",
+        "sections": [
+          "basin-rim"
+        ],
+        "existing": true
+      },
+      {
+        "title": "康定市人民政府 · 康定城的两河交汇处",
+        "url": "https://www.kangding.gov.cn/kdkdjj/article/107015",
+        "sections": [
+          "basin-rim"
+        ],
+        "existing": true
+      },
+      {
+        "title": "《湖泊科学》· 金沙江上段调查，附表一第 12 号竹巴龙乡站位",
+        "url": "https://jlakes.alljournals.cn/hpkx/article/pdf/20240420#page=13",
+        "sections": [
+          "parallel-valleys"
+        ],
+        "existing": true
+      },
+      {
+        "title": "理塘县人民政府 · 高城镇的位置与海拔",
+        "url": "https://www.gzlt.gov.cn/ltgk/article/146825",
+        "sections": [
+          "parallel-valleys"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html",
+        "sections": [
+          "parallel-valleys"
+        ],
+        "existing": true
+      },
+      {
+        "title": "昌都市人民政府 · 藏东三条大江的流向与河谷",
+        "url": "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml",
+        "sections": [
+          "parallel-valleys"
+        ],
+        "existing": true
+      },
+      {
+        "title": "《地貌学》· 青藏高原东部地貌演化与河流下切",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0169555X22003713",
+        "sections": [
+          "parallel-valleys"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万河流与湖泊中心线",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+        "sections": [
+          "measure-valley"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 帕隆藏布峡谷",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692345.html",
+        "sections": [
+          "measure-valley"
+        ],
+        "existing": true
+      },
+      {
+        "title": "波密县人民政府 · 帕隆藏布河谷与扎木镇",
+        "url": "https://bomi.gov.cn/bmx/zjbm/201901/bdf119867ed94fd9ab8b58edb6d58aee.shtml",
+        "sections": [
+          "measure-valley"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布大峡谷",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "sections": [
+          "yarlung-bend"
+        ],
+        "existing": true
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布江从东流到南流",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html",
+        "sections": [
+          "yarlung-bend"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 2004 年雅鲁藏布江峡谷的立体影像",
+        "url": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/",
+        "sections": [
+          "yarlung-bend"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 2005 年拉萨河谷的立体影像",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/",
+        "sections": [
+          "lhasa-valley"
+        ],
+        "existing": true
+      },
+      {
+        "title": "拉萨市生态环境局 · 拉萨河河谷平原与山地",
+        "url": "https://sthjj.lasa.gov.cn/sthjj/xxgknb/202001/662e893fb62e46e691a9698104a86256/files/18d56241f07a43b1b02121b3149afd4c.pdf#page=7",
+        "sections": [
+          "lhasa-valley"
+        ],
+        "existing": true
+      },
+      {
+        "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+        "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html",
+        "sections": [
+          "mountain-roads"
+        ],
+        "existing": true
+      },
+      {
+        "title": "西藏自治区文化和旅游厅 · 二郎山的老路与两条隧道",
+        "url": "https://wlt.xizang.gov.cn/xwzx_69/xydt/202109/t20210928_263517.html",
+        "sections": [
+          "mountain-roads"
+        ],
+        "existing": true
+      },
+      {
+        "title": "巴塘县人民政府 · 国道 318 线沿金沙江至竹巴龙的大桥路段",
+        "url": "https://www.batang.gov.cn/gsgg1/article/272275",
+        "sections": [
+          "mountain-roads"
+        ],
+        "existing": true
+      },
+      {
+        "title": "波密县人民政府 · 2019 年县情资料中的波密至拉萨距离",
+        "url": "https://www.bomi.gov.cn/bmx/c100310/201901/a3207d5febbc4a40a5dc21a6cfd56177.shtml",
+        "sections": [
+          "mountain-roads"
+        ],
+        "existing": true
+      }
+    ],
+    "world-oceans": [
+      {
+        "title": "NOAA NCEI · World Ocean Volumes（ETOPO1面积与体积表）",
+        "url": "https://www.ncei.noaa.gov/sites/default/files/2023-01/World%20Ocean%20Volumes.pdf",
+        "sections": [
+          "oceans-overview"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · What is the largest ocean basin on Earth?",
+        "url": "https://oceanservice.noaa.gov/facts/biggestocean.html",
+        "sections": [
+          "oceans-overview"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 世界最小的海洋（2026更新页面）",
+        "url": "https://oceanservice.noaa.gov/facts/smallestocean.html",
+        "sections": [
+          "oceans-overview",
+          "arctic"
+        ],
+        "existing": true
+      },
+      {
+        "title": "IHO · 决议02/2023：承认南大洋及海域界限（M-3，2024年7月版，第110—113页）",
+        "url": "https://iho.int/uploads/user/pubs/misc/M3-E-2024_July.pdf",
+        "sections": [
+          "four-or-five-oceans",
+          "southern"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · The Ocean（五大洋划分口径）",
+        "url": "https://www.noaa.gov/jetstream/ocean",
+        "sections": [
+          "four-or-five-oceans"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · How many oceans are there?",
+        "url": "https://oceanservice.noaa.gov/facts/howmanyoceans.html",
+        "sections": [
+          "four-or-five-oceans"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74",
+        "sections": [
+          "pacific"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA Ocean Exploration · 板块边界与海底地形",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/tectonic-features/",
+        "sections": [
+          "pacific"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA Ocean Exploration · 海底的洋中脊",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/",
+        "sections": [
+          "pacific"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国地质调查局 · 海沟和马里亚纳岛弧",
+        "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "sections": [
+          "pacific"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · 赤道太平洋的信风、上升流与厄尔尼诺",
+        "url": "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
+        "sections": [
+          "peru-upwelling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · What is upwelling?",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+        "sections": [
+          "peru-upwelling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · What are El Niño and La Niña?",
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+        "sections": [
+          "peru-upwelling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国气候预测中心 · ERSSTv6 海洋尼诺指数历史表",
+        "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/",
+        "sections": [
+          "peru-upwelling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家气象局 · 2026 年改用相对海洋尼诺指数",
+        "url": "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf",
+        "sections": [
+          "peru-upwelling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 厄尔尼诺如何影响太平洋生物",
+        "url": "https://science.nasa.gov/earth/earth-observatory/el-nino-alters-marine-life-in-the-pacific/",
+        "sections": [
+          "peru-upwelling"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA · Atlantic Meridional Overturning Circulation",
+        "url": "https://oceanservice.noaa.gov/facts/amoc.html",
+        "sections": [
+          "atlantic"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA · 航线与多年平均资料尺度",
+        "url": "https://science.nasa.gov/blogs/earth-matters/2013/03/25/matters-of-scale-and-why-they-matter/",
+        "sections": [
+          "atlantic"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA NESDIS · What Is a Monsoon?",
+        "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon",
+        "sections": [
+          "indian"
+        ],
+        "existing": true
+      },
+      {
+        "title": "World Bank · India: Managing Floods and Droughts（2023）",
+        "url": "https://www.worldbank.org/en/news/feature/2023/08/17/india-managing-the-complex-problem-of-floods-and-droughts",
+        "sections": [
+          "indian"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA 地球观测站 · 阿拉伯海上空的季风",
+        "url": "https://science.nasa.gov/earth/earth-observatory/asian-monsoon-strengthens-over-arabian-sea-6308/",
+        "sections": [
+          "indian"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NOAA AOML · Antarctic Circumpolar Current",
+        "url": "https://www.aoml.noaa.gov/phod/altimetry/cvar/acc/index.php",
+        "sections": [
+          "southern"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Australian Antarctic Program · Antarctic geography",
+        "url": "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/",
+        "sections": [
+          "southern"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NSIDC · How does Antarctic sea ice differ from Arctic sea ice?",
+        "url": "https://nsidc.org/learn/ask-scientist/how-does-antarctic-sea-ice-differ-arctic-sea-ice",
+        "sections": [
+          "arctic"
+        ],
+        "existing": true
+      },
+      {
+        "title": "NASA · Ice and Clouds in the Bering Strait",
+        "url": "https://science.nasa.gov/earth/earth-observatory/ice-and-clouds-in-the-bering-strait-42464/",
+        "sections": [
+          "arctic"
+        ],
+        "existing": true
+      },
+      {
+        "title": "Spall · 北冰洋的环流与海水交换",
+        "url": "https://www2.whoi.edu/staff/mspall/wp-content/uploads/sites/162/2018/02/2013_Spall_OnTheCirculation.pdf#page=1",
+        "sections": [
+          "arctic"
+        ],
+        "existing": true
+      },
+      {
+        "title": "美国国家冰雪数据中心 · 海水结冰和盐分变化",
+        "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+        "sections": [
+          "arctic"
+        ],
+        "existing": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "mountain-rain",
+  "title": "一座山能挡住多少雨水？",
+  "presentation": "essay",
+  "updatedAt": "2026-12-26",
+  "introduction": "新西兰南岛有两座机场，海拔只差 2 米，年雨量却相差 2,300 多毫米。把雨量筒搬到山里，两处海拔相近的测站，差距还会更大。",
+  "sections": [
+    {
+      "id": "coasts",
+      "title": "两座机场，隔着一列雪山",
+      "caseIds": [
+        "hokitika",
+        "christchurch",
+        "aoraki"
+      ],
+      "paragraphs": [
+        "从西海岸的霍基蒂卡机场到东海岸附近的克赖斯特彻奇机场，直线距离约 153 千米。克赖斯特彻奇也叫基督城。两座机场都在低地，中间却横着南阿尔卑斯山，山脉从西南向东北斜贯南岛。",
+        "在国际空间站拍下的照片里，雪山的一侧，山脚到海边只有窄窄一条绿地。翻过雪山，另一侧的谷地宽阔得多，几座狭长的湖泊嵌在褐色的山地之间。这张照片拍的是两座机场以南的库克山一带。",
+        "地面上的雨量筒给出了另一种对照。1991—2020 年，霍基蒂卡机场平均每年收到约 2,921 毫米降水，基督城机场只有约 618 毫米。把差额换算成水，每平方米一年多出约 2,303 升。",
+        "但这 2,303 升里，有多少原本会落在东边？西海岸多下的一场雨，到了东海岸，可能只剩一阵干热的风。东海岸下雨的日子里，风又可能来自另一片海面。"
+      ],
+      "mediaIds": [
+        "southern-alps-iss"
+      ],
+      "mediaAfterParagraph": {
+        "southern-alps-iss": 1
+      }
+    },
+    {
+      "id": "lift",
+      "title": "海风迎着山坡升高，云从哪里长出来？",
+      "caseIds": [
+        "hokitika",
+        "aoraki",
+        "christchurch"
+      ],
+      "paragraphs": [
+        "新西兰南岛位于南半球中纬度的西风带。风从塔斯曼海吹到西海岸时，已经带来了许多水汽。前面是向上抬升的山坡，一部分空气会沿着地势升高。迎着风的这一面，叫迎风坡。",
+        "越往高处，周围的气压越低。空气膨胀，温度下降。即使还没有补进新的水汽，空气也会越来越接近饱和。等到水汽凝成许多细小的水滴，山腰便出现了云。云里的水滴相互碰并，高处的冰晶也会长大。它们重到上升气流托不住时，就以雨或雪的形式落下来。",
+        "潮湿气流如果还在源源不断地向山地输送水汽，云里就能继续长出新的雨滴。这样一来，西海岸虽然先迎到海风，最强降水却常常出现在更靠近山脊的地方。降水会落在山的哪一段，还取决于风把云中的水滴和冰晶带出多远。",
+        "越过山脊的空气沿背风坡下降，周围的气压升高，空气受到压缩，温度也跟着上升。同样多的水汽，在变暖的空气中更难达到饱和。云滴逐渐蒸发，东边的山谷和平原常比西坡干燥。山地背风一侧这样一片少雨的地方，叫雨影区。",
+        "有时，平原上的人还能直接感到越山气流的影响。西北风顺山而下，吹到坎特伯雷平原时又暖又干，能让土壤很快失水。气象学把这类在背风坡增温变干的风叫焚风。"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "向东南走 41 千米，年雨量从四千多毫米降到五百多毫米",
+      "caseIds": [
+        "aoraki",
+        "tekapo-ews",
+        "hokitika",
+        "christchurch"
+      ],
+      "paragraphs": [
+        "库克山是新西兰的最高峰，峰顶海拔 3,724 米。气候表里也有一行叫“库克山”，这只雨量筒却在山谷里，海拔只有 730 米。往东南约 41 千米，特卡波湖站反倒比它高 32 米。",
+        "两站都在南阿尔卑斯山主脊的东南侧。库克山站还靠着高山，西北气流带来的云和降水常能越过分水岭，落进山谷。特卡波湖站已经到了麦肯齐盆地，离主山脊更远。西北风吹到这里时，常已变得干燥。",
+        "一年中，库克山站平均约有 156 天的降水达到 1 毫米，特卡波湖站约有 75 天。这样的日子多了一倍左右，年雨量却有约 7.7 倍。山谷里多出来的雨水，光靠增加下雨的天数很难解释。",
+        "到了南半球的夏季，库克山站三个月的平均雨量超过 1,100 毫米。冬季降到了约 863 毫米，达到 1 毫米的日子却从约 34 天增加到约 41 天。雨下得更勤的季节，累积的水量反而少些。"
+      ],
+      "activity": "mountain-rain"
+    },
+    {
+      "id": "scale",
+      "title": "一只雨量筒，和一格山河",
+      "caseIds": [
+        "aoraki",
+        "tekapo-ews",
+        "hokitika"
+      ],
+      "paragraphs": [
+        "同样是库克山一带，测站的年雨量是 4,132 毫米，气候图上这一格却只有约 2,788 毫米。到特卡波湖站，大小关系又颠倒了。测站约 535 毫米，格网约 838 毫米。",
+        "把半度的经纬网套在这里，每一格南北约 56 千米，东西约 40 千米。山谷里的雨量筒只接落在筒口的水。这一格却横跨许多山坡和谷地。按站内地形数据取样，库克山站所在格里，低处约 530 米，高处超过 3,100 米。",
+        "气候格给的是这一带的降水估计。山前狭窄的多雨带和背风处干燥的谷地，在这么大的格子里都可能变得不显眼。两站相差约 7.7 倍，换成两格来比，只有约 3.3 倍。只凭格网，很难看出某一条谷地到底有多湿。",
+        "海岸上还有另一种情形。霍基蒂卡机场在东经 171° 以西不到 2 千米，所在格包含一片海面，降水资料在这里留了空白。往东跨过格线就有数值，可那个格子里的山地更多。把它搬来填空，连取样的地方也跟着换了。"
+      ]
+    },
+    {
+      "id": "storm",
+      "title": "同一场风暴，雨带也会翻过山脊",
+      "caseIds": [
+        "hokitika",
+        "aoraki",
+        "tekapo-ews"
+      ],
+      "paragraphs": [
+        "1994 年 11 月，南阿尔卑斯山遇上了一场持续多日的西北风暴。气象学家把山脉北半段 93 处雨量计的资料汇到一起。36 处有连续记录，其余 57 处只记每天的总量。研究人员借助连续记录估算一天中各时段的雨量，每隔 6 小时，重建一次从迎风侧到背风侧的降水剖面。",
+        "他们把各测点按离分水岭的距离排开，估算每个时段的剖面降水中，有多少落在分水岭背风一侧。11 月 4 日，这个比例一度只有约 11%。到了 7 日至 8 日之间，有些时段升到了七成左右。山脊还在原处，降水集中的位置已经变了。",
+        "霍基蒂卡放出的探空气球记录了高空的风和气温。风暴前期，低层空气不容易被抬高，气流在山前受阻，雨也集中在迎风侧。后来风力增强，空气更容易上下翻动，水汽能越过山脊。高处长成的雪和冰粒还会被强风往前送，落下来时已经进了背风侧的河谷。",
+        "前面的 11% 和七成只描述这一场风暴中不同时段的降水分布。要知道山脉让东边少下了多少雨，还得知道同样的天气遇上一片没有这列山脉的陆地，雨会下在哪里。山两边的雨量筒都没法直接量出这个数。"
+      ]
+    },
+    {
+      "id": "rivers",
+      "title": "平原还没下雨，河水怎么先涨了？",
+      "caseIds": [
+        "christchurch",
+        "aoraki"
+      ],
+      "paragraphs": [
+        "山脊两侧的水，最后往哪边流？分水岭西侧的河流很快就到了塔斯曼海。落在分水岭东侧山谷里的雨，哪怕只越过了山脊几千米，也能顺着河流穿过干燥的平原，到达太平洋。",
+        "在基督城北边，怀马卡里里河的浅色河床横穿农田，水流在砾石滩之间分开又汇合。上游一直伸到高山。西北风暴把大雨送进源头的山谷时，平原上可能只刮着干风，河里的水位却会升高。",
+        "平原自己也有雨。南风或东风从海上带来湿空气，东侧的山坡就会迎到湿风。换了风向，迎风坡和背风坡也跟着换了位置。",
+        "对于河边的农田，山谷里的降雨和本地的天气都很要紧。砾石地上的浅土存不住太多水，干热的西北风又会加快蒸发。卫星照片里的大片绿色农田，有些就靠喷灌补水。高山把雨水留在了上游，河道又把一部分水送到了少雨的平原。"
+      ],
+      "mediaIds": [
+        "canterbury-fields-oli"
+      ],
+      "mediaAfterParagraph": {
+        "canterbury-fields-oli": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": "西海岸多下的雨，都能算作山脉替东边挡住的水吗？",
+      "answer": "山脉会让湿空气上升，改变降水形成的地点。东边下多少雨还受风向、风力和空气能否顺利越山的影响。两座测站能量出各自的雨量，却量不出没有这列山脉时会下多少雨。"
+    },
+    {
+      "question": "特卡波湖站略高，为什么雨量却比库克山站少得多？",
+      "answer": "库克山站靠近主山脊，西北风常能把高山上的降水带进这条山谷。特卡波湖站位于更远的麦肯齐盆地，越山气流下沉增温，水汽更难凝结。两站海拔相近，离多雨的主山脊却有远近之分。"
+    },
+    {
+      "question": "平原上的雨量筒还是干的，河水也可能上涨吗？",
+      "answer": "只要大雨落在分水岭东侧的源头，河水就能从山里流到平原。测量平原当地的降雨，很难知道上游山谷刚接到了多少水。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "新西兰地球科学研究院 · 1991—2020 年月雨量和降水日数",
+      "url": "https://niwa.co.nz/climate-and-weather/climate-data-and-activities"
+    },
+    {
+      "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+      "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+    },
+    {
+      "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+      "url": "https://doi.org/10.25921/fd45-gt74"
+    },
+    {
+      "title": "新西兰地球科学研究院 · 南岛西海岸的气候",
+      "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/west-coast"
+    },
+    {
+      "title": "新西兰地球科学研究院 · 坎特伯雷的高山和雨影",
+      "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/canterbury"
+    },
+    {
+      "title": "新西兰地球科学研究院 · 分水岭上的雨与山下的河水",
+      "url": "https://webstatic.niwa.co.nz/library/NIWAsts68.pdf"
+    },
+    {
+      "title": "新西兰地球科学研究院 · 南岛西部的山地降水",
+      "url": "https://niwa.co.nz/sites/default/files/West_Coast_Climatology_NIWA_web.pdf"
+    },
+    {
+      "title": "新西兰百科全书 Te Ara · 降水和南阿尔卑斯山",
+      "url": "https://teara.govt.nz/en/diagram/7750/rainfall-and-the-southern-alps"
+    },
+    {
+      "title": "新西兰百科全书 Te Ara · 麦肯齐盆地和山谷中的湖泊",
+      "url": "https://teara.govt.nz/en/south-canterbury-region/print"
+    },
+    {
+      "title": "新西兰百科全书 Te Ara · 坎特伯雷平原的风与雨",
+      "url": "https://teara.govt.nz/en/canterbury-region/page-4"
+    },
+    {
+      "title": "英国气象局 · 焚风的形成",
+      "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect"
+    },
+    {
+      "title": "美国国家气象局 · 空气越过山地时的温度和湿度",
+      "url": "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds"
+    },
+    {
+      "title": "Sinclair 等 · 1994 年 11 月南阿尔卑斯山的跨山降水",
+      "url": "https://journals.ametsoc.org/abstract/journals/apme/36/5/1520-0450_1997_036_0428_fatdas_2.0.co_2.xml"
+    },
+    {
+      "title": "奥塔哥大学测量学院 · 重新测定库克山的高度",
+      "url": "https://www.otago.ac.nz/surveying/research/geodetic/aoraki2013-surveying-the-height-of-aoraki-mt-cook"
+    },
+    {
+      "title": "新西兰自然保护部 · 奥拉基／库克山国家公园",
+      "url": "https://www.doc.govt.nz/aorakinationalpark/"
+    },
+    {
+      "title": "NASA 地球观测站 · 从太空看南岛山地两侧",
+      "url": "https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/"
+    },
+    {
+      "title": "NASA 地球观测站 · 怀马卡里里河与坎特伯雷平原",
+      "url": "https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/"
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万山峰定位点",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万聚落定位点",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    }
+  ],
+  "sectionSources": {
+    "coasts": [
+      1,
+      4,
+      5,
+      8
+    ],
+    "compare": [
+      1,
+      5,
+      9,
+      10
+    ],
+    "scale": [
+      1,
+      2,
+      3
+    ],
+    "lift": [
+      7,
+      11,
+      12
+    ],
+    "storm": [
+      13
+    ],
+    "rivers": [
+      6,
+      16,
+      17
+    ]
+  }
+}

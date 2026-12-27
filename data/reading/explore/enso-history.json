@@ -1,0 +1,67 @@
+{
+  "title": "赤道太平洋的海水会偏暖多久？",
+  "lead": "1997 年和 2015 年，赤道太平洋中东部的海水都曾比常年同期暖 2℃ 以上。到了次年 6 至 8 月，哪一次已经转入了冷期？",
+  "definition": "沿着赤道，在南北纬 5° 之间、西经 170° 到 120° 之间，有一片海域叫 Niño 3.4 区。每个月的海面温度减去常年同月平均值，得到海温距平。把相邻三个月的距平取平均，就得到海洋尼诺指数（ONI）。",
+  "peaks": "两次暖峰都落在 11 月至次年 1 月。以中间月计，1997 年这一轮从 5 月延续到次年 4 月，连续 12 次列入暖期。2015 年这一轮早在 2014 年 10 月就开始了，一直持续到 2016 年 5 月，共 20 次。",
+  "summer": "1998 年 6 至 8 月，海水已比常年同期冷 0.63℃。从这次开始，历史表连续 25 次标出偏冷。2016 年同样三个月只偏冷 0.19℃，此后几个月也没有连成一次冷期。",
+  "cold": "同样从 11 月看到次年 1 月，1973 年的海温比当时的常年值低 2.04℃，2015 年却高出 2.59℃。这里比较的是偏冷和偏暖的幅度，两段时期各有自己的常年值。",
+  "short": "历史表最后三次记录都比常年同期冷 0.5℃ 以上。单凭这三个相邻时段，还达不到连续五次的要求。",
+  "coupling": "海水与大气会相互影响。厄尔尼诺期间，赤道太平洋的偏东信风通常减弱，暖水和强降雨区向东扩展。拉尼娜期间，信风通常增强，东部海水偏冷，强降雨更集中在西部。判断海洋与大气是否一起发生变化，还要看风、气压和降雨。",
+  "window": "从 11 月至次年 1 月，挪到 12 月至次年 2 月，两次计算共用 12 月和 1 月。这样每次只换一个月。连续五次三个月平均值，一共只跨七个月。",
+  "rule": "美国气候预测中心（CPC）的历史表把连续至少五个三个月时段都达到 +0.5℃ 或以上的部分列为暖期，都达到 −0.5℃ 或以下的列为冷期。标记沿用官方一位小数的历史表。曲线和读数来自另行发布的两位小数资料，边界附近可能出现 +0.48℃ 在历史表中显示为 +0.5℃ 的情况。",
+  "basis": "CPC 用 30 年资料计算各月的常年值，每五年更新一次。1997 年和 1998 年用 1981—2010 年作比较，2015 年和 2016 年用 1996—2025 年。切换基准时，跨年的三个单月可能各用不同的常年值。以后更新基准，近年的数值还会修订。",
+  "limits": "图中只看 Niño 3.4 区整体的海温起伏。它不能代表秘鲁岸边的实测水温，也不能直接推断某地某年的旱涝。这里的冷暖期属于历史资料，不能用来判定最新的厄尔尼诺或拉尼娜。",
+  "roni": "从 2026 年 2 月 1 日起，美国气候预测中心的业务监测与预报改用相对海洋尼诺指数（RONI）。它以 1991—2020 年为基准，扣除南北纬 20° 之间整个热带海洋的平均海温距平，再调整波动幅度。两种指数的数值和冷暖时段可能不同。",
+  "processing": "采用 NOAA 气候预测中心 ERSSTv6 资料。按中间月取 1950 年 1 月至 2025 年 12 月的 912 个 ONI 值，另取 1949 年 12 月至 2026 年 1 月的 914 个月距平，逐项核对三个月平均值。月值与季值分别发布，末位可能相差 0.01℃。本版于 2026 年 12 月 26 日留存，以官方历史表的颜色记录冷暖期，最前一段可能始于图示范围之前。",
+  "sources": [
+    {
+      "title": "美国气候预测中心 · 海洋尼诺指数逐季数据",
+      "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+      "version": "ERSSTv6，1950—2025，2026-12-26 留存",
+      "license": "美国国家气象局发布的这些资料属于公有领域，不受美国版权保护。本站选取历史记录并重新绘图。",
+      "licenseUrl": "https://www.weather.gov/disclaimer",
+      "credit": "NOAA / NWS / NCEP Climate Prediction Center · ERSSTv6 · Oceanic Niño Index"
+    },
+    {
+      "title": "美国气候预测中心 · Niño 3.4 区逐月海温距平",
+      "url": "https://www.cpc.ncep.noaa.gov/data/indices/detrend.nino34.ascii.txt"
+    },
+    {
+      "title": "美国气候预测中心 · ERSSTv6 冷暖期历史表",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/"
+    },
+    {
+      "title": "美国气候预测中心 · 指数目录与资料版本",
+      "url": "https://www.cpc.ncep.noaa.gov/data/indices/"
+    },
+    {
+      "title": "美国气候预测中心 · 历史基准的选择方法",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_change.shtml"
+    },
+    {
+      "title": "美国气候预测中心 · 2026 年 3 月海洋监测报告，第 19 页的基准时段表",
+      "url": "https://www.cpc.ncep.noaa.gov/products/GODAS/ocean_briefing_gif/global_ocean_monitoring_2026_03.pdf#page=19"
+    },
+    {
+      "title": "美国国家气象局 · 2026 年改用相对海洋尼诺指数的公告",
+      "url": "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf"
+    },
+    {
+      "title": "美国气候预测中心 · 相对海洋尼诺指数的算法",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/"
+    },
+    {
+      "title": "美国气候预测中心 · 厄尔尼诺与拉尼娜的海气相互作用",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ensofaq.shtml"
+    }
+  ],
+  "inputs": {
+    "data/raw/enso-history/oni-1950-2025.txt": "f50c42858e46447f8e9ca895723d268f0d545178ce01f379a0411dd4fc9a8e51",
+    "data/raw/enso-history/monthly-194912-202601.txt": "1e09301b790a31edda5b71efbb9b702b9a7680f43ac3e2cc7bd76f4017fd2e26",
+    "data/raw/enso-history/episodes-1950-2025.txt": "b3693b9649dc37396c5fb489927e3c0eb1d9e4931fd847c7dd7da83614c6fdcd"
+  },
+  "outputs": {
+    "src/components/reading-labs/EnsoHistoryData.json": "d2dd949121fd767c1c175e3f5590be4ad635aa246e64b0fc4089f34e61d9cb8a"
+  },
+  "longCold": "1998 年 6 至 8 月开始的这一轮冷期，持续到 2000 年 6 至 8 月，连续 25 次在历史表上标为偏冷。2021 年 7 至 9 月开始的冷期，连续标了 18 次，一直跨到 2023 年初。"
+}

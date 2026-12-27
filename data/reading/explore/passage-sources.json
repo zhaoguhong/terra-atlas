@@ -1,0 +1,122 @@
+{
+  "sources": [
+    {
+      "title": "Natural Earth · 陆地与港口",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "processing": "陆地和港口取 Natural Earth v5.1.2 的 1∶1000 万数据。港口位置用于地图标注，航路起讫点选在各港附近海域。蓝色海岸晕边用于辨认海陆轮廓。"
+    },
+    {
+      "title": "Natural Earth · 运河与湖泊",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "processing": "运河中心线和湖泊取站内锁定的 1∶1000 万资料。按从南到北的次序合并苏伊士运河中心线，在大苦湖中连接相邻端点，间隔不足 100 米。"
+    },
+    {
+      "title": "Natural Earth I · 陆地晕渲",
+      "url": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "processing": "全程图叠加 1∶5000 万陆地晕渲，调整色彩和对比度。"
+    },
+    {
+      "title": "Mapzen / Tilezen · Terrarium 地形",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "各原始高程源分别署名，详见 Tilezen 说明",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "processing": "局部图取第 8 至 9 级高程瓦片，插值后分层设色并计算地形阴影。海陆分界仍以 Natural Earth 为准。"
+    },
+    {
+      "title": "苏伊士运河管理局 · 港间海程",
+      "url": "https://www.suezcanal.gov.eg/English/About/Pages/WhySuezCanal.aspx",
+      "license": "引用公开距离数值，原表及其页面权利归原发布方",
+      "processing": "选取三对港口各两条路线的海里数。距离增量、单位换算和等速航行时间由本站计算。航线几何由本站另行绘制。"
+    }
+  ],
+  "inputs": {
+    "data/raw/ne_10m_rivers_lake_centerlines.geojson": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+    "data/raw/ne_10m_lakes.geojson": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+    "data/raw/NE1_50M_SR.zip": "ae930744c0cf3d10e73c292726b74c81a40490a75829f8299dec9069e5d0e934"
+  },
+  "naturalEarthBase": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/",
+  "naturalEarthInputs": {
+    "ne_10m_land.geojson": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+    "ne_10m_ports.geojson": "c5a5028f5187a5e1b9fe7f0fab99804a8be7482099a2365d404fb7e9dd6b5457"
+  },
+  "terrariumBase": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/",
+  "terrarium": {
+    "9/299/208.png": "d8121f7a3a69afbed9dc416ab16c67fa4836a718f966719b405549259d06ce78",
+    "9/299/209.png": "623989e631b83e7571dbad2bfc7c8b3a540f3a54b36dcf9ede5e91d5065ca06a",
+    "9/299/210.png": "1d44700a40db48da98f9e9e59f55bc50e68b6daab6dd4e27e4fcd1a0ba003f78",
+    "9/299/211.png": "759916fa4adde73c9fbe272b1606cab627fcc53dadd1840986aa6e01a476654f",
+    "9/300/208.png": "26260e43e664a7209a0c530e24e72ed4523dfb18100fa8a169b5ef74ebc35c7b",
+    "9/300/209.png": "0c7f203fec8f8c2733251a70ba58cd854facfd1b613c42a39b0f01426e5e2da4",
+    "9/300/210.png": "4bc94151fdb353be1cd571dcfe7d72eca9deed11d079eccf7c78c06c50134479",
+    "9/300/211.png": "ecad1c505f4d45d5bc4379647906e6bf1d75620d906c4bbe918186386a356e2a",
+    "9/301/208.png": "cae1d09660b87e245eb4bb2751e14d754727faf2334201313f863a9b0edeb2df",
+    "9/301/209.png": "1076fff8795a9674773bcf7d11e15d4403696c11e2f8f58274bbc91109703154",
+    "9/301/210.png": "67b5cc77e6cef13d4fac37a55803dc0d8650c3dd763d38a827b62eaab47187aa",
+    "9/301/211.png": "cec767ab942e3f0f474ddea9e142454bff60b8d1033704951e3a335f4595a781",
+    "9/302/208.png": "93a13044113f51917f7289c85a02b7d497b354b0b21cc25967e0cf647d2f2038",
+    "9/302/209.png": "a93a9b8cc36b2b8cfad7c4fc4797edaad869ad90d5b14e3a6c2e77ecd5b15ade",
+    "9/302/210.png": "9701d8733924343b6d85090912614c00718ee3c4886ba45acbabaa8a6f8d71c9",
+    "9/302/211.png": "d3072ae3d41791c2c85fbb96250636d98e069ad5ff6e4973a99001439a342cad",
+    "9/303/208.png": "19d0fe3626effba7904105df0ffebb300360019a584d293ee3b3012785288ca5",
+    "9/303/209.png": "b43e53d85c4d60c2d0a0df0f5c7d1385a1462c2915795a14ae555f931be70efa",
+    "9/303/210.png": "4ebc6f9ba01f9d56868ea339742ead4a7ff74c3eda9c09c2ec69d531b6e13b49",
+    "9/303/211.png": "ea3efa35ac505909c9bb49e4501cc2245f46a3de9c656897128de5a25bc21869",
+    "9/304/208.png": "e5eb8dad67c714a244741013ba32ba8ae88f759e045f247a42bbc145d64c0080",
+    "9/304/209.png": "daf5bfcfd2f1a4812154994b0fe1fb30dd1cee112f1cfdad240208d63ddab91e",
+    "9/304/210.png": "de433c449405b2e2426ff9307d2b98fdc17e7f9dd2e19633c5d44e59c03476ed",
+    "9/304/211.png": "fbd099d37b2569bef5cba794e0da17232368e2db54bf1590c8b1974769bcc6e2",
+    "9/245/199.png": "28e4f62cc90543bf025e372bc043c4f57eb45177f031c42f2876f5e6e6722ca6",
+    "9/245/200.png": "01852f368d250bbeab907dd8884805eb2fe3e46563eb25bd951c766a39dcca11",
+    "9/245/201.png": "90fede72a8939c5006ad7556dd346bfc53434d2c67d49d4c7de39c2f2abd222a",
+    "9/245/202.png": "31d22903cd3ab01927da96d58f725ee1a9471ac84b4ee5040af651c06bb50814",
+    "9/246/199.png": "696253b74ede39dc6803756b8b6a433d878f804f949f33b653f8b3194f07dc18",
+    "9/246/200.png": "a661aa98ae0a3055dc180aef442ab5523ba2696b54fc006967deb818660d2667",
+    "9/246/201.png": "eda7cbffb073c3cf49f9908125bee67549c4b33358ed09c613bf8c7ec1a496a1",
+    "9/246/202.png": "42a63f480bfe4032a4be9cf28a7badd981293943e3330350183b56210c1d2f7e",
+    "9/247/199.png": "d902b0fefcfbc58174ae4a337adc47eb2e8281de407245581b2e65f400c8184e",
+    "9/247/200.png": "e6b1b6f7a8c70f8ab111a661850afd5b5fc1c5f89eb94e5f99dfda6309eb705e",
+    "9/247/201.png": "50e5ec17146008632f78bce3574c222dc69374ceb1c66016690b01e3cecae1b0",
+    "9/247/202.png": "580331dbf8b1b65c94ed084f19cc323246c1096ed351fdb24d9a4704d89d90fa",
+    "9/248/199.png": "0bc941adcc8a79a29e2447fb286882a12e3c92e7b0945333c311064c4c2968a3",
+    "9/248/200.png": "3ef650e68ccf5d67816f9331f94e71a53c9edf00b712ccd882c30751c238061e",
+    "9/248/201.png": "6f7bd959fe6bba81a2bfd14ca456cbe0a1ca87738a7dd86aa543742f3ca94932",
+    "9/248/202.png": "c4703f2dc45467def3cfef6d7b5d61246d80fa432fb6a2ce4561b2f1308f0f9d",
+    "9/249/199.png": "76f4301eba2f149d5941114af4ea1756dd9574e84c2c76ddc59e777baebf9635",
+    "9/249/200.png": "9cc758348922ffd55d1caef36d986933bf5958f88355667c7bfafd339b0cda82",
+    "9/249/201.png": "fc1431c59d805d9e064d67e7ece12aa1fdd0a4c4214119df95d91c234316e26c",
+    "9/249/202.png": "ae4dae0b79f6beada18968f23d859245a5bf8bec34564b14f6cadcfcfbccafea",
+    "9/250/199.png": "9322b5b742e7bb92b1dcc387a10dc1378b9c77ecd37f1a6593aab9b31ba659d1",
+    "9/250/200.png": "67b327dddd9a42b01a35f57da18da966385aeec3c7c5fc923cebbc89e3e71b93",
+    "9/250/201.png": "c6e2eaf3ec61d9c477921e15035be826d48026c91926d25bf431815c8c3de253",
+    "9/250/202.png": "fc57b8d20d167274aa2591134570c20a98698186fe48f38b7bddc540a935216a",
+    "8/139/153.png": "a0a9f487a07b0800b19b9fa314675d4549555dd993617130347edb2fb175eee9",
+    "8/139/154.png": "92daad66a72a694e8b03a046e4926b94b9bd72061a6463e34ac31c9c13fc42eb",
+    "8/139/155.png": "0c54ffa5269b78483857d075bcdccbee6d1339aa0ca40e198f07e32c3f297650",
+    "8/140/153.png": "6d65ece9279cb47fa4b8c34bed6f207a4f54e4c36bcc470ae8591ddf06394fef",
+    "8/140/154.png": "4449675ac2dc61fd64e1b0c048d39b7c1dee80d85f2c781050ca5cd51d46838c",
+    "8/140/155.png": "a0341c4ff27f5a600f0bfa6b7e97322ee5cbf7ea3e766990c75d104fb52cdd6c",
+    "8/141/153.png": "b540b692a660497165adb114b3fc7a4b1561bc11a4ef9d67512b9b3c1d869973",
+    "8/141/154.png": "8e15a8c64cdf94b10937ab742d52e67ac060a0ad665abf968d308c915467321b",
+    "8/141/155.png": "01f2e682d1c5f845db241c7960825be1003435748c9603df1213191678b70949",
+    "8/142/153.png": "3dab6dbf2a72e324ec0e9e8ebac0bfaa4844d8da5f478d298942000e94dc493e",
+    "8/142/154.png": "6e011f3e3718875d19a2aa4edbaaa3f6f64559c88b3b066eb75d9793d44abc09",
+    "8/142/155.png": "1e10203ff45fd01e8f7f528c1f25361d1dc860531cf2f95816e12b9987314845",
+    "8/143/153.png": "109bc9a7187e9baad2ff733c4f47c20e0678a865f5457201d666f93b052013da",
+    "8/143/154.png": "588a7ee78335b418577750abba2aea1d05ae5aa581024a8f18eb5b052b94f4d0",
+    "8/143/155.png": "f09a1911a42834c37cbc1110d2169d24603d03b98b19cc20707007edf7bf84ec"
+  },
+  "officialDistancesSha256": "e4a203460881abbdf2dded084ff58ebbe6029107cac0fe48b66ee2630e0d6243",
+  "outputs": {
+    "data/reading/explore/passage-routes.json": "a100aa43dc8474abd35e23f29afd4db73cb0e19b7b189ec1a028a880173022fd",
+    "public/explore-data/passage/seas.webp": "74136e5d7643ac998fecb02555e6f6bc56b6e5e8d7683252e27e07d1bc6b83b2",
+    "public/explore-data/passage/suez.webp": "04513e2ff43939968f720ff984e86784e1f47f91f66b4f524e90722acdcb0ae4",
+    "public/explore-data/passage/strait.webp": "e320d8be1ce137f8ee36967167ce07b68c54bf28c5774d855c204bd2f5f5a8de",
+    "public/explore-data/passage/cape.webp": "08f92989f1096458457278f46c92799cbecf7645a9d4e54d2cf3bf3dc6e20e39"
+  }
+}

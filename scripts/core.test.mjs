@@ -1,12 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+const languageFeatures=JSON.parse(gunzipSync(fs.readFileSync('public/data/learning-languages.geojson.gz'))).features
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const bindings=read('src/data/feature-bindings.json')
 const knowledge=read('src/data/knowledge.json')
 const rivers=read('public/data/rivers.geojson').features
 const lakes=read('public/data/lakes.geojson').features
-import {createFeatureCardIndex,createSearchIndex,searchCatalog} from '../src/lib/search.ts'
+import {createFeatureCardIndex,createSearchIndex,routeSuggestions,searchCatalog} from '../src/lib/search.ts'
 import {coordinateMatches} from '../src/lib/exploration-search.ts'
 test('country homonyms remain separate from river names in map and learning data',()=>{
   const countries=read('public/data/countries.geojson').features
@@ -41,6 +43,20 @@ test('search uses real feature bindings, preserving shared IDs and empty decisio
   const shared=createFeatureCardIndex([{id:'first'},{id:'second'},{id:'unbound'}],{first:['shared'],second:['shared'],unbound:[]})
   assert.equal(shared.get('shared').id,'first');assert.equal(shared.size,1)
 })
+test('bounded route search preserves exact, prefix and substring priorities including late matches',()=>{
+  const entries=[['绍兴市','Shaoxing'],['Xiang'],['西安','Xi’an'],['西安北','Xianbei'],['Xiantao'],['西安市','Xian']]
+  const index=createSearchIndex(entries,item=>item)
+  assert.deepEqual(routeSuggestions(index,'Xi-an',3),[entries[2],entries[5],entries[1]])
+  assert.deepEqual(routeSuggestions(index,'西'),[entries[2],entries[3],entries[5]])
+  assert.deepEqual(routeSuggestions(index,'   '),[])
+  const long=createSearchIndex(['ab','abc','abcd','zab','zabc','b','a'],name=>[name])
+  assert.deepEqual(routeSuggestions(long,'a',4),['a','ab','abc','abcd'])
+  assert.deepEqual(routeSuggestions(long,'b',4),['b','ab','abc','abcd'])
+  const cities=createSearchIndex([['达喀尔','达卡','Dakar'],['达卡','Dhaka']],names=>names)
+  assert.equal(routeSuggestions(cities,'达卡',1)[0][0],'达卡')
+  assert.equal(routeSuggestions(cities,'Dakar',1)[0][0],'达喀尔')
+})
+
 test('indexed search keeps exact Chinese names first and supports English aliases and tags',()=>{
   const curated=createSearchIndex(knowledge,k=>[k.name,k.englishName,...k.aliases,...(k.tags||[])])
   for(const [query,id] of [['青海湖','qinghai-lake'],['  aLpS  ','alps'],['Himalayas','himalayas'],['长江','yangtze'],['中华人民共和国','china-country'],["People's Republic of China",'china-country']])assert.equal(searchCatalog(query,curated,[],[])[0]?.id,id)
@@ -54,7 +70,7 @@ test('search preserves group priority and reference deduplication across the ful
   const cards=createFeatureCardIndex(knowledge,bindings)
   const curated=createSearchIndex(knowledge,k=>[k.name,k.englishName,...k.aliases,...(k.tags||[])])
   const references=createSearchIndex([{name:'青海湖'},{name:'青海湖观测点'}],p=>[p.name])
-  const mapObjects=[...read('public/data/gazetteer.json'),...read('public/data/learning-languages.geojson').features.map(f=>f.properties)].filter(p=>!cards.has(p.id))
+  const mapObjects=[...read('public/data/gazetteer.json'),...languageFeatures.map(f=>f.properties)].filter(p=>!cards.has(p.id))
   const features=createSearchIndex(mapObjects,p=>[p.name,p.nameEn,...(p.aliases||[])])
   assert.deepEqual(searchCatalog('青海湖',curated,references,features).map(p=>p.name),['青海湖','青海湖观测点'])
   assert.equal(searchCatalog('官话',curated,[],features)[0]?.id,'language-mand1415')
@@ -66,7 +82,8 @@ test('search preserves group priority and reference deduplication across the ful
 test('city search covers province seats and source capitals, distinguishes homonyms and keeps province cards',async()=>{
   const {cityPlaces,cityNames}=await import('../src/lib/city-search.ts')
   const rows=cityPlaces(read('public/data/auxiliary-cities.geojson'))
-  const cities=createSearchIndex(rows,cityNames)
+  const curatedCities=new Map(knowledge.filter(k=>k.cityId).map(c=>[c.cityId,c]))
+  const cities=createSearchIndex(rows.filter(row=>!curatedCities.has(row.id)),cityNames)
   const provinces=read('src/data/province-names.json')
   const cards=createFeatureCardIndex(knowledge,bindings)
   const curated=createSearchIndex(knowledge,p=>[p.name.split('：')[0],p.englishName,...p.aliases,...(bindings[p.id]||[]).map(id=>provinces[id])])
@@ -75,17 +92,27 @@ test('city search covers province seats and source capitals, distinguishes homon
   for(const [id,name] of Object.entries(provinces))assert.equal(results(name)[0].id,cards.get(id).id,name)
   const seats='北京 天津 上海 重庆 石家庄 太原 呼和浩特 沈阳 长春 哈尔滨 南京 杭州 合肥 福州 南昌 济南 郑州 武汉 长沙 广州 南宁 海口 成都 贵阳 昆明 拉萨 西安 兰州 西宁 银川 乌鲁木齐 台北 香港 澳门'.split(' ')
   for(const name of seats){
-    const city=results(name).find(p=>p.kind==='city')
-    assert(city&&['China','中国'].includes(city.country),name)
+    const city=results(name).find(p=>p.kind==='city'||p.cityId)
+    assert(city&&city.name===name&&['China','中国'].includes(city.country),name)
   }
   const capitals=rows.filter(p=>p.capital)
   assert.equal(capitals.length,199)
-  for(const p of capitals)assert(results(p.name).some(item=>item.id===p.id),p.id)
+  for(const p of capitals)assert(results(p.name).some(item=>item.id===p.id||(item.cityId===p.id&&item.capital)),p.id)
   for(const [query,name] of [['扬州市','扬州'],['成都市','成都'],['Urumqi','乌鲁木齐'],['Wulumuqi','乌鲁木齐'],['Sao Paulo','圣保罗'],['华盛顿','华盛顿哥伦比亚特区'],['努尔苏丹','阿斯塔纳'],['臺北','台北'],['大荔','大荔县']]){
     assert.equal(results(query)[0]?.name,name,query)
   }
   assert.equal(results('大理').filter(p=>p.name==='大理').length,1)
   assert.equal(results('Sydney')[0].country,'Australia')
+  for(const [id,card] of curatedCities){
+    const city=rows.find(row=>row.id===id)
+    assert.equal(card.country,city.country)
+    assert.deepEqual(card.coordinates,city.center)
+    for(const query of cityNames(city).filter(Boolean)){
+      assert(results(query).some(c=>c.id===card.id),query+' missing city card')
+      assert(!results(query).some(c=>c.id===city.id),query+' duplicate city')
+    }
+  }
+  assert(results('Sydney').some(c=>c.country==='Canada'&&c.id==='city-ne-1159150267'))
   assert.equal(results('伦敦')[0].country,'United Kingdom')
   assert(results('伦敦').some(p=>p.id==='climate-place-london'))
 })
@@ -252,7 +279,7 @@ test('religion records retain different denominators and language points are lan
   assert(data.some(c=>c.year===null))
   assert(data.some(c=>c.scope!=='population'))
   assert(data.some(c=>Object.values(c.shares).includes(null)))
-  const langs=read('public/data/learning-languages.geojson').features
+  const langs=languageFeatures
   assert.equal(langs.length,8070)
   assert(langs.every(f=>f.geometry.type==='Point'&&f.properties.level==='language'))
 })
@@ -446,7 +473,7 @@ test('retired review chapters restore readable content for shares and saved prog
 test('consolidation retains topic identities, modules, sources and cases while publishing the edited prose',()=>{
   const old=read('data/reading/topic-inputs.json'),topics=read('src/data/topics.json')
   const lessons={...originalLandforms,...originalWaterClimate,...originalPeopleResources,...originalEarthRegions,...Object.fromEntries([...originalNewLandforms,...originalFoundations].map(item=>[item.id,item]))}
-  assert.equal(old.length,59);assert.equal(topics.length,29)
+  assert.equal(old.length,59);assert.equal(topics.length,30+read('data/reading/field-studies/index.json').length)
   const used=topicPlan.flatMap(group=>group.from)
   assert.equal(used.length,new Set(used).size)
   const targets=new Set()
@@ -476,7 +503,14 @@ test('consolidation retains topic identities, modules, sources and cases while p
     const editorialPath='data/reading/edited-topics/'+id+'.json'
     const edited=fs.existsSync(editorialPath)?read(editorialPath):null
     if(edited){
-      assert.deepEqual(article,edited,id+' publishes the authored revision')
+      const expected={}
+      for(const ref of read('data/reading/supplemental-sources.json').topics[id]||[]){
+        const row=edited.sources.findIndex(s=>s.url===ref.url&&s.title===ref.title)+1
+        assert(row>0,id+' numbered citation '+ref.url)
+        for(const section of ref.sections)(expected[section]??=[]).push(row)
+      }
+      for(const rows of Object.values(expected))rows.sort((a,b)=>a-b)
+      assert.deepEqual(article,Object.keys(expected).length?{...edited,sectionSources:expected}:edited,id+' publishes the authored revision and exact section sources')
       assert.equal(target.description,edited.introduction,id+' catalogue uses the revised introduction')
       assert.deepEqual(target.reading.parts,edited.parts,id+' group descriptions match the revision')
       const originalChapterPrefix=group?input.id+'-':''
@@ -656,8 +690,13 @@ test('local landform climate samples only describe the named observation on its 
   const series=read('public/data/learning-climate.json')
   const cities={...series,places:series.places.filter(place=>!place.referenceCardId)}
   for(const card of knowledge){
-    const sampled=series.places.find(place=>place.referenceCardId===card.id)
+    const sampled=series.places.find(place=>place.referenceCardId===card.id||card.cityId&&place.sourceCityId===card.cityId)
     const chosen=climateForCard(series,card)
+    if(series.unavailablePointIds.includes(card.cityId??card.id)){
+      assert.equal(chosen,null,card.id)
+      assert.equal(sampled,undefined)
+      continue
+    }
     assert.equal(chosen?.id,(sampled||nearestClimate(cities,card.coordinates))?.id,card.id)
     if(sampled)assert.equal(climateForCard(series,sampled)?.id,sampled.id)
   }
@@ -688,13 +727,19 @@ test('record batches survive interruption, roll back cleanly and do not accumula
     writer.save(initial);drain()
     const progress=n=>({sectionId:'karst',offset:.4,updatedAt:n})
     const incoming=parsePreferences({savedTopics:['world-oceans'],favorites:['yangtze'],notes:{lake:'湖'},collections:[{id:'r',name:'河流',places:['yangtze']}],readingProgress:{'landform-landscapes':progress(200)}})
-    assert(writer.importRecords(incoming))
+    const importWhilePaused=preferences=>{
+      const operation=writer.importRecords(preferences)
+      // Allow validation and the durable append, leaving compaction queued.
+      locks.pop()()
+      return operation
+    }
+    assert(await importWhilePaused(incoming))
     const {parseRecordBackup}=await import('../src/lib/record-backup.ts')
     const backup=preferences=>parseRecordBackup(JSON.stringify({format:'terra-atlas-records',version:2,preferences}))
     const topics=Array.from({length:1000},(_,index)=>'t'+index)
     const oldProgress=Object.fromEntries(topics.slice(0,200).map(id=>[id,progress(1)]))
-    assert.throws(()=>writer.importRecords(backup({readingProgress:oldProgress,notes:{lake:'被覆盖'}})),/阅读进度超过/)
-    assert.throws(()=>writer.importRecords(backup({savedTopics:topics})),/专题超过/)
+    await assert.rejects(importWhilePaused(backup({readingProgress:oldProgress,notes:{lake:'被覆盖'}})),/阅读进度超过/)
+    await assert.rejects(importWhilePaused(backup({savedTopics:topics})),/专题超过/)
     assert.throws(()=>backup({placeNames:Object.fromEntries([...topics,'extra'].map(id=>[id,'名称']))}),/超出记录上限/)
     assert.deepEqual(writer.current().readingProgress,incoming.readingProgress)
     assert.deepEqual(writer.current().notes,incoming.notes)
@@ -729,7 +774,9 @@ test('record batches survive interruption, roll back cleanly and do not accumula
     assert.equal(second.update('favorites',list=>[...list,'yangtze']),false)
     assert.equal(second.update('favorites',list=>[...list,'yellow-river']),false)
     assert.deepEqual(second.current().favorites,['yangtze','yellow-river'])
-    assert.equal(second.importRecords(incoming),false)
+    const deniedImport=second.importRecords(incoming)
+    drain()
+    assert.equal(await deniedImport,false)
     assert.equal(second.save(initial),false,'a failed import cannot report success')
     assert.deepEqual(second.current().collections,incoming.collections,'the entire import is available for export')
     assert.deepEqual(second.current().favorites,['yangtze','yellow-river'])
@@ -757,7 +804,90 @@ test('new saves preserve notebook pages and annotated views at the storage limit
   assert.equal(addSavedView(views,[{...book,views:views.map(view=>view.id)}],{id:'new'}),views)
 })
 
-import {sampleRoute,terrainSummary} from '../src/lib/route-profile.ts'
+import {missingSections,nearestLegSample,nearestRouteSample,pinnedRoute,planRouteTerrain,routeInterval,sampleRoute,terrainCellMeters,terrainSummary} from '../src/lib/route-profile.ts'
+import {parseRouteQuery,routeQuery} from '../src/lib/route-link.ts'
+import {routeSampleCsv} from '../src/lib/route-export.ts'
+
+test('profile CSV preserves zero, negative heights, missing cells, pin order and coincident stops',()=>{
+  const samples=[0,-7.5,null,null].map((elevation,i)=>({km:i*.4,coordinate:[99+i,i===3?86:34],elevation}))
+  const stops=[0,0,3].map(sampleIndex=>({point:{name:'=1+2',coordinate:samples[sampleIndex].coordinate},sampleIndex,leg:0}))
+  const csv=routeSampleCsv(samples,stops,[2,0],11)
+  assert.equal(csv.charCodeAt(0),0xfeff)
+  assert.equal(csv.includes('=1+2'),false)
+  const rows=csv.trim().split('\r\n').map(row=>row.split(','))
+  assert.ok(rows.every(row=>row.length===12))
+  assert.deepEqual(rows.slice(1).map(row=>row.slice(4,9)),[
+    ['0','有数据','乙','1、2','11'],['-7.5','有数据','','','11'],
+    ['','缺测','甲','','11'],['','超出覆盖范围','','3',''],
+  ])
+  assert.equal(rows.at(-1)[9],'')
+  assert.ok(rows[1][10].includes('Mapzen'))
+})
+
+test('route links restore ordered distances, ignore invalid selections and read previous sessions',()=>{
+  const points=read('src/data/route-examples.json').qinling
+  const samples=sampleRoute(points.map(p=>p.coordinate))
+  for(const pinned of [[],[0],[138,108],[0,552]]){
+    const query=routeQuery(points,samples,pinned)
+    assert.deepEqual(parseRouteQuery(query),{points,pinned})
+    assert.equal(new URLSearchParams(query).has('km'),!!pinned.length)
+  }
+  assert.deepEqual(parseRouteQuery(JSON.stringify(points)),{points,pinned:[]})
+  const end=samples.at(-1).km
+  const link=d=>new URLSearchParams({points:JSON.stringify(points),km:JSON.stringify([0,d])}).toString()
+  assert.deepEqual(parseRouteQuery(link(end+1e-10)).pinned,[0,samples.length-1])
+  assert.deepEqual(parseRouteQuery(link(end+.001)).pinned,[])
+  for(const km of ['[', 'null','[null]','["0"]','[0,0.001]','[-1]','[1,2,3]','[0,250]','[1e500]']){
+    const query=new URLSearchParams({points:JSON.stringify(points),km})
+    assert.deepEqual(parseRouteQuery(query.toString()),{points,pinned:[]})
+  }
+  assert.deepEqual(parseRouteQuery('points=bad&km=1'),{points:[null,null],pinned:[]})
+})
+
+test('map inspection stays on the tapped leg at a crossing and across the date line',()=>{
+  const samples=sampleRoute([[179,0],[-179,0],[179,0]])
+  const middle=(samples.length-1)/2
+  assert.equal(nearestLegSample(samples,0,middle,[-180,0]),middle/2)
+  assert.equal(nearestLegSample(samples,middle,middle*2,[180,0]),middle*1.5)
+})
+
+test('the reported terrain grid is exactly the one used for sampling and retries',()=>{
+  const expected=read('tests/fixtures/route-terrain/expected.json')
+  for(const [name,points] of Object.entries(read('tests/fixtures/route-terrain/routes.json'))){
+    const samples=sampleRoute(points.map(point=>point.coordinate))
+    const {groups,zoom,outside}=planRouteTerrain(samples)
+    assert.equal(outside,0)
+    assert.equal(zoom,expected[name].adaptive.zoom)
+    assert.deepEqual([...groups.keys()].sort(),expected[name].adaptive.tiles)
+    assert.deepEqual([...groups.values()].flat().map(cell=>cell.index).sort((a,b)=>a-b),samples.map((_,i)=>i))
+    assert.deepEqual(planRouteTerrain(samples.map((sample,i)=>({...sample,elevation:i===20?null:i}))).groups,groups)
+  }
+  assert.equal(terrainCellMeters(11,34),63)
+  assert.equal(terrainCellMeters(9,29.856095),265)
+  assert.deepEqual(missingSections([null,null,0,null,-5,null,null].map(elevation=>({elevation}))),
+    [{start:0,end:1},{start:3,end:3},{start:5,end:6}])
+})
+test('fitting a pinned interval follows every bend in either direction',()=>{
+  const points=read('tests/fixtures/route-terrain/routes.json').chuanzang
+  const samples=sampleRoute(points.map(p=>p.coordinate))
+  const indices=[42,734]
+  const expected=[samples[42].coordinate,...points.slice(1,-1).map(p=>p.coordinate),samples[734].coordinate]
+  assert.deepEqual(pinnedRoute(points,samples,indices).map(p=>p.coordinate),expected)
+  assert.deepEqual(pinnedRoute(points,samples,indices.reverse()).map(p=>p.coordinate),expected.reverse())
+})
+test('route examples use the audited coordinates and place names',()=>{
+  assert.deepEqual(read('src/data/route-examples.json'),read('tests/fixtures/route-terrain/routes.json'))
+})
+test('profile inspection uses actual distance and compares endpoints in selection order',()=>{
+  const samples=[-10,0,null,70,50].map((elevation,i)=>({km:[0,1,4,7,8][i],coordinate:[i,0],elevation}))
+  assert.deepEqual([-1,0,2,2.6,7,9].map(km=>nearestRouteSample(samples,km)),[0,0,1,2,3,4])
+  assert.deepEqual(routeInterval(samples,0,1),{km:1,change:10,missing:0,relief:{highest:1,lowest:0,gain:10,loss:0}})
+  assert.deepEqual(routeInterval(samples,4,1),{km:7,change:-50,missing:1,relief:null})
+  assert.deepEqual(routeInterval(samples,2,3),{km:3,change:null,missing:1,relief:null})
+  assert.deepEqual(routeInterval(samples,4,3).relief,{highest:3,lowest:4,gain:20,loss:0})
+  samples[2].elevation=-5
+  assert.deepEqual(routeInterval(samples,4,1).relief,{highest:3,lowest:2,gain:25,loss:75})
+})
 test('route gain, loss and covered distance exclude both sides of a terrain gap',()=>{
   const samples=[-10,0,null,70,50].map((elevation,i)=>({km:i*2,coordinate:[i,0],elevation}))
   assert.deepEqual(terrainSummary(samples),{highest:3,lowest:0,gain:10,loss:20,valid:4,maxStepKm:2,coveredKm:4})
@@ -794,6 +924,7 @@ test('all curated cards have searchable syllables, including readings specific t
   const index = createSearchIndex(knowledge, card => [card.name, syllables[card.id]])
   for (const [query, id] of [
     ['tài háng shān', 'taihang'], ['yǎ lǔ zàng bù jiāng', 'brahmaputra'],
+    ['Mìyún Shuǐkù','miyun-reservoir'],['guan ting shui ku','guanting-reservoir'],['danjiangkou','danjiangkou-reservoir'],
     ['changjiangzhongxiayoupingyuan', 'yangtze-middle-lower-plain'], ['chao hu', 'chao-lake'],
   ]) assert.equal(searchCatalog(query, index, [], [])[0].id, id)
 })
@@ -805,7 +936,10 @@ test('new river cards point at real vertices and the historical Liao channel sta
     return points.some(point => point[0] === x && point[1] === y)
   }
   const ids = read('data/research/reading-sources.json').naturalRevision.placeIds
-  assert.equal(ids.length, 24)
+  assert.equal(ids.length, 26)
+  const stops = read('src/data/route-river-points.json')
+  assert.deepEqual(stops.map(stop=>stop.id), ['river-han-270','river-wei'])
+  for(const stop of stops)assert(hasVertex(stop.id,stop.center))
   for (const id of ids) {
     const card = knowledge.find(item => item.id === id)
     if (id === 'liao-river') {
@@ -850,4 +984,215 @@ test('reviewed river names agree in search and on the map without changing physi
   const cards=createFeatureCardIndex(knowledge,bindings)
   assert.equal(cards.get('river-damqogkanbab')?.id,'brahmaputra')
   assert.equal(cards.get('river-shiquan')?.id,'indus')
+})
+
+test('route backups preserve selected kilometres without terrain, reject bad routes and accept old records',async()=>{
+  const {parseRecordBackup}=await import('../src/lib/record-backup.ts')
+  const backup=(preferences,version=3)=>parseRecordBackup(JSON.stringify({format:'terra-atlas-records',version,preferences}))
+  const points=read('src/data/route-examples.json').qinling
+  const data={id:'route-1',name:'北坡',points,km:[55.163,43.171]}
+  const extra={...data,elevations:[1,2],points:points.map(p=>({...p,untrusted:1}))}
+  assert.deepEqual(backup({savedRoutes:[extra]}).savedRoutes,[data])
+  assert.deepEqual(backup({favorites:['yangtze']},2).savedRoutes,[])
+  assert.throws(()=>backup({favorites:['yangtze']}),/未导入任何记录/)
+  assert.deepEqual(parsePreferences({savedRoutes:[{},null,extra,data]}).savedRoutes,[data])
+  for(const change of [
+    {id:'__proto__'},{name:'   '},{name:'a'.repeat(81)},{km:[-1]},{km:[300]},{km:[0,0]},
+    {km:['20']},{km:[1,2,3]},{km:null},{points:[points[0],points[0]]},{points:[null,...points]},
+    {points:[points[0],{name:'无效',coordinate:[181,20]}]},
+    {points:[{name:'无效',coordinate:[0,86]},points[1]]},{points:Array(4).fill(points).flat()},
+  ]){
+    assert.throws(()=>backup({favorites:['yangtze'],savedRoutes:[{...data,...change}]}),/未导入任何记录/)
+  }
+  assert.throws(()=>backup({savedRoutes:[data,data]}),/未导入任何记录/)
+  assert.throws(()=>backup({savedRoutes:Array.from({length:41},(_,i)=>({...data,id:'r'+i}))}),/未导入任何记录/)
+})
+
+test('route GeoJSON round trips across the date line, even if features are reordered',async()=>{
+  const {routeGeoJson,parseRouteGeoJson}=await import('../src/lib/route-export.ts')
+  const points=[{name:'甲站',coordinate:[179,30]},{name:'乙站',coordinate:[-179,30]},{name:'丙站',coordinate:[-175,29]}]
+  for(const km of [[],[0],[110,30]]){
+    const data={points,km}
+    const json=routeGeoJson(data)
+    const file=JSON.parse(json)
+    assert.equal(file.features[0].geometry.coordinates.length,3)
+    assert.equal('pinnedKm' in file.features[0].properties,!!km.length)
+    assert.deepEqual(parseRouteGeoJson(json),data)
+    file.features.reverse()
+    assert.deepEqual(parseRouteGeoJson(JSON.stringify(file)),data)
+  }
+  const valid=routeGeoJson({points,km:[110,30]})
+  for(const damage of [
+    f=>f.features.pop()&&f.features.pop(),
+    f=>f.features[0].properties.pinnedKm=[9999],
+    f=>f.features[1].geometry.coordinates.push(90),
+    f=>f.features[2].properties.order=1,
+    f=>f.features[3].properties.order=4,
+    f=>f.features[3].properties.name=undefined,
+    f=>f.features[2].geometry.type='LineString',
+    f=>f.features[0].geometry.type='Point',
+  ]){
+    const file=JSON.parse(valid)
+    damage(file)
+    assert.equal(parseRouteGeoJson(JSON.stringify(file)),null)
+  }
+  for(const broken of ['{','[]','null','{"features":[]}'])assert.equal(parseRouteGeoJson(broken),null)
+})
+
+import {loadPreferences,createPreferenceWriter,preferencesKey,recordLimit} from '../src/lib/storage.ts'
+
+function routeStore(t,count=0){
+  const points=read('src/data/route-examples.json').qinling
+  const route=i=>({id:'route-'+i,name:'北坡 '+i,points,km:[55.163,43.171]})
+  const originals=Array.from({length:count},(_,i)=>route(i))
+  const disk=new Map([[preferencesKey,JSON.stringify({savedRoutes:originals})]])
+  const storage={
+    full:false,
+    get length(){return disk.size},key:i=>Array.from(disk.keys())[i],getItem:k=>disk.get(k)??null,
+    setItem(k,v){if(this.full)throw Error('quota');disk.set(k,v)},removeItem:k=>disk.delete(k),
+  }
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
+  t.after(()=>{
+    if(original)Object.defineProperty(globalThis,'localStorage',original)
+    else delete globalThis.localStorage
+  })
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:storage})
+  const initial=loadPreferences()
+  return {route,originals,initial,storage,first:createPreferenceWriter(initial),second:createPreferenceWriter(initial)}
+}
+
+test('route collections merge by ID without losing unrelated records or dropping older routes at capacity',async t=>{
+  const {first:a,second:b,route}=routeStore(t)
+  await a.updateRoutes(()=>[route(1)])
+  await b.updateRoutes(items=>[route(2),...items])
+  a.update('favorites',['yangtze'])
+  assert.deepEqual(loadPreferences().savedRoutes,[route(2),route(1)])
+  await b.updateRoutes(items=>items.filter(item=>item.id!==route(1).id))
+  await a.importRecords(parsePreferences({savedRoutes:[route(2),route(3)]}))
+  assert.deepEqual(loadPreferences().savedRoutes,[route(2),route(3)])
+  const before=loadPreferences()
+  const conflicting=parsePreferences({favorites:['han-river'],savedRoutes:[{...route(2),km:[]}]})
+  await assert.rejects(b.importRecords(conflicting),/未导入任何记录/)
+  const tooMany=parsePreferences({favorites:['han-river'],savedRoutes:Array.from({length:recordLimit},(_,i)=>route(10+i))})
+  await assert.rejects(b.importRecords(tooMany),/超过 40/)
+  assert.deepEqual(loadPreferences(),before)
+  assert.deepEqual(before.favorites,['yangtze'])
+})
+
+test('retrying a temporary route after another tab filled the library cannot displace an older route',async t=>{
+  const {first,second,route,originals,initial,storage}=routeStore(t,recordLimit-1)
+  storage.full=true
+  const temporary=route('temp'),other=route('other')
+  assert.equal(await first.updateRoutes(items=>[temporary,...items]),false)
+  storage.full=false
+  assert.equal(await second.updateRoutes(items=>[other,...items]),true)
+  assert.equal(first.save(initial),false)
+  assert.deepEqual(loadPreferences().savedRoutes,[other,...originals])
+  assert.deepEqual(first.current().savedRoutes,[temporary,other,...originals])
+  assert.equal(await first.updateRoutes(items=>items.filter(item=>item.id!==temporary.id)),true)
+  assert.deepEqual(loadPreferences().savedRoutes,[other,...originals])
+})
+
+test('an import queued behind a route save validates the whole backup when the lock is granted',async t=>{
+  const {first,second,route,originals,storage}=routeStore(t,recordLimit-1)
+  const locks=[]
+  const originalLocks=Object.getOwnPropertyDescriptor(navigator,'locks')
+  t.after(()=>{
+    if(originalLocks)Object.defineProperty(navigator,'locks',originalLocks)
+    else delete navigator.locks
+  })
+  Object.defineProperty(navigator,'locks',{configurable:true,value:{
+    request:(key,callback)=>new Promise(resolve=>locks.push(()=>{assert.equal(key,preferencesKey);callback();resolve()})),
+  }})
+  const save=first.updateRoutes(items=>[route('new'),...items])
+  const restore=second.importRecords(parsePreferences({savedRoutes:[route('backup')],favorites:['yangtze']}))
+  assert.equal(storage.length,1)
+  assert.equal(locks.length,2)
+  locks.shift()()
+  assert(await save)
+  locks.shift()()
+  await assert.rejects(restore,/超过 40/)
+  assert.equal(locks.length,1,'only the successful save queued compaction')
+  locks.shift()()
+  assert.deepEqual(loadPreferences().savedRoutes,[route('new'),...originals])
+  assert.deepEqual(loadPreferences().favorites,[])
+  assert.equal(storage.length,1)
+})
+
+test('replaying two pending saves to the last slot preserves both until the user chooses',async t=>{
+  const {route,originals,storage}=routeStore(t,recordLimit-1)
+  const first=route('first'),second=route('second')
+  for(const [order,value] of [first,second].entries()){
+    const items=[{field:'savedRoutes',id:value.id,value,index:0}]
+    storage.setItem('terra-atlas-pending-v1/'+value.id,JSON.stringify({order,changes:{items,settings:{}}}))
+  }
+  const all=loadPreferences()
+  assert.deepEqual(all.savedRoutes,[second,first,...originals])
+  const writer=createPreferenceWriter(all)
+  writer.save(all)
+  assert.equal(storage.length,3,'initial compaction must not discard any records')
+  assert.deepEqual(loadPreferences().savedRoutes,all.savedRoutes)
+  await writer.updateRoutes(items=>items.filter(item=>item.id!==first.id))
+  assert.deepEqual(loadPreferences().savedRoutes,[second,...originals])
+  assert.equal(storage.length,1)
+})
+
+import {routeHillshade} from '../src/lib/route-hillshade.ts'
+function finishShade(plan,pinned,read){
+  const task=routeHillshade(plan,pinned,read)
+  let step=task.next()
+  while(!step.done)step=task.next()
+  return step.value
+}
+
+test('an interval hillshade joins adjacent Mercator tiles, respects holes and leaves the source intact',()=>{
+  const plan=planRouteTerrain([-.0001,.0001].map(lon=>({coordinate:[lon,-.044]})))
+  assert.equal(plan.zoom,12)
+  assert.equal(plan.groups.size,2)
+  const tiles=new Map()
+  // A uniform slope through the prime meridian, including negative heights.
+  for(const key of plan.groups.keys()){
+    const x0=key.includes('/2047/')?-256:0
+    const tile=new Uint8ClampedArray(256*256*4)
+    for(let i=0;i<256**2;i++){
+      const n=32768+(x0+i%256)*4
+      tile[4*i]=n>>8;tile[4*i+1]=n&255;tile[4*i+3]=255
+    }
+    tiles.set(key,tile)
+  }
+  const pixels=key=>tiles.get(key)
+  const [west,east]=[...tiles.keys()]
+  const before=tiles.get(west).slice()
+  const image=finishShade(plan,[1,0],pixels)
+  assert.deepEqual(tiles.get(west),before)
+  assert.deepEqual(finishShade(plan,[0,1],pixels),image)
+  const {width,height,coordinates}=image
+  const x=width/2,y=(height-1)/2
+  const at=(frame,col)=>frame.rgba.slice((y*width+col)*4,(y*width+col+1)*4)
+  assert.equal(coordinates[0][0],-coordinates[1][0])
+  assert(coordinates[0][1]>-.044&&coordinates[2][1]<-.044)
+  assert(at(image,x)[3]>0)
+  assert.deepEqual(at(image,x-1),at(image,x))
+  assert.deepEqual(at(image,x-2),at(image,x+1))
+  assert.equal(at(image,0)[3],0)
+  const cell=plan.groups.get(east)[0]
+  tiles.get(east)[cell.offset+3]=254
+  const masked=finishShade(plan,[0,1],pixels)
+  for(const col of [x-1,x,x+1])assert.equal(at(masked,col)[3],0)
+  assert(at(masked,x+100)[3]>0)
+  tiles.delete(east)
+  const missing=finishShade(plan,[0,1],pixels)
+  assert(at(missing,x-100)[3]>0)
+  assert.equal(at(missing,x+100)[3],0)
+  const flat=new Uint8ClampedArray(256*256*4).fill(255)
+  assert.equal(finishShade(plan,[0,1],()=>flat),undefined)
+})
+
+test('hillshade skips wide, wrapped and out-of-range intervals without reading any pixels',()=>{
+  for(const pair of [[[105,33],[116,40]],[[179.999,0],[-179.999,0]],[[0,82],[0,87]]]){
+    const plan=planRouteTerrain(pair.map(coordinate=>({coordinate})))
+    assert.equal(finishShade(plan,[0,1],()=>assert.fail('unexpected tile access')),undefined)
+  }
+  const plan=planRouteTerrain([{coordinate:[104,31]},{coordinate:[104.01,31]}])
+  for(const pinned of [[],[0],[0,0]])assert.equal(finishShade(plan,pinned,()=>assert.fail('invalid interval')),undefined)
 })

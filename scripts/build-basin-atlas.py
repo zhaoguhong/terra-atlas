@@ -3,6 +3,7 @@ Run from the repository root with the documented data environment active:
 python scripts/build-basin-atlas.py
 Raw inputs remain in ignored data/raw/basin-atlas. No HydroBASINS cache fallback.
 """
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -129,11 +130,14 @@ def build():
     features.sort(key=lambda feature:feature['properties']['hybasId'])
     collection = {'type':'FeatureCollection','features':features}
     data = (json.dumps(collection,ensure_ascii=False,separators=(',',':'))+'\n').encode()
-    target = ROOT / 'public/data/auxiliary-basins.geojson'
-    temporary = target.with_suffix('.geojson.tmp')
-    temporary.write_bytes(data)
+    target = ROOT / 'public/data/auxiliary-basins.geojson.gz'
+    packed = gzip.compress(data, compresslevel=9, mtime=0)
+    assert gzip.decompress(packed) == data
+    temporary = target.with_suffix('.gz.tmp')
+    temporary.write_bytes(packed)
     temporary.replace(target)
-    output = {'path':'/data/auxiliary-basins.geojson','sha256':digest(data),'bytes':len(data),'features':len(features)}
+    output = {'path':'/data/auxiliary-basins.geojson.gz','sha256':digest(packed),'bytes':len(packed),'features':len(features),
+              'encoding':'gzip','decodedBytes':len(data),'decodedSha256':digest(data)}
     source = {'id':'basinatlas-l3','version':'BasinATLAS v1.0, level 03; Figshare 9890531.v1, file 20087237',
               'license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/',
               'documentationUrl':'https://www.hydrosheds.org/hydroatlas',
@@ -145,7 +149,7 @@ def build():
               'inputs':inputs,'outputs':[output]}
     manifest_path = ROOT / 'data/research/auxiliary-sources.json'
     manifest = json.loads(manifest_path.read_text())
-    manifest['reviewedAt'] = '2026-10-20'
+    manifest['reviewedAt'] = '2026-12-26'
     manifest['sources'] = [s for s in manifest['sources'] if s['id'] not in ['hydrobasins-l3','basinatlas-l3']] + [source]
     for path in [manifest_path,ROOT/'public/data/auxiliary-sources.json']:
         path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

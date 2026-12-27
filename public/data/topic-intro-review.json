@@ -2,7 +2,7 @@
   "reviewedAt": "2026-10-11",
   "version": "topic-intros-2026-10-11-v2",
   "inputSha256": "cf3fcfbcbf4489046a08cccbee1f8013e9ceba7d6f5bba8917cd241bfc2f1b91",
-  "outputSha256": "2174ea5d3a59615af1e5bf3ed037be55ab73f1bd1fcbb3073f13e13b6352d3a9",
+  "outputSha256": "c8f7cbeeb201df40a3b4f62ec8c0be2df848f703be7ac77c506ac608b509f857",
   "license": "说明与图表代码原创；参考文章和源数据分别保留原许可。",
   "processing": "按主题逐项审查摘要、正文、模块和图表，删除操作套话与重复地点列表；详细解释由用户展开，地图阅读保持自由顺序。",
   "topics": [
@@ -77,7 +77,46 @@
         "https://science.nasa.gov/earth/earth-observatory/a-wall-of-dust-in-the-tarim-basin-152076/",
         "https://ieexa.cas.cn/kp/kpwz/202203/t20220311_6388467.html",
         "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692365.html",
-        "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm"
+        "https://zzys.moa.gov.cn/tzgg/201307/t20130729_6310551.htm",
+        "https://www.mee.gov.cn/xxgk/hjyw/202312/W020231229717234502302.pdf#page=9",
+        "https://lyj.taian.gov.cn/art/2019/4/18/art_47483_5432880.html",
+        "https://www.ynds.yn.gov.cn/html/dangshiyanjiu/2016/10/22/680462a0-eea3-40d1-9676-3d4eeb8bfaf6.html",
+        "https://forecast.weather.gov/glossary.php?word=lapse+rate",
+        "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+        "https://www.fmprc.gov.cn/wjdt_674879/wjbxw_674885/202012/t20201208_7785457.shtml",
+        "https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2612836.html",
+        "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842_ghb.html",
+        "https://www.gsrdw.gov.cn/html/2018/yjjy_0125/16737.html",
+        "https://www.cas.cn/cm/202109/t20210928_4807426.shtml",
+        "https://sti.xizang.gov.cn/xwzx/qnkjdt/202406/t20240606_420299.html",
+        "https://www.cgs.gov.cn/ywdt/dwdt/201908/t20190801_831016.html",
+        "https://www.cas.cn/syky/202406/t20240619_5022051.shtml",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://njhs.moa.gov.cn/qcjxhtjxd/202304/t20230410_6424928.htm",
+        "https://science.nasa.gov/earth/earth-observatory/tibet-36252/",
+        "https://igg.cas.cn/xwzx/yjcg/201209/t20120907_3639973.html",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "https://www.jbxc.gov.cn/xwjj/ssxw/1805941855871938562.html",
+        "https://www.cgs.gov.cn/ywdt/dwdt/201906/t20190617_830814.html",
+        "https://registry.opendata.aws/terrain-tiles/",
+        "https://www.igg.cas.cn/xwzx/yjcg/201603/t20160316_4551315.html",
+        "https://lyj.luan.gov.cn/public/6608341/10277277.html",
+        "https://www.ynrd.gov.cn/html/2023/daibiaofengcai_0614/22799.html",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692553.html",
+        "https://slt.xinjiang.gov.cn/xjslt/c114431/202311/3554ce296a6c424e908082053ee5e588.shtml",
+        "https://www.xjb.cas.cn/gbxwdt/gbcmsj/202308/t20230814_6859238.html",
+        "https://www.forestry.gov.cn/lyj/1/hmgzdt/20260519/671469.html",
+        "https://www.forestry.gov.cn/uploadfile/main/2016-10/file/2016-10-10-eba250343a044284a53750beec6d4cfa.pdf#page=33",
+        "https://isl.cas.cn/kxcbn/kpwz/200906/t20090609_6796777.html",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692567.html",
+        "https://www.guinan.gov.cn/lnb/zc1__zwgk/zc/aztfl/smhgly/content_18609304",
+        "https://www.cas.cn/syky/202308/t20230817_4964348.shtml",
+        "https://igg.cas.cn/xwzx/gzjz/202601/t20260108_8098977.html",
+        "https://igsnrr.cas.cn/sourcedb/zw/lw/202504/t20250409_7591763.html",
+        "https://swj.beijing.gov.cn/swdt/ztzl/sstxczl/sstzx/202601/t20260123_4459742.html",
+        "https://www.tianmen.gov.cn/zwgk/bmhxzxxgkml/bm/sslhhbj/zfxxgk/fdzdgknr/gzdt/202605/t20260521_5940889.shtml",
+        "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202604/t20260415_5915096.shtml",
+        "https://nyncj.beijing.gov.cn/nyj/zwgk/ztgk/nyjstgqk/436305678/index.html"
       ]
     },
     {
@@ -87,6 +126,7 @@
       "sectionsReviewed": 4,
       "modulesReviewed": [
         "china-rivers-large-rivers",
+        "china-rivers-qinling-waters",
         "china-rivers-southern",
         "china-rivers-gorges",
         "china-rivers-northeast-inland",
@@ -123,6 +163,8 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692408.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692506.html",
+        "https://sthjj.nc.gov.cn/ncgbj/hjxw/202510/263c7b15079444d59b43b4469f02a3f9.shtml",
+        "https://www.zgjssw.gov.cn/yaowen/202408/t20240804_8371253.shtml",
         "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202512/t20251218_8029602.html",
         "https://www.hunan.gov.cn/hnyw/zwdt/201908/t20190812_9483347.html",
         "https://swj.yueyang.gov.cn/6855/6879/30424/30429/content_1746597.html",
@@ -133,7 +175,25 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692363.html",
         "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
-        "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html"
+        "https://sthjt.hunan.gov.cn/sthjt/xxgk/zcfg/zcfgjd/202112/t20211229_21326597.html",
+        "https://nrp.jining.gov.cn/art/2020/6/29/art_60669_2562739.html",
+        "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml",
+        "https://slt.xinjiang.gov.cn/xjslt/c114431/202311/3554ce296a6c424e908082053ee5e588.shtml",
+        "https://td.gd.gov.cn/attachment/0/212/212144/2621989.pdf#page=18",
+        "https://www.forestry.gov.cn/c/xby/ynyw/571694.jhtml",
+        "https://www.xjb.cas.cn/gbxwdt/gbcmsj/202308/t20230814_6859238.html",
+        "https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/qz2018lmzhdsljx_691954/bjzl_691960/201803/t20180322_9279100.shtml",
+        "https://fgw.weihai.gov.cn/art/2024/10/8/art_4178_5007108.html",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202208/t20220801_7638778.shtml",
+        "https://www.sc.gov.cn/10462/10778/10876/2023/1/16/1235a74c94284404979250f4308dabec/files/%E5%AE%9C%E5%AE%BE%E5%B8%82%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E5%90%8D%E5%9F%8E%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92-%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf#page=21",
+        "https://www.cas.cn/cm/202106/t20210602_4790988.shtml",
+        "https://www.cgs.gov.cn/kpzs/202512/t20251206_845907.html",
+        "https://dfz.nanjing.gov.cn/gzdt/202408/t20240830_4753193.html",
+        "https://www.shanghai.gov.cn/cmsres/27/27d2c91c06aa4360bbedcb76d07b9e32/884f49ff94ef0a0dca6ef67f03eec182.pdf#page=15",
+        "https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/",
+        "https://www.shcm.gov.cn/shcm/92d53057-0dda-49a4-8228-e601d2d59c7c/60afd932-a941-4415-a08e-40e0ce0fd3ec/%E5%B4%87%E6%98%8E%E5%8C%BA%E6%B0%B4%E5%88%A9%E8%A7%84%E5%88%92%E6%96%87%E6%9C%AC%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%29%281%29.pdf#page=8",
+        "https://www.tba.gov.cn/slbthlyglj/thyw/content/bd64b98e-8425-4e25-9b83-7178fb0de5b4.html",
+        "https://swj.sh.gov.cn/cmsres/5a/5aede6613a7346c69e9d6b4d7728bee8/d8574e112bc6507f6266f338789c7870.pdf#page=12"
       ]
     },
     {
@@ -206,7 +266,36 @@
         "https://www.wikidata.org/wiki/Q187138",
         "https://www.wikidata.org/wiki/Q180996",
         "https://www.wikidata.org/wiki/Q186853",
-        "https://www.wikidata.org/wiki/Q105124"
+        "https://www.wikidata.org/wiki/Q105124",
+        "https://www.swissinfo.ch/eng/politics/why-is-the-gotthard-base-tunnel-so-important/48756122",
+        "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-great-smoky-mountains-national-park",
+        "https://dgf.uchile.cl/rene/PUBS/LS_PatagoniaClimate_JClimate_2013#page=1",
+        "https://science.nasa.gov/earth/earth-observatory/looking-down-on-the-andes-151670/",
+        "https://www.energy.gov/cmei/water/how-hydropower-works",
+        "https://pubs.usgs.gov/pp/0732b/report.pdf#page=6",
+        "https://science.nasa.gov/earth/earth-observatory/mt-everest/",
+        "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "https://www.nasa.gov/image-article/chilean-andes/",
+        "https://www.nps.gov/articles/nps-geodiversity-atlas-colorado-national-monument-colorado.htm",
+        "https://www.nps.gov/places/triple-divide-exhibit-geology-tour.htm",
+        "https://pubs.usgs.gov/of/1967/0113/report.pdf#page=23",
+        "https://www.usgs.gov/observatories/hvo/news/volcano-watch-volcanoes-acting-locally-causes-effects-globally",
+        "https://science.nasa.gov/earth/earth-observatory/a-proliferation-of-lakes-on-the-tibetan-plateau-154011/",
+        "https://www.fao.org/conservation-agriculture/in-practice/indo-gangetic-plains/en",
+        "https://pubs.usgs.gov/publication/sir20235024/full",
+        "https://maharashtrasadan.maharashtra.gov.in/en/geographical-profile/",
+        "https://www.ndsu.edu/agriculture/extension/publications/north-dakota-hard-red-winter-wheat-variety-trial-results-2025-and-selection",
+        "https://www.saskatchewan.ca/Business/Agriculture-Natural-Resources-and-Industry/Agribusiness-Farmers-and-Ranchers/Crops-and-Irrigation/Field-Crops/Cereals-Barley-Wheat-Oats-Triticale/Wheat-Winter-Wheat",
+        "https://science.nasa.gov/earth/earth-observatory/meeting-of-the-waters-79111/",
+        "https://stri-apps.si.edu/docs/publications/pdfs/STRI-W_Jaramillo_2010_et-al_Amazonia_Science.pdf#page=1",
+        "https://science.nasa.gov/earth/earth-observatory/8000-meter-peaks-of-the-himalaya-and-karakoram-82581/",
+        "https://www.nps.gov/places/dena-stony-hill-overlook.htm",
+        "https://www.sport.gov.cn/n315/n20067006/c20257594/content.html",
+        "https://web-static-aws.seas.harvard.edu/climate/eli/Courses/global-change-debates/Sources/Mountain-glaciers/1-Bolch_2012-Himalaya-vs-Karakoram-glaciers.pdf#page=2",
+        "https://www.esa.int/ESA_Multimedia/Images/2015/11/Baltoro_glacier",
+        "https://www.sport.gov.cn/n20001280/n20745751/n20767274/c21989068/content.html",
+        "https://rikaze.xzdw.gov.cn/xwzx_455/qnyw/202410/t20241012_516288.html",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
       ]
     },
     {
@@ -262,7 +351,22 @@
         "https://science.nasa.gov/earth/earth-observatory/nalubaale-dam-uganda-6371/",
         "https://science.nasa.gov/earth/earth-observatory/getting-saltier-145373/",
         "https://science.nasa.gov/earth/earth-observatory/dead-sea-6136/",
-        "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+        "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "https://pubs.usgs.gov/publication/fs20223023",
+        "https://pubs.usgs.gov/publication/wri994189",
+        "https://science.nasa.gov/earth/earth-observatory/meeting-of-the-waters-79111/",
+        "https://science.nasa.gov/earth/earth-observatory/flooding-in-bangladesh-5941/",
+        "https://www.usgs.gov/water-science-school/science/water-qa-floods",
+        "https://pubs.usgs.gov/publication/ofr20241053/full",
+        "https://nilebasin.org/sites/default/files/2026-12/NBI_Climate_Action_Strategy_2025-2035.pdf#page=8",
+        "https://oceanservice.noaa.gov/facts/deadzone.html",
+        "https://www.nist.gov/pml/owm/si-units-volume",
+        "https://www.fao.org/fishery/static/LTR/GEN.HTM",
+        "https://asset.library.wisc.edu/1711.dl/WKBTZM7XRK72Z82/R/file-1b9f8.pdf#page=52",
+        "https://graham.umich.edu/media/files/mackinac-report.pdf#page=2",
+        "https://www.epa.gov/greatlakes/physical-features-great-lakes",
+        "https://science.nasa.gov/earth/earth-observatory/ice-on-the-caspian-sea-80745/",
+        "https://science.nasa.gov/photojournal/the-dead-sea/"
       ]
     },
     {
@@ -316,7 +420,21 @@
         "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/australias-size-compared",
         "https://www.ga.gov.au/scientific-topics/national-location-information/landforms/deserts",
         "https://data.un.org/legacy/en/iso/au.html",
-        "https://www.bas.ac.uk/about/where-we-work/antarctica/"
+        "https://www.bas.ac.uk/about/where-we-work/antarctica/",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://ocp.ldeo.columbia.edu/res/div/ocp/gs/pubs/Seager_etal_QJ_2002.pdf",
+        "https://www.annualreviews.org/content/journals/10.1146/annurev-marine-010814-015656",
+        "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html",
+        "https://www.gfdl.noaa.gov/ocean-mesoscale-eddies/",
+        "https://journals.ametsoc.org/view/journals/mwre/149/1/mwr-d-20-0038.1.xml",
+        "https://science.nasa.gov/earth/earth-observatory/atacama-greening-144989/",
+        "https://mausamjournal.imd.gov.in/Vol13spl.pdf#page=73",
+        "https://mausam.imd.gov.in/met-oly/Met-Olympiad-Study-Material-Senior.pdf#page=37",
+        "https://www.cma.gov.cn/en/SciandTech/201406/P020140613589770509066.pdf#page=1",
+        "https://journals.ametsoc.org/view/journals/clim/28/6/jcli-d-14-00484.1.pdf#page=1",
+        "https://science.nasa.gov/earth/earth-observatory/afternoon-clouds-over-the-amazon-rainforest-39936/",
+        "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers",
+        "https://nsidc.org/learn/parts-cryosphere/ice-sheets"
       ]
     },
     {
@@ -349,7 +467,18 @@
         "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
         "https://international-partnerships.ec.europa.eu/policies/migration-and-forced-displacement/migration_en",
-        "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/understanding-reasons-behind-migration-interplay-migration-drivers-2024-12-18_en"
+        "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/understanding-reasons-behind-migration-interplay-migration-drivers-2024-12-18_en",
+        "https://www.abs.gov.au/statistics/people/population/regional-population/2023-24",
+        "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL",
+        "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.URB.TOTL.IN.ZS",
+        "https://www.shanghai.gov.cn/nw15343/20251111/53241649699148af92479a1c2f4e570a.html",
+        "https://indiabudget.gov.in/budget2017-2018/es2016-17/echap12.pdf",
+        "https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/abstract_final.pdf",
+        "https://www.ssb.no/en/statbank/table/06913/",
+        "https://www.ssb.no/en/befolkning/flytting/statistikk/flyttinger",
+        "https://www.ssb.no/en/befolkning/folketall/statistikk/befolkning",
+        "https://www.ssb.no/en/api",
+        "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC133256/JRC133256_01.pdf#page=50"
       ]
     },
     {
@@ -373,7 +502,17 @@
         "https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/",
         "https://www.pewresearch.org/religion/2025/06/09/hindu-population-change/",
         "https://www.pewresearch.org/religion/2025/06/09/buddhist-population-change/",
-        "https://www.pewresearch.org/religion/2025/06/09/religiously-unaffiliated-population-change/"
+        "https://www.pewresearch.org/religion/2025/06/09/religiously-unaffiliated-population-change/",
+        "https://www.pewresearch.org/religion/2024/06/17/religion-and-spirituality-in-east-asian-societies/",
+        "https://www.pewresearch.org/religion/2025/06/09/religion-in-the-middle-east-and-north-africa/",
+        "https://www.pewresearch.org/religion/2025/06/09/jewish-population-change/",
+        "https://www.unesco.org/en/silk-roads/about-silk-roads",
+        "https://whc.unesco.org/en/list/1227",
+        "https://www.pewresearch.org/religion/2025/06/09/religion-in-north-america/",
+        "https://www.pewresearch.org/religion/2025/06/09/religion-in-europe/",
+        "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/iz.json",
+        "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/ch.json",
+        "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/sn.json"
       ]
     },
     {
@@ -399,7 +538,24 @@
         "https://doi.org/10.5281/zenodo.18613195",
         "https://www.nature.com/articles/s41597-025-05828-6",
         "https://www.unicode.org/cldr/charts/48/supplemental/territory_language_information.html",
-        "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry"
+        "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+        "https://rwxy.hznu.edu.cn/c/2026-04-24/3194005.shtml",
+        "https://faculty.washington.edu/ogihara/L400/historical2.pdf#page=8",
+        "https://www.csun.edu/~sk36711/WWW/400/gmcsoundchanges.pdf#page=2",
+        "https://resources.langcen.cam.ac.uk/langv/vietnamese.html",
+        "https://www.un.org/observances/sign-languages-day",
+        "https://press-files.anu.edu.au/downloads/press/n12254/html/ch08.xhtml",
+        "https://whc.unesco.org/en/news/2949/",
+        "https://zenodo.org/records/18840935",
+        "https://education.nationalgeographic.org/resource/south-america-human-geography/",
+        "https://www.oas.org/juridico/spanish/mesicic2_pry_anexo3.pdf",
+        "https://www.aucegypt.edu/academics/arabic-language-and-culture-program/FAQ",
+        "https://languagecenter.emory.edu/languages/persian.html",
+        "https://education.nationalgeographic.org/resource/people-coast/",
+        "https://diposit.ub.edu/server/api/core/bitstreams/9e3d1b40-ca7b-4c55-ae01-5e651ef37bd1/content#page=7",
+        "https://science.nasa.gov/earth/earth-observatory/estuaries-northwest-coast-of-madagascar-50958/",
+        "https://press.anu.edu.au/downloads/press/p69411/mobile/ch04s02.html",
+        "https://ich.unesco.org/doc/src/00120-EN.pdf#page=10"
       ]
     },
     {
@@ -447,7 +603,16 @@
         "https://jtyst.xinjiang.gov.cn/xjjtysj/zxdt/202407/a0284b35255f42b49c4531b0dbbd81d9.shtml",
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
         "https://www.nmg.gov.cn/zwgk/zfxxgk/zfxxgkml/202407/t20240719_2544586.html",
-        "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html"
+        "https://nmt.nmg.gov.cn/gk/zfxxgk/fdzdgknr/rdjy/202510/t20251030_2810626.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842.html",
+        "https://www.usgs.gov/mission-areas/water-resources/science/irrigation-water-use/",
+        "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201805/W020180511520958543861.pdf#page=150",
+        "https://slt.xinjiang.gov.cn/xjslt/c114425/202409/b69bf275c16a4e069e7810982aafc70b.shtml",
+        "https://www.xinjiang.gov.cn/xinjiang/bmdt/202603/898a8ad00c7245b4b8b695f693d745a9.shtml",
+        "https://www.zxbq.gov.cn/zxbq/xwdt/zyxw/2025101708582856976/index.html",
+        "https://slt.xizang.gov.cn/slxw/slyw/201612/t20161201_231532.html",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
       ]
     },
     {
@@ -507,7 +672,19 @@
         "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm",
         "https://www.gd.gov.cn/zwgk/gongbao/2012/31/content/mpost_3363740.html",
         "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html",
-        "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html"
+        "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202412/t20241213_1957744.html",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://nyncj.beijing.gov.cn/nyj/zwgk/ztgk/nyjstgqk/436305678/index.html",
+        "https://www.beijing.gov.cn/ywdt/gzdt/202405/t20240529_3698392.html",
+        "https://www.gxrd.gov.cn/html/art184455.html",
+        "https://njhs.moa.gov.cn/qcjxhtjxd/202304/t20230410_6424928.htm",
+        "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202604/t20260415_5915096.shtml",
+        "https://swj.sh.gov.cn/cmsres/99/992cbce4ba2642c3967d88333026eca1/c023e713ac1a9ff924a1f925b2ccd1a8.pdf#page=10",
+        "https://www.wlgglq.gov.cn/wlgglq/ywdt44/mnyw/2025090910501610184/index.html",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "https://jhj.hanzhong.gov.cn/hzjhjwz/zrdl/201506/t20150618_210836.shtml",
+        "https://www.heyuan.gov.cn/hysnyj/gkmlpt/content/0/617/post_617273.html",
+        "https://nyncj.zhanjiang.gov.cn/xwzx/content/post_1156027.html"
       ]
     },
     {
@@ -534,7 +711,27 @@
         "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html",
         "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html",
         "https://zjhy.mot.gov.cn/zhuhanggk/shuixijj/201909/t20190916_3266853.html",
-        "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html"
+        "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718481.html",
+        "https://www.beijing.gov.cn/renwen/bjgk/fsgk/sy/202604/t20260402_4573408.html",
+        "https://yllhj.beijing.gov.cn/ggfw/gyfjqyl/tj/2016sxbs/202206/t20220620_2746749.shtml",
+        "https://www.beijing.gov.cn/renwen/bjgk/mtggk/index.html",
+        "https://swj.sh.gov.cn/swj-fxzz/20250913/1cdd1765b3294d948e77233116d3581d.html",
+        "https://swj.sh.gov.cn/cmsres/93/93ca96d18ee14c0cb29c90f66c04fb82/61cd6708be11e1a562f023fedbffa744.pdf#page=2",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://swj.beijing.gov.cn/swdt/swyw/202412/t20241230_3976684.html",
+        "https://swj.beijing.gov.cn/swdt/swyw/202606/t20260610_4693988.html",
+        "https://www.yiyang.gov.cn/sjkzx/4505/40973/content_1940138.html",
+        "https://swj.sh.gov.cn/cmsres/06/067f827777cc4fbb8621c86c9a7022bc/0976644512819e531cfe37c32b2b645c.pdf",
+        "https://swj.beijing.gov.cn/zwgk/szygb/202504/P020250428362976968562.pdf",
+        "https://water.suzhou.gov.cn/slj/szs/202512/e3e1175cf2e04fd99aa9c8e69218c085.shtml",
+        "https://www.wuxi.gov.cn/doc/2024/05/22/4332327.shtml",
+        "https://niglas.cas.cn/xwdt_1_1/yjjz/202511/t20251125_8016591.html",
+        "https://jswater.jiangsu.gov.cn/art/2025/7/9/art_54095_134.html",
+        "https://www.beijing.gov.cn/shipin/index.php?id=12364&option=spbj%2Cview",
+        "https://nyncj.beijing.gov.cn/nyj/sjfb/clz90/743906761/index.html",
+        "https://fgw.beijing.gov.cn/gzdt/fgzs/mtbdx/bzwlxw/202307/t20230711_3160147.htm",
+        "https://www.shanghai.gov.cn/cmsres/77/7763cc7f34b347ecb202b7f7a41ffd9e/60d8ff4e89167b8a245c55c4765c053e.pdf#page=2",
+        "https://sthjj.gz.gov.cn/hbyd/zjhjb/content/post_9577197.html"
       ]
     },
     {
@@ -586,7 +783,27 @@
         "https://www.portofrotterdam.com/en/logistics/connections",
         "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
         "https://www.mpa.gov.sg/media-centre/details/strong-growth-momentum-for-maritime-singapore",
-        "https://www.bav.admin.ch/en/nrla-new-rail-link-through-the-alps"
+        "https://www.bav.admin.ch/en/nrla-new-rail-link-through-the-alps",
+        "https://zfkawlb.cq.gov.cn/ztzl/yshj/202606/t20260605_15733431_wap.html",
+        "https://xxgk.mot.gov.cn/2020/jigou/syj/202510/P020251030612919870942.pdf#page=17",
+        "https://www.zhengzhou.gov.cn/news1/9400954.jhtml",
+        "https://www.nra.gov.cn/xwzx/tpsp/tpxx/202302/t20230228_339841.shtml",
+        "https://unctad.org/news/shipping-data-unctad-releases-new-seaborne-trade-statistics",
+        "https://www.suezcanal.gov.eg/English/About/Pages/WhySuezCanal.aspx",
+        "https://science.nasa.gov/earth/earth-observatory/the-new-suez-canal-87948/",
+        "https://oceanservice.noaa.gov/facts/nautical-mile-knot.html",
+        "https://pancanal.com/wp-content/uploads/2021/08/annual-report-2007-1.pdf#page=37",
+        "https://pancanal.com/en/design-of-the-locks/",
+        "https://pancanal.com/en/discover-the-expanded-canal/",
+        "https://pancanal.com/en/first-panama-canal-water-saving-basin-filled-testing-process-begins/",
+        "https://jtyst.yn.gov.cn/html/2026/xingyexinwen_0521/3137083.html",
+        "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/hyjj/202310/t20231014_6273242.htm",
+        "https://jtyst.jiangsu.gov.cn/art/2024/12/24/art_41904_11454870.html",
+        "https://www.teda.gov.cn/contents/21/27936.html",
+        "https://www.portofrotterdam.com/en/logistics/cargo/dry-bulk/iron-ore",
+        "https://www.portofrotterdam.com/en/logistics/cargo/liquid-bulk/crude-oil",
+        "https://www.smx.gov.cn/4210/615635136/766450.html",
+        "https://www.eia.gov/todayinenergy/detail.php?id=32452"
       ]
     },
     {
@@ -607,7 +824,15 @@
         "https://science.nasa.gov/earth/facts/",
         "https://spaceplace.nasa.gov/seasons/en/",
         "https://oceanservice.noaa.gov/facts/longitude.html",
-        "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+        "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+        "https://www.dpm.org.cn/lemmas/239748.html",
+        "https://pmo.cas.cn/xwdt2019/kpdt2019/201909/t20190915_5385997.html",
+        "https://aa.usno.navy.mil/faq/eqtime",
+        "https://www.samr.gov.cn/xw/zj/art/2025/art_216d51935cb545a6bbbd68989ced5925.html",
+        "https://www.caac.gov.cn/GYMH/MHBK/KZJT/201509/t20150923_1889.html",
+        "https://www.weather.gov.hk/tc/gts/astron2022/files/HKO_almanac_2022.pdf#page=25",
+        "https://nsidc.org/data/mod10cm/versions/61",
+        "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/"
       ]
     },
     {
@@ -639,7 +864,12 @@
         "https://app.www.gov.cn/govdata/gov/201912/01/451514/article.html",
         "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html",
-        "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
+        "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html",
+        "https://web2.gsi.go.jp/WNEW/PRESS-RELEASE/keikaku61003.html",
+        "https://www.gsi.go.jp/common/000256487.pdf",
+        "https://pubs.usgs.gov/dds/dds-81/Intro/TopographicData/DEM/DEM.html",
+        "https://m.12371.gov.cn/app/template/displayTemplate/news/newsDetail/50601.html",
+        "https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/mercator.htm"
       ]
     },
     {
@@ -785,7 +1015,56 @@
         "https://www.macaotourism.gov.mo/zh-hans/dining/taste-of-macao/macanese-and-portuguese-dishes",
         "https://www.stats.gov.cn/sj/tjgb/rkpcgb/qgrkpcgb/202302/t20230206_1902003.html",
         "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901082.html",
-        "https://www.ihchina.cn/art/detail/id/14369.html"
+        "https://www.ihchina.cn/art/detail/id/14369.html",
+        "https://www.changzhi.gov.cn/xxgkml/zfxxgkml/szfgzbm/sgtzyj/czsrmzf/zfwj_3465/202306/P020230629624916317388.pdf#page=10",
+        "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/151bb03cd99a4b9f8fecd661c14f0a5e.pdf#page=1",
+        "https://www.jdzcjq.gov.cn/zwgk/fdzdgknr/zdly/shgysy/wh/t1054585.shtml",
+        "https://www.zhengzhou.gov.cn/news1/9400954.jhtml",
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738090/wwgs/623057/index.html",
+        "https://www.bjmy.gov.cn/ywdt/rdgz/mtgz/202507/t20250724_504760.html",
+        "https://www.zbwmsj.gov.cn/news/detail/877.html",
+        "https://credit.leshan.gov.cn/credit/cxdg/202402/769b9ebd79aa42f28a8b5c009bece28e.shtml",
+        "https://slj.bynr.gov.cn/xxgk_6286/zdgk/jytabl/rdjybl/202607/t20260729_487991.html",
+        "https://www.wlgglq.gov.cn/wlgglq/ywdt44/mnyw/2025090910501610184/index.html",
+        "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/hzs_16205/201405/P020240923623093011396.pdf#page=33",
+        "https://www.dt.gov.cn/dtszf/sxyw/202611/e64d88fd5c0143d8aeb34290cbc5ace2.shtml",
+        "https://www.changbaishan.gov.cn/zjzbs/zrzy/201612/t20161229_208384.html",
+        "https://neigae.cas.cn/news/cmsm/202109/t20210902_6185354.html",
+        "https://www.shanghai.gov.cn/shanghai/newshanghai/%E4%B8%8A%E6%B5%B7%E6%A6%82%E8%A7%88.pdf#page=25",
+        "https://jsgd.jiangsu.gov.cn/art/2026/7/13/art_91546_11803192.html",
+        "https://jdz.gov.cn/zwzx/jrcd/t1082692.shtml",
+        "https://www.jinan.gov.cn/col126669/art/2025/art_126669_5030535.html",
+        "https://www.jiangmen.gov.cn/bmpd/jmsslj/zjsl/content/post_1485701.html",
+        "https://hunan.gov.cn/topic/fx2024/xqbb24/202407/t20240718_33357656.html",
+        "https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/xwzl/content/post_12962797.html",
+        "https://www.cgs.gov.cn/ywdt/dwdt/201906/t20190617_830814.html",
+        "https://www.ynrd.gov.cn/html/2023/daibiaofengcai_0614/22799.html",
+        "https://njhs.moa.gov.cn/qcjxhtjxd/202304/t20230410_6424928.htm",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "https://swt.yn.gov.cn/swxx/202606/t20260625_3218172.html",
+        "https://slt.xizang.gov.cn/slxw/slyw/202212/t20221229_335538.html",
+        "https://www.zhangye.gov.cn/lyj/dzdt/shyzl/202404/t20240410_1215842_ghb.html",
+        "https://www.gsrdw.gov.cn/html/2018/yjjy_0125/16737.html",
+        "https://www.cas.cn/cm/202106/t20210602_4790988.shtml",
+        "https://12316.nynct.nx.gov.cn/ncpdlbz/6659.jhtml",
+        "https://www.moe.gov.cn/jyb_xwfb/s5147/202507/t20250712_1197372.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+        "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
+        "https://pubs.usgs.gov/pp/1395/report.pdf#page=197",
+        "https://www.ia.gov.tw/zh-TW/fun/articles?a=1943",
+        "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2001.008.1192",
+        "https://www.wsd.gov.hk/sc/core-businesses/water-resources/desalination/",
+        "https://www.news.gov.hk/chi/2024/02/20240204/20240204_111703_280.html",
+        "https://www.gohk.gov.hk/tc/districts/ki.php",
+        "https://www.dsop.gov.mo/construction/4/52/",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://www.zhangye.gov.cn/dzdt/xqdt/gzq_2543/202505/t20250508_1397795_ghb.html",
+        "https://ytsc.rootinhenan.gov.cn/sitesources/ytsc/page_pc/hnly/xsgq/articlea75bcf027a674182ac7819b8dabbe9a0.html",
+        "https://www.penghu.gov.tw/ch/home.jsp?id=10008",
+        "https://www.moa.gov.tw/theme_data.php?id=2663&sub_theme=agri&theme=news",
+        "https://www.tjjw.gov.cn/lswh/2020/06/21/detail_2020062134163.html",
+        "https://jnepb.jinan.gov.cn/jnhbj/150/11046/%E5%8D%8E%E6%B6%A6F4%E5%9C%B0%E5%9D%97%E6%AD%A3%E6%96%87%E9%83%A8%E5%88%861.pdf#page=21",
+        "https://zzys.moa.gov.cn/gdxw/202502/t20250224_6470402.htm"
       ]
     },
     {
@@ -823,7 +1102,29 @@
         "https://astrobiology.nasa.gov/news/the-driest-place-on-earth/",
         "https://whc.unesco.org/en/list/975/",
         "https://www.iksr.org/fileadmin/user_upload/DKDM/Dokumente/BWP-HWRMP/EN/bwp_En_RMBP_2021_01.pdf",
-        "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping"
+        "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+        "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=22",
+        "https://web.pa.msu.edu/people/schwier/courses/2014SpringPhy184/lecture20.pdf#page=15",
+        "https://ydyl.gansu.gov.cn/gsydyl/gswt/sslt/202501/t20250106_24516.html",
+        "https://www.cncn.gov.cn/module/download/downfile.jsp?classid=0&filename=6bffd53feb564d759a22867e666ab2cb.pdf#page=26",
+        "https://www.energy.gov/cmei/wind/articles/advanced-wind-turbine-drivetrain-trends-and-opportunities",
+        "https://jtyst.qinghai.gov.cn/jtyst/2020-08/20/article_2022121414515748242.html",
+        "https://www.ctg.com.cn/sxjt/xwzx55/dmtj31/2024081108572851974/index.html",
+        "https://www.energy.gov/cmei/systems/explore-wind-turbine-text-version",
+        "https://www.codelco.com/nosotros/preguntas-frecuentes/glosario",
+        "https://www.ndrc.gov.cn/xxgk/jd/jd/202108/t20210827_1294977.html",
+        "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3F98C03DE9AB232432B3732A491983E7&refer=outter",
+        "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php",
+        "https://www.bhp.com/news/media-centre/releases/2021/05/2500ls-plant-is-the-largest-in-latin-america",
+        "https://www.bhp.com/-/media/documents/investors/annual-reports/2025/bhpform20f2025.pdf#page=994",
+        "https://www.portofrotterdam.com/en/logistics/cargo/dry-bulk/iron-ore",
+        "https://www.portofrotterdam.com/en/logistics/cargo/liquid-bulk/crude-oil",
+        "https://xxgk.qinshui.gov.cn/xzf/qszsj/fdzdgknr/zdxm_xxzspj/xjzdgcxm_xxzspj/pzfwxx_xszspj/202512/P020260209648792630671.pdf#page=57",
+        "https://www.energy.gov/cmei/water/how-hydropower-works",
+        "https://www.eia.gov/TODAYinENERGY/detail.php?id=36773",
+        "https://ruhrmuseum.de/en/locations/locations-at-zollverein/ruhr-museum-in-the-coal-washing-plant",
+        "https://ruhrmuseum.de/en/exhibitions/current/permanent-exhibition-nature-culture-history-of-the-ruhr-area",
+        "https://www.riotinto.com/operations/anz/western-australia"
       ]
     },
     {
@@ -870,7 +1171,38 @@
         "https://www.usgs.gov/faqs/what-a-hotspot-and-how-do-you-know-its-there",
         "https://igsnrr.cas.cn/sourcedb/zw/lw/202103/t20210301_5962358.html",
         "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
-        "https://education.nationalgeographic.org/resource/asia/"
+        "https://education.nationalgeographic.org/resource/asia/",
+        "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://www.bas.ac.uk/wp-content/uploads/2026/05/Antarctic-factsheet_A4_Feb26-1.pdf",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/",
+        "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/",
+        "https://www.mrcmekong.org/wp-content/uploads/2022/12/Guidance-for-Improving-Irrigation-Systems-to-Address-Climate-Change-and-Food-Security.pdf#page=25",
+        "https://digitallibrary.un.org/record/781587/files/The%2520State%2520of%2520the%2520African%2520Cities%2520Report%25202008.pdf#page=140",
+        "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "https://science.nasa.gov/earth/earth-observatory/lake-tana-and-the-ethiopian-highlands-148549/",
+        "https://science.nasa.gov/earth/earth-observatory/namibia-3464/",
+        "https://pubs.usgs.gov/fs//fs-0059-99/",
+        "https://noaa.gov/education/resource-collections/freshwater/great-lakes-ecoregion",
+        "https://science.nasa.gov/earth/earth-observatory/the-amazons-seasonal-secret/",
+        "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+        "https://science.nasa.gov/earth/earth-observatory/ocean-clouds-meet-peru-83796/",
+        "https://science.nasa.gov/earth/earth-observatory/rare-snowfall-in-the-atacama-desert-154562/",
+        "https://science.nasa.gov/earth/earth-observatory/taking-measure-of-antarctic-terrain-144367/",
+        "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/",
+        "https://www.antarcticglaciers.org/glacier-processes/mass-balance/firn-and-firn-aquifers/",
+        "https://nsidc.org/learn/parts-cryosphere/ice-shelves/quick-facts-about-ice-shelves",
+        "https://weather.metoffice.gov.uk/learn-about/weather/seasons/winter/factors-that-influence-uk-winters",
+        "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+        "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "https://library.sprep.org/sites/default/files/746.pdf#page=64",
+        "https://cmgds.marine.usgs.gov/data/walrus/atolls/definitions.html",
+        "https://science.nasa.gov/earth/earth-observatory/spring-greening-in-the-taklamakan-desert-146660/",
+        "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-congaree-national-park",
+        "https://www.ats.aq/e/science.html",
+        "https://science.nasa.gov/earth/earth-observatory/honolulu-and-waikiki-1979/",
+        "https://science.nasa.gov/earth/glaciers-in-the-tropics-but-not-for-long/"
       ]
     },
     {
@@ -907,7 +1239,19 @@
         "https://www.noaa.gov/jetstream/tropical/enso/enso-patterns",
         "https://oceanservice.noaa.gov/facts/upwelling.html",
         "https://oceanservice.noaa.gov/facts/ninonina.html",
-        "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/"
+        "https://www.antarctica.gov.au/about-antarctica/geography-and-geology/geography/",
+        "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://doi.org/10.25921/fd45-gt74",
+        "https://oceanexplorer.noaa.gov/ocean-fact/tectonic-features/",
+        "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/",
+        "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/",
+        "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf",
+        "https://science.nasa.gov/earth/earth-observatory/el-nino-alters-marine-life-in-the-pacific/",
+        "https://science.nasa.gov/earth/earth-observatory/asian-monsoon-strengthens-over-arabian-sea-6308/",
+        "https://www2.whoi.edu/staff/mspall/wp-content/uploads/sites/162/2018/02/2013_Spall_OnTheCirculation.pdf#page=1",
+        "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice"
       ]
     },
     {
@@ -972,7 +1316,25 @@
         "https://data.un.org/legacy/en/iso/br.html",
         "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/australias-size-compared",
         "https://www.ga.gov.au/scientific-topics/national-location-information/landforms/deserts",
-        "https://data.un.org/legacy/en/iso/au.html"
+        "https://data.un.org/legacy/en/iso/au.html",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://digitallibrary.un.org/record/781587/files/The%2520State%2520of%2520the%2520African%2520Cities%2520Report%25202008.pdf#page=140",
+        "https://www.mrcmekong.org/wp-content/uploads/2022/12/Guidance-for-Improving-Irrigation-Systems-to-Address-Climate-Change-and-Food-Security.pdf#page=25",
+        "https://science.nasa.gov/earth/earth-observatory/flooding-on-the-mekong-river-13982/",
+        "https://weather.metoffice.gov.uk/learn-about/weather/seasons/winter/factors-that-influence-uk-winters",
+        "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "https://science.nasa.gov/earth/earth-observatory/lake-tana-and-the-ethiopian-highlands-148549/",
+        "https://digitallibrary.un.org/record/3866687/files/UAE_SDGs_Report_Full_English.pdf#page=40",
+        "https://climateknowledgeportal.worldbank.org/sites/default/files/2021-07/15918-WB_Nigeria%20Country%20Profile-WEB.pdf#page=9",
+        "https://ds.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_japan.html",
+        "https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/42a86ef6d8cbdb0a25e13cdc830799e6.pdf#page=6",
+        "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "https://www.dpird.nsw.gov.au/dpi/climate/climate-vulnerability-assessment/broadacre-cropping/dryland-and-irrigated-wheat",
+        "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+        "https://www.ccr-zkr.org/en/low-water",
+        "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "https://www.transport.wa.gov.au/getmedia/ba9576d0-ca47-4f58-a2bc-8b33922dbc62/DTMI_WAPortsInfographic26.pdf#page=2",
+        "https://en.vedur.is/weather/climate_in_iceland"
       ]
     },
     {
@@ -1014,7 +1376,40 @@
         "https://www.nps.gov/subjects/volcanoes/index.htm",
         "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/",
         "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon",
-        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/",
+        "https://www.thingvellir.is/en/education/nature/tectonic-movements",
+        "https://www.usgs.gov/faqs/what-magnitude-does-damage-begin-occur-earthquake",
+        "https://www.usgs.gov/faqs/what-difference-between-earthquake-early-warning-earthquake-forecasts-earthquake-probabilities",
+        "https://science.nasa.gov/earth/earth-observatory/mt-everest/",
+        "https://pubs.usgs.gov/publication/70033968",
+        "https://pubs.usgs.gov/of/1999/of99-014/",
+        "https://www.usgs.gov/observatories/hvo/news/volcano-watch-four-years-later-remembering-mauna-loas-2022-eruption",
+        "https://www.nps.gov/articles/tectonic-folding.htm",
+        "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+        "https://www.nps.gov/articles/faults-and-fractures.htm",
+        "https://dzj.xuchang.gov.cn/jcyb/20210511/ae669f7b-e201-4e66-b984-d079ee226125.html",
+        "https://pubs.usgs.gov/of/1991/0117/report.pdf#page=8",
+        "https://sti.xizang.gov.cn/xwzx/gnkjdt/202203/t20220322_289454.html",
+        "https://www.fao.org/fishery/static/LTR/GEN.HTM",
+        "https://science.nasa.gov/earth/earth-observatory/a-tale-of-contrasting-rift-valley-lakes-145194/",
+        "https://earthquake.usgs.gov/learn/parkfield/",
+        "https://www.usgs.gov/programs/earthquake-hazards/science/back-future-san-andreas-fault",
+        "https://pubs.usgs.gov/publication/70035815",
+        "https://pubs.usgs.gov/gip/hawaii/page26.html",
+        "https://volcanoes.usgs.gov/vsc/glossary/stratovolcano.html",
+        "https://www.usgs.gov/observatories/yvo/news/caldera-or-craterwhats-difference",
+        "https://www.usgs.gov/volcanoes/kilauea/kilauea-2018-summit-collapse-and-lower-east-rift-zone-eruption",
+        "https://www.usgs.gov/observatories/hvo/news/volcano-watch-volcanoes-acting-locally-causes-effects-globally",
+        "https://volcanoes.usgs.gov/vsc/glossary/phreatomagmatic_eruption.html",
+        "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "https://www.cbr.mlit.go.jp/fujisabo/db/db-kisya/11121601.pdf",
+        "https://pubs.usgs.gov/gip/117/gip117.pdf#page=16",
+        "https://www.usgs.gov/observatories/hvo/evolution-hawaiian-volcanoes",
+        "https://pubs.usgs.gov/publication/70029418",
+        "https://maharashtrasadan.maharashtra.gov.in/en/geographical-profile/",
+        "https://pubs.usgs.gov/publication/70202247",
+        "https://oceanservice.noaa.gov/facts/highestpoint.html",
+        "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
       ]
     },
     {
@@ -1058,7 +1453,19 @@
         "https://oceanservice.noaa.gov/facts/upwelling.html",
         "https://www.unesco.org/en/mab/kafa",
         "https://science.nasa.gov/earth/earth-observatory/east-africa-1120/",
-        "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use"
+        "https://www.unesco.org/en/articles/new-assessment-offers-options-ensure-sustainable-use",
+        "https://extension.psu.edu/immobilization-and-mineralization-of-nitrogen-in-agricultural-soils",
+        "https://content.ces.ncsu.edu/redoximorphic-features-for-identifying-aquic-conditions",
+        "https://www.fao.org/4/T7202E/t7202e07.htm",
+        "https://www.pnnl.gov/publications/amazonian-moisture-recycling-revisited-using-wrf-water-vapor-tracers",
+        "https://oceanservice.noaa.gov/facts/mangroves.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "https://doi.org/10.1002/eco.2039",
+        "https://ipm.ucanr.edu/home-and-landscape/soil-properties-and-water-availability-to-roots/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11761662/",
+        "https://extension.psu.edu/managing-soil-health-concepts-and-practices",
+        "https://digitalcommons.usu.edu/etd/7498/",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
       ]
     },
     {
@@ -1083,7 +1490,15 @@
         "https://oceanservice.noaa.gov/facts/smallestocean.html",
         "https://science.nasa.gov/earth/earth-observatory/ice-and-clouds-in-the-bering-strait-42464/",
         "https://www.bas.ac.uk/about/where-we-work/antarctica/",
-        "https://esa-worldcover.org/en/data-access"
+        "https://esa-worldcover.org/en/data-access",
+        "https://www.geodoi.ac.cn/DOIPaper/HTML/2019139402/201902139403.html",
+        "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/sunlight-hours/",
+        "https://nsidc.org/learn/parts-cryosphere/ice-shelves/why-ice-shelves-matter",
+        "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+        "https://science.nasa.gov/kids/earth/which-pole-is-colder/",
+        "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/",
+        "https://pubs.usgs.gov/publication/70036174",
+        "https://www.bas.ac.uk/news/loss-of-sea-ice-causes-catastrophic-breeding-failure-for-emperor-penguins/"
       ]
     },
     {
@@ -1121,7 +1536,16 @@
         "https://whc.unesco.org/en/list/1248/",
         "https://whc.unesco.org/en/list/1248/maps/",
         "https://www.nps.gov/subjects/caves/karst-landscapes.htm",
-        "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-joshua-tree-national-park"
+        "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-joshua-tree-national-park",
+        "https://volcanoes.usgs.gov/volcanic_ash/glossary/obsidian.html",
+        "https://csmgeo.csm.jmu.edu/geollab/fichter/metarx/metatexture.html",
+        "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+        "https://www.nps.gov/articles/000/weathering-erosion.htm",
+        "https://www.usgs.gov/media/images/sediment-movement-during-high-flow",
+        "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+        "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm",
+        "https://www.nps.gov/articles/geologic-principles-superposition-and-original-horizontality.htm"
       ]
     },
     {
@@ -1213,7 +1637,28 @@
         "https://www.nps.gov/subjects/geology/volcanic-landforms.htm",
         "https://wglj.sjz.gov.cn/columns/4bccb071-c987-46a8-9718-77801cb4eb16/202507/26/37b527a6-99cf-4d1d-b276-f2227f1320d5.html",
         "https://volcano.si.edu/volcano.cfm?vn=305030",
-        "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-joshua-tree-national-park"
+        "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-joshua-tree-national-park",
+        "https://www.nps.gov/wica/learn/nature/cave-formations-speleothems.htm",
+        "https://dxs.sg.gov.cn/lyfw/jqjs/dxwh/content/post_2650246.html",
+        "https://www.unesco.org/en/iggp/huangshan-unesco-global-geopark",
+        "https://pubs.usgs.gov/pp/0732b/report.pdf#page=6",
+        "https://pubs.usgs.gov/gip/deserts/eolian/",
+        "https://www.nps.gov/im/chdn/dune-dynamics.htm",
+        "https://zrzyt.xizang.gov.cn/dt/xzzrzygk/201907/t20190731_90672.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "https://www.ndrc.gov.cn/fzggw/jgsj/njs/sjdt/201101/W020240430572756442125.pdf#page=11",
+        "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers",
+        "https://www.nps.gov/mora/learn/nature/glacier-features.htm",
+        "https://pubs.usgs.gov/gip/hawaii/page26.html",
+        "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "https://www.usgs.gov/observatories/yvo/news/caldera-or-craterwhats-difference",
+        "https://dzj.jl.gov.cn/ztzl/cbshsztbd/zbstchsdl/",
+        "https://www.nps.gov/crla/learn/nature/crater-lake.htm",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34841",
+        "https://www.parks.vic.gov.au/get-into-nature/conservation-and-science/our-amazing-diversity/virtual-exploration/fly-over-the-twelve-apostles",
+        "https://www.nps.gov/articles/low-relief-depostional-shoreline.htm",
+        "https://www.jiangsu.gov.cn/art/2026/7/23/art_59167_11875186.html",
+        "https://oceanservice.noaa.gov/facts/mangroves.html"
       ]
     },
     {
@@ -1241,7 +1686,14 @@
         "https://www.cas.cn/cm/202308/t20230817_4964150.shtml",
         "https://igg.cas.cn/hejl/jldt/201510/t20151029_4450452.html",
         "https://whc.unesco.org/en/list/1248/",
-        "https://whc.unesco.org/en/list/1248/maps/"
+        "https://whc.unesco.org/en/list/1248/maps/",
+        "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/deficit-and-constant-loss-model",
+        "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/baseflow/linear-reservoir-model",
+        "https://pubs.usgs.gov/circ/1355/pdf/circ1355.pdf#page=31",
+        "https://egi.cas.cn/xwdt/mtsm/202212/t20221205_6566328.html",
+        "https://pubs.usgs.gov/circ/1376/",
+        "https://www.usgs.gov/centers/land-subsidence-in-california/science/aquifer-compaction-due-groundwater-pumping",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
       ]
     },
     {
@@ -1270,7 +1722,11 @@
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html",
         "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html",
         "https://earthquake.usgs.gov/learn/parkfield/geology.php",
-        "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+        "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "https://www.usgs.gov/programs/landslide-hazards/science/overview-rainfall-induced-landslides",
+        "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-fine-tuning-best-alerts",
+        "https://www.usgs.gov/publications/landslide-dammed-lake-tangjiashan-sichuan-province-china-triggered-wenchuan-earthquake",
+        "https://swj.sh.gov.cn/swj-fxzz/20250913/1cdd1765b3294d948e77233116d3581d.html"
       ]
     },
     {
@@ -1298,7 +1754,13 @@
         "https://www.mardep.gov.hk/en/materials-and-publications/publications/hk-fact-sheet/index.html",
         "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html",
         "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon",
-        "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
+        "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience",
+        "https://www.weather.gov/spotterguide/life",
+        "https://www.noaa.gov/jetstream/clouds/how-clouds-form",
+        "https://www.noaa.gov/jetstream/tropical/tropical-cyclone-introduction/tropical-cyclone-structure",
+        "https://www.nhc.noaa.gov/data/tcr/AL132003_Isabel.pdf",
+        "https://www.nature.com/articles/s41597-023-02549-6",
+        "https://mausam.imd.gov.in/imd_latest/contents/pdf/monsoonfaq.pdf"
       ]
     },
     {
@@ -1327,7 +1789,12 @@
         "https://app.www.gov.cn/govdata/gov/201912/01/451514/article.html",
         "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html",
         "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692412.html",
-        "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html"
+        "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202005/t20200507_5575499.html",
+        "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/",
+        "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-8/",
+        "https://doi.org/10.7265/a98x-0f50",
+        "https://swj.sh.gov.cn/cmsres/5a/5aede6613a7346c69e9d6b4d7728bee8/d8574e112bc6507f6266f338789c7870.pdf#page=12",
+        "https://swj.sh.gov.cn/swj-fxzz/20250913/1cdd1765b3294d948e77233116d3581d.html"
       ]
     },
     {
@@ -1348,6 +1815,7 @@
       ],
       "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
       "sourceUrls": [
+        "https://doi.org/10.25921/fd45-gt74",
         "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf",
         "https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm",
         "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692451.html",
@@ -1355,11 +1823,468 @@
         "https://whc.unesco.org/en/list/1606/",
         "https://wap.yancheng.gov.cn/art/2026/7/26/art_45136_4442159.html",
         "https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html",
+        "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261210_4229588.html",
+        "https://swlgbj.yancheng.gov.cn/art/2014/9/15/art_23602_3345847.html",
+        "https://www.ams-journal.org.cn/website/article/doi/10.12362/j.issn.1671-6647.20240102001",
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+        "https://proj.org/en/stable/geodesic.html",
         "https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf",
         "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html",
         "https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/query?outFields=*&where=ufi%3D-1899028",
         "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
         "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      ]
+    },
+    {
+      "id": "beijing-water",
+      "title": "北京的水从哪里来？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "mountains",
+        "canal",
+        "reservoirs",
+        "allocation",
+        "aquifer"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://swj.beijing.gov.cn/zwgk/szygb/202605/P020260520541745105564.pdf",
+        "https://swj.beijing.gov.cn/zwgk/swtjnj/202608/P020260812621092343468.pdf",
+        "https://swj.beijing.gov.cn/swdt/swyw/202606/t20260610_4693988.html",
+        "https://swj.beijing.gov.cn/swdt/swyw/202008/t20200819_1985953.html",
+        "https://swj.beijing.gov.cn/bmxx/shms/agzyjyjd/202306/t20230627_3147482.html",
+        "https://www.beijing.gov.cn/ywdt/gzdt/202306/t20230622_3143285.html",
+        "https://www.hrc.gov.cn/u/cms/www/201804/20084421efll.pdf#page=1",
+        "https://www.qiaokou.gov.cn/qkxw/zwzt/xczt/cjzt/gzdt/202405/P020240511310619629026.pdf#page=4",
+        "https://www.beijing.gov.cn/ywdt/gzdt/202411/t20241126_3949726.html",
+        "https://swj.beijing.gov.cn/swdt/swyw/202507/t20250730_4161981.html",
+        "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250917_4203862.html",
+        "https://swj.beijing.gov.cn/swdt/swyw/202412/t20241202_3954537.html",
+        "https://swj.beijing.gov.cn/zwgk/szygb/202304/P020230725429520428983.pdf",
+        "https://swj.beijing.gov.cn/zwgk/szygb/202307/P020230725429321354629.pdf",
+        "https://swj.beijing.gov.cn/zwgk/szygb/202404/P020240430629863402602.pdf",
+        "https://swj.beijing.gov.cn/zwgk/szygb/202504/P020250428362976968562.pdf"
+      ]
+    },
+    {
+      "id": "atlantic-winter",
+      "title": "欧洲西部的冬天为什么相对温和？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "two-shores",
+        "wind",
+        "seasonal-store",
+        "ocean-heat",
+        "inland",
+        "cold-spells"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+        "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+        "https://power.larc.nasa.gov/docs/referencing/",
+        "https://registry.opendata.aws/nasa-power/",
+        "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://www.portauxbasques.ca/wp-content/uploads/2022/04/Business-Information-Guide.pdf",
+        "https://www.marineatlantic.ca/about-us",
+        "https://www.lorient-agglo.bzh/actus/agenda/evenement/news/une-application-numerique-pour-redecouvrir-la-rade-autrement/",
+        "https://www.canada.ca/en/canadian-coast-guard/corporate/publications/ice-navigation-in-canadian-waters/chapter-3-ice-climatology-environmental-conditions.html",
+        "https://canadabuys.canada.ca/documents/pub/att/2020/02/25/4022cacbb7f3ac12ba34f0db276b5f4f/sow_-_w6369-170006_b_-_goose_bay_site_support_services.pdf#page=3",
+        "https://www.met.ie/climate/climate-of-ireland",
+        "https://ocp.ldeo.columbia.edu/res/div/ocp/gs/pubs/Seager_etal_QJ_2002.pdf",
+        "https://www.whoi.edu/science/PO/people/jprice/class/miscart/Stewart2006.pdf#page=60",
+        "https://www.annualreviews.org/content/journals/10.1146/annurev-marine-010814-015656",
+        "https://rapid.ac.uk/data/heat-transport-data",
+        "https://oceanservice.noaa.gov/facts/amoc.html",
+        "https://www.met.ie/climate/what-we-measure/rainfall",
+        "https://www.met.ie/cms/assets/uploads/2019/02/EmmaReport2019.pdf",
+        "https://doi.org/10.25921/RE9P-PT57",
+        "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html"
+      ]
+    },
+    {
+      "id": "japan-arc",
+      "title": "日本为什么多火山和地震？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "trenches",
+        "rupture",
+        "depth",
+        "magma",
+        "eruptions"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html",
+        "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4",
+        "https://doi.org/10.25921/fd45-gt74",
+        "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html",
+        "https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html",
+        "https://www.jma.go.jp/jma/kishou/know/jishin/nteq/nteq.html",
+        "https://cais.gsi.go.jp/YOCHIREN/activity/203/image203/010-011.pdf",
+        "https://www.gsi.go.jp/chibankansi/chikakukansi_tohoku2.html",
+        "https://www.data.jma.go.jp/sendai/knowledge/earthquake/higai.html",
+        "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake",
+        "https://www.data.jma.go.jp/eqev/data/sourceprocess/",
+        "https://www.jamstec.go.jp/j/pr/topics/quest-20170223/",
+        "https://www.gsj.jp/Muse/exhibition/archives/src/2024crufluid_book.pdf#page=18",
+        "https://www.gsj.jp/data/openfile/no0560/gsj_openfile_560.pdf#page=41",
+        "https://www.aob.gp.tohoku.ac.jp/about-us/group/inland/seika2/",
+        "https://www.gsi.go.jp/common/000265787.pdf#page=9",
+        "https://www.jma.go.jp/jma/kishou/know/kazan/katsukazan_toha/katsukazan_toha.html",
+        "https://www.data.jma.go.jp/vois/data/sendai/207_Iwatesan/207_history.html",
+        "https://www.data.jma.go.jp/osaka/jishinkazan/hitokuchi/155_VolcanicEruption_201804.pdf",
+        "https://gbank.gsj.jp/volcano/Quat_Vol/volcano_data/F01.html",
+        "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson",
+        "https://doi.org/10.5066/F7MS3QZH"
+      ]
+    },
+    {
+      "id": "australia-coast",
+      "title": "澳大利亚的人口为什么集中在沿海？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "coastal-count",
+        "dry-centre",
+        "tropical-port",
+        "rail-pier",
+        "swan-river",
+        "coast-band"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://www.abs.gov.au/ausstats/abs%40.nsf/0/0ec9360424ea347eca256dea00053a70",
+        "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25",
+        "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall/?period=an&region=aus",
+        "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/subtropical-ridge",
+        "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "https://www.bom.gov.au/water/nwa/2024/mdb/climateandwater/climateandwater.shtml",
+        "https://www.bom.gov.au/water/nwa/2024/mdb/regiondescription/geographicinformation.shtml",
+        "https://www.infrastructure.gov.au/territories-regions/regional-australia/office-northern-australia/northern-australia-action-plan-2024-2029/policy-statement-northern-australia",
+        "https://www.darwin.nt.gov.au/community/about-darwin/history",
+        "https://discover.darwin.nt.gov.au/invest/infrastructure",
+        "https://www.cityofsydney.nsw.gov.au/history/aboriginal-histories",
+        "https://www.sydneywater.com.au/about/who-we-are/heritage-conservation.html",
+        "https://www.nswports.com.au/port-botany",
+        "https://blogs.slv.vic.gov.au/our-stories/the-gateway-to-melbourne-station-pier/",
+        "https://blogs.slv.vic.gov.au/such-was-life/queens-wharf/",
+        "https://www.portofmelbourne.com/about-us/port-history/swanson-dock-history/",
+        "https://perth.wa.gov.au/council/about-council/history-of-the-council",
+        "https://culture.wa.gov.au/feature/c-y-oconnor/",
+        "https://pw-cdn.watercorporation.com.au/our-water/perths-water-supply/how-our-water-sources-have-changed",
+        "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://www.gloh2o.org/koppen/",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://guides.sl.nsw.gov.au/convicts-bound-for-australia/first_fleet",
+        "https://www.environment.sa.gov.au/topics/water-and-river-murray/basin-river-murray-lakes-and-the-coorong/about-the-river-murray"
+      ]
+    },
+    {
+      "id": "nile-desert",
+      "title": "尼罗河为什么能穿过撒哈拉？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "one-second",
+        "lake-chain",
+        "highland-rains",
+        "flood-pulse",
+        "last-tributary",
+        "aswan-dam"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://doi.pangaea.de/10.1594/PANGAEA.219385",
+        "https://doi.pangaea.de/10.1594/PANGAEA.218698",
+        "https://doi.pangaea.de/10.1594/PANGAEA.218558",
+        "https://doi.pangaea.de/10.1594/PANGAEA.218345",
+        "https://doi.pangaea.de/10.1594/PANGAEA.859439",
+        "https://creativecommons.org/licenses/by/3.0/",
+        "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf",
+        "https://nilebasin.org/sites/default/files/2023-09/Nile%2520Basin%2520Water%2520Resources%2520Atlas_chapter%25207.pdf#page=31",
+        "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "https://jcc.gov.ss/en/about-juba",
+        "https://www.ramsar.org/news/sudans-designation-sudd-marshes-world-environment-day-2006",
+        "https://www.unesco.org/en/mab/lake-tana",
+        "https://science.nasa.gov/earth/earth-observatory/floods-across-africas-sahel-17207/",
+        "https://nilebasin.org/sites/default/files/2023-09/WRM-WBS-2022-01-Nile%2520Baisn%2520Wetlands%2520Inventory_FULL.pdf#page=201",
+        "https://www.fao.org/4/y2785c/y2785c03.pdf#page=22",
+        "https://www.fao.org/4/A0232E/a0232e.pdf#page=544",
+        "https://pubs.usgs.gov/circ/1964/0483/report.pdf#page=21",
+        "https://www.fao.org/4/v5400e/v5400e0c.htm",
+        "https://science.nasa.gov/earth/earth-observatory/aswan-high-dam-85992/",
+        "https://www.fao.org/fishery/docs/CDrom/aquaculture/a0844t/docrep/008/AD795B/AD795B14.htm",
+        "https://science.nasa.gov/earth/earth-observatory/fueled-by-the-nile-146932/",
+        "https://pubs.usgs.gov/of/1993/0381/report.pdf#page=58",
+        "https://science.nasa.gov/earth/earth-observatory/city-lights-illuminate-the-nile-79807/",
+        "https://science.nasa.gov/earth/earth-observatory/lake-victorias-falling-waters/"
+      ]
+    },
+    {
+      "id": "atacama-coast",
+      "title": "为什么南美西海岸有临海的极干旱沙漠？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "nets",
+        "clouds",
+        "inversion",
+        "transect",
+        "rain-shadow",
+        "storm"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://doi.org/10.25921/fd45-gt74",
+        "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/200006",
+        "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/200006",
+        "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/220002",
+        "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/220002",
+        "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/230001",
+        "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/230001",
+        "https://doi.org/10.7289/V5X63K0Q",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://www.mdpi.com/2071-1050/15/22/15720",
+        "https://cda.uc.cl/wp-content/uploads/2024/02/Guia_AltoPatache_2019_compressed.pdf#page=10",
+        "https://gpm.nasa.gov/resources/faq/what-causes-precipitation-fall",
+        "https://oceanservice.noaa.gov/facts/upwelling.html",
+        "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/",
+        "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/temperature-inversion",
+        "https://acp.copernicus.org/articles/13/3409/2013/",
+        "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf",
+        "https://climatologia.meteochile.gob.cl/application/historico/aguaCaidaHistoricaMensual/230001",
+        "https://repositorio.uchile.cl/bitstream/handle/2250/145520/Impact-of-Warmer-Eastern.pdf?isAllowed=y&sequence=1"
+      ]
+    },
+    {
+      "id": "sea-level",
+      "title": "如果海平面升高一米，海岸会怎样？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "pier",
+        "moving-land",
+        "higher-high",
+        "high-water",
+        "tide-hours",
+        "way-in"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://api.tidesandcurrents.noaa.gov/api/prod/",
+        "https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html",
+        "https://tidesandcurrents.noaa.gov/datum_options.html",
+        "https://tidesandcurrents.noaa.gov/about_harmonic_constituents",
+        "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json",
+        "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+        "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas",
+        "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970.json",
+        "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970/datums.json?units=metric",
+        "https://oceanservice.noaa.gov/facts/tide-gauge.html",
+        "https://farallones.noaa.gov/about/pier.html",
+        "https://oceanservice.noaa.gov/facts/sealevel-global-local.html",
+        "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
+        "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall",
+        "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf",
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html",
+        "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+        "https://www.tidesandcurrents.noaa.gov/faq.html",
+        "https://coast.noaa.gov/data/digitalcoast/pdf/slr-inundation-methods.pdf",
+        "https://coast.noaa.gov/stormwater-floods/explore/",
+        "https://www.usgs.gov/centers/pcmsc/science/cosmos-groundwater",
+        "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier",
+        "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering",
+        "https://tidesandcurrents.noaa.gov/benchmarks/8443970.html",
+        "https://tidesandcurrents.noaa.gov/benchmarks/9452210.html",
+        "https://tidesandcurrents.noaa.gov/benchmarks/8761724.html",
+        "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9452210.json",
+        "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8761724.json",
+        "https://iho.int/uploads/user/pubs/standards/s-128/S-128_Ed1.0.0_CN_Version.pdf",
+        "https://tidesandcurrents.noaa.gov/publications/tidal_datums_and_their_applications.pdf"
+      ]
+    },
+    {
+      "id": "china-seasons",
+      "title": "从漠河到海南，中国的四季怎样变化？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "winter-gap",
+        "paired-terms",
+        "spring",
+        "rain-calendar",
+        "island-rains"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+        "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+        "https://www.hko.gov.hk/sc/gts/time/24solarterms.htm",
+        "https://aa.usno.navy.mil/faq/sun_approx",
+        "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+        "https://www.weather.gov/cle/seasons",
+        "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml",
+        "https://journals.ametsoc.org/view/journals/clim/26/22/jcli-d-12-00728.1.xml",
+        "https://lt.china-office.gov.cn/ljzg/zgjk/zrdl/200405/t20040528_2910225.htm",
+        "https://mohe.gov.cn/mohe/c101079/202408/c13_290762.shtml",
+        "https://science.nasa.gov/earth/earth-observatory/agricultural-fields-under-snow-china-80004/",
+        "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/",
+        "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2CC96F656DE7E1641FEA09766A87FDD3",
+        "https://www.hlj.gov.cn/hlj/c107856/202504/c00_31827274.shtml",
+        "https://www.hlj.gov.cn/hlj/c107857/202504/c00_31830520.shtml",
+        "https://doi.org/10.1007/s00376-010-9219-8",
+        "https://www.wuhan.gov.cn/zjwh/whgk/202003/t20200316_976488.shtml",
+        "https://swj.wuhan.gov.cn/tzdt/gzdt/202606/t20260604_2773311.html",
+        "https://www.gz.gov.cn/gkmlpt/content/9/9758/post_9758695.html",
+        "https://zgj.sanya.gov.cn/zgjsite/gzdt/201206/0369a6a1336d4c1da0d3084675380afe.shtml",
+        "https://www.weather.com.cn/heilongjiang/qxfw/qhfwcp/yqhyxpj/05/449000.shtml"
+      ]
+    },
+    {
+      "id": "sahara-amazon",
+      "title": "为什么撒哈拉是沙漠，亚马孙却是雨林？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "rain-gap",
+        "circulation",
+        "seasons",
+        "inflow",
+        "recycling"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns",
+        "https://science.nasa.gov/earth/earth-observatory/the-intertropical-convergence-zone-703/",
+        "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds",
+        "https://ont.dz/en/destination/in-salah-wilaya/",
+        "https://asjp.cerist.dz/en/article/54966",
+        "https://acp.copernicus.org/articles/17/10223/2017/",
+        "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/government/sahel-climate-risk-report-final.pdf",
+        "https://www.uil.unesco.org/en/learning-cities/arrondissement-communal-niamey-1",
+        "https://forecast.weather.gov/glossary.php?word=precipitable+water",
+        "https://www.weather.gov/source/zhu/ZHU_Training_Page/Miscellaneous/omega/omega.html",
+        "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+        "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JD035259",
+        "https://doi.org/10.1073/pnas.1621516114",
+        "https://science.nasa.gov/earth/earth-observatory/the-amazon-makes-its-own-wet-season-91161/",
+        "https://science.nasa.gov/earth/earth-observatory/dunes-of-the-grand-erg-oriental-87798/",
+        "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/"
+      ]
+    },
+    {
+      "id": "mountain-rain",
+      "title": "一座山能挡住多少雨水？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "coasts",
+        "lift",
+        "compare",
+        "scale",
+        "storm",
+        "rivers"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://niwa.co.nz/climate-and-weather/climate-data-and-activities",
+        "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "https://doi.org/10.25921/fd45-gt74",
+        "https://niwa.co.nz/climate-and-weather/regional-climatologies/west-coast",
+        "https://niwa.co.nz/climate-and-weather/regional-climatologies/canterbury",
+        "https://webstatic.niwa.co.nz/library/NIWAsts68.pdf",
+        "https://niwa.co.nz/sites/default/files/West_Coast_Climatology_NIWA_web.pdf",
+        "https://teara.govt.nz/en/diagram/7750/rainfall-and-the-southern-alps",
+        "https://teara.govt.nz/en/south-canterbury-region/print",
+        "https://teara.govt.nz/en/canterbury-region/page-4",
+        "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+        "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds",
+        "https://journals.ametsoc.org/abstract/journals/apme/36/5/1520-0450_1997_036_0428_fatdas_2.0.co_2.xml",
+        "https://www.otago.ac.nz/surveying/research/geodetic/aoraki2013-surveying-the-height-of-aoraki-mt-cook",
+        "https://www.doc.govt.nz/aorakinationalpark/",
+        "https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/",
+        "https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/",
+        "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      ]
+    },
+    {
+      "id": "sichuan-tibet",
+      "title": "从成都到拉萨，山谷有多深？",
+      "summaryReviewed": true,
+      "sectionsReviewed": 3,
+      "modulesReviewed": [
+        "basin-rim",
+        "parallel-valleys",
+        "measure-valley",
+        "yarlung-bend",
+        "lhasa-valley",
+        "mountain-roads"
+      ],
+      "visuals": [],
+      "decision": "地图保留独立简版；完整文章含整体介绍、机制解释、图文比较和具体案例，配图可联动真实地图。",
+      "sourceUrls": [
+        "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "https://registry.opendata.aws/copernicus-dem/",
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+        "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+        "https://jlakes.alljournals.cn/hpkx/article/pdf/20240420#page=13",
+        "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html",
+        "https://sthjt.sc.gov.cn/sthjt/c104183/2022/9/21/8b555493b0db4411b734cc78785c349d/files/%E5%BC%95%E5%A4%A7%E6%B5%8E%E5%B2%B7%E5%B7%A5%E7%A8%8B%E5%8F%97%E6%B0%B4%E5%8C%BA%E6%B0%B4%E6%B1%A1%E6%9F%93%E9%98%B2%E6%B2%BB%E8%A7%84%E5%88%92%EF%BC%882020-2050%E5%B9%B4%EF%BC%89-20230227145321853.pdf#page=6",
+        "https://www.kangding.gov.cn/kdkdjj/article/107015",
+        "https://www.gzlt.gov.cn/ltgk/article/146825",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html",
+        "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml",
+        "https://www.sciencedirect.com/science/article/pii/S0169555X22003713",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692345.html",
+        "https://bomi.gov.cn/bmx/zjbm/201901/bdf119867ed94fd9ab8b58edb6d58aee.shtml",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html",
+        "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html",
+        "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/",
+        "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/",
+        "https://sthjj.lasa.gov.cn/sthjj/xxgknb/202001/662e893fb62e46e691a9698104a86256/files/18d56241f07a43b1b02121b3149afd4c.pdf#page=7",
+        "https://wlt.xizang.gov.cn/xwzx_69/xydt/202109/t20210928_263517.html",
+        "https://www.batang.gov.cn/gsgg1/article/272275",
+        "https://www.bomi.gov.cn/bmx/c100310/201901/a3207d5febbc4a40a5dc21a6cfd56177.shtml"
       ]
     }
   ],
@@ -1382,10 +2307,10 @@
   "readingRevision": {
     "reviewedAt": "2026-11-06",
     "version": "topics-2026-11-06-v3",
-    "scope": "先前59个原专题整合并补充为32篇；六篇地貌重写为两篇，世界海陆与区域比较再拆为七大洲、五大洋与世界区域比较，当前29篇。保留旧链接转向与地图案例，按同类对象比较补充相关主题。非外部独立审核。"
+    "scope": "先前59个原专题整合并补充为32篇；六篇地貌重写为两篇，世界海陆与区域比较再拆为七大洲、五大洋与世界区域比较，当前40篇。保留旧链接转向与地图案例，按同类对象比较补充相关主题。非外部独立审核。"
   },
   "editorialRevision": {
-    "reviewedAt": "2026-12-01",
+    "reviewedAt": "2026-12-26",
     "topicIds": [
       "china-terrain",
       "china-rivers",
@@ -1415,13 +2340,24 @@
       "climate-change",
       "landform-processes",
       "landform-landscapes",
-      "china-near-seas"
+      "china-near-seas",
+      "beijing-water",
+      "atlantic-winter",
+      "japan-arc",
+      "australia-coast",
+      "nile-desert",
+      "atacama-coast",
+      "sea-level",
+      "china-seasons",
+      "sahara-amazon",
+      "mountain-rain",
+      "sichuan-tibet"
     ],
-    "scope": "农业案例归入区域与水土专题，洋流与季风分别进入海洋和气候专题，新增中国近海正文与地图导读。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。"
+    "scope": "农业案例归入区域与水土专题，洋流与季风分别进入海洋和气候专题，中国近海和各地案例均有独立正文与导读。保留章节定位、案例和来源，续段与前节连读，主要过程图按手机阅读宽度排布。"
   },
   "landformRevision": {
     "version": "landforms-two-articles-2026-11-12",
-    "reviewedAt": "2026-11-12",
+    "reviewedAt": "2026-12-26",
     "processing": "将六篇地貌专题重写为两篇原创科普长文；新增张家界、嶂石岩、黄山与五大连池的文字比较，沿用已核验地图案例，不新增或推测范围。复用现有照片和概念图，沿用各自许可。旧主题与章节地址生成明确转向表。",
     "validation": "章节、案例、图片位置与引用在生成和数据检查时校验；实际测试记录保存在私有验证目录。",
     "sources": [
@@ -1478,18 +2414,228 @@
         "license": "原网页保留各自权利；仅作事实参考，正文为原创概述，不复制图片或整段文字。",
         "processing": "核对景观材料、形态或作用；不据此生成地图几何。",
         "verification": "已读取官方页面或可核对的搜索摘录。"
+      },
+      {
+        "title": "美国地质调查局 · 黑曜岩和岩浆的快速冷却",
+        "url": "https://volcanoes.usgs.gov/volcanic_ash/glossary/obsidian.html",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 黑曜岩和岩浆的快速冷却",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "詹姆斯麦迪逊大学 · 变质岩中矿物的定向排列",
+        "url": "https://csmgeo.csm.jmu.edu/geollab/fichter/metarx/metatexture.html",
+        "accessedAt": "2026-12-26",
+        "scope": "詹姆斯麦迪逊大学 · 变质岩中矿物的定向排列",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 板块的相对运动和典型地形",
+        "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 板块的相对运动和典型地形",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 谢南多厄河谷的褶皱、岩性和侵蚀",
+        "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 谢南多厄河谷的褶皱、岩性和侵蚀",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 岩石风化和侵蚀",
+        "url": "https://www.nps.gov/articles/000/weathering-erosion.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 岩石风化和侵蚀",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 洪水中泥沙的搬运",
+        "url": "https://www.usgs.gov/media/images/sediment-movement-during-high-flow",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 洪水中泥沙的搬运",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA · 两个年份的马莫雷河河道",
+        "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA · 两个年份的马莫雷河河道",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 用切割关系判断地质事件的先后",
+        "url": "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 用切割关系判断地质事件的先后",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 地层叠覆关系和原始水平原理",
+        "url": "https://www.nps.gov/articles/geologic-principles-superposition-and-original-horizontality.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 地层叠覆关系和原始水平原理",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 洞穴滴水和方解石沉积",
+        "url": "https://www.nps.gov/wica/learn/nature/cave-formations-speleothems.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 洞穴滴水和方解石沉积",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "丹霞山风景名胜区 · 近水平红层、流水侵蚀与崩塌",
+        "url": "https://dxs.sg.gov.cn/lyfw/jqjs/dxwh/content/post_2650246.html",
+        "accessedAt": "2026-12-26",
+        "scope": "丹霞山风景名胜区 · 近水平红层、流水侵蚀与崩塌",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "UNESCO · 黄山地质公园的花岗岩和节理",
+        "url": "https://www.unesco.org/en/iggp/huangshan-unesco-global-geopark",
+        "accessedAt": "2026-12-26",
+        "scope": "UNESCO · 黄山地质公园的花岗岩和节理",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 冲积扇上的水流与洪水",
+        "url": "https://pubs.usgs.gov/pp/0732b/report.pdf#page=6",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 冲积扇上的水流与洪水",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 风蚀与风积作用",
+        "url": "https://pubs.usgs.gov/gip/deserts/eolian/",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 风蚀与风积作用",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 白沙地区的沙丘迁移",
+        "url": "https://www.nps.gov/im/chdn/dune-dynamics.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 白沙地区的沙丘迁移",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "西藏自治区自然资源厅 · 敦煌雅丹的河湖沉积与风蚀",
+        "url": "https://zrzyt.xizang.gov.cn/dt/xzzrzygk/201907/t20190731_90672.html",
+        "accessedAt": "2026-12-26",
+        "scope": "西藏自治区自然资源厅 · 敦煌雅丹的河湖沉积与风蚀",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+        "accessedAt": "2026-12-26",
+        "scope": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "国家发展改革委 · 黄土高原地区综合治理规划大纲",
+        "url": "https://www.ndrc.gov.cn/fzggw/jgsj/njs/sjdt/201101/W020240430572756442125.pdf#page=11",
+        "accessedAt": "2026-12-26",
+        "scope": "国家发展改革委 · 黄土高原地区综合治理规划大纲",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NSIDC · 冰川的形成、流动和进退",
+        "url": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers",
+        "accessedAt": "2026-12-26",
+        "scope": "NSIDC · 冰川的形成、流动和进退",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 冰川侵蚀和冰碛地貌",
+        "url": "https://www.nps.gov/mora/learn/nature/glacier-features.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 冰川侵蚀和冰碛地貌",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 岩浆的黏度和气体释放",
+        "url": "https://pubs.usgs.gov/gip/hawaii/page26.html",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 岩浆的黏度和气体释放",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+        "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+        "accessedAt": "2026-12-26",
+        "scope": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 火山口和破火山口的成因",
+        "url": "https://www.usgs.gov/observatories/yvo/news/caldera-or-craterwhats-difference",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 火山口和破火山口的成因",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "吉林省地震局 · 长白山天池火山地理",
+        "url": "https://dzj.jl.gov.cn/ztzl/cbshsztbd/zbstchsdl/",
+        "accessedAt": "2026-12-26",
+        "scope": "吉林省地震局 · 长白山天池火山地理",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 马扎马火山塌陷和火山口湖的形成",
+        "url": "https://www.nps.gov/crla/learn/nature/crater-lake.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 马扎马火山塌陷和火山口湖的形成",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "文化和旅游部 · 五大连池火山喷发和堰塞湖",
+        "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34841",
+        "accessedAt": "2026-12-26",
+        "scope": "文化和旅游部 · 五大连池火山喷发和堰塞湖",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "维多利亚州公园管理局 · 十二使徒岩的石灰岩海岸及岩柱坍塌",
+        "url": "https://www.parks.vic.gov.au/get-into-nature/conservation-and-science/our-amazing-diversity/virtual-exploration/fly-over-the-twelve-apostles",
+        "accessedAt": "2026-12-26",
+        "scope": "维多利亚州公园管理局 · 十二使徒岩的石灰岩海岸及岩柱坍塌",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家公园管理局 · 沿岸输沙、沙嘴和沙坝",
+        "url": "https://www.nps.gov/articles/low-relief-depostional-shoreline.htm",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家公园管理局 · 沿岸输沙、沙嘴和沙坝",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "江苏省人民政府 · 江苏沿海滩地的冲刷与淤积",
+        "url": "https://www.jiangsu.gov.cn/art/2026/7/23/art_59167_11875186.html",
+        "accessedAt": "2026-12-26",
+        "scope": "江苏省人民政府 · 江苏沿海滩地的冲刷与淤积",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NOAA · 红树林的根、泥沙与潮汐",
+        "url": "https://oceanservice.noaa.gov/facts/mangroves.html",
+        "accessedAt": "2026-12-26",
+        "scope": "NOAA · 红树林的根、泥沙与潮汐",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
       }
     ]
   },
   "worldGeographyRevision": {
-    "version": "world-geography-2026-12-01",
-    "reviewedAt": "2026-12-01",
+    "version": "world-geography-2026-12-26",
+    "reviewedAt": "2026-12-26",
     "topicIds": [
       "world-continents",
       "world-oceans",
       "world-regional-comparison"
     ],
-    "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。",
+    "processing": "七大洲、五大洋、世界区域比较各自成篇，保留原章节转向与地图案例。本次修订七大洲和五大洋的介绍及地图简版，依据同一套 Natural Earth 海岸线分别标注七洲和五洋，核对岸线研究的七洲面积与 NOAA 的海洋面积表，补充信风与海温的资料。 洋流季风篇整合后，太平洋章收入秘鲁沿岸案例及上升流示意，南大洋章解释绕极流与锋面。 新增海底剖面取自 ETOPO 2022，海洋面积比较保留 ETOPO1 原表。",
     "licenses": "新增正文与图表编排采用CC BY 4.0；面积数字保留原始来源和统计口径。IHO文献仅作事实依据，不转载PDF或整段原文；海陆图沿用Natural Earth公共领域几何。",
     "sources": [
       {
@@ -1553,6 +2699,352 @@
         "version": "2026-12-01 查阅的机构科普网页",
         "scope": "核对澳大利亚南极计划对南大洋连接三大洋、环流总体自西向东及水团交汇的说明。",
         "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74",
+        "accessedAt": "2026-12-26",
+        "version": "ETOPO 2022 v1，60 角秒表面高程，EPSG:9518",
+        "scope": "核对西太平洋及北大西洋纬向剖面高程。",
+        "license": "CC0-1.0"
+      },
+      {
+        "title": "NOAA Ocean Exploration · 板块边界与海底地形",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/tectonic-features/",
+        "accessedAt": "2026-12-26",
+        "version": "2026-12-26 查阅的机构科普网页",
+        "scope": "核对海沟、俯冲及岛弧的关系。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "NOAA Ocean Exploration · 海底的洋中脊",
+        "url": "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/",
+        "accessedAt": "2026-12-26",
+        "version": "2026-12-26 查阅的机构科普网页",
+        "scope": "核对洋中脊地貌及其与海底扩张的关系。",
+        "license": "机构资料保留原有权利，正文仅作原创事实概述。"
+      },
+      {
+        "title": "美国地质调查局 · 海沟和马里亚纳岛弧",
+        "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+        "accessedAt": "2026-12-26",
+        "scope": "以马里亚纳群岛为例，说明两侧都是大洋岩石圈的俯冲带怎样形成岛弧和海沟。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "美国气候预测中心 · ERSSTv6 海洋尼诺指数历史表",
+        "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/",
+        "accessedAt": "2026-12-26",
+        "scope": "1950 至 2025 年 Niño 3.4 区的海温冷暖变化，比较 1997 和 2015 年开始的两次暖峰。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "美国国家气象局 · 2026 年改用相对海洋尼诺指数",
+        "url": "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf",
+        "accessedAt": "2026-12-26",
+        "scope": "核对美国业务监测与预报由 ONI 改用 RONI 的生效日期。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "NASA 地球观测站 · 厄尔尼诺如何影响太平洋生物",
+        "url": "https://science.nasa.gov/earth/earth-observatory/el-nino-alters-marine-life-in-the-pacific/",
+        "accessedAt": "2026-12-26",
+        "scope": "核对上层暖水厚度、营养盐输送与浮游植物数量之间的联系。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "NASA 地球观测站 · 阿拉伯海上空的季风",
+        "url": "https://science.nasa.gov/earth/earth-observatory/asian-monsoon-strengthens-over-arabian-sea-6308/",
+        "accessedAt": "2026-12-26",
+        "scope": "印度洋北部季风转向及其带来的水汽。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "Spall · 北冰洋的环流与海水交换",
+        "url": "https://www2.whoi.edu/staff/mspall/wp-content/uploads/sites/162/2018/02/2013_Spall_OnTheCirculation.pdf#page=1",
+        "accessedAt": "2026-12-26",
+        "scope": "核对弗拉姆海峡、巴伦支海和白令海峡与北冰洋的盐度分层。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "美国国家冰雪数据中心 · 海水结冰和盐分变化",
+        "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+        "accessedAt": "2026-12-26",
+        "scope": "核对海水结冰的排盐过程与海冰融化对表层水的影响。",
+        "license": "原始资料保留各自的许可与署名，正文为原创事实概述。指数取值及制图说明见互动资料清单。"
+      },
+      {
+        "title": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+        "accessedAt": "2026-12-26",
+        "scope": "Beck 等 · 1991–2020 年月气温与降水格网，V3，2026 年 1 月修订",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "联合国人居署 · 《非洲城市状况》2008 年版，内罗毕的地理位置",
+        "url": "https://digitallibrary.un.org/record/781587/files/The%2520State%2520of%2520the%2520African%2520Cities%2520Report%25202008.pdf#page=140",
+        "accessedAt": "2026-12-26",
+        "scope": "联合国人居署 · 《非洲城市状况》2008 年版，内罗毕的地理位置",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "湄公河委员会 · 灌溉与湄公河三角洲旱季水稻种植",
+        "url": "https://www.mrcmekong.org/wp-content/uploads/2022/12/Guidance-for-Improving-Irrigation-Systems-to-Address-Climate-Change-and-Food-Security.pdf#page=25",
+        "accessedAt": "2026-12-26",
+        "scope": "湄公河委员会 · 灌溉与湄公河三角洲旱季水稻种植",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 越南南北两大稻作区与湄公河洪水",
+        "url": "https://science.nasa.gov/earth/earth-observatory/flooding-on-the-mekong-river-13982/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 越南南北两大稻作区与湄公河洪水",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "英国气象局 · 大西洋西风对英国冬季气候的影响",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/seasons/winter/factors-that-influence-uk-winters",
+        "accessedAt": "2026-12-26",
+        "scope": "英国气象局 · 大西洋西风对英国冬季气候的影响",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 白尼罗河和青尼罗河在喀土穆汇合",
+        "url": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 白尼罗河和青尼罗河在喀土穆汇合",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 塔纳湖与埃塞俄比亚高原的青尼罗河水源",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-tana-and-the-ethiopian-highlands-148549/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 塔纳湖与埃塞俄比亚高原的青尼罗河水源",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "联合国数字图书馆 · 阿联酋饮用水与城市供水中的海水淡化",
+        "url": "https://digitallibrary.un.org/record/3866687/files/UAE_SDGs_Report_Full_English.pdf#page=40",
+        "accessedAt": "2026-12-26",
+        "scope": "联合国数字图书馆 · 阿联酋饮用水与城市供水中的海水淡化",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "世界银行 · 尼日利亚的气候与沿海雨季",
+        "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/2021-07/15918-WB_Nigeria%20Country%20Profile-WEB.pdf#page=9",
+        "accessedAt": "2026-12-26",
+        "scope": "世界银行 · 尼日利亚的气候与沿海雨季",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "日本气象厅 · 冬季风与日本海、太平洋两侧的降雪差异",
+        "url": "https://ds.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_japan.html",
+        "accessedAt": "2026-12-26",
+        "scope": "日本气象厅 · 冬季风与日本海、太平洋两侧的降雪差异",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "巴西地理统计局 · 2024 年 12 月农作物生产调查，各州粮食产量",
+        "url": "https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/42a86ef6d8cbdb0a25e13cdc830799e6.pdf#page=6",
+        "accessedAt": "2026-12-26",
+        "scope": "巴西地理统计局 · 2024 年 12 月农作物生产调查，各州粮食产量",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "澳大利亚气象局 · 北部季风与热带雨季",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon",
+        "accessedAt": "2026-12-26",
+        "scope": "澳大利亚气象局 · 北部季风与热带雨季",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "新南威尔士州政府 · 大分水岭西侧的小麦种植带",
+        "url": "https://www.dpird.nsw.gov.au/dpi/climate/climate-vulnerability-assessment/broadacre-cropping/dryland-and-irrigated-wheat",
+        "accessedAt": "2026-12-26",
+        "scope": "新南威尔士州政府 · 大分水岭西侧的小麦种植带",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "鹿特丹港务局 · 连接欧洲腹地的内河航运",
+        "url": "https://www.portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping",
+        "accessedAt": "2026-12-26",
+        "scope": "鹿特丹港务局 · 连接欧洲腹地的内河航运",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "莱茵河航运中央委员会 · 枯水对航行与载货的影响",
+        "url": "https://www.ccr-zkr.org/en/low-water",
+        "accessedAt": "2026-12-26",
+        "scope": "莱茵河航运中央委员会 · 枯水对航行与载货的影响",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国能源信息署 · 世界油运通道与波斯湾通往东亚、欧洲的航线",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+        "accessedAt": "2026-12-26",
+        "scope": "美国能源信息署 · 世界油运通道与波斯湾通往东亚、欧洲的航线",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "西澳大利亚州交通部门 · 2024–2025 财年港口出口与目的地",
+        "url": "https://www.transport.wa.gov.au/getmedia/ba9576d0-ca47-4f58-a2bc-8b33922dbc62/DTMI_WAPortsInfographic26.pdf#page=2",
+        "accessedAt": "2026-12-26",
+        "scope": "西澳大利亚州交通部门 · 2024–2025 财年港口出口与目的地",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "冰岛气象局 · 北大西洋对冰岛冬季气候的影响",
+        "url": "https://en.vedur.is/weather/climate_in_iceland",
+        "accessedAt": "2026-12-26",
+        "scope": "冰岛气象局 · 北大西洋对冰岛冬季气候的影响",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "英国南极调查局 · 2026 年南极洲面积、海拔和冰厚对照",
+        "url": "https://www.bas.ac.uk/wp-content/uploads/2026/05/Antarctic-factsheet_A4_Feb26-1.pdf",
+        "accessedAt": "2026-12-26",
+        "scope": "英国南极调查局 · 2026 年南极洲面积、海拔和冰厚对照",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 鄂毕河和叶尼塞河流向喀拉海",
+        "url": "https://science.nasa.gov/earth/earth-observatory/river-outflow-to-the-kara-sea-78829/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 鄂毕河和叶尼塞河流向喀拉海",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 雅鲁藏布江在喜马拉雅山东端的大拐弯",
+        "url": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 雅鲁藏布江在喜马拉雅山东端的大拐弯",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 本格拉寒流和纳米布沙漠沿海的雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/namibia-3464/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 本格拉寒流和纳米布沙漠沿海的雾",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 北美大平原的水汽来源",
+        "url": "https://pubs.usgs.gov/fs//fs-0059-99/",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 北美大平原的水汽来源",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家海洋和大气管理局 · 五大湖的冰川成因",
+        "url": "https://noaa.gov/education/resource-collections/freshwater/great-lakes-ecoregion",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家海洋和大气管理局 · 五大湖的冰川成因",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 亚马孙盆地的水汽和雨季",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-amazons-seasonal-secret/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 亚马孙盆地的水汽和雨季",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 马莫雷河的河弯移动和牛轭湖",
+        "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 马莫雷河的河弯移动和牛轭湖",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 秘鲁海岸低云与地形",
+        "url": "https://science.nasa.gov/earth/earth-observatory/ocean-clouds-meet-peru-83796/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 秘鲁海岸低云与地形",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 阿塔卡马沙漠、寒流与安第斯山脉",
+        "url": "https://science.nasa.gov/earth/earth-observatory/rare-snowfall-in-the-atacama-desert-154562/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 阿塔卡马沙漠、寒流与安第斯山脉",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 横贯南极山脉的冰面与高山",
+        "url": "https://science.nasa.gov/earth/earth-observatory/taking-measure-of-antarctic-terrain-144367/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 横贯南极山脉的冰面与高山",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "澳大利亚南极计划 · 沿海和内陆高原的积雪水当量",
+        "url": "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/",
+        "accessedAt": "2026-12-26",
+        "scope": "澳大利亚南极计划 · 沿海和内陆高原的积雪水当量",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "AntarcticGlaciers.org · 从粒雪压实成冰的过程和时间",
+        "url": "https://www.antarcticglaciers.org/glacier-processes/mass-balance/firn-and-firn-aquifers/",
+        "accessedAt": "2026-12-26",
+        "scope": "AntarcticGlaciers.org · 从粒雪压实成冰的过程和时间",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国国家冰雪数据中心 · 冰架形成、崩解及对冰流的阻挡",
+        "url": "https://nsidc.org/learn/parts-cryosphere/ice-shelves/quick-facts-about-ice-shelves",
+        "accessedAt": "2026-12-26",
+        "scope": "美国国家冰雪数据中心 · 冰架形成、崩解及对冰流的阻挡",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "太平洋区域环境规划署资料库 · 太平洋海岛的地下淡水与干旱",
+        "url": "https://library.sprep.org/sites/default/files/746.pdf#page=64",
+        "accessedAt": "2026-12-26",
+        "scope": "太平洋区域环境规划署资料库 · 太平洋海岛的地下淡水与干旱",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 珊瑚岛的淡水透镜体与海水影响",
+        "url": "https://cmgds.marine.usgs.gov/data/walrus/atolls/definitions.html",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 珊瑚岛的淡水透镜体与海水影响",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 塔克拉玛干沙漠南缘的和田绿洲与冰雪融水",
+        "url": "https://science.nasa.gov/earth/earth-observatory/spring-greening-in-the-taklamakan-desert-146660/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 塔克拉玛干沙漠南缘的和田绿洲与冰雪融水",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "美国地质调查局 · 河弯侵蚀、沉积与牛轭湖的形成",
+        "url": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-congaree-national-park",
+        "accessedAt": "2026-12-26",
+        "scope": "美国地质调查局 · 河弯侵蚀、沉积与牛轭湖的形成",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "南极条约秘书处 · 科学研究与国际合作",
+        "url": "https://www.ats.aq/e/science.html",
+        "accessedAt": "2026-12-26",
+        "scope": "南极条约秘书处 · 科学研究与国际合作",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA 地球观测 · 瓦胡岛迎风坡和背风坡的云雨差异",
+        "url": "https://science.nasa.gov/earth/earth-observatory/honolulu-and-waikiki-1979/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA 地球观测 · 瓦胡岛迎风坡和背风坡的云雨差异",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+      },
+      {
+        "title": "NASA · 新几内亚岛的高山",
+        "url": "https://science.nasa.gov/earth/glaciers-in-the-tropics-but-not-for-long/",
+        "accessedAt": "2026-12-26",
+        "scope": "NASA · 新几内亚岛的高山",
+        "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
       }
     ],
     "conflictingSources": [

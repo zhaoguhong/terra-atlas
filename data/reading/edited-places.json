@@ -1,0 +1,223 @@
+[
+  {
+    "id": "gulf-stream",
+    "baseSources": [
+      {
+        "title": "NOAA · Ocean currents",
+        "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents"
+      }
+    ],
+    "evidence": {
+      "topic": "map-climate",
+      "section": "climate-causes-module-case-gulf-stream"
+    },
+    "body": {
+      "summary": "北美东岸外海有一道向北流的暖水。到了北卡罗来纳州的哈特拉斯角附近，海岸继续向北，湾流却转向东北，离岸进入大西洋。",
+      "location": "北大西洋西部。图上选取美国北卡罗来纳州近海的一处观察点。",
+      "formation": "信风和西风吹动北大西洋的表层海水。海盆西侧的回流集中在较窄的水带里，形成流速很快的西边界流。墨西哥湾流还参与大西洋南北方向的海水交换。",
+      "connections": [
+        "从佛罗里达海峡向北，暖水沿美国东岸流动。",
+        "热量随海水移动，也能穿过海面进入空气。",
+        "湾流离岸后有明显的弯曲，部分弯曲会分离成涡旋。"
+      ],
+      "sections": [
+        {
+          "title": "冬天，海里的热从哪里来？",
+          "body": "一部分热量是洋流从低纬带来的，还有一部分是当地海面在春夏吸收、储存在上层海水里的。入冬后，冷空气掠过较暖的海面，海水便把热量交给空气。西风把经过海洋调节的空气吹向欧洲。"
+        },
+        {
+          "title": "温暖的水为什么出现在湾流北侧？",
+          "body": "湾流离开陆架后，暖水和冷水的交界会伸出很长的弯。一个向北的弯若在根部合拢，便能把一团相对温暖的海水留在北面的冷水中，形成暖心涡。相反方向的弯也能在南面的暖水中留下冷心涡。"
+        }
+      ],
+      "questions": [
+        "同在大西洋两岸，冬季的风都是从海上吹来的吗？",
+        "一团暖水脱离主流以后，怎样在海表温度图上认出它？"
+      ]
+    }
+  },
+  {
+    "id": "atacama-desert",
+    "baseSources": [
+      {
+        "title": "NASA Astrobiology · The Driest Place on Earth",
+        "url": "https://astrobiology.nasa.gov/news/the-driest-place-on-earth/"
+      },
+      {
+        "title": "National Geographic Society · South America: Physical Geography",
+        "url": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
+      },
+      {
+        "title": "NOAA · What is upwelling?",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+      },
+      {
+        "title": "Natural Earth · 自然地理区域参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      }
+    ],
+    "evidence": {
+      "topic": "map-climate",
+      "section": "climate-causes-module-case-atacama-desert"
+    },
+    "body": {
+      "summary": "智利北部，太平洋沿岸常能见到低云和雾。越过海岸山地，内陆却有大片砾石荒漠和盐滩。海上有水汽，能化成雨落到地面的却很少。",
+      "formation": "近岸冷水使低层空气降温，下沉的空气在它上方增温，低云难以向高处发展。海岸山地和安第斯山又限制了水汽进入内陆的路径。",
+      "connections": [
+        "雾滴可以沾湿迎风的山坡，雨量计却不一定接得到雨。",
+        "适逢异常降雨，部分荒漠会短暂返绿。"
+      ],
+      "facts": [
+        {
+          "label": "位置",
+          "value": "太平洋与安第斯山之间"
+        },
+        {
+          "label": "南纬 24° 样点",
+          "value": "年降水约 35 毫米，1991—2020 年半度格网"
+        }
+      ],
+      "sections": [
+        {
+          "title": "雾停在多高的地方",
+          "body": "冷湿空气贴着海面，遇到上方较暖的空气，向上的运动受到抑制。海岸山坡伸进这层低云，雾滴就能附在岩石和植物表面。越过山脊，低层水汽更难到达内陆。"
+        },
+        {
+          "title": "一次降雨能留下什么",
+          "body": "阿塔卡马各处的降水相差很大。多年平均值也会把偶尔出现的大雨摊到各年。雨后，一些原本灰褐色的地面会出现绿斑，种子萌发、植物开花，卫星影像能记录下这段短暂的变化。"
+        }
+      ],
+      "questions": [
+        "海岸有雾的时候，为什么山后的盐滩仍然干燥？",
+        "年平均降水量很少，能否说明每一年都没有大雨？"
+      ]
+    }
+  },
+  {
+    "id": "deccan-plateau",
+    "baseSources": [
+      {
+        "title": "NASA Earth Observatory · Lonar Crater, India",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lonar-crater-india-8654/"
+      },
+      {
+        "title": "NOAA NESDIS · What Is a Monsoon?",
+        "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon"
+      },
+      {
+        "title": "Natural Earth · 自然地理区域参考范围",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      }
+    ],
+    "evidence": {
+      "topic": "map-climate",
+      "section": "climate-causes-module-case-deccan-plateau"
+    },
+    "body": {
+      "summary": "从印度西岸的孟买往东，越过西高止山便进入德干高原。高原北部有大片玄武岩，西缘则是季风带来的雨水迅速减少的地方。",
+      "formation": "古代多次喷发的熔岩铺展、冷却，形成厚厚的玄武岩层。河流和风化作用切开岩层，在高原部分地区留下阶梯状的山坡。",
+      "connections": [
+        "高原西缘的山地面向阿拉伯海。",
+        "西南季风越过山脊后，背风一侧的降水一般会减少。"
+      ],
+      "sections": [
+        {
+          "title": "岩层为什么一层层露出来",
+          "body": "玄武岩熔岩流可以沿地面铺展很远。后来的岩浆又盖到已经冷却的岩层上。经过漫长的侵蚀，河谷和陡坡把这些先后叠置的岩层露在外面。"
+        },
+        {
+          "title": "同一个七月，山两边下多少雨",
+          "body": "孟买靠近阿拉伯海，7 月降水约 930 毫米。高原上北纬 17°、东经 77° 附近的样点，同月约 152 毫米。两处都是 1991—2020 年半度格网的平均值。山后的旱区同样能迎来夏季的雨。"
+        }
+      ],
+      "questions": [
+        "沿高原西缘的山坡向上，哪一侧先迎上季风？",
+        "雨影区一年中也有明显的雨季吗？"
+      ]
+    }
+  },
+  {
+    "id": "indian-monsoon",
+    "baseSources": [
+      {
+        "title": "NOAA NESDIS · What Is a Monsoon?",
+        "url": "https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-monsoon"
+      },
+      {
+        "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
+        "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
+      }
+    ],
+    "evidence": {
+      "topic": "map-climate",
+      "section": "climate-causes-module-case-indian-monsoon"
+    },
+    "body": {
+      "summary": "孟买的 7 月降水约 930 毫米，1 月只有约 1 毫米。印度西岸面朝同一片海，半年之间，风吹来的方向和带到岸上的水汽都变了。",
+      "formation": "南亚的海陆温差与热带雨带的季节移动，改变了海面和陆地上空的气压分布。夏季，大量湿空气随西南季风进入印度半岛。",
+      "connections": [
+        "西南风把阿拉伯海上的湿空气带到西高止山。",
+        "东北季风经过孟加拉湾后，又能给印度东南海岸送去雨水。"
+      ],
+      "facts": [
+        {
+          "label": "孟买 6 至 9 月降水",
+          "value": "约 2,375 毫米，占全年的约 95%（1991—2020 年格网）"
+        },
+        {
+          "label": "资料分辨率",
+          "value": "0.5°"
+        }
+      ],
+      "sections": [
+        {
+          "title": "山坡把风中的水汽变成了雨",
+          "body": "西南季风从阿拉伯海吹到西高止山，气流沿坡上升、冷却，水汽在云中凝结。越过山脊之后，空气下沉、增温。迎风坡和背风坡隔着一道山脊，降水便能差出许多。"
+        },
+        {
+          "title": "换了风向，换了迎风的海岸",
+          "body": "秋冬季节，印度西岸转入少雨期。从东北方吹来的空气经过孟加拉湾时又会得到水汽。对着海湾的印度东南部海岸，反而能在这段时间迎来丰沛的降水。"
+        }
+      ],
+      "questions": [
+        "为什么同一股西南风给孟买和德干高原带来的雨量不同？",
+        "东北季风怎样从孟加拉湾补充水汽？"
+      ]
+    }
+  },
+  {
+    "id": "peru-upwelling",
+    "baseSources": [
+      {
+        "title": "NOAA · What is upwelling?",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+      },
+      {
+        "title": "NOAA · What are El Niño and La Niña?",
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html"
+      }
+    ],
+    "body": {
+      "summary": "秘鲁沿岸，风常沿着海岸吹向赤道。海面附近的一层水向外海移动，下面较冷的水上升来补充，也把浮游植物需要的养分带到阳光照得到的水里。",
+      "formation": "在南半球，受风影响的表层海水合起来向风吹去方向的左侧输送。在秘鲁沿岸，向赤道吹的风让海水向外海移动，于是近岸出现上升流。",
+      "connections": [
+        "水从下面升上来，海表温度降低。",
+        "在有光的水层里，养分能被浮游植物利用。"
+      ],
+      "sections": [
+        {
+          "title": "冷水里为什么有这么多养分？",
+          "body": "海面附近的生物死亡后，一些有机物向下沉。微生物分解它们，释放出含氮、磷等元素的营养盐。上升流让这些营养盐重新回到透光的水层，浮游植物因而能大量繁殖。"
+        },
+        {
+          "title": "当较暖的表层水变厚",
+          "body": "厄尔尼诺期间，南美洲近海温暖的表层水可能变厚。即使仍有水向上补充，它也可能来自较浅、养分较少的水层。浮游植物得到的养分随之改变，影响以浮游生物为食的鱼类。"
+        }
+      ],
+      "questions": [
+        "沿岸风向北吹，表层海水为什么会离开海岸？",
+        "较深处的养分怎样重新进入透光的水层？"
+      ]
+    }
+  }
+]

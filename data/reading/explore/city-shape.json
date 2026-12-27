@@ -1,0 +1,164 @@
+{
+  "title": "河谷和山地怎样影响城市的形状？",
+  "intro": "每幅图都是 40 千米见方，北朝上。拖动宽 2 千米的观察带，比一比带内有多大比例的面积被建筑覆盖。",
+  "pairs": [
+    {
+      "id": "guangdong",
+      "names": [
+        "韶关",
+        "广州"
+      ],
+      "heading": "广州连成片的街区，在哪里断开了？",
+      "summary": "把南北向的观察带从图心往东挪 3 千米。广州图上，距北端 13 到 14 千米的这一段穿过白云山一带，平均地表高程约 200 米，建筑覆盖率不到 1%。再往南 6 千米，地面低了约 180 米，建筑覆盖率升到了约 38%。",
+      "tip": "再看韶关。同样往南走，建筑密的地段交替出现，许多地方还能看见山地一直伸到河边。"
+    },
+    {
+      "id": "west",
+      "names": [
+        "兰州",
+        "成都"
+      ],
+      "heading": "兰州和成都，也有很相像的一段",
+      "summary": "取穿过图心的南北向观察带，单看紧挨图心北边的 1 千米，兰州和成都的建筑覆盖率都在 36% 左右。把整条带子算进来，两城的差距才拉开。",
+      "tip": "兰州的带子两头伸进了山里，成都的带子在平原上能走得更远。把两条带子都转到东西方向，差距还那么大吗？"
+    }
+  ],
+  "caution": "山坡使平整场地和修路更费力。图上建筑稀疏的地方也可能是农田、公园或水面，单看颜色还分不清原因。",
+  "method": [
+    "以 Natural Earth 的四个城市代表点为图心，分别用兰伯特方位等积投影绘制 40 千米见方的地图。每图分成 160 行、160 列，每格边长 250 米。图里也会有近郊和邻市的建筑，图框与色块都不能用作城市边界。",
+    "建筑覆盖率是建筑物估计占地面积占整格面积的比例。采用欧盟联合研究中心 GHS-BUILT-S R2023A 的 2020 年模型估计。它不能用来推算楼层、人口或铺装路面的多少。把原始 100 米格的覆盖率视为格内均匀分布，按新格内 625 个等距样点求平均，用 256 档保存。低值取整后有时会显示为零。",
+    "高程采用 Copernicus GLO-90 数字地表模型，可能含建筑和树木的高度。每格按 25 个等距样点的平均值取整到米。广州有少量负值，可能受局部地表状况和测量误差影响，不能用负值判定水面。每图以本图最低格为起点显示高低，不能用来比较两城海拔或判断某条街会不会积水。",
+    "每条观察带覆盖 80 平方千米，包含水面和山坡。沿带子每隔 250 米，把并排 8 格的地表高程和建筑覆盖率分别取平均。观察带的覆盖率取全部 1,280 格的平均。剖面高差指带内这 160 个平均高程的最大值和最小值之差。每个方向有 153 个可选位置。",
+    "蓝线选取本站 2026 年 11 月 30 日 OpenStreetMap 快照中的部分河道，按原始河段裁剪、简化，保留缺口。线宽不表示河宽。河道与建筑数据年份不同，不能据此核对岸边某一栋建筑的位置。"
+  ],
+  "sources": [
+    {
+      "title": "European Commission, Joint Research Centre · Pesaresi & Politis (2023), GHS-BUILT-S R2023A",
+      "url": "https://registry.opendata.aws/ghs-built-s/",
+      "doi": "10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "title": "Copernicus DEM · GLO-90 地表高程",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "license": "Copernicus GLO-90",
+      "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    },
+    {
+      "title": "© OpenStreetMap contributors · 四城市河道",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "title": "Natural Earth · 城市代表点",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "license": "Public domain"
+    },
+    {
+      "title": "韶关市人民政府 · 自然地理",
+      "url": "https://www.sg.gov.cn/sq/sggk/zrdl/content/post_2778816.html"
+    },
+    {
+      "title": "韶关市人民政府 · 武江区的河流",
+      "url": "https://www.sg.gov.cn/sq/xsqgk/wjq/content/post_2772667.html"
+    },
+    {
+      "title": "广州市水务局 · 广州市碧道建设总体规划",
+      "url": "https://swj.gz.gov.cn/attachment/7/7647/7647014/6832078.pdf#page=21"
+    },
+    {
+      "title": "广州市人民政府 · 市区地形与珠江沿岸",
+      "url": "https://wglj.gz.gov.cn/xxgk/bmwj/ghjh/content/post_10642007.html"
+    },
+    {
+      "title": "甘肃一带一路网 · 兰州河谷",
+      "url": "https://ydyl.gansu.gov.cn/gsydyl/zjgs/202605/t20260511_36214.html"
+    },
+    {
+      "title": "四川省自然资源厅 · 成都平原经济区国土空间总体规划",
+      "url": "https://dnr.sc.gov.cn/scdnr/sczrzf/2024/11/4/963f8df4d6934d4194449d5ae5509093/files/1.%E6%88%90%E9%83%BD%E5%B9%B3%E5%8E%9F%E7%BB%8F%E6%B5%8E%E5%8C%BA%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%E2%80%942035%E5%B9%B4%EF%BC%89.pdf#page=6"
+    }
+  ],
+  "processing": "四座城市各用一幅 40 千米见方的等积网格。对 GHS-BUILT-S 2020 年的 100 米建筑面积与 Copernicus GLO-90 地表模型分别取样到 250 米格，保存建筑覆盖率和平均高程。2026-11-30 的 OSM 河道按要素 ID 裁剪，简化容差 80 米，保留汇流点。建筑原始窗口依次给出起始列、起始行、宽、高，校验按小端无符号 16 位逐行计算。",
+  "centres": {
+    "韶关": [
+      113.57998,
+      24.79997
+    ],
+    "兰州": [
+      103.79005,
+      36.05797
+    ],
+    "广州": [
+      113.26179,
+      23.12472
+    ],
+    "成都": [
+      104.06807,
+      30.67195
+    ]
+  },
+  "sourceTiff": "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-built-s/r2023a/54009/100m/2020/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0.tif",
+  "windows": {
+    "韶关": {
+      "window": [
+        287346,
+        59489,
+        568,
+        432
+      ],
+      "sha256": "ca16de61c0695e930b456f6c8964eda2388a3cbe7bd9bc4503734d049319fa58"
+    },
+    "广州": {
+      "window": [
+        287918,
+        61490,
+        553,
+        433
+      ],
+      "sha256": "1d9a88d01279e074b2d919e2a93f19d5c2540e9efba644ae24ce95cc7033db19"
+    },
+    "兰州": {
+      "window": [
+        271246,
+        46352,
+        652,
+        412
+      ],
+      "sha256": "ac925a0a941c27499af0c565b5cc4ff8c9e25370cfc05db28fcea95dea455c81"
+    },
+    "成都": {
+      "window": [
+        275112,
+        52565,
+        603,
+        422
+      ],
+      "sha256": "84226417f16b870012d1fc82b4c8d196daca8109ee2e8cfaa4ea3caa4eed030c"
+    }
+  },
+  "tileRoot": "https://copernicus-dem-90m.s3.amazonaws.com/",
+  "tiles": {
+    "Copernicus_DSM_COG_30_N24_00_E113_00_DEM": "ebe5c4893e270e3f9f48bf719b4d89de52e3e2aac2ad80f78c59bed33f8fd268",
+    "Copernicus_DSM_COG_30_N22_00_E113_00_DEM": "d0958bde0ff54d7eeab0f87d947865faef88d1d49d276a772bf22902e7861397",
+    "Copernicus_DSM_COG_30_N23_00_E113_00_DEM": "0b1137ace24ce809b186bbcf14ee24c8c88b5e91a4819849e9d5578dcbeee869",
+    "Copernicus_DSM_COG_30_N35_00_E103_00_DEM": "92cbabd16da043c6f3bff96a252f6c606296af21e3d4dfaf0632158d3bd1fc78",
+    "Copernicus_DSM_COG_30_N36_00_E103_00_DEM": "34cb09289876dc82a16ede0094b4060f8497ce5b3ac8500a2298b27a4aefaf84",
+    "Copernicus_DSM_COG_30_N35_00_E104_00_DEM": "8db0669a15a655609af7904854d8e15ac3542ffad6a36575c089fe4165a48e80",
+    "Copernicus_DSM_COG_30_N36_00_E104_00_DEM": "28ff06993dd2197d1d96b66cbd84c493537cfd8fd2e69979159651f696dbfc27",
+    "Copernicus_DSM_COG_30_N30_00_E103_00_DEM": "2009766e446d6a33537e013dc0fa1944ce51857b0574182583e2d35eca2a8ab8",
+    "Copernicus_DSM_COG_30_N30_00_E104_00_DEM": "a6807a37ba7939efe09cef96917eb615d3d2981003b7fa1ea4bd315ec3b885af"
+  },
+  "osmSnapshot": "7a064bd45f4ba95367243b13649817c6574a2090c48a6d1df44b3f40daee0a45",
+  "inputs": {
+    "public/data/auxiliary-cities.geojson": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+    "public/data/river-trace/sources.json": "96fa585652c66c522db9200ee40ea03f2ea3c36de5302d55926c614bb546742e"
+  },
+  "outputs": {
+    "public/explore-data/city-shape/guangdong.bin": "80a8a26729bd97b1ef182e89156ac5c21f98b1b20df67f4466ee203e7f49cdb4",
+    "public/explore-data/city-shape/west.bin": "fea043d7cfb86e8beb51997d7abe7962fda9a5961394d6607590e516ecb4dfe7",
+    "public/explore-data/city-shape/rivers.json": "1ca25a30297c487e7765e92dc88ac023a33a31b337ad5ff19f35e76be48e533f"
+  }
+}

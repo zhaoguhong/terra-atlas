@@ -1,0 +1,23 @@
+{
+  "title": "同一格移到北纬 60°，看起来有多大？",
+  "intro": "蓝框留在赤道。点图或拖动橙框，看看它的面积是蓝框的几倍。",
+  "angles": "两个框都跨 20° 经度、20° 纬度。纬线圈越小，同样的经度跨度在地面上就越窄。",
+  "area": "两个框都跨 20° 纬度。为了保持球面面积相等，越往高纬，橙框就得多跨几度经度。",
+  "mercator": "球面墨卡托图把各条纬线画成一样长。为了保住局部角度，东西拉宽多少，南北也要按同一比例拉长。越靠近两极，纬线间的空隙越大。",
+  "lambert": "兰伯特等积圆柱图也把纬线画成一样长。它让高纬的纬线靠得更近，补偿东西方向的拉伸，保住每块地的面积比例。",
+  "local": "一个框的南北两端处在不同纬度。把框逐渐缩小，整框的放大倍数才会接近中心一点的数值。",
+  "scale": "两种平面图都以赤道为标准纬线。这里把赤道上一小段的比例尺推广到全图，用它把图上面积换算为平方千米，再除以真实的球面面积。上方的两框比较则始终用同一幅图上的蓝框作分母。",
+  "geometry": "地球按半径 6,371 千米的球体计算。沿纬线的路程等于赤道上相同经度跨度的路程乘以纬度的余弦。球面框的面积等于半径的平方，乘以经度跨度（弧度），再乘以北边和南边的纬度正弦之差。",
+  "extent": "地球仪正对赤道与东经 105° 的交点。蓝框和橙框的中心分别在东经 85° 和东经 125°，错开经度便于对照。靠近球面图边缘的地方看起来更窄，实地面积请看读数。",
+  "limit": "两幅平面图都画到南北纬 80°，赤道长度保持不变。墨卡托图无法画到两极，等积圆柱图可以。海岸线只帮助定位，两框都把海陆算在内。",
+  "processing": "以 6,371 千米球体构造经纬线围成的区域，球面正射示意与球面墨卡托、兰伯特等积圆柱投影共用经纬度。两种圆柱投影标准纬线都为赤道。海陆取自本站 Natural Earth 1∶5000 万陆地纬向截线，不参与数值计算。",
+  "inputs": {"src/components/reading-labs/WorldGlobeCoasts.json":"7193fdd4572a7de56374285899ac833c050ffea85adbb5be6f67906e15bebe7b"},
+  "sources": [
+    {"title":"Esri · 墨卡托投影的性质与变形","url":"https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/mercator.htm"},
+    {"title":"PROJ · 球面墨卡托的正反算","url":"https://proj.org/en/stable/operations/projections/merc.html"},
+    {"title":"Esri · 等积圆柱投影的经纬网与变形","url":"https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/cylindrical-equal-area.htm"},
+    {"title":"Wolfram MathWorld · 等积圆柱投影公式","url":"https://mathworld.wolfram.com/CylindricalEqual-AreaProjection.html"},
+    {"title":"NASA · 地球平均半径","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"},
+    {"title":"Natural Earth · 1∶5000 万陆地轮廓","url":"https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/","license":"Public domain"}
+  ]
+}

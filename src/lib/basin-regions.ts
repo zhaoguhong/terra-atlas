@@ -53,7 +53,7 @@ export function createBasinRegions(read: (path:string)=>Promise<unknown>, region
     covered(bounds:Bounds) { return regional ? !!index && keys(index,bounds,[]).every(key=>regions.has(key)) : regions.has('all') },
     catalog() { return catalog },
     async load(bounds:Bounds|null, ids:readonly string[]) {
-      if (!regional) return readRegion('all','auxiliary-basins.geojson')
+      if (!regional) return readRegion('all','auxiliary-basins.geojson.gz')
       const data = await getIndex()
       const results=await Promise.allSettled(keys(data,bounds,ids).map(key=>readRegion(key,'basins/'+data.regions[key])))
       const failure=results.find(result=>result.status==='rejected')

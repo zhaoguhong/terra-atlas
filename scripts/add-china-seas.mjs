@@ -54,7 +54,7 @@ export function addChinaSeas(topics, articles, knowledge, bindings) {
     sections:guide.sections.map(({title,body})=>({title,body})),
     sources:article.sources,visuals:article.sections.flatMap(s=>s.visuals||[]),mapGuide:guide,
     reading:{
-      coverId:'china-near-seas-map', keywords:['中国近海','渤海','黄海','东海','南海','渤海海峡','台湾海峡','琼州海峡','舟山群岛','海南岛','辽东半岛','山东半岛','雷州半岛','大陆架','长江口','杭州湾','珠江口','北部湾','黄河三角洲','潮滩'],
+      coverId:'china-near-seas-map', keywords:['中国近海','渤海','黄海','东海','南海','渤海海峡','台湾海峡','琼州海峡','舟山群岛','海南岛','辽东半岛','山东半岛','雷州半岛','大陆架','长江口','杭州湾','珠江口','北部湾','黄河三角洲','潮滩','象山港','海岸线','岸线长度'],
       chapters:article.sections.map(({id,title})=>({id,title})),highlights:guide.sections.map(section=>section.body),
       minutes:Math.max(4,Math.ceil(article.sections.reduce((n,s)=>n+s.paragraphs.join('').length,0)/320)),
       relatedTopicIds:['china-rivers','world-oceans','transport-trade'],

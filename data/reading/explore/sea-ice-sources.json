@@ -1,0 +1,135 @@
+{
+  "title": "Sea Ice Index, Version 4",
+  "dataset": "G02135",
+  "accessed": "2026-12-26",
+  "doi": "10.7265/a98x-0f50",
+  "variable": "extent",
+  "sourceUnit": "million km2",
+  "yearRange": [
+    1979,
+    2025
+  ],
+  "files": {
+    "N_01_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_01_extent_v4.0.csv",
+      "sha256": "61938dffac6f610d1d9610f70e8fb54fd14dfa93eaeec4047fd6ad13cbe2628f",
+      "subsetSha256": "bcc17bcd268a127e983eef159dbaa0bc44dcb1d1e1d095f7c6e464443b4bb676"
+    },
+    "N_02_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_02_extent_v4.0.csv",
+      "sha256": "cf1df2e3730acdc39831c386fc4c5ae765fc0d661f7466290e9239490422b32e",
+      "subsetSha256": "00b1018d6f625108f8040c4fa4a30ab91323f86b7f220c6fe474423aa3f6fc12"
+    },
+    "N_03_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_03_extent_v4.0.csv",
+      "sha256": "01c4fa25d1a4a35aee9558eeecd652564fc91582e35e7b2fcaf8c19ebf56aff7",
+      "subsetSha256": "92ecabc92156a4db4cbfd4126c2c644a6d2eb75a7dc70c33d42e5d50e275ae7e"
+    },
+    "N_04_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_04_extent_v4.0.csv",
+      "sha256": "31ededc3210d6b30dce1ac5c3bf1009d8ab8faee75d1cdf6a9ff39dcc7fe6e94",
+      "subsetSha256": "154dca189a013c1aae91eab5af21c88b9460e630e48d77afe2f9c250d4ac6db7"
+    },
+    "N_05_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_05_extent_v4.0.csv",
+      "sha256": "143786739a6f3d5d1a3208fa61f299a4afdff142974dfc973bfd1ee86670dc72",
+      "subsetSha256": "26f76cd30d7a158a8448d451ef2b74e3c2ec711e282f2d9037a7b3c39320def0"
+    },
+    "N_06_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_06_extent_v4.0.csv",
+      "sha256": "33f08540d96b62554ebcd8e27030364815be3e0836d03453e9bb078ef4452d0f",
+      "subsetSha256": "ddbb02dfaa6d1dff9d37400a6bd8e58d6664198322683f5066ba46652971fbe3"
+    },
+    "N_07_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_07_extent_v4.0.csv",
+      "sha256": "0be2b36d07f5eb3ec2ddb7a8604fcdf508ef718254ae3795c655681b3e567bf4",
+      "subsetSha256": "20a1806fb84654ec85a86b3b1e1d94c218e53e49e3aa48ec71be21767a4ed248"
+    },
+    "N_08_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_08_extent_v4.0.csv",
+      "sha256": "099dfed84622912b5dc11d56acfa81193788e0d81a2e751ebeecb16ddb1de504",
+      "subsetSha256": "ec91bd9d0ea0c06428c3ff40454a150e5e69dea27704fa9707413357ee9c82e8"
+    },
+    "N_09_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv",
+      "sha256": "3968dfdbe73b8361712da9136cfeff6dbc9a6d87ab3e75daa30cc254615eab1f",
+      "subsetSha256": "48a07a8ce9d4880ae1659a178d861d30be440627dc62f5d3c40f8fbd3bf31aef"
+    },
+    "N_10_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_10_extent_v4.0.csv",
+      "sha256": "2872d237d9f4e791dbb179fc7caa845126d3e57bdd7471f8f1e4b2a70fbf1498",
+      "subsetSha256": "c160dff53f7a4dcdc2b3074ae403b86c51031ad9c4bed63d2773f12e9a1cfea1"
+    },
+    "N_11_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_11_extent_v4.0.csv",
+      "sha256": "806becad371786a5be6d7a369c88e7e17ae3a05371b03c4754f8646294eef215",
+      "subsetSha256": "4192c39b54dd0aa7ef1f9dcf767f28766916c5785d0997ba96bde476346dc649"
+    },
+    "N_12_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+      "sha256": "4bda9d85fd7212bb847dea3a19a5e6a28aa65bb6e38db6a586a88251049ffc94",
+      "subsetSha256": "95b9771e2305d87edf5a1b75a4c387985c6ef1495e8b5e5b1ce805001c0856b0"
+    },
+    "S_01_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_01_extent_v4.0.csv",
+      "sha256": "ab782f15f3fb878f5c668e29095f200790ca5fa73805508b4ee78a273e3a0a86",
+      "subsetSha256": "4a831a5bae650547878e1f6e0de20e448062697cb45a0fdecb0b6af9cd164116"
+    },
+    "S_02_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_02_extent_v4.0.csv",
+      "sha256": "ee9717d02fbc7f5ad66fb6982d3a5cb746c02a011311f2419f1483384ce9f8b3",
+      "subsetSha256": "e11712b405b032765ae01b191bca898ae4e01f25cbb4be6ac26ad1800860be80"
+    },
+    "S_03_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_03_extent_v4.0.csv",
+      "sha256": "569eb0d2eeb49ffb195d623476998aab9d5b0d3f4b9657a34bef7a818556c92f",
+      "subsetSha256": "ba62d1cbcd6069098a24b9003c06c9afbf5674aee3cb3695b47ad59b219482bc"
+    },
+    "S_04_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_04_extent_v4.0.csv",
+      "sha256": "0970d41942ff99a4bc15cfba95d7e4ed944db774e9fd79ecbc0af4e7a98d2139",
+      "subsetSha256": "c0afbf8ea7f54549ba899443f41e54b1eb21e415aa698f7b5afb260ee93ea1e6"
+    },
+    "S_05_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_05_extent_v4.0.csv",
+      "sha256": "65bee706e7aabae72e1fc9c8bc37ad21009d1415ff7a49002dab469e2c9b3555",
+      "subsetSha256": "d6445fd69110e1e9768ee30c36c89b5463098926cde89ec0a1597bcbdd83f673"
+    },
+    "S_06_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_06_extent_v4.0.csv",
+      "sha256": "ccbe22a3b01f37d48405a6f7898fc63fde30e740f45d29d775f526b5ce875b1e",
+      "subsetSha256": "4e904e0ca669a06593de968a1da4f1a09af5af9c407fa662dcf5862083aaba44"
+    },
+    "S_07_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_07_extent_v4.0.csv",
+      "sha256": "eabbacf263faf23a01b8db13252a798485a8a5ef4294a6fbdae5aa0c9af9b527",
+      "subsetSha256": "5a3c77e47170218806aa64709447e2810cb3e486a6d6ae3ed3626c89bc815352"
+    },
+    "S_08_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_08_extent_v4.0.csv",
+      "sha256": "64c76142efc35e76f8e593d90e958621cee9ca0a104d3b337494deb3dbcdc2e8",
+      "subsetSha256": "9ffe88c27b82dc32afa85a872822ba7a31944706e5fb53038a43f8373b32a990"
+    },
+    "S_09_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_09_extent_v4.0.csv",
+      "sha256": "32e94df4721daf475d675490ce81d49d5e99f47e43cad2660c064ab56ba4f01a",
+      "subsetSha256": "5442efddcae50e5f5b92393810f86b6b51248c42191da7bcdcfa68f9b4edfde7"
+    },
+    "S_10_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_10_extent_v4.0.csv",
+      "sha256": "d2c7a305bcc4db50e8cd1d837bbcaa9393fd1012054ea322460464520089808d",
+      "subsetSha256": "e7ad14ad3ae2e7c35c430384402d329cd9c10f5726c45f5e81225976268d0a01"
+    },
+    "S_11_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_11_extent_v4.0.csv",
+      "sha256": "687cd557cc0a14d42a9737e63b78985aa1f19df28e75e0186b0b5e2def7fd3f3",
+      "subsetSha256": "72c4e7b19a9b79610a6d8334ba0f62c9e5f73f97f7f8c0e1a122ac32d85fea33"
+    },
+    "S_12_extent_v4.0.csv": {
+      "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_12_extent_v4.0.csv",
+      "sha256": "dafcb0df80ac1fb828ae66bb40f28b10539ace084b0a9fb2e19cef145abe1dc2",
+      "subsetSha256": "c9748658b38267312e46b307850ac867a853a30ed19cea2f1ef54542c9abcd29"
+    }
+  },
+  "seriesSha256": "2b81dc5ac06297453adf5a1281093a91cc786b13be65b53033e34f224927d064"
+}

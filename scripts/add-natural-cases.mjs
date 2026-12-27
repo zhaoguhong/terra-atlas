@@ -12,7 +12,7 @@ export const naturalInputs = [
   'data/reading/lake-cards.mjs', 'data/reading/mountain-cards.mjs',
 ]
 export const naturalRevision = {
-  version: 'natural-cases-2026-12-12', reviewedAt: '2026-12-12',
+  version: 'natural-cases-2026-12-20', reviewedAt: '2026-12-20',
   placeIds: naturalCards.map(item => item.id),
   geometrySources: ['rivers', 'lakes', 'regions'].map(name => 'public/data/' + name + '.geojson'),
   processing: '原创中文讲解与问题按 CC BY 4.0 发布。所引资料仅用于核实事实，原文权利归各自作者。定位点取自 Natural Earth 河线顶点或水面与山地参考面内点，底图版本与公共领域声明见地理数据来源清单。辽河旧道与现河口不符，只保留上游定位点。山地面仅作概化标注参考。',

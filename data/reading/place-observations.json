@@ -228,5 +228,53 @@
         }
       ]
     }
+  ],
+  "han-river": [
+    {
+      "label": "看汉中所在汇水分区",
+      "camera": {
+        "center": [
+          107.0156,
+          33.0384
+        ],
+        "zoom": 6.4
+      },
+      "layer": "basins",
+      "feature": {
+        "id": "basin-hybas-4030009880",
+        "label": "查看 434 号分区资料",
+        "description": "汉中和宜昌都落在第 3 级分区 434 内。这个分区还包括长江干流和其他支流的汇水区。"
+      },
+      "sources": [
+        {
+          "title": "HydroATLAS · BasinATLAS v1.0 汇水分区",
+          "url": "https://www.hydrosheds.org/hydroatlas"
+        }
+      ]
+    }
+  ],
+  "wei-river": [
+    {
+      "label": "看西安附近的汇水分区",
+      "camera": {
+        "center": [
+          108.8424,
+          34.3824
+        ],
+        "zoom": 6.4
+      },
+      "layer": "basins",
+      "feature": {
+        "id": "basin-hybas-4030007850",
+        "label": "查看 432 号分区资料",
+        "description": "西安附近的渭河位于第 3 级分区 432。这个分区还包括黄河干流和其他支流的汇水区。"
+      },
+      "sources": [
+        {
+          "title": "HydroATLAS · BasinATLAS v1.0 汇水分区",
+          "url": "https://www.hydrosheds.org/hydroatlas"
+        }
+      ]
+    }
   ]
 }

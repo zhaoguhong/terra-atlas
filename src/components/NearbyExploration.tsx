@@ -2,6 +2,7 @@ import {useRef} from 'react'
 import {ArrowRight, Compass, Globe2, MapPin, Mountain, RefreshCw, Shuffle, Waves} from 'lucide-react'
 import type {Category, Knowledge, View} from '../types'
 import {categoryInfo} from '../lib/catalog'
+import {stories} from '../explore/stories'
 
 const categories = ['all','mountains','terrain','rivers','lakes','regions','human','population','religion','language'] as const
 const markers: Partial<Record<Category, typeof MapPin>> = {mountains:Mountain, terrain:Mountain, rivers:Waves, lakes:Waves, regions:Globe2}
@@ -65,11 +66,14 @@ export default function NearbyExploration({
       <p>{visibleOnly ? '当前视野里没有符合条件的参考点。' : '这个分类下没有其他地点。'}</p>
       <button onClick={() => {onCategory('all'); onVisibleOnly(false)}}>查看全部分类和范围</button>
     </div>}
-    <details className="nearby-filters"><summary>筛选附近内容 · {category==='all'?'全部':categoryInfo[category].name}</summary>
-      <div className="category-filter">{categories.map(key =>
-        <button aria-pressed={category===key} key={key} onClick={() => onCategory(key)}>
-          {key === 'all' ? '全部' : categoryInfo[key].name}
-        </button>)}</div>
-    </details>
+    <div className="nearby-footer">
+      <details className="nearby-filters"><summary>筛选附近内容 · {category==='all'?'全部':categoryInfo[category].name}</summary>
+        <div className="category-filter">{categories.map(key =>
+          <button aria-pressed={category===key} key={key} onClick={() => onCategory(key)}>
+            {key === 'all' ? '全部' : categoryInfo[key].name}
+          </button>)}</div>
+      </details>
+      <a href={import.meta.env.BASE_URL+'explore/'}>互动地理 · {stories.length} 部 <ArrowRight aria-hidden="true" size={14}/></a>
+    </div>
   </section>
 }

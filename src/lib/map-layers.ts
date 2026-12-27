@@ -12,11 +12,12 @@ const empty: Collection = { type: 'FeatureCollection', features: [] }
 export const files: Record<string, string> = {
   land: 'land.geojson', countries: 'countries.geojson', regions: 'regions.geojson', rivers: 'rivers.geojson',
   lakes: 'lakes.geojson', peaks: 'peaks.geojson', summits: 'theme-peaks.geojson', climate: 'climate.geojson',
-  provinces: 'learning-provinces.geojson', languages: 'learning-languages.geojson', 'language-areas':'language-areas.geojson',
+  provinces: 'learning-provinces.geojson', languages: 'learning-languages.geojson.gz', 'language-areas':'language-areas.geojson.gz',
   human: 'learning-human.json',
-  cities:'auxiliary-cities.geojson',basins:'auxiliary-basins.geojson',plates:'auxiliary-plates.geojson',
+  cities:'auxiliary-cities.geojson',basins:'auxiliary-basins.geojson.gz',plates:'auxiliary-plates.geojson',
   'study-regions':'china-reference-regions.geojson',
   'marine-regions':'marine-reference-regions.geojson',
+  'strait-regions':'strait-reference-regions.geojson',
   'landform-regions':'landform-reference-regions.geojson',
 }
 
@@ -71,7 +72,9 @@ export function filterMapPlaces(map: GLMap, layers: LayerState, topic?: Topic | 
     const filters: ExpressionSpecification[] = [['in', ['get', 'category'], ['literal', enabled]], shownAtZoom]
     if (transportOverview) filters.push(['any',['!=',['get','rank'],1],['in',['get','id'],['literal',['tian-shan','qinling','qilian','tibetan-plateau','sichuan-basin','yangtze','yellow-river']]]])
     if (id === 'place-dots') filters.push(['any', ['==', ['get', 'curated'], true], ['==', ['get', 'geoSource'], 'peaks']])
-    if (id === 'place-hit') filters.push(['!=', ['get', 'geoSource'], 'marine-regions'])
+    // A hidden label has no dot. Do not let its invisible anchor intercept
+    // clicks meant for an underlying river, lake or drainage area.
+    if (id === 'place-hit') filters.push(['!', ['in', ['get', 'geoSource'], ['literal', ['regions','marine-regions']]]])
     map.setFilter(id, ['all', ...filters])
   }
 }

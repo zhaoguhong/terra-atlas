@@ -1,0 +1,61 @@
+{
+  "title":"同一条纬线上，海水能差多少度？",
+  "storyGuide":"在同一条纬线上选两个海面格点，比较十二个月的海温。所有地图都用同一把色尺，代表 1991—2020 年各月的平均情况。",
+  "pairs":{
+    "pacific":{
+      "label":"赤道太平洋","names":["西太平洋暖池","东太平洋冷舌"],
+      "title":"赤道上的冷水从哪里来？","compare":[3,9],
+      "text":"赤道附近，信风常年向西吹，推动表层暖水在太平洋西部聚集。海面以下，从暖水过渡到冷水的那一层，西边深，东边浅。赤道两侧的表层海水还会向南北分开，下层海水随之上涌。东边的冷水离海面近，容易在赤道上形成一条向西伸出的低温带，叫作赤道冷舌。",
+      "follow":"3 月到 9 月，西边的水温只变了 0.1℃，东边却降了 5.3℃。两处几乎都在赤道上，拉开差距的主要是东边的季节变化。遇上厄尔尼诺，有些年份的东太平洋会比图上同月的常年值暖得多。",
+      "reading":"从太平洋看信风和海水怎样相互影响","href":"world-oceans/#pacific"
+    },
+    "atlantic":{
+      "label":"北大西洋","names":["纽芬兰岛以东","爱尔兰岛以南"],
+      "title":"海水在冬天还留着多少热量？","compare":[7,1],
+      "text":"在纽芬兰岛东侧，拉布拉多寒流把北方的冷水送往南方。大西洋另一侧，墨西哥湾流向东北延伸的暖流把低纬度的热量输送到欧洲附近。1 月，两处海面相差 11.6℃，到了 7 月还有 7.6℃。",
+      "follow":"冬天，相对温暖的海面能把热量传给经过的冷空气。西风再把空气送到陆地上。要解释两岸城市的气温，还得追问风从哪里来、经过的是海洋还是陆地。",
+      "reading":"对照这两个格点和两岸城市的冬温","href":"atlantic-winter/#seasonal-store"
+    },
+    "japan":{
+      "label":"北太平洋","names":["日本以东","加州以西"],
+      "title":"一条纬线，穿过两支不同方向的洋流","compare":[3,8],
+      "text":"日本以东，黑潮从低纬度带来暖水，离开日本海岸后转向东流。北美洲西岸，加利福尼亚寒流把较冷的海水带向南方。两点隔着太平洋，8 月日本一侧的海面达到 27.4℃，加州一侧只有 17.0℃。",
+      "follow":"3 月两点相差 4.1℃，8 月相差 10.4℃。这几个月，两处都在变暖，但日本一侧升温更快。海水一直在流动，曲线记录的是固定地点先后出现的水温。",
+      "reading":"沿着太平洋两岸认识大洋环流","href":"world-oceans/#pacific"
+    },
+    "yellow":{
+      "label":"黄海与外洋","names":["黄海中部","日本以东"],
+      "title":"冬天差近 10℃，夏天为什么能追平？","compare":[1,7],
+      "text":"1 月，黄海上空常有来自大陆的干冷空气。海面向空气散热，风浪又把浅海里的水上下搅动。东边的北太平洋受暖流影响，同纬度格点仍有 17.0℃。",
+      "follow":"入夏以后，阳光加热黄海上层，较暖的水留在上面，较冷的水还能保存在下层。7 月两点的表面读数都为 23.5℃，只凭这个数值，推不出两处海底也一样暖。",
+      "reading":"看黄海与东海的大陆架有多宽","href":"china-near-seas/?activity=1#four-seas"
+    },
+    "indian":{
+      "label":"北印度洋","names":["阿拉伯海","孟加拉湾"],
+      "title":"夏季风一起，哪边先凉下来？","compare":[5,8],
+      "text":"5 月，两边的海温都在 29℃ 以上。进入夏季，强劲的西南季风掠过阿拉伯海，搅动上层海水，较冷的下层水混进来。西岸一带，沿岸风还会促使深层冷水上涌。",
+      "follow":"孟加拉湾降水多，河流还带来大量淡水。较淡的海水密度小，停留在上层，深处冷水比较难混上来。从 5 月到 8 月，这一格只降了 0.9℃，阿拉伯海那一格降了 2.7℃。",
+      "reading":"季风怎样改变印度洋的海流","href":"world-oceans/#indian"
+    },
+    "chile":{
+      "label":"南太平洋","names":["南太平洋中部","智利近海"],
+      "title":"回归线附近的海为什么这么凉？","compare":[2,8],
+      "text":"8 月是南半球的冬季。南回归线附近，南太平洋中部的海面还有 22.6℃，向东到了智利近海，读数降到 15.9℃。沿南美洲西岸北上的秘鲁寒流带来冷水，沿岸风又能把表层海水推向外海，让下面较冷的海水升上来。",
+      "follow":"空气经过冷海面，下层容易冷却到水汽凝结的温度。海边常常有雾和低云，岸上的阿塔卡马沙漠却很少下雨。云要变成能落到地面的雨，还缺什么？",
+      "reading":"看阿塔卡马海岸的云雾和降雨","href":"atacama-coast/#clouds"
+    }
+  },
+  "sources":[
+    {"title":"NOAA NCEI · 海面温度如何综合卫星、船舶、浮标与海冰资料","url":"https://www.ncei.noaa.gov/products/optimum-interpolation-sst"},
+    {"title":"NOAA · 海水为什么能在 0℃ 以下保持液态","url":"https://oceanservice.noaa.gov/facts/oceanfreeze.html"},
+    {"title":"NASA · 西太平洋暖池、信风和海面温度","url":"https://science.nasa.gov/earth/earth-observatory/reverberations-of-the-pacific-warm-pool/"},
+    {"title":"NASA · 厄尔尼诺与赤道太平洋的冷水上涌","url":"https://science.nasa.gov/earth/explore/el-nino/"},
+    {"title":"加拿大海岸警卫队 · 纽芬兰岛东侧的拉布拉多寒流","url":"https://www.canada.ca/en/canadian-coast-guard/corporate/publications/ice-navigation-in-canadian-waters/chapter-3-ice-climatology-environmental-conditions.html"},
+    {"title":"NOAA · 大洋环流与加利福尼亚寒流","url":"https://www.noaa.gov/jetstream/ocean/circulations"},
+    {"title":"NASA · 黑潮与墨西哥湾流","url":"https://science.nasa.gov/svs/perpetual-ocean-2-western-boundary-currents/"},
+    {"title":"Liu 等 · 黄海冬季海温、混合与季节性分层","url":"https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025JC023264"},
+    {"title":"NASA · 阿拉伯海的夏季风与降温","url":"https://science.nasa.gov/earth/earth-observatory/asian-monsoon-strengthens-over-arabian-sea-6308/"},
+    {"title":"阿拉伯海与孟加拉湾的上层海洋热量收支","url":"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2000JC000679"},
+    {"title":"NASA · 南美洲西岸的寒流、上升流与云层","url":"https://science.nasa.gov/earth/earth-observatory/south-americas-west-coast-wonders-150767/"}
+  ]
+}

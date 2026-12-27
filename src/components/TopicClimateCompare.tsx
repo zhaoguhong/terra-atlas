@@ -1,11 +1,15 @@
+import {useLabState} from '../lib/lab-state'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {Thermometer} from 'lucide-react'
+import chapterViews from '../../data/reading/explore/climate-views.json'
+import {ClimateSitePicker} from './ClimateSitePicker'
 import {useLocalJson} from '../lib/learning'
 import type {ClimatePlace, ClimateSeries} from '../types'
 import climateLegend from '../../public/data/climate-legend.json'
 import './ChinaRegionsActivities.css'
 
-type Mode = 'china' | 'world' | 'drylands'
+type DefaultView = 'china' | 'world' | 'drylands'
+type Mode = DefaultView | keyof typeof chapterViews
 type Preset = {
   title: string
   a: string
@@ -18,7 +22,7 @@ const rain = (p: ClimatePlace, start?: number, end?: number) => Math.round(rainf
 const warmMonths = (p: ClimatePlace) => p.temperature.filter(t => t >= 10).length
 const range = (p: ClimatePlace) => (Math.max(...p.temperature) - Math.min(...p.temperature)).toFixed(1)
 const gap = (a: number, b: number) => Math.abs(a - b).toFixed(1)
-const presets: Record<Mode, Preset[]> = {
+const presets: Record<DefaultView, Preset[]> = {
   china: [
     {title:'武汉与拉萨 · 北纬 30° 看海拔',a:'wuhan',b:'lhasa',explain:(a,b)=>
       `两地纬度相差不到 1°。从长江中游到青藏高原，7 月均温相差 ${gap(a.temperature[6],b.temperature[6])} °C。月均温达到 10 °C 的月份，武汉有 ${warmMonths(a)} 个，拉萨附近的格网只有 ${warmMonths(b)} 个。`},
@@ -55,50 +59,73 @@ const presets: Record<Mode, Preset[]> = {
   ],
 }
 
+const sampleNames: Record<string,string> = {
+  'xilingol-pasture':'锡林郭勒','hetao-irrigation':'河套灌区','serengeti-savanna':'塞伦盖蒂',
+  'pampas':'潘帕斯','amazon-rainforest':'亚马孙雨林','canadian-boreal-forest':'加拿大北方森林',
+  'guilin-karst':'桂林峰林','tarim-river':'塔里木河','yangtze':'长江三峡','qinghai-lake':'青海湖',
+}
 const localCases = new Set(['xilingol-pasture','hetao-irrigation'])
-const label = (p: ClimatePlace) => p.id==='climate-place-xilingol-pasture'?'锡林郭勒':p.id==='climate-place-hetao-irrigation'?'河套灌区':p.name
+const label = (p:ClimatePlace) => (p.referenceCardId && sampleNames[p.referenceCardId]) || p.name
+const placeId=(p:ClimatePlace)=>p.id.slice('climate-place-'.length)
+const greatestGap = (a:number[],b:number[]) => a.reduce((best,value,i)=>
+  Math.abs(value-b[i])>Math.abs(a[best]-b[best])?i:best,0)
+
 const latitude = (p: ClimatePlace) => Math.abs(p.coordinates[1]).toFixed(1)+'°'+(p.coordinates[1]<0?'S':'N')
-const metrics = (p: ClimatePlace, local: boolean) => [
+const metrics = (p: ClimatePlace, local: boolean, forest:boolean) => [
   p.temperature[0].toFixed(1)+' °C', p.temperature[6].toFixed(1)+' °C',
-  local ? warmMonths(p)+' 个月' : range(p)+' °C', rain(p)+' mm',
-  ...(local?[rainfall(p) ? Math.round(rainfall(p,3,5)/rainfall(p)*100)+'%' : '—']:[]),
+  local||forest ? warmMonths(p)+' 个月' : range(p)+' °C', rain(p)+' mm',
+  ...(local?[rainfall(p) ? Math.round(rainfall(p,3,5)/rainfall(p)*100)+'%' : '—']:forest?[Math.min(...p.precipitation).toFixed(1)+' mm']:[]),
 ]
 
 export default function TopicClimateCompare({mode}: {mode: Mode}) {
   const series = useLocalJson<ClimateSeries>('data/learning-climate.json')
-  const pairs = presets[mode]
-  const [cityA, setCityA] = useState(pairs[0].a)
-  const [cityB, setCityB] = useState(pairs[0].b)
-  const [month, setMonth] = useState(6)
-  const local = mode === 'china'
+  const view=mode==='china'||mode==='world'||mode==='drylands'?undefined:chapterViews[mode]
+  const pairs:Preset[]=useMemo(()=>view
+    ? view.pairs.map(pair=>({...pair,explain:()=>pair.note}))
+    : presets[mode as DefaultView],[mode,view])
+  const [selection,choose]=useLabState('climate-'+mode,{a:pairs[0].a,b:pairs[0].b,month:(view?.month??7)-1},
+    v=>[v.a,v.b].every(id=>typeof id==='string'&&/^[a-z0-9-]{1,55}$/.test(id))&&Number.isInteger(v.month)&&v.month>=0&&v.month<12)
+  const {month}=selection
+  const setMonth=(n:number)=>choose(prev=>prev.month===n?prev:{...prev,month:n})
+  const setCityA=(a:string)=>choose(prev=>({...prev,a}))
+  const setCityB=(b:string)=>choose(prev=>({...prev,b}))
+  const local = mode === 'china'||mode==='provinces'
+  const showSeason=local||mode==='forests'
   const byId = useMemo(() => new Map((series.data?.places || []).map(p => [p.id, p])), [series.data])
-  const options = useMemo(() => {
+  const {options,places,ids} = useMemo(() => {
     const groups = new Map<number,ClimatePlace[]>()
+    const featured = new Set(pairs.flatMap(p=>[p.a,p.b]))
     for(const place of byId.values()){
-      if(place.referenceCardId ? !localCases.has(place.referenceCardId) : local&&!place.inChina)continue
+      if(place.referenceCardId){
+        if(!localCases.has(place.referenceCardId)&&!featured.has(placeId(place)))continue
+      }else if(local&&!place.inChina)continue
       if(!place.climateValue)continue
       const group = groups.get(place.climateValue) ?? []
       group.push(place)
       groups.set(place.climateValue,group)
     }
     const byName = new Intl.Collator('zh-CN')
-    return climateLegend.map(type=>{
+    const places=[...groups.values()].flat().sort((a,b)=>byName.compare(label(a),label(b)))
+    const options=climateLegend.map(type=>{
       const sites = groups.get(type.value)
       if(!sites)return null
       return <optgroup key={type.code} label={type.code+' · '+type.name}>
         {sites.sort((a,b)=>byName.compare(label(a),label(b))).map(p=>
-          <option key={p.id} value={p.id.slice('climate-place-'.length)}>{label(p)} · {latitude(p)}</option>)}
+          <option key={p.id} value={placeId(p)}>{label(p)} · {latitude(p)}</option>)}
       </optgroup>
     })
-  },[byId,local])
+    return {options,places,ids:new Set(places.map(placeId))}
+  },[byId,local,pairs])
+  const cityA=ids.has(selection.a)?selection.a:pairs[0].a
+  const cityB=ids.has(selection.b)?selection.b:pairs[0].b
   const placeA = byId.get('climate-place-'+cityA)
   const placeB = byId.get('climate-place-'+cityB)
   const active = pairs.find(p => p.a === cityA && p.b === cityB)
-  const heading = local ? '高原和平原的气温怎样随季节变化？' : mode==='drylands' ? '一年有多少雨水，集中在哪几个月？' : '最热的月份也最多雨吗？'
-  const measures = ['1 月均温','7 月均温',local?'月均温 ≥10 °C':'气温年较差','年降水量',...(local?['3–5 月降水占比']:[])]
+  const heading = view?.heading??(local ? '高原和平原的气温怎样随季节变化？' : mode==='drylands' ? '一年有多少雨水，集中在哪几个月？' : '最热的月份也最多雨吗？')
+  const measures = ['1 月均温','7 月均温',showSeason?'月均温 ≥10 °C':'气温年较差','年降水量',...(showSeason?[local?'3–5 月降水占比':'最干月降水量']:[])]
 
-  const readingsA = placeA && metrics(placeA,local)
-  const readingsB = placeB && metrics(placeB,local)
+  const readingsA = placeA && metrics(placeA,local,mode==='forests')
+  const readingsB = placeB && metrics(placeB,local,mode==='forests')
 
   return <section className="reading-experiment cr-widget cr-comparison" aria-label="两地月气候对比">
     <div className="cr-head">
@@ -106,7 +133,7 @@ export default function TopicClimateCompare({mode}: {mode: Mode}) {
       <h3>{heading}</h3>
     </div>
     <div className="cr-presets" role="group" aria-label="推荐气候对照">
-      {pairs.map(p => <button key={p.a} type="button" aria-pressed={active===p} onClick={()=>{setCityA(p.a);setCityB(p.b)}}>{p.title}</button>)}
+      {pairs.map(p => <button key={p.a+'-'+p.b} type="button" aria-pressed={active===p} onClick={()=>choose({a:p.a,b:p.b,month})}>{p.title}</button>)}
     </div>
     {series.error||series.data&&(!placeA||!placeB) ?
       <div className="cr-status" role="alert">暂时无法读取这两处的月气候资料。<button type="button" onClick={series.retry}>重试</button></div>
@@ -115,7 +142,8 @@ export default function TopicClimateCompare({mode}: {mode: Mode}) {
           <label className="cr-picker"><span><i className="cr-dot cr-dot-a"/>地点 A · {climateLegend.find(c=>c.value===placeA.climateValue)?.code}</span><select aria-label="地点 A" value={cityA} onChange={e=>setCityA(e.target.value)}>{options}</select></label>
           <label className="cr-picker"><span><i className="cr-dot cr-dot-b"/>地点 B · {climateLegend.find(c=>c.value===placeB.climateValue)?.code}</span><select aria-label="地点 B" value={cityB} onChange={e=>setCityB(e.target.value)}>{options}</select></label>
         </div>
-        {active && <p className="cr-insight">{active.explain(placeA,placeB)}</p>}
+        <ClimateSitePicker places={places} name={label} choose={(place,slot)=>(slot==='A'?setCityA:setCityB)(placeId(place))}/>
+        {placeA===placeB&&<p className="cr-insight" role="status">两边都选了{label(placeA)}，曲线会重合。换一个地点就能看出差别。</p>}
         <div className="cr-chart-wrap">
           <div className="cr-legend">
             <span><i className="cr-line-key cr-a"/>{label(placeA)}</span>
@@ -133,6 +161,15 @@ export default function TopicClimateCompare({mode}: {mode: Mode}) {
             <span className="cr-delta">温差 {gap(placeA.temperature[month],placeB.temperature[month])} °C · 降水量相差 {gap(placeA.precipitation[month],placeB.precipitation[month])} mm</span>
           </div>
         </div>
+        {placeA!==placeB&&<div className="cr-jumps" role="group" aria-label="比较差异最大的月份">
+          {(['temperature','precipitation'] as const).map(key=>{
+            const best=greatestGap(placeA[key],placeB[key])
+            return <button type="button" key={key} aria-pressed={month===best} onClick={()=>setMonth(best)}>
+              {key==='temperature'?'温差最大':'降水差最大'} · {best+1} 月
+            </button>
+          })}
+        </div>}
+        {active && <p className="cr-insight">{active.explain(placeA,placeB)}</p>}
         <table className="cr-comparison-table" aria-label="两地气温与降水统计">
           <thead><tr><th scope="col">气候指标</th><th scope="col">{label(placeA)}</th><th scope="col">{label(placeB)}</th></tr></thead>
           <tbody>{measures.map((name,i)=><tr key={name}><th scope="row">{name}</th><td>{readingsA?.[i]}</td><td>{readingsB?.[i]}</td></tr>)}</tbody>
@@ -175,7 +212,14 @@ function ClimatePlot({placeA,placeB,month,setMonth}:{
   const yT = (v: number) => top + plotH - (v - chart.lo) / (chart.hi - chart.lo) * plotH
   const yP = (v: number) => top + plotH - v / chart.maxP * plotH
 
-  return <svg ref={svg} className="cr-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label(placeA)}与${label(placeB)}十二个月气候对比图`}>
+  function at(clientX:number){
+    const box=svg.current!.getBoundingClientRect()
+    const fraction=((clientX-box.left)*width/box.width-left)/plotW
+    setMonth(Math.min(11,Math.max(0,Math.floor(fraction*12))))
+  }
+  return <svg ref={svg} className="cr-svg"
+    onPointerDown={e=>{if(e.button===0&&e.isPrimary){e.currentTarget.setPointerCapture(e.pointerId);at(e.clientX)}}}
+    onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))at(e.clientX)}} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label(placeA)}与${label(placeB)}十二个月气候对比图`}>
     {Array.from({length: chart.steps + 1}, (_, step) => {
       const yy = top + plotH * step / chart.steps
       const tVal = Math.round(chart.hi - (chart.hi - chart.lo) * step / chart.steps)

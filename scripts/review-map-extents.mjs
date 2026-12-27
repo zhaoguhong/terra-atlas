@@ -21,7 +21,7 @@ const decisions=cards.map(card=>{
   }
   assert(card.geometryNote?.length,card.id+': no scope explanation')
   return {cardId:card.id,name:card.name,representation,featureIds,geometryTypes,
-    scope:representation==='area'?(bound.some(f=>f.source==='regions.geojson'||f.properties.referenceExtent)?'概化标注参考范围':'有来源的概化区域'):
+    scope:bound.some(f=>f.source==='strait-reference-regions.geojson')?'SeaVoX 水域分区':representation==='area'?(bound.some(f=>f.source==='regions.geojson'||f.properties.referenceExtent)?'概化标注参考范围':'有来源的概化区域'):
       representation==='line'?'真实来源线状要素':representation==='point'?(regionalObjects.has(card.id)?'区域定位，尚无范围一致的完整区域':'地点或观察案例定位'):
       representation==='concept'?'概念解读':'统计或分类分布',
     needsExtent:representation==='point'&&regionalObjects.has(card.id),
@@ -37,11 +37,11 @@ for(const decision of previous.decisions){
   decision.featureIds=current.featureIds
   decision.decision=current.representation==='concept'?'point':current.representation
 }
-previous.reviewedAt='2026-12-12'
+previous.reviewedAt='2026-12-20'
 previous.changedCards=previous.decisions.filter(row=>row.changed).length
 for(const prefix of ['data/research','public/data'])write(prefix+'/area-presentation-review.json',previous)
 const summary=Object.fromEntries(['area','line','point','concept','distribution'].map(kind=>[kind,decisions.filter(row=>row.representation===kind).length]))
-const review={reviewedAt:'2026-12-12',scope:'逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。',
+const review={reviewedAt:'2026-12-20',scope:'逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。',
   contentCount:cards.length,topicCount:topics.length,summary,
   inputs:['src/data/knowledge.json','src/data/feature-bindings.json','src/data/topics.json'].map(path=>({path,sha256:createHash('sha256').update(fs.readFileSync(path)).digest('hex')})),
   decisions,topics:topics.map(topic=>({id:topic.id,title:topic.title,members:topic.stops,

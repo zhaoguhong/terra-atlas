@@ -1,0 +1,87 @@
+{
+  "id": "population",
+  "title": "胡焕庸线两侧，人口相差多少？",
+  "updatedAt": "2026-12-26",
+  "challenge": "不到一半的面积，能住下九成人口吗？",
+  "origin": "1935 年，胡焕庸在研究中国人口分布时，提出从黑龙江瑷珲向西南连到云南腾冲。今天常用黑河和腾冲来标记这条斜线。换上 2020 年的人口格网，两侧的反差还在。",
+  "observation": "成都和北京都在斜线的东南侧。把线往东南推，成都先跨到另一边。等到两侧的人数相近，留在东南侧的面积还剩多少？",
+  "cases": [
+    {
+      "id": "sichuan",
+      "name": "四川盆地",
+      "title": "成都以西，人群在哪儿变稀？",
+      "pair": ["丹巴", "成都"],
+      "cities": ["雅安", "重庆"],
+      "map": [103.4, 30.6, 6.3],
+      "text": "从成都向西，城镇和农田在平原上连成一片，到了山前突然收窄。丹巴一带，大渡河深切群山，坡地把适合耕作、建房的平地分隔在河谷中。两块同样大的方框，一块能装进连片的城区和村镇，一块大半是山坡。"
+    },
+    {
+      "id": "hexi",
+      "name": "河西走廊",
+      "title": "西北的城镇，为什么串成一线？",
+      "pair": ["敦煌", "张掖"],
+      "cities": ["嘉峪关"],
+      "map": [97.7, 39.8, 5.6],
+      "text": "敦煌和张掖都在胡焕庸线的西北侧。祁连山北麓，一片片绿洲沿着山脚排开。以张掖为例，黑河从莺落峡流出山地，渠系把水引到田间。把方框从城边挪向北面的荒漠，人口密度很快就降下来。"
+    },
+    {
+      "id": "east",
+      "name": "江浙一带",
+      "title": "都在东南，人口也一样密吗？",
+      "pair": ["苏州", "丽水"],
+      "cities": ["杭州", "南京", "上海"],
+      "map": [120.3, 29.8, 6.0],
+      "text": "苏州所在的太湖平原地势低平，河网把一座座城镇连在一起。向南进入浙西南的丽水，丘陵、山地间夹着河谷盆地，密集的聚落跟着平地收拢。全国地图上的一条斜线，到了这里还得让位给一条条山谷。"
+    }
+  ],
+  "method": [
+    "人口取自欧盟联合研究中心 GHS-POP R2023A 的 2020 年居住人口估计。按原始 30 角秒像元的中心位置筛选，汇成等积地图上边长 3 千米的方格着色。统计时再把每 4 × 4 格合为一个边长 12 千米的方格，人口逐格取整。主地图用的是同一来源的 0.5° 格网，放大后细节不同。",
+    "取本站 Natural Earth 中国参考轮廓覆盖的范围，含台湾、香港和澳门。面积按方格与参考范围实际相交的部分计算，含范围内水域。所用轮廓概化了海岸与小岛。这里比较的是图中样本的占比，并非人口普查或国土面积统计。",
+    "在阿尔伯斯等积圆锥投影上连接黑河、腾冲的代表点，向两端延长。中央经线为东经 105°，两条标准纬线为北纬 25° 和 47°。每格以中心落在哪侧计入该侧，恰在线上的计入第二侧。平移距离按投影平面计算，平分线取在整千米上最接近一半的位置。改用其他端点、网格或投影，占比也会略有变化。",
+    "局部对照框各含 5 × 5 个完整方格，覆盖 3,600 平方千米。显示的是框内人口除以面积，不能当作市区或行政区的人口密度。"
+  ],
+  "sources": [
+    {
+      "title": "胡焕庸（1935）《中国人口之分布——附统计表与密度图》",
+      "url": "https://www.geog.com.cn/CN/10.11821/xb193502002"
+    },
+    {
+      "title": "中国地理学会 · 胡焕庸线与人口地理格局",
+      "url": "https://www.gsc.org.cn/gsc/xueshuDetail.html?contentId=1175&id=54"
+    },
+    {
+      "title": "European Commission, Joint Research Centre (JRC) · Schiavina, Freire & MacManus, GHS-POP R2023A · 2020",
+      "sourceId": "ghs-pop-2020",
+      "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "按原始像元中心裁于本站参考轮廓，在阿尔伯斯等积投影上分组计算 3 千米格网人口密度，用 12 千米格网合计人数和面积。"
+    },
+    {
+      "title": "Natural Earth · 聚落定位点、地形晕渲与参考轮廓",
+      "url": "https://www.naturalearthdata.com/downloads/",
+      "license": "Public domain",
+      "processing": "将城市、地形和海岸线重投影到与人口格网一致的画面。黑河采用 Heihe、腾冲采用 Tengyue 的代表点。"
+    },
+    {
+      "title": "丹巴县人民政府 · 地形地貌",
+      "url": "https://www.danba.gov.cn/zrdl/article/234316"
+    },
+    {
+      "title": "四川省自然资源厅 · 成都平原经济区国土空间总体规划",
+      "url": "https://dnr.sc.gov.cn/scdnr/sczrzf/2024/11/4/963f8df4d6934d4194449d5ae5509093/files/1.%E6%88%90%E9%83%BD%E5%B9%B3%E5%8E%9F%E7%BB%8F%E6%B5%8E%E5%8C%BA%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%E2%80%942035%E5%B9%B4%EF%BC%89.pdf#page=6"
+    },
+    {
+      "title": "张掖市史志办 · 黑河与灌区",
+      "url": "https://www.zhangye.gov.cn/szb/dzdt/njbz/201605/t20160523_51891.html"
+    },
+    {
+      "title": "水利部太湖流域管理局 · 地形地貌",
+      "url": "https://www.tba.gov.cn/slbthlyglj/lygk/content/3de7158c-82d6-44e0-8cd7-bc31138c6135.html"
+    },
+    {
+      "title": "丽水市林业局 · 丽水市森林防火规划（地形地貌）",
+      "url": "https://www.lishui.gov.cn/module/download/downfile.jsp?classid=0&filename=f1e0b2fabd574557ad5372538ffdadc1.pdf#page=8"
+    }
+  ]
+}

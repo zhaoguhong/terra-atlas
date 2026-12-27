@@ -1,0 +1,98 @@
+{
+  "title": "富士山的等高线，哪里最密？",
+  "hint": "点地图换一条剖面线，或在剖面上左右拖动。两幅图中的圆点始终指向同一处。",
+  "scenes": [
+    {
+      "label": "山坡陡缓",
+      "cut": 32,
+      "point": 36,
+      "jumps": [
+        {
+          "point": 4,
+          "label": "缓坡段"
+        },
+        {
+          "point": 36,
+          "label": "陡坡段"
+        }
+      ],
+      "explain": "从西向东看，两段黄色线各长约 1 公里。西端那段升高 154 米，靠近山顶的一段升高 573 米。后一段跨过的等高线更多，沿剖面爬升得也更快。"
+    },
+    {
+      "label": "山顶火口",
+      "cut": 16,
+      "point": 24,
+      "jumps": [
+        {
+          "point": 18,
+          "label": "西侧口缘"
+        },
+        {
+          "point": 24,
+          "label": "火口内"
+        },
+        {
+          "point": 29,
+          "label": "东侧口缘"
+        }
+      ],
+      "explain": "从西侧口缘向东，海拔由 3704 米降到 3531 米，又升到 3716 米。山顶附近两条闭合的 3600 米等高线之间有一圈高地。越过内圈往里走，地面反而降低，那里就是火山口。"
+    },
+    {
+      "label": "西坡沟谷",
+      "cut": 18,
+      "point": 12,
+      "jumps": [
+        {
+          "point": 8,
+          "label": "谷北侧"
+        },
+        {
+          "point": 12,
+          "label": "谷底"
+        },
+        {
+          "point": 16,
+          "label": "谷南侧"
+        }
+      ],
+      "explain": "富士山西坡有一条向西延伸的侵蚀谷，日本称为“大沢崩れ”。等高线在谷底附近向东弯，指向较高的山顶。从北向南横切这条谷，海拔从 2909 米降到 2801 米，又升到 2903 米。"
+    }
+  ],
+  "reading": "剖面横轴是从 A 点起算的水平距离，纵轴是海拔。两轴比例不同，换剖面时纵轴刻度也会调整。比较坡度要看相同水平距离内的高差。沿等高线走，即使身处陡坡，剖面也可能很平。",
+  "processing": "本站从 Mapzen / Tilezen 第 11 级高程瓦片解码，取像元中心的整米高程。山坡图隔一个像元取一点，共 97 × 65 点，间隔约 125 米。山顶和西坡局部图逐像元取样，分别为 49 × 33 点和 37 × 25 点，间隔约 62 米。按格网三角形内的线性插值画等高线，晕渲只辅助辨认起伏。水平距离按当地纬度换算，取近似值。",
+  "limits": "格网把山顶和沟谷的细节平滑了。读数用于辨认地形，不能代替实测。日本国土地理院公布的富士山最高点海拔为 3776 米。两幅局部图的等高距为 100 米，山坡图为 200 米，地图比例尺也不同。比较线条疏密时，先选定同一幅图。",
+  "sources": [
+    {
+      "title": "Mapzen / Tilezen · Terrain Tiles on AWS",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "accessedAt": "2026-10-09",
+      "license": "SRTM 与 GMTED2010 数据在美国属于公有领域，按 Terrain Tiles 说明署名。",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "credit": "高程处理由 Mapzen / Tilezen 提供，SRTM、GMTED2010 数据来自美国地质调查局（USGS）。"
+    },
+    {
+      "title": "日本国土地理院 · 等高线与地形剖面",
+      "url": "https://www.gsi.go.jp/common/000256487.pdf"
+    },
+    {
+      "title": "日本国土交通省富士砂防事务所 · 富士山周边立体地形图",
+      "url": "https://www.cbr.mlit.go.jp/fujisabo/bosai/bosaimanabu/sekisyoku_2022.pdf"
+    },
+    {
+      "title": "日本国土交通省 · 富士山西坡的侵蚀谷",
+      "url": "https://www.mlit.go.jp/tagengo-db/R1-00154.html"
+    },
+    {
+      "title": "日本国土地理院 · 富士山最高点与三角点的高程",
+      "url": "https://www.gsi.go.jp/common/000264062.pdf"
+    }
+  ],
+  "inputs": {
+    "public/elevation/source.json": "e990b281d0701cd107fccdfef44cf3df59eedeb837281b244374e0190e8c1b1f",
+    "public/elevation/fuji/heights.i16.gz": "cd897f544535310bd26e7dc9afb36a97fb77b8ccf8ed78a598f2d898dd0dd8b3"
+  },
+  "outputs": {
+    "src/components/reading-labs/ContoursData.json": "b596824e79172adb38efe2fde71fa6fef5ebd6966115ea481256b2ad3ced58a8"
+  }
+}

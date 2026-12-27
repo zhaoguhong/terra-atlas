@@ -1,4 +1,5 @@
-import {useMemo,useState} from 'react'
+import {useLabState} from '../lib/lab-state'
+import {useMemo} from 'react'
 import {ArrowRight,Compass,Droplets,Mountain} from 'lucide-react'
 import type {ClimatePlace,ClimateSeries} from '../types'
 import {useLocalJson} from '../lib/learning'
@@ -8,21 +9,23 @@ import SichuanComparison from './SichuanComparison'
 import './ChinaRegionsActivities.css'
 
 const warmMonths = (place: ClimatePlace) => place.temperature.filter(temp => temp >= 10).length
-const divideKm = route.samples[route.divideIndex].km
+const divideKm = route.divide.km
 const totalKm = route.samples[route.samples.length - 1].km
 const divideFraction = route.divideIndex / (route.samples.length - 1)
 
 function qinlingZone(km: number){
-  if (km < 16) return {stage:'关中平原 · 西安南郊',basin:'渭河 → 黄河',side:'north' as const,note:'出西安城南，平坦的关中平原几乎一直铺到山脚。发源于秦岭北坡的支流穿过山谷汇入渭河，最终奔向黄河。'}
-  if (km < divideKm - 7) return {stage:'秦岭北坡 · 骤然抬升',basin:'渭河 → 黄河',side:'north' as const,note:'地形剖面突然拉起，一道道山脊像城墙般横在冷空气南下的路上。落在这一侧的雨水，顺着陡峭北坡流回渭河。'}
-  if (km <= divideKm + 7) return {stage:'秦岭主脊 · 两大流域分水岭',basin:'北入黄河 · 南入长江',side:'divide' as const,note:'约 102 公里处是黄河与长江水系的分水岭。一场雨落在山脊北侧经渭河入黄河，落在南侧经汉江入长江，从此走向两个水系。'}
-  if (km < totalKm - 16) return {stage:'秦岭南坡 · 群山渐缓',basin:'汉江 → 长江',side:'south' as const,note:'越过主脊往南仍要穿过数重山岭，但地势总体趋缓、谷地更宽，湿润气流更容易顺谷地北上，溪流全部汇入汉江水系。'}
-  return {stage:'汉中盆地 · 汉江河谷',basin:'汉江 → 长江',side:'south' as const,note:'海拔重新摊平。汉中坐落在秦岭与大巴山之间的河谷盆地，冬季冷空气已被北侧大山大幅削弱，水田与油菜田沿汉江铺开。'}
+  if (km < 43) return {stage:'关中平原 · 走向山前',basin:'渭河 → 黄河',side:'north' as const,note:'西安样点海拔约 415 米。沿线走出近 40 公里，地面仍在 450 米上下。把视线移向北边，秦岭北坡流下来的溪水在平原上汇入渭河。'}
+  if (km < 60) return {stage:'秦岭北麓 · 地势陡升',basin:'渭河 → 黄河',side:'north' as const,note:'从距西安约 43 公里到 55 公里，样点高程从约 490 米升到约 1,950 米。山前这段陡坡很醒目，两大水系的分界却在更远的山里。'}
+  if (km < divideKm - 7) return {stage:'秦岭北坡 · 山脊与深谷',basin:'渭河 → 黄河',side:'north' as const,note:'越过第一道陡坡，剖面一再降到谷底，又升上山脊。这些山谷各有出口，这一侧的溪水汇入渭河后，仍会一起向东流。'}
+  if (km <= divideKm + 7) return {stage:'秦岭主脊 · 分水岭附近',basin:'北入黄河 · 南入长江',side:'divide' as const,note:'汇水分界与剖面相交在距西安约 102.4 公里处，最近的高程样点在 102.7 公里处。往北，水经渭河入黄河。往南，水经汉江入长江。'}
+  if (km < 190) return {stage:'秦岭南坡 · 山岭渐低',basin:'汉江 → 长江',side:'south' as const,note:'距西安约 150 公里，剖面已经下到海拔 800 米左右，随后又升到 1,200 米以上。这里还有支流之间的小分水岭，溪水沿山谷流出后，仍能汇入同一条汉江。'}
+  return {stage:'汉中盆地 · 汉江河谷',basin:'汉江 → 长江',side:'south' as const,note:'最后约 30 公里，剖面又平缓下来。北面的秦岭和南面的米仓山之间，汉江横穿盆地，向东流去。'}
 }
 
 export function QinlingDivideExplorer(){
-  const [position, setPosition] = useState(0)
-  const [trial, setTrial] = useState<{fraction:number; revealed:boolean} | null>(null)
+  const [position, setPosition] = useLabState<number>('qinling-position',0,n=>Number.isFinite(n)&&n>=0&&n<=1)
+  const [trial, setTrial] = useLabState<{fraction:number; revealed:boolean} | null>('qinling-guess',null,
+    v=>v===null||Object.keys(v).length===2&&Number.isFinite(v.fraction)&&v.fraction>=0&&v.fraction<=1&&typeof v.revealed==='boolean')
   const picking = !!trial && !trial.revealed
   const activeFraction = picking ? trial.fraction : position
   const km = activeFraction * totalKm
@@ -34,7 +37,7 @@ export function QinlingDivideExplorer(){
         <span className="cr-kicker"><Mountain size={14} aria-hidden="true"/>互动剖面 · 西安 → 汉中 221 公里</span>
         <h3>沿着地面起伏，亲手翻过秦岭</h3>
       </div>
-      <p>左右拖动下方真实地形剖面，观察海拔如何骤升又摊平、雨水在哪一道山脊彻底分开流向。</p>
+      <p>第一道陡坡和两大水系的分界相隔多远？拖动剖面，看看翻过几道山脊才到分水岭。</p>
     </div>
 
     <div className="cr-qinling-stops" role="group" aria-label="快速定位沿线停靠点">
@@ -59,7 +62,7 @@ export function QinlingDivideExplorer(){
     {picking ? (
       <div className="cr-qinling-trial" role="status">
         <p>你当前选在距西安 <strong>{Math.round(trial.fraction * totalKm)} 公里</strong> 处。沿着剖面找一找：哪一道山脊把雨水彻底分给黄河和长江？</p>
-        <button type="button" className="cr-reveal-btn" onClick={() => {setPosition(divideFraction); setTrial({...trial, revealed:true})}}>揭晓真实分水岭</button>
+        <button type="button" className="cr-reveal-btn" onClick={() => {setPosition(divideFraction); setTrial({...trial, revealed:true})}}>揭晓分水岭位置</button>
       </div>
     ) : (
       <div className="cr-qinling-card" aria-live="polite">
@@ -69,7 +72,7 @@ export function QinlingDivideExplorer(){
         </div>
         {trial?.revealed && (
           <p className="cr-trial-result">
-            你的猜测在距西安 {Math.round(trial.fraction * totalKm)} 公里处，距真实流域分界（约 {Math.round(divideKm)} 公里）相差 <strong>{Math.abs(Math.round(trial.fraction * totalKm - divideKm))} 公里</strong>。
+            你的猜测在距西安 {Math.round(trial.fraction * totalKm)} 公里处，与图上分界（约 {divideKm.toFixed(1)} 公里）相差 <strong>{Math.abs(trial.fraction * totalKm - divideKm).toFixed(1)} 公里</strong>。
             <button type="button" onClick={() => setTrial({fraction:0.25, revealed:false})}>再猜一次</button>
           </p>
         )}
@@ -78,7 +81,7 @@ export function QinlingDivideExplorer(){
     )}
 
     <div className="cr-qinling-foot">
-      <small>高程采样自 Mapzen / Tilezen 地形数据（201 点，间距约 1.1 km）；分水岭依据 BasinATLAS v1.0 第 3 级流域估算。</small>
+      <small>沿 WGS84 椭球大地线读取 Mapzen / Tilezen 第 7 级高程瓦片，共 201 点，相邻约 1.1 公里。分界取自 BasinATLAS v1.0 第 3 级概化边界。</small>
       <a className="cr-journey-link" href={`${import.meta.env.BASE_URL}routes/qinling/`}>进入「翻过秦岭」完整地图路线 <ArrowRight size={14}/></a>
     </div>
   </section>
@@ -139,7 +142,7 @@ function tempTone(temp: number){
 
 export function ChinaSeasonSlice(){
   const series = useLocalJson<ClimateSeries>('data/learning-climate.json')
-  const [month, setMonth] = useState(3)
+  const [month, setMonth] = useLabState<number>('china-season-slice',3,n=>Number.isInteger(n)&&n>=0&&n<12)
 
   const places = useMemo(() => {
     const map = new Map((series.data?.places || []).map(place => [place.id, place]))
@@ -249,8 +252,8 @@ export function SichuanReliefCallout(){
     <div className="cr-sichuan-body">
       <div>
         <span className="cr-kicker"><Mountain size={14} aria-hidden="true"/>互动卷帘 · 一省跨两级阶梯</span>
-        <h3>拉动分隔线：看四川的人口怎样贴着盆底铺开</h3>
-        <p>把地形图与 2020 年人口密度叠在同一块底图上，能一眼看出成都、重庆所在盆底的稠密聚落，与西侧川西高原的高海拔留白之间的陡峭反差。</p>
+        <h3>四川盆地里，人口最密的地方在哪里？</h3>
+        <p>把分隔线从成都平原移到川西高原，比较同一位置的地形和 2020 年人口密度估算。成都和重庆附近有大片人口密集区，往西进了山区，密集区渐渐收窄到河谷里。</p>
       </div>
       <div className="cr-sichuan-action">
         <SichuanComparison/>

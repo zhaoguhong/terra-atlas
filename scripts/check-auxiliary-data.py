@@ -1,5 +1,5 @@
 """Independent raw/output comparison; requires cached inputs and Python geo packages."""
-import json,hashlib,collections,sys
+import json,hashlib,collections,sys,gzip
 from pathlib import Path
 import shapefile
 from shapely.geometry import shape,Point
@@ -16,8 +16,12 @@ for source in manifest['sources']:
  if cities_only and source['id']!='natural-earth-cities':continue
  for raw in source['inputs']:
   assert hashlib.sha256(Path(raw['path']).read_bytes()).hexdigest()==raw['sha256'],raw['path']
- output=source['outputs'][0];data=json.loads(Path('public'+output['path']).read_text());features=data['features']
- assert hashlib.sha256(Path('public'+output['path']).read_bytes()).hexdigest()==output['sha256']
+ output=source['outputs'][0];raw_output=Path('public'+output['path']).read_bytes()
+ assert hashlib.sha256(raw_output).hexdigest()==output['sha256']
+ if output.get('encoding')=='gzip':
+  raw_output=gzip.decompress(raw_output)
+  assert len(raw_output)==output['decodedBytes'] and hashlib.sha256(raw_output).hexdigest()==output['decodedSha256']
+ features=json.loads(raw_output)['features']
  assert len({f['properties']['id'] for f in features})==len(features)==output['features']
  for f in features:
   g=shape(f['geometry']);assert g.is_valid and not g.is_empty,f['properties']['id']
@@ -73,7 +77,7 @@ for f in plates:
  raw=rawplates[int(f['properties']['id'].removeprefix('plate-usgs-'))]
  assert raw['properties']['LABEL']==f['properties']['nameEn']
  assert shape(raw['geometry']).hausdorff_distance(shape(f['geometry']))<.00001
-basins=json.loads(Path('public/data/auxiliary-basins.geojson').read_text())['features']
+basins=json.loads(gzip.decompress(Path('public/data/auxiliary-basins.geojson.gz').read_bytes()))['features']
 basin_source=next(source for source in manifest['sources'] if source['id']=='basinatlas-l3')
 assert basin_source['license']=='CC BY 4.0'
 rawbasins={}

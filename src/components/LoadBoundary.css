@@ -17,6 +17,10 @@
   width: min(440px, 92vw);
   z-index: 50;
 }
+.load-recovery.dismissible {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
 .load-recovery button {
   flex: none;
   padding: 0 10px;

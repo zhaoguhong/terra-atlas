@@ -68,8 +68,8 @@
     "path": "media/reading/river-photo.jpg",
     "kind": "photo",
     "title": "长江三峡河谷",
-    "alt": "长江三峡河谷。长江切穿巫山褶皱带形成的深邃峡谷，两岸陡坡夹峙出湍急江面与高落差水能。",
-    "caption": "长江切穿巫山褶皱带形成的深邃峡谷，两岸陡坡夹峙出湍急江面与高落差水能。",
+    "alt": "长江三峡河谷。长江从四川盆地流向江汉平原，途中切穿巫山一带的山岭。峡谷里两岸陡坡直抵水边，平地只在岸边露出窄窄的一条。",
+    "caption": "长江从四川盆地流向江汉平原，途中切穿巫山一带的山岭。峡谷里两岸陡坡直抵水边，平地只在岸边露出窄窄的一条。",
     "author": "Jan Kranendonk (https://www.jankranendonk.nl)",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -117,8 +117,8 @@
     "path": "media/reading/port-photo.jpg",
     "kind": "photo",
     "title": "鹿特丹港航拍",
-    "alt": "鹿特丹港航拍。荷兰鹿特丹港航拍（摄于 2017 年），深水港池、集装箱码头与莱茵河内河水道紧密衔接。",
-    "caption": "荷兰鹿特丹港航拍（摄于 2017 年），深水港池、集装箱码头与莱茵河内河水道紧密衔接。",
+    "alt": "鹿特丹港航拍。2017 年从空中看荷兰鹿特丹港。成排的圆形储罐紧靠水道，岸边立着风机，几艘船正从港区旁经过。",
+    "caption": "2017 年从空中看荷兰鹿特丹港。成排的圆形储罐紧靠水道，岸边立着风机，几艘船正从港区旁经过。",
     "author": "Olivier Cleynen",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -364,6 +364,236 @@
     "originalSha256": "7793543333f0d2b7ce2dd444c34fe3215a0c3e64459080e903e4757cabf40014",
     "observedAt": "2024-02-12",
     "processing": "保留完整画幅，等比缩小并转为 WebP。"
+  },
+  {
+    "id": "alto-patache-fog",
+    "path": "media/reading/alto-patache-fog.webp",
+    "kind": "photo",
+    "title": "阿尔托帕塔切海岸山坡上的集雾网",
+    "alt": "两面接雾的网竖在干燥的山坡上，远处是太平洋。",
+    "caption": "智利北部的阿尔托帕塔切。雾滴随风撞上网丝，积成较大的水滴，向下流进收集槽。研究人员由此能量出一面网在一段时间里收集了多少水。",
+    "author": "Francisco Albornoz、Camilo del Río、Virginia Carter、Rodrigo Escobar、Lucas Vásquez（2023），图 1",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/2071-1050/15/22/15720",
+    "originalUrl": "https://mdpi-res.com/sustainability/sustainability-15-15720/article_deploy/html/images/sustainability-15-15720-g001.png?1699422328=",
+    "originalSha256": "1cedb983174b3dcebf27b95e78e708c80326fcbc3e3af1ef47e472d8defd3235",
+    "width": 1280,
+    "height": 658,
+    "placeIds": [
+      "alto-patache"
+    ],
+    "processing": "保留原图完整构图，等比缩小并转为 WebP。"
+  },
+  {
+    "id": "nile-confluence",
+    "path": "media/reading/nile-confluence.webp",
+    "kind": "photo",
+    "title": "喀土穆的两条尼罗河",
+    "alt": "白尼罗河在图的左下方，青尼罗河从右下方蜿蜒而来，交汇后向图上方流去。河边可见绿色田块。",
+    "caption": "2013 年 4 月 26 日，喀土穆的旱季临近尾声。左下方宽阔的白尼罗河水色偏浅，从右下方汇入的青尼罗河又窄又深色。等到埃塞俄比亚高地下起大雨，两条河来水的多少就会换个次序。",
+    "author": "NASA Earth Observatory / Jesse Allen、Robert Simmon，NASA EO-1 团队 ALI 数据",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/81000/81186/khartoum_ali_2013116_lrg.jpg",
+    "originalSha256": "4aec8e18792dbd651fd7cc23947f9cbfa3fab56f4cdad8e639d4103438bc78f3",
+    "width": 1054,
+    "height": 1440,
+    "placeIds": [
+      "khartoum"
+    ],
+    "observedAt": "2013-04-26",
+    "processing": "自然色影像，保留完整画面，等比缩小并转为 WebP。"
+  },
+  {
+    "id": "san-francisco-gauge-photo",
+    "path": "media/reading/san-francisco-gauge-photo.jpg",
+    "kind": "photo",
+    "title": "金门大桥附近的旧金山验潮站",
+    "alt": "从沙滩伸出的栈桥尽头有一间白色小屋，后方是金门大桥。",
+    "caption": "旧金山验潮站设在栈桥尽头。潮水涨落，水面相对栈桥的高度不断变化。要比较相隔多年的水位，还得反复核查仪器和岸上水准点的高差。",
+    "author": "NOAA National Ocean Service",
+    "license": "Public domain",
+    "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/tide-gauge.html",
+    "originalUrl": "https://oceanservice.noaa.gov/facts/tides.jpg",
+    "originalSha256": "c9dec2d124cfaffc3bbee1861b9a0f4b14512628a32375589489e05ded861dd0",
+    "width": 960,
+    "height": 376,
+    "placeIds": [
+      "san-francisco-gauge"
+    ],
+    "processing": "使用 NOAA National Ocean Service 发布的原图，未裁切或重编码。"
+  },
+  {
+    "id": "songhua-winter",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/agricultural-fields-under-snow-china-80004/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/80000/80004/ISS033-E-022759_lrg.jpg",
+    "originalSha256": "aee50fee0609957ec6b41f9ba5d01ab4aceca68a02932e2773697356817fb551",
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "processing": "按 NASA 发布图的原始构图等比缩小，转为 WebP。",
+    "path": "media/reading/songhua-winter.webp",
+    "title": "积雪覆盖的松花江下游",
+    "alt": "白雪覆盖着松花江两岸长方形的田块，深色的河道时而分开，时而汇合。",
+    "caption": "2012 年 11 月 18 日，国际空间站的宇航员拍下松花江下游的农田。积雪盖住了大部分地面，仍能看见一道道平直的田埂。沿河再往下游约 40 千米，松花江汇入黑龙江。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 33 乘组，ISS033-E-22759",
+    "width": 1320,
+    "height": 880,
+    "placeIds": [
+      "northeast-china-plain"
+    ],
+    "observedAt": "2012-11-18"
+  },
+  {
+    "id": "hainan-clouds",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/146000/146761/hainancloud_amo_2020132_lrg.jpg",
+    "originalSha256": "186ef8a83e7b9b2755ef91e919aae8edd7f981c9c54822d97317aa95e54de456",
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "processing": "按 NASA 发布图的原始构图等比缩小，转为 WebP。",
+    "path": "media/reading/hainan-clouds.webp",
+    "title": "海南岛午后的积雨云",
+    "alt": "海南岛中部山地上空有一团明亮的白云，岛的北面隔着琼州海峡就是雷州半岛。",
+    "caption": "2020 年 5 月 11 日下午两点，Aqua 卫星拍下海南岛。岛上山地上空，积雨云的云顶在阳光下格外亮。这样的一团云记录了一次午后的天气，岛上各地的雨季要用多年的记录来比较。",
+    "author": "NASA Earth Observatory / Lauren Dauphin，Aqua MODIS 数据由 NASA EOSDIS/LANCE 和 GIBS/Worldview 提供",
+    "width": 1360,
+    "height": 887,
+    "placeIds": [
+      "hainan-island"
+    ],
+    "observedAt": "2020-05-11"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/87000/87798/iss046e048626_lrg.jpg",
+    "originalSha256": "17f920c03fce9c5346a7d67a5a5913470a6ee48b8d663711d3c284cb8a71cc65",
+    "id": "sahara-dunes-iss",
+    "path": "media/reading/sahara-dunes-iss.webp",
+    "title": "撒哈拉沙漠里的沙丘链",
+    "alt": "几条起伏的沙丘链大致平行，丘间的平地颜色偏浅。阳光斜照，沙脊一侧留下长长的阴影。",
+    "caption": "阿尔及利亚东部大沙海。沙丘聚在一起，排成长链，链与链之间是较平坦的地面。即使到了大沙海，也很难找到一片从头到尾都长得一样的沙丘。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 46 乘组，ISS046-E-48626",
+    "width": 1320,
+    "height": 879,
+    "observedAt": "2016-02-26",
+    "placeIds": [
+      "sahara"
+    ],
+    "processing": "按 NASA 发布图的原始构图等比缩小，转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/dunes-of-the-grand-erg-oriental-87798/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/5000/5254/ISS009-E-15488_color_lrg.jpg",
+    "originalSha256": "664d220c6167174305b18ed9b27953b209673c4ce6878a7bd5d7fef6f5425f98",
+    "id": "manaus-clouds-iss",
+    "path": "media/reading/manaus-clouds-iss.webp",
+    "title": "马瑙斯附近的两条河与林地上空的云",
+    "alt": "深色的内格罗河与黄褐色的索利蒙伊斯河汇合，两岸的林地和城市上空散布着白云。",
+    "caption": "2004 年 7 月 7 日，国际空间站飞过巴西亚马孙河流域。马瑙斯的街区靠着深色的内格罗河。城外林地上方，一朵朵白云在地面投下了阴影。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 9 乘组，ISS009-E-15488",
+    "width": 1000,
+    "height": 581,
+    "observedAt": "2004-07-07",
+    "placeIds": [
+      "manaus",
+      "amazon-river"
+    ],
+    "processing": "保留 NASA 发布图的完整构图与原始尺寸，转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/148000/148290/iss064e044615_lrg.jpg",
+    "originalSha256": "60e8b048e93b93ca5f1f4bc7bd957feeb0d64bad27929c966b22201a7f627e12",
+    "id": "southern-alps-iss",
+    "path": "media/reading/southern-alps-iss.webp",
+    "title": "南阿尔卑斯山两侧的海岸和湖谷",
+    "alt": "画面左侧是塔斯曼海，海岸与山脚之间是一条绿色的窄带。越过白色的山脊，右侧的山谷呈褐色，散布着几个蓝色的湖泊。",
+    "caption": "2021 年 3 月 18 日，国际空间站飞过新西兰南岛。西海岸的森林从海边一直长到山坡上。越过山脊，东侧的山谷开阔得多，湖泊沿着冰川曾经流过的谷地伸展。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 64 乘组，ISS064-E-44615",
+    "width": 720,
+    "height": 1080,
+    "observedAt": "2021-03-18",
+    "placeIds": [
+      "aoraki"
+    ],
+    "processing": "保留 NASA 发布图的完整构图与原始尺寸，转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/89000/89616/eyrewell_oli_2015290_lrg.jpg",
+    "originalSha256": "400d480a4b9aca0bea27b5c52d7b6e53da982b7af796477132a301830e39d617",
+    "id": "canterbury-fields-oli",
+    "path": "media/reading/canterbury-fields-oli.webp",
+    "title": "怀马卡里里河与坎特伯雷平原",
+    "alt": "一条宽而浅色的河床穿过成片的绿色农田，通向右侧的大海。右下方是克赖斯特彻奇的市区。",
+    "caption": "2015 年 10 月 17 日，陆地卫星 8 号拍下的坎特伯雷平原。怀马卡里里河流出山地后，河水在砾石滩间分成几股，又重新汇合。浅色的河床比当时有水的河道宽得多。",
+    "author": "NASA 地球观测站 / Joshua Stevens，使用美国地质调查局 Landsat 8 OLI 数据",
+    "width": 1200,
+    "height": 800,
+    "observedAt": "2015-10-17",
+    "placeIds": [
+      "christchurch"
+    ],
+    "processing": "保留完整画面，等比缩小并转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/80000/80558/yarlungtsangpo_lrg.jpg",
+    "originalSha256": "1645ca151b491ea62d3e05385712c6afe9c432acf2ebd171af6f6e256a63c09c",
+    "id": "yarlung-bend",
+    "path": "media/reading/yarlung-bend.webp",
+    "title": "雪山之间的雅鲁藏布江大拐弯",
+    "alt": "积雪的山峰之间，一道深色河流沿狭窄的红色谷地转弯。",
+    "caption": "雅鲁藏布江在喜马拉雅山东端绕出大弯。NASA 把 2004 年 2 月 25 日获取的假彩色影像铺在立体地形上，图中的红色代表植被，白色和浅蓝色多为冰雪，深色细带是江水。",
+    "author": "NASA / GSFC / METI / ERSDAC / JAROS / 美日 ASTER 科学团队",
+    "width": 1170,
+    "height": 780,
+    "observedAt": "2004-02-25",
+    "placeIds": [
+      "brahmaputra"
+    ],
+    "processing": "保留 NASA 发布的假彩色立体合成图，等比缩小并转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/40000/40334/lhasa_ast_2005328_lrg.jpg",
+    "originalSha256": "7ec6e736536c6d5d447ef3708b0a2bb96d1e4454b7feed421e04ddf5240fae61",
+    "id": "lhasa-valley",
+    "path": "media/reading/lhasa-valley.webp",
+    "title": "拉萨河谷中的平地与城区",
+    "alt": "深色的拉萨河在谷地里分汊，银灰色城区和红色植被沿两侧平地铺展，四周是褐色山地。",
+    "caption": "2005 年 11 月 24 日的拉萨河谷。ASTER 假彩色立体图把植被显示成红色，建筑密集的地方呈银灰色。城区沿河谷中的平地延伸，到了山脚，成片的街区就中断了。",
+    "author": "NASA / Jesse Allen，数据来自 NASA / GSFC / METI / ERSDAC / JAROS / 美日 ASTER 科学团队",
+    "width": 1200,
+    "height": 800,
+    "observedAt": "2005-11-24",
+    "placeIds": [
+      "lhasa"
+    ],
+    "processing": "保留 NASA 发布的假彩色立体图，等比缩小并转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/"
   },
   {
     "id": "china-plateaus-illustration",
@@ -1041,6 +1271,8 @@
       "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692408.html",
       "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692510.html",
       "https://www.igsnrr.cas.cn/cbkx/kpyd/dlzs/land/202009/t20200910_5692506.html",
+      "https://sthjj.nc.gov.cn/ncgbj/hjxw/202510/263c7b15079444d59b43b4469f02a3f9.shtml",
+      "https://www.zgjssw.gov.cn/yaowen/202408/t20240804_8371253.shtml",
       "https://www.niglas.cas.cn/xwdt_1_1/yjjz/202512/t20251218_8029602.html",
       "https://www.hunan.gov.cn/hnyw/zwdt/201908/t20190812_9483347.html",
       "https://swj.yueyang.gov.cn/6855/6879/30424/30429/content_1746597.html",
@@ -1966,8 +2198,8 @@
     "path": "media/reading/volcanoes.svg",
     "kind": "diagram",
     "title": "火山形态与喷出物的堆积",
-    "caption": "流动性强的玄武岩熔岩铺出宽缓盾状火山，黏稠岩浆与火山灰交替堆叠出陡峻复合火山。",
-    "alt": "火山形态与喷出物的堆积。流动性强的玄武岩熔岩铺出宽缓盾状火山，黏稠岩浆与火山灰交替堆叠出陡峻复合火山。",
+    "caption": "流动性强的熔岩能流到远处，铺出宽缓的盾状火山。坡度较陡的复合火山里，常见熔岩和火山碎屑一层层堆积。",
+    "alt": "火山形态与喷出物的堆积。流动性强的熔岩能流到远处，铺出宽缓的盾状火山。坡度较陡的复合火山里，常见熔岩和火山碎屑一层层堆积。",
     "width": 1000,
     "height": 560,
     "author": "山河图",
@@ -6486,7 +6718,7 @@
       },
       {
         "path": "src/data/knowledge.json",
-        "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
+        "sha256": "b7b775e3916347a6ea1869fbee7463e566e579da0bb436ab75e1af658552e1fb",
         "featureIds": [
           "asia-continent",
           "africa-continent",
@@ -9382,7 +9614,7 @@
       },
       {
         "path": "src/data/knowledge.json",
-        "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
+        "sha256": "b7b775e3916347a6ea1869fbee7463e566e579da0bb436ab75e1af658552e1fb",
         "featureIds": [
           "pacific-ocean",
           "atlantic-ocean",
@@ -10873,7 +11105,7 @@
       },
       {
         "path": "src/data/feature-bindings.json",
-        "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7",
+        "sha256": "febf969bd93a8d09ef35c4854c8d26925da54d99fbada005ad79668507560ca2",
         "featureIds": [
           "rockies",
           "andes",
@@ -10884,7 +11116,7 @@
       },
       {
         "path": "src/data/knowledge.json",
-        "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c",
+        "sha256": "b7b775e3916347a6ea1869fbee7463e566e579da0bb436ab75e1af658552e1fb",
         "featureIds": [
           "rockies",
           "andes",
@@ -12457,11 +12689,11 @@
       },
       {
         "path": "src/data/feature-bindings.json",
-        "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7"
+        "sha256": "febf969bd93a8d09ef35c4854c8d26925da54d99fbada005ad79668507560ca2"
       },
       {
         "path": "public/data/learning-data-sources.json",
-        "sha256": "060097010231486300ff1c88e0f0596449e056cd12ffbc90617ae158c8115b5d"
+        "sha256": "f5987f6f637c1bf4fa00301c31471b144bdd32e2cfab7d6cf75cdc611fbe2098"
       },
       {
         "path": "public/data/sources.json",
@@ -14006,6 +14238,361 @@
     "processing": "以等距圆柱投影裁出东亚沿海与南海。直接使用 Natural Earth 1:5000万陆地几何绘制海岸，海区、海峡与岛名按六个海域、两个岛屿和三个半岛的明确要素 ID 引用中心。渤海海峡另标 NGA 地名参考坐标。比例较小，细小岛礁可能省略。"
   },
   {
+    "id": "atlantic-sea-january",
+    "title": "1 月的北大西洋海面温度",
+    "alt": "1 月，北纬 47.875° 西侧样点为 0.5℃，东侧样点为 12.1℃，东侧高 11.6℃。",
+    "kind": "map",
+    "path": "media/reading/atlantic-sea-january.svg",
+    "width": 1000,
+    "height": 780,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://doi.org/10.25921/RE9P-PT57",
+    "sourceUrls": [
+      "https://doi.org/10.25921/RE9P-PT57",
+      "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    ],
+    "placeIds": [
+      "port-aux-basques",
+      "lorient"
+    ],
+    "featureIds": [
+      "city-ne-1159143969",
+      "city-ne-1159141935"
+    ],
+    "inputs": [
+      {
+        "path": "data/reading/field-studies/grids.json",
+        "sha256": "3041395f127140487a255aca4eac46baf0006603091d845d6072ba21e5aeae88"
+      },
+      {
+        "path": "public/data/auxiliary-cities.geojson",
+        "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+        "featureIds": [
+          "city-ne-1159143969",
+          "city-ne-1159141935"
+        ]
+      }
+    ],
+    "rawInputs": [
+      {
+        "path": "data/raw/sea-temperature/sst.mon.ltm.1991-2020.nc",
+        "sha256": "5bcb7c974b5e440466d477d209b02fa538a41f173cebe9611ab6e729c130c346"
+      }
+    ],
+    "inputVersions": [
+      {
+        "id": "noaa-oisst",
+        "version": "v2.1 · PSL 1991–2020 monthly means, 0.25°",
+        "license": "Public domain"
+      },
+      {
+        "id": "natural-earth-10m-populated-places",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      }
+    ],
+    "caption": "1 月，北纬 47.875° 西侧样点为 0.5℃，东侧样点为 12.1℃，东侧高 11.6℃。空心圆标出海面网格中心，实心点标出港口。灰色为海温数据未覆盖的陆地等区域。",
+    "author": "山河图制图 · Huang 等（2020）、NOAA NCEI / PSL、Natural Earth",
+    "processing": "用 NOAA PSL 提供的 1991—2020 年 0.25° OISST 月平均气候值，按同一色标显示西经 80° 至东经 12°、北纬 29° 至 67°。等距圆柱投影。样点同在北纬 47.875°，分别在西经 50.125°、10.125°。保留原资料掩膜和海冰区估值，海面温度不代表空气温度或海流速度。",
+    "comparison": {
+      "otherId": "atlantic-sea-july",
+      "labels": [
+        "1 月",
+        "7 月"
+      ],
+      "title": "同一条纬线上，海水相差几度？",
+      "prompt": "沿虚线比较两个空心圆。到了夏天，哪一边的海面升温更多？"
+    }
+  },
+  {
+    "id": "atlantic-sea-july",
+    "title": "7 月的北大西洋海面温度",
+    "alt": "7 月，北纬 47.875° 西侧样点为 9.2℃，东侧样点为 16.8℃，东侧高 7.6℃。",
+    "kind": "map",
+    "path": "media/reading/atlantic-sea-july.svg",
+    "width": 1000,
+    "height": 780,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://doi.org/10.25921/RE9P-PT57",
+    "sourceUrls": [
+      "https://doi.org/10.25921/RE9P-PT57",
+      "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    ],
+    "placeIds": [
+      "port-aux-basques",
+      "lorient"
+    ],
+    "featureIds": [
+      "city-ne-1159143969",
+      "city-ne-1159141935"
+    ],
+    "inputs": [
+      {
+        "path": "data/reading/field-studies/grids.json",
+        "sha256": "3041395f127140487a255aca4eac46baf0006603091d845d6072ba21e5aeae88"
+      },
+      {
+        "path": "public/data/auxiliary-cities.geojson",
+        "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+        "featureIds": [
+          "city-ne-1159143969",
+          "city-ne-1159141935"
+        ]
+      }
+    ],
+    "rawInputs": [
+      {
+        "path": "data/raw/sea-temperature/sst.mon.ltm.1991-2020.nc",
+        "sha256": "5bcb7c974b5e440466d477d209b02fa538a41f173cebe9611ab6e729c130c346"
+      }
+    ],
+    "inputVersions": [
+      {
+        "id": "noaa-oisst",
+        "version": "v2.1 · PSL 1991–2020 monthly means, 0.25°",
+        "license": "Public domain"
+      },
+      {
+        "id": "natural-earth-10m-populated-places",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      }
+    ],
+    "caption": "7 月，北纬 47.875° 西侧样点为 9.2℃，东侧样点为 16.8℃，东侧高 7.6℃。空心圆标出海面网格中心，实心点标出港口。灰色为海温数据未覆盖的陆地等区域。",
+    "author": "山河图制图 · Huang 等（2020）、NOAA NCEI / PSL、Natural Earth",
+    "processing": "用 NOAA PSL 提供的 1991—2020 年 0.25° OISST 月平均气候值，按同一色标显示西经 80° 至东经 12°、北纬 29° 至 67°。等距圆柱投影。样点同在北纬 47.875°，分别在西经 50.125°、10.125°。保留原资料掩膜和海冰区估值，海面温度不代表空气温度或海流速度。"
+  },
+  {
+    "id": "tohoku-depth",
+    "title": "日本本州东北的震中与震源深度",
+    "alt": "本州东北横跨北纬 38° 至 40° 的地带内，同样 378 次地震按地面位置和震源深度画两遍。较深的紫点集中在西侧，东面的太平洋一侧大多是较浅的红点。",
+    "kind": "map",
+    "path": "media/reading/tohoku-depth.svg",
+    "width": 1000,
+    "height": 870,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://doi.org/10.5066/F7MS3QZH",
+    "sourceUrls": [
+      "https://doi.org/10.5066/F7MS3QZH",
+      "https://doi.org/10.25921/fd45-gt74",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    ],
+    "placeIds": [
+      "iwate-volcano"
+    ],
+    "featureIds": [
+      "peak-1159105549"
+    ],
+    "inputs": [
+      {
+        "path": "data/reading/field-studies/grids.json",
+        "sha256": "3041395f127140487a255aca4eac46baf0006603091d845d6072ba21e5aeae88"
+      },
+      {
+        "path": "public/data/peaks.geojson",
+        "sha256": "07884e83f69e49860f4e425ed4c8c641542b15b435a2431c65b2edecc2dc7dd0",
+        "featureIds": [
+          "peak-1159105549"
+        ]
+      }
+    ],
+    "rawInputs": [
+      {
+        "path": "data/raw/etopo/ETOPO_2022_v1_60s_N90W180_surface.tif",
+        "sha256": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e"
+      },
+      {
+        "path": "data/raw/field-maps/tohoku-2015-2024.csv",
+        "sha256": "6f24784a4041b6376ab79dd878b9c141ba0305504913b4cdd82a072b3c25e31b"
+      }
+    ],
+    "inputVersions": [
+      {
+        "id": "usgs-comcat",
+        "version": "2015–2024 UTC · reviewed · 2026-12-26",
+        "license": "Public domain"
+      },
+      {
+        "id": "etopo",
+        "version": "ETOPO 2022 v1 · 60 arc-seconds surface",
+        "license": "CC0 1.0"
+      },
+      {
+        "id": "natural-earth-10m-elevation-points",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      }
+    ],
+    "caption": "上图的点标出震中，下图保留各点的经度，把南北位置换成震源深度。两条底色较深的竖带就是文中比较的两个经度区间。深度方向有所放大。",
+    "author": "山河图制图 · USGS ComCat、NOAA NCEI、Natural Earth",
+    "processing": "按北纬 38°—40°、东经 138°—146° 查询 2015—2024 年 UTC 震级至少 4.5、经过审核的地震。379 条中保留位置和震级均由 USGS 提供的 378 条，包括 mb、mwr 和 mww。沿纬线方向投影，不校正目录完整性或拟合板片。上图用 ETOPO 2022 的 60 角秒高程分层设色，等距圆柱投影。下图以经度和震源深度定位。",
+    "catalogueQuery": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01T00:00:00&endtime=2024-12-31T23:59:59.999&minlatitude=38&maxlatitude=40&minlongitude=138&maxlongitude=146&minmagnitude=4.5&eventtype=earthquake&reviewstatus=reviewed&orderby=time-asc"
+  },
+  {
+    "id": "australia-rain",
+    "title": "澳大利亚 1991—2020 年的平均年降水量",
+    "alt": "澳大利亚北端和东部沿海降水丰沛，向内陆明显减少，西南角的珀斯一带又多起来。",
+    "kind": "map",
+    "path": "media/reading/australia-rain.svg",
+    "width": 1000,
+    "height": 1024,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+    "sourceUrls": [
+      "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+      "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    ],
+    "placeIds": [
+      "sydney",
+      "darwin",
+      "perth",
+      "melbourne"
+    ],
+    "featureIds": [
+      "city-ne-1159151623",
+      "city-ne-1159151155",
+      "city-ne-1159151475",
+      "city-ne-1159151565"
+    ],
+    "inputs": [
+      {
+        "path": "data/reading/field-studies/grids.json",
+        "sha256": "3041395f127140487a255aca4eac46baf0006603091d845d6072ba21e5aeae88"
+      },
+      {
+        "path": "public/data/auxiliary-cities.geojson",
+        "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+        "featureIds": [
+          "city-ne-1159151623",
+          "city-ne-1159151155",
+          "city-ne-1159151475",
+          "city-ne-1159151565"
+        ]
+      }
+    ],
+    "rawInputs": [
+      {
+        "path": "data/raw/learning/ne_10m_admin_1_states_provinces.geojson",
+        "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+      },
+      {
+        "path": "data/raw/learning/climate_data_0p5.zip",
+        "sha256": "40e957d5085bb21ffdb3cbcda1f0fca4c75e2981a6a98ae48ea9fefc72e31c71"
+      }
+    ],
+    "inputVersions": [
+      {
+        "id": "beck-precipitation",
+        "version": "V3 / 61012816 / 1991_2020/ensemble_mean_0p5.nc",
+        "license": "CC BY 4.0"
+      },
+      {
+        "id": "natural-earth-10m-admin-1",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      },
+      {
+        "id": "natural-earth-10m-populated-places",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      }
+    ],
+    "caption": "年降水量取 12 个月的多年平均值相加。北部的深色地带比东南沿海宽，其中不少地方一年里的雨集中在短短几个月。",
+    "author": "山河图制图 · Beck 等（2023）、Natural Earth",
+    "processing": "等距圆柱投影。大陆与塔斯马尼亚主岛采用 Natural Earth 一级行政区几何合并后的两大外环，显示格中心在陆地内的 0.5° 网格。城市标注使用独立的聚落定位点。Beck 等 V3 的 1991—2020 年 0.5° 月降水量集合平均值按格相加。",
+    "comparison": {
+      "otherId": "australia-population",
+      "labels": [
+        "年降水量",
+        "人口密度"
+      ],
+      "title": "人口最密的地方，雨也最多吗？",
+      "prompt": "先找北面的达尔文，再找东南部的悉尼和墨尔本。两张图的城市和网格位置完全相同。"
+    }
+  },
+  {
+    "id": "australia-population",
+    "title": "澳大利亚 2020 年的人口密度",
+    "alt": "澳大利亚的高人口密度网格集中在东南沿海和西南的珀斯附近，北部达尔文周边只有少数网格人口较多。",
+    "kind": "map",
+    "path": "media/reading/australia-population.svg",
+    "width": 1000,
+    "height": 1024,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+    "sourceUrls": [
+      "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+      "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    ],
+    "placeIds": [
+      "sydney",
+      "darwin",
+      "perth",
+      "melbourne"
+    ],
+    "featureIds": [
+      "city-ne-1159151623",
+      "city-ne-1159151155",
+      "city-ne-1159151475",
+      "city-ne-1159151565"
+    ],
+    "inputs": [
+      {
+        "path": "data/reading/field-studies/grids.json",
+        "sha256": "3041395f127140487a255aca4eac46baf0006603091d845d6072ba21e5aeae88"
+      },
+      {
+        "path": "public/data/auxiliary-cities.geojson",
+        "sha256": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+        "featureIds": [
+          "city-ne-1159151623",
+          "city-ne-1159151155",
+          "city-ne-1159151475",
+          "city-ne-1159151565"
+        ]
+      },
+      {
+        "path": "public/data/learning-population.json",
+        "sha256": "b186c30382efc6a62bfb370a8c0e88dafd595b2355d02509e2f0273f8251a4d0"
+      }
+    ],
+    "rawInputs": [
+      {
+        "path": "data/raw/learning/ne_10m_admin_1_states_provinces.geojson",
+        "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+      }
+    ],
+    "inputVersions": [
+      {
+        "id": "ghs-pop",
+        "version": "GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0",
+        "license": "CC BY 4.0"
+      },
+      {
+        "id": "natural-earth-10m-admin-1",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      },
+      {
+        "id": "natural-earth-10m-populated-places",
+        "version": "ca96624a56bd078437bca8184e78163e5039ad19",
+        "license": "Public domain"
+      }
+    ],
+    "caption": "颜色表示每平方千米平均有多少人居住，沿海格子的面积包括水面。达尔文附近人口较多的格子，远不及悉尼到墨尔本沿线分布得广。",
+    "author": "山河图制图 · 欧盟委员会联合研究中心（JRC）、Natural Earth",
+    "processing": "等距圆柱投影。大陆与塔斯马尼亚主岛采用 Natural Earth 一级行政区几何合并后的两大外环，显示格中心在陆地内的 0.5° 网格。城市标注使用独立的聚落定位点。GHS-POP R2023A 的 2020 年 30 角秒人口估计，按像元中心归入格网后除以完整格网面积。与正文沿海分带的原始像元统计分别计算。"
+  },
+  {
     "id": "relief-beijing",
     "kind": "map",
     "path": "media/reading/relief-beijing.svg",
@@ -14039,7 +14626,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14090,7 +14677,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14141,7 +14728,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14201,7 +14788,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14284,7 +14871,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14344,7 +14931,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14408,7 +14995,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14479,7 +15066,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14531,7 +15118,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14613,7 +15200,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14673,7 +15260,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14754,7 +15341,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14805,7 +15392,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14876,7 +15463,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -14945,7 +15532,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15005,7 +15592,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15094,7 +15681,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15156,7 +15743,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15216,7 +15803,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15284,7 +15871,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15335,7 +15922,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15395,7 +15982,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15461,7 +16048,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15525,7 +16112,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15595,7 +16182,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15712,7 +16299,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15774,7 +16361,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15834,7 +16421,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15917,7 +16504,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -15977,7 +16564,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -16054,7 +16641,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -16105,7 +16692,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -16157,7 +16744,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [
@@ -16214,7 +16801,7 @@
       },
       {
         "path": "data/reading/province-relief-build.json",
-        "sha256": "c6f00d922781c49f164d248c553648df1770efff2e85b2ddb2571b871cd79dac"
+        "sha256": "1438b8264f63eda12b1964a060497efdf95abccbc22df959010bdecb10da6f5f"
       }
     ],
     "inputVersions": [

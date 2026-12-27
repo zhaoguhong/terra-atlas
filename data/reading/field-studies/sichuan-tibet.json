@@ -1,0 +1,942 @@
+{
+  "article": {
+    "id": "sichuan-tibet",
+    "title": "从成都到拉萨，山谷有多深？",
+    "presentation": "essay",
+    "updatedAt": "2026-12-26",
+    "introduction": "在地形图上，沿着成都、康定、理塘、竹巴龙、波密和拉萨六个点，画一条穿过山地的剖面。拉萨比成都高约 3,150 米。可还没到康定，从一处山脊到大渡河谷，短短 12.3 千米，地面就降了 3,330 米。为什么只翻过一道山岭，起伏就能超过整条剖面两端的高差？",
+    "sections": [
+      {
+        "id": "basin-rim",
+        "title": "出了成都平原，到大渡河谷要下多深？",
+        "caseIds": [
+          "chengdu",
+          "sichuan-basin",
+          "kangding",
+          "sichuan"
+        ],
+        "paragraphs": [
+          "成都在四川盆地的西部。岷江等河流从西边的山地冲出来，坡度变缓，水流分散，带下来的沙石在山口外堆成扇形。几片冲积扇连在一起，铺出了一大片平原。",
+          "从成都向西偏南，朝康定的方向，给地面切一刀。把沿线每隔约 100 米的地表高程画出来，就得到一条地形剖面。开头约 40 千米，最高的样点海拔 515 米，最低的 490 米，整段只差 25 米。",
+          "山地里的 40 千米却容得下好几次大起大落。距成都约 179 千米处，剖面升到 4,730 米。从这里往西，才过了 12.3 千米，就在大渡河谷附近降到 1,400 米。接下来又要翻过一道海拔超过 3,500 米的山脊，曲线才降进康定城附近的谷地。康定老城就在折多河与雅拉河相会的地方。",
+          "这条剖面的六处参考点取自川藏公路沿线。把相邻两点沿球面最短的弧线连接，剖面全长约 1,263 千米。这种切法让山脊和谷地都露出来，公路在山里怎么绕、从哪里穿隧道，留到最后再看。"
+        ]
+      },
+      {
+        "id": "parallel-valleys",
+        "title": "三条大江挨得近，为什么互不相通？",
+        "caseIds": [
+          "litang",
+          "zhubalong",
+          "yangtze",
+          "mekong",
+          "salween"
+        ],
+        "paragraphs": [
+          "过了康定，先要跨过雅砻江谷。再往西，理塘附近的高地上，样点海拔 3,960 米。到金沙江边的竹巴龙，海拔降到 2,470 米。两地一高一低，中间却冒出一段比理塘还高约 1,760 米的山地。",
+          "横断山区的山岭多沿南北方向延伸，许多大河夹在其间，沿着山岭的走向流。顺着一条江走，纵向可以沿谷地延伸很远。从东往西走，恰好横穿一排山脊和河谷，剖面就有了一道接一道的尖齿。",
+          "金沙江、澜沧江、怒江依次排在剖面上。从竹巴龙到澜沧江谷的低点，沿线相距约 77 千米。再往西约 77 千米，又到了怒江谷。后面这两处谷地的海拔只差 69 米，夹在中间的山岭却高达 5,424 米。山岭把落在两侧的雨水分向不同的河流。金沙江是长江上游，澜沧江出境后叫湄公河，怒江出境后叫萨尔温江。",
+          "为什么一条江能把高山切得这么深？当地壳运动使山地抬高，河水向地势更低的下游流去，经过陡坡时，急流搬动石块，撞击、磨蚀河床。河流能一边带走碎石，一边向下切。假如整片山地一起抬升，河流下切的速度又超过两侧山岭被侵蚀削低的速度，河谷就会加深。抬升、岩石的坚硬程度和河水的冲刷力量各地有别，相邻的河谷也会切出不同的模样。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "横切五道河谷，放到同一把尺子下比较",
+            "columns": [
+              "河谷",
+              "距成都（千米）",
+              "低点海拔（米）",
+              "东侧高出（米）",
+              "西侧高出（米）"
+            ],
+            "rows": [
+              [
+                "大渡河",
+                "191.5",
+                "1,400",
+                "1,540",
+                "2,051"
+              ],
+              [
+                "雅砻江",
+                "305.0",
+                "2,580",
+                "1,248",
+                "1,077"
+              ],
+              [
+                "金沙江",
+                "500.5",
+                "2,470",
+                "1,716",
+                "1,192"
+              ],
+              [
+                "澜沧江",
+                "577.2",
+                "2,696",
+                "1,034",
+                "1,270"
+              ],
+              [
+                "怒江",
+                "654.6",
+                "2,627",
+                "1,580",
+                "1,037"
+              ]
+            ],
+            "note": "河谷参考点取剖面与 Natural Earth 概化河道交点前后各 2 千米内的最低样点。再从低点沿剖面向两侧各找 5 千米，分别取最高样点与低点的高差。高程来自 Copernicus GLO-90 地表模型，按米取整。低点有时在岸坡上，不能当作河床高度。"
+          }
+        ]
+      },
+      {
+        "id": "measure-valley",
+        "title": "竹巴龙的山有多高，要从哪里量起？",
+        "caseIds": [
+          "zhubalong",
+          "litang",
+          "yangtze"
+        ],
+        "paragraphs": [
+          "在竹巴龙，金沙江上段一次水生动物调查留下了一个坐标。调查表上写着“河漫滩江段”，站位海拔 2,476 米。把这个坐标放进卫星地表模型，取最近的格点，读数是 2,470 米。格点相隔约 90 米，水边和岸坡之间就可能隔着好几米的高差。以下的比较都用模型里的数。",
+          "站在这个低点，向东沿剖面看 5 千米，最高样点海拔 4,186 米。从海平面算，它是一片四千多米高的山地。从脚下算，它高出谷地 1,716 米。换到西侧，同样远的范围里，最高样点只高出 1,192 米。",
+          "要是把东边更远的山脊也算进来呢？把范围扩大到 20 千米后，东侧的最高样点就换到了约 19 千米外，海拔达到 5,091 米。现在它高出谷地 2,621 米。越过第一道山脊后，量到的可能已经是另一道山梁了。",
+          "地理学里常用一个范围内最高处与最低处的高差来表示地形起伏。这里沿剖面朝两个方向分别量，还特意保留了各自的高差。同一个河谷，从哪一侧量，量到多远，都能改变答案。"
+        ],
+        "activity": "sichuan-tibet"
+      },
+      {
+        "id": "yarlung-bend",
+        "title": "波密以西，剖面为何突然跳了五千多米？",
+        "caseIds": [
+          "bomi",
+          "brahmaputra",
+          "himalayas"
+        ],
+        "paragraphs": [
+          "从怒江谷再往西，河流的走向也变了。到了波密，帕隆藏布沿着山间谷地向西流，经过扎木镇一带稍宽的谷底，穿过狭窄的急流段，最终汇入雅鲁藏布江。雅鲁藏布江从西边流来，在喜马拉雅山东端急转，绕过南迦巴瓦峰，拐向南方。",
+          "2004 年 2 月，卫星从不同角度拍下这片山地。把假彩色影像铺在立体地形上，白色的山顶之间，能看见一条黑色的窄带。那是江水。山坡上连成片的红色和粉色显示出植被的位置。",
+          "波密到拉萨这一段，最低样点海拔 1,402 米，最高样点海拔 6,734 米。两点都在大拐弯附近，沿剖面相隔 32.2 千米，高差达到 5,332 米。只取低点西侧最近的 5 千米，高差又会缩小到 1,673 米。",
+          "能把 5,332 米写成雅鲁藏布大峡谷的深度吗？这条线按波密和拉萨的位置定方向。它斜穿山地，沿途能碰到支沟、谷坡和多道山脊。要量某处峡谷从江面到谷肩有多深，得先在河道上定下位置，再横过河谷，把两侧谷坡转缓的地方找出来。换到另一处弯道，横切的方向也要跟着换。"
+        ],
+        "mediaIds": [
+          "yarlung-bend"
+        ],
+        "mediaAfterParagraph": {
+          "yarlung-bend": 1
+        }
+      },
+      {
+        "id": "lhasa-valley",
+        "title": "海拔三千多米的拉萨，城里为什么这样平？",
+        "caseIds": [
+          "lhasa",
+          "tibetan-plateau",
+          "xizang"
+        ],
+        "paragraphs": [
+          "拉萨河从群山间流出，河谷里铺开一片平地。2005 年 11 月的立体影像中，银白色的城区沿河谷展开，红色的植被贴着低地延伸。山脚向平地里突出的地方，成片的房屋就顺着山脚转弯。",
+          "剖面最后约 20 千米，地表高程在 3,649 米到 3,738 米之间。这段河谷的最低样点，比前面大渡河谷附近的低点高出两千多米。可把同样长的一段线放在大渡河谷，以低点为中心向两侧各伸出 10 千米，单是东侧就有 2,330 米的高差。",
+          "高原上也有平坦的谷底。河流在谷地较宽处可以向两侧摆动，泥沙和砾石在河边沉积，形成冲积平地。拉萨的城市街区能在这里舒展开，几千米的海拔和宽平的地面同时出现在了一幅图里。"
+        ],
+        "mediaIds": [
+          "lhasa-valley"
+        ],
+        "mediaAfterParagraph": {
+          "lhasa-valley": 0
+        }
+      },
+      {
+        "id": "mountain-roads",
+        "title": "公路怎么绕开剖面上的尖峰？",
+        "caseIds": [
+          "chengdu",
+          "kangding",
+          "zhubalong",
+          "bomi",
+          "lhasa"
+        ],
+        "paragraphs": [
+          "川藏公路的南线经过雅安、康定、理塘、巴塘，进入西藏后还要经过芒康、波密和林芝。公路可以沿河找缓坡，遇到合适的地方再过江。在巴塘县，国道 318 线的一段就顺着金沙江左岸向下游走，经竹巴龙乡，才从金沙江大桥跨到右岸。",
+          "山里还有一条路，地表剖面根本看不见。雅安到康定途中，老川藏公路盘上二郎山。2001 年，国道 318 线的二郎山隧道通车。后来雅康高速又修了一条约 13.5 千米长的隧道，所处海拔比前一条低了约 700 米。两条隧道上面，山脊仍在原来的高度。",
+          "从波密到拉萨，把两处参考点直接连起来，弧长约 450 千米。波密县政府 2019 年的县情资料里，县城到拉萨的距离却有 636 千米。沿着山谷绕行，路程会变长，车却能绕开一些陡坡。要知道车轮真正爬升了多少，还得沿着路面逐段量，连同桥面和隧道里的坡度一起算。"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "理塘到竹巴龙总体降低约 1,490 米，这一段能一路下坡走到底吗？",
+        "answer": "剖面在理塘一带从 3,960 米起步，先后经过高低不同的山地，途中最高样点达 5,720 米，最后才降到金沙江边的 2,470 米。起点和终点相减，漏掉了中间翻越的高地。"
+      },
+      {
+        "question": "在竹巴龙，把两边的比较范围都扩大到 20 千米，哪一边的高差增加得多？",
+        "answer": "东侧由 1,716 米增到 2,621 米，多出 905 米。西侧从 1,192 米增到 2,182 米，多出 990 米。西侧增加得更多，但扩大范围后，东侧的最高样点仍比西侧高。"
+      },
+      {
+        "question": "一个谷底的海拔比另一个高，能说明它所在的山谷切得更深吗？",
+        "answer": "海拔把高度放到同一个基准面上。山谷切得深不深，取决于谷底和两旁山地的相对高度。拉萨河谷的地面比大渡河谷的参考点高出两千多米，沿剖面最后 20 千米的起伏却不到一百米。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      },
+      {
+        "title": "AWS 开放数据目录 · Copernicus DEM 2021 年版",
+        "url": "https://registry.opendata.aws/copernicus-dem/"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万河流与湖泊中心线",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"
+      },
+      {
+        "title": "《湖泊科学》· 金沙江上段调查，附表一第 12 号竹巴龙乡站位",
+        "url": "https://jlakes.alljournals.cn/hpkx/article/pdf/20240420#page=13"
+      },
+      {
+        "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+        "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+      },
+      {
+        "title": "四川省生态环境厅 · 成都平原的冲积扇与地貌",
+        "url": "https://sthjt.sc.gov.cn/sthjt/c104183/2022/9/21/8b555493b0db4411b734cc78785c349d/files/%E5%BC%95%E5%A4%A7%E6%B5%8E%E5%B2%B7%E5%B7%A5%E7%A8%8B%E5%8F%97%E6%B0%B4%E5%8C%BA%E6%B0%B4%E6%B1%A1%E6%9F%93%E9%98%B2%E6%B2%BB%E8%A7%84%E5%88%92%EF%BC%882020-2050%E5%B9%B4%EF%BC%89-20230227145321853.pdf#page=6"
+      },
+      {
+        "title": "康定市人民政府 · 康定城的两河交汇处",
+        "url": "https://www.kangding.gov.cn/kdkdjj/article/107015"
+      },
+      {
+        "title": "理塘县人民政府 · 高城镇的位置与海拔",
+        "url": "https://www.gzlt.gov.cn/ltgk/article/146825"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+      },
+      {
+        "title": "昌都市人民政府 · 藏东三条大江的流向与河谷",
+        "url": "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml"
+      },
+      {
+        "title": "《地貌学》· 青藏高原东部地貌演化与河流下切",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0169555X22003713"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 帕隆藏布峡谷",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692345.html"
+      },
+      {
+        "title": "波密县人民政府 · 帕隆藏布河谷与扎木镇",
+        "url": "https://bomi.gov.cn/bmx/zjbm/201901/bdf119867ed94fd9ab8b58edb6d58aee.shtml"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布大峡谷",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布江从东流到南流",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html"
+      },
+      {
+        "title": "NASA 地球观测站 · 2004 年雅鲁藏布江峡谷的立体影像",
+        "url": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/"
+      },
+      {
+        "title": "NASA 地球观测站 · 2005 年拉萨河谷的立体影像",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/"
+      },
+      {
+        "title": "拉萨市生态环境局 · 拉萨河河谷平原与山地",
+        "url": "https://sthjj.lasa.gov.cn/sthjj/xxgknb/202001/662e893fb62e46e691a9698104a86256/files/18d56241f07a43b1b02121b3149afd4c.pdf#page=7"
+      },
+      {
+        "title": "西藏自治区文化和旅游厅 · 二郎山的老路与两条隧道",
+        "url": "https://wlt.xizang.gov.cn/xwzx_69/xydt/202109/t20210928_263517.html"
+      },
+      {
+        "title": "巴塘县人民政府 · 国道 318 线沿金沙江至竹巴龙的大桥路段",
+        "url": "https://www.batang.gov.cn/gsgg1/article/272275"
+      },
+      {
+        "title": "波密县人民政府 · 2019 年县情资料中的波密至拉萨距离",
+        "url": "https://www.bomi.gov.cn/bmx/c100310/201901/a3207d5febbc4a40a5dc21a6cfd56177.shtml"
+      }
+    ]
+  },
+  "guide": {
+    "summary": "成都和拉萨的海拔相差约 3,150 米。单看大渡河谷东边的一段山坡，剖面上的高差就超过这个数。",
+    "sections": [
+      {
+        "title": "出平原，进深谷",
+        "sectionId": "basin-rim",
+        "body": "从成都往康定看，剖面开头约 40 千米，地面只起伏了 25 米。再往西到了盆地边上的山里，剖面却在短短 12.3 千米间，从海拔 4,730 米的山脊落到大渡河谷附近的 1,400 米。"
+      },
+      {
+        "title": "山岭隔开三条江",
+        "sectionId": "parallel-valleys",
+        "body": "横断山的山岭和河流大致沿南北方向延伸。向西横穿，过了金沙江、澜沧江，又见怒江。后两处谷地的低点只差 69 米，中间却隔着海拔超过 5,400 米的高山。"
+      },
+      {
+        "title": "高处也有平地",
+        "sectionId": "lhasa-valley",
+        "body": "拉萨河谷的地面比前面几条大江的谷底高得多，城里却有大片平地。剖面到拉萨之前的最后 20 千米，最高和最低的样点只差 89 米。高原上，深峡谷和宽阔的河谷平原相隔并不遥远。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "chengdu",
+        "prompt": "成都平原靠近四川盆地的哪一侧？"
+      },
+      {
+        "id": "zhubalong",
+        "prompt": "从竹巴龙向西，越过金沙江边的山岭，还会遇到哪两条大江？"
+      },
+      {
+        "id": "lhasa",
+        "prompt": "沿拉萨河往下游，最后会汇进哪条大江？"
+      }
+    ]
+  },
+  "group": "landforms",
+  "region": "china",
+  "keywords": [
+    "川藏线",
+    "川藏公路",
+    "成都",
+    "康定",
+    "理塘",
+    "竹巴龙",
+    "波密",
+    "拉萨",
+    "横断山脉",
+    "金沙江",
+    "河谷",
+    "地形剖面",
+    "海拔",
+    "高差"
+  ],
+  "aliases": {
+    "basin-rim": [
+      "成都平原",
+      "四川盆地西缘",
+      "冲积扇",
+      "康定",
+      "大渡河谷",
+      "地形剖面"
+    ],
+    "parallel-valleys": [
+      "横断山脉",
+      "平行岭谷",
+      "河流下切",
+      "三江并流",
+      "雅砻江",
+      "金沙江",
+      "澜沧江",
+      "怒江"
+    ],
+    "measure-valley": [
+      "竹巴龙",
+      "谷深",
+      "地形起伏",
+      "相对高度",
+      "海拔",
+      "山脊",
+      "谷底",
+      "比较尺度"
+    ],
+    "yarlung-bend": [
+      "雅鲁藏布大峡谷",
+      "雅鲁藏布江大拐弯",
+      "南迦巴瓦峰",
+      "帕隆藏布",
+      "波密"
+    ],
+    "lhasa-valley": [
+      "拉萨河谷",
+      "拉萨河",
+      "青藏高原",
+      "河谷平原"
+    ],
+    "mountain-roads": [
+      "川藏线",
+      "川藏公路",
+      "川藏南线",
+      "318 国道",
+      "G318",
+      "二郎山隧道",
+      "雅康高速",
+      "实际爬升",
+      "金沙江大桥"
+    ]
+  },
+  "coverId": "yarlung-bend",
+  "relatedTopicIds": [
+    "china-terrain",
+    "china-rivers",
+    "landform-processes"
+  ],
+  "layers": [
+    "terrain",
+    "borders",
+    "provinces",
+    "rivers",
+    "lakes"
+  ],
+  "geometryNote": "城市和聚落只标定位点。成都和拉萨采用 Natural Earth 城市点，其余取本站川藏剖面样点。河流和地形为概化资料。剖面沿六点间的球面弧线取样，不表示公路走向或行车海拔。",
+  "places": [
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "englishName": "Chengdu",
+      "aliases": [
+        "成都市",
+        "成都平原"
+      ],
+      "category": "human",
+      "cityId": "city-ne-1159151533",
+      "cityCountry": "China",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "四川盆地西部，成都平原上。",
+      "summary": "成都平原的西面靠着青藏高原东缘的山地。朝康定的方向切一条剖面，开头 40 千米的地面起伏只有几十米。",
+      "formation": "岷江等河流把山中的沙石带到山口，水流分散，沙石沉积下来。几片扇形的堆积地连在一起，构成了开阔的成都平原。",
+      "sections": [
+        [
+          "哪一段最平",
+          "剖面从成都市区海拔约 500 米的地方起步。前 40 千米，最低的样点为 490 米，最高的也只有 515 米。"
+        ],
+        [
+          "从平原走向高山",
+          "往西走，盆地边缘的山地比平原高出几千米。剖面在大渡河谷东侧已经升到 4,730 米，比拉萨河谷的样点还高。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在地区",
+          "四川省"
+        ],
+        [
+          "剖面样点海拔",
+          "500 米"
+        ],
+        [
+          "所在平原",
+          "成都平原"
+        ]
+      ],
+      "relatedIds": [
+        "sichuan-basin",
+        "sichuan",
+        "kangding"
+      ],
+      "tags": [
+        "四川省",
+        "成都平原",
+        "岷江",
+        "冲积扇",
+        "四川盆地"
+      ],
+      "questions": [
+        "岷江等河流带出山的沙石，为什么会在山口堆积？",
+        "只看成都和拉萨的海拔，沿途哪些大起伏会被漏掉？"
+      ],
+      "sources": [
+        {
+          "title": "四川省生态环境厅 · 成都平原的冲积扇与地貌",
+          "url": "https://sthjt.sc.gov.cn/sthjt/c104183/2022/9/21/8b555493b0db4411b734cc78785c349d/files/%E5%BC%95%E5%A4%A7%E6%B5%8E%E5%B2%B7%E5%B7%A5%E7%A8%8B%E5%8F%97%E6%B0%B4%E5%8C%BA%E6%B0%B4%E6%B1%A1%E6%9F%93%E9%98%B2%E6%B2%BB%E8%A7%84%E5%88%92%EF%BC%882020-2050%E5%B9%B4%EF%BC%89-20230227145321853.pdf#page=6"
+        },
+        {
+          "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+          "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+        },
+        {
+          "title": "Copernicus DEM · GLO-90 地表高程",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license": "Copernicus GLO-90",
+          "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+        }
+      ]
+    },
+    {
+      "id": "kangding",
+      "name": "康定",
+      "englishName": "Kangding",
+      "aliases": [
+        "康定市",
+        "康定河谷",
+        "打箭炉"
+      ],
+      "category": "human",
+      "coordinates": [
+        101.963,
+        30.052
+      ],
+      "geometryNote": "取本站川藏示例中的康定参考点。只标示地形取样位置，不绘制城镇边界。",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "四川省甘孜藏族自治州，折多河与雅拉河交汇的山间谷地。",
+      "summary": "从成都向西看，剖面跨过大渡河谷，又翻过山岭，到康定附近时，地面再一次降到了谷地。",
+      "formation": "折多河、雅拉河沿山谷流到康定，两条河在老城一带相会。两边的坡地向上伸展，河边可供房屋和街道落脚的平地集中在狭长的谷底。",
+      "sections": [
+        [
+          "谷底也有两千多米高",
+          "康定参考点的地表高程是 2,556 米。从这里沿剖面向西看 5 千米，最高样点比这里高出 1,400 米。"
+        ],
+        [
+          "西去还有一道深谷",
+          "从康定往理塘的剖面先爬上高地，又降进雅砻江谷。两地之间的起伏远比起点和终点的海拔差复杂。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在地区",
+          "四川省"
+        ],
+        [
+          "剖面样点海拔",
+          "2,556 米"
+        ],
+        [
+          "沿剖面距成都",
+          "213.4 千米"
+        ]
+      ],
+      "relatedIds": [
+        "chengdu",
+        "litang",
+        "sichuan"
+      ],
+      "tags": [
+        "四川省",
+        "横断山",
+        "折多河",
+        "雅拉河",
+        "川藏线"
+      ],
+      "questions": [
+        "康定老城附近有哪两条河相会？",
+        "往西再走，理塘与康定之间还有哪一条大河？"
+      ],
+      "sources": [
+        {
+          "title": "康定市人民政府 · 康定城的两河交汇处",
+          "url": "https://www.kangding.gov.cn/kdkdjj/article/107015"
+        },
+        {
+          "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+          "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+        },
+        {
+          "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+          "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+        },
+        {
+          "title": "Copernicus DEM · GLO-90 地表高程",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license": "Copernicus GLO-90",
+          "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+        }
+      ]
+    },
+    {
+      "id": "litang",
+      "name": "理塘",
+      "englishName": "Litang",
+      "aliases": [
+        "理塘县",
+        "理塘高原",
+        "高城镇"
+      ],
+      "category": "human",
+      "coordinates": [
+        100.269,
+        29.997
+      ],
+      "geometryNote": "取本站川藏示例中的理塘参考点。只标示地形取样位置，不绘制城镇边界。",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "四川省甘孜藏族自治州西南部，雅砻江与金沙江之间的高地。",
+      "summary": "理塘县城所在的高城镇，海拔在四千米上下。再向西去金沙江，途中还要遇到高出这里一千多米的山地。",
+      "formation": "雅砻江和金沙江向南流，深切进横断山区。夹在两条河之间的高地上，沿途既有陡峭的山脊，也保留着起伏较小的地段。",
+      "sections": [
+        [
+          "同一个地名，两处高度",
+          "理塘县政府公布的高城镇海拔约 4,014 米，剖面在理塘参考点读到 3,960 米。城镇占有一片地方，选点不同，地表高程就会有差别。"
+        ],
+        [
+          "先升再降",
+          "从理塘到竹巴龙，沿剖面的间距约 124 千米。中间最高的样点为 5,720 米，最后降到金沙江边的 2,470 米。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在地区",
+          "四川省"
+        ],
+        [
+          "剖面样点海拔",
+          "3,960 米"
+        ],
+        [
+          "沿剖面距成都",
+          "376.6 千米"
+        ]
+      ],
+      "relatedIds": [
+        "kangding",
+        "zhubalong",
+        "tibetan-plateau"
+      ],
+      "tags": [
+        "四川省",
+        "高城镇",
+        "横断山",
+        "金沙江",
+        "海拔"
+      ],
+      "questions": [
+        "为什么县城海拔与剖面样点的读数会有差别？",
+        "理塘到竹巴龙的剖面上，最高点离哪一端更近？"
+      ],
+      "sources": [
+        {
+          "title": "理塘县人民政府 · 高城镇的位置与海拔",
+          "url": "https://www.gzlt.gov.cn/ltgk/article/146825"
+        },
+        {
+          "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+          "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+        },
+        {
+          "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+          "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+        },
+        {
+          "title": "Copernicus DEM · GLO-90 地表高程",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license": "Copernicus GLO-90",
+          "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+        }
+      ]
+    },
+    {
+      "id": "zhubalong",
+      "name": "竹巴龙",
+      "englishName": "Zhubalong",
+      "aliases": [
+        "竹巴龙乡",
+        "竹巴龙金沙江河谷"
+      ],
+      "category": "human",
+      "coordinates": [
+        99.010706,
+        29.771517
+      ],
+      "geometryNote": "取本站川藏示例中的竹巴龙参考点。坐标据金沙江上段调查的第 12 号站位换算，标示河漫滩江段附近。",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "四川省巴塘县，金沙江畔，川藏公路过江处附近。",
+      "summary": "在竹巴龙的金沙江边，地表模型给出的海拔是 2,470 米。沿剖面向东 5 千米之内，山地就比这个低点高出一千七百多米。",
+      "formation": "金沙江在这里沿横断山间的谷地向下游流去。陡峭的山坡之间，河岸也有较缓的河漫滩。调查人员在这样的江段选取了采样站位。",
+      "sections": [
+        [
+          "落到同一个坐标",
+          "一次金沙江上段大型底栖动物调查，把竹巴龙乡列为第 12 号站位，记录海拔 2,476 米。卫星地表模型在最近的格点读到 2,470 米，相差 6 米。"
+        ],
+        [
+          "从河滩量到山脊",
+          "从这个点沿剖面向东，只看 5 千米，最高样点为 4,186 米。扩大到 20 千米，最高样点达到 5,091 米。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在地区",
+          "四川省"
+        ],
+        [
+          "剖面样点海拔",
+          "2,470 米"
+        ],
+        [
+          "沿剖面距成都",
+          "500.5 千米"
+        ]
+      ],
+      "relatedIds": [
+        "litang",
+        "yangtze",
+        "mekong"
+      ],
+      "tags": [
+        "四川省",
+        "金沙江",
+        "河漫滩",
+        "巴塘",
+        "竹巴龙乡"
+      ],
+      "questions": [
+        "从河边量起，东侧 5 千米内最高点高了多少？",
+        "山脊换到更远的一道，量出的高差会怎样变？"
+      ],
+      "sources": [
+        {
+          "title": "《湖泊科学》· 金沙江上段调查，附表一第 12 号竹巴龙乡站位",
+          "url": "https://jlakes.alljournals.cn/hpkx/article/pdf/20240420#page=13"
+        },
+        {
+          "title": "巴塘县人民政府 · 国道 318 线沿金沙江至竹巴龙的大桥路段",
+          "url": "https://www.batang.gov.cn/gsgg1/article/272275"
+        },
+        {
+          "title": "昌都市人民政府 · 藏东三条大江的流向与河谷",
+          "url": "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml"
+        },
+        {
+          "title": "Copernicus DEM · GLO-90 地表高程",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license": "Copernicus GLO-90",
+          "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+        }
+      ]
+    },
+    {
+      "id": "bomi",
+      "name": "波密",
+      "englishName": "Bomi",
+      "aliases": [
+        "波密县",
+        "扎木镇",
+        "帕隆藏布河谷"
+      ],
+      "category": "human",
+      "coordinates": [
+        95.768,
+        29.86
+      ],
+      "geometryNote": "取本站川藏示例中的波密参考点。只标示地形取样位置，不绘制城镇边界。",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "西藏自治区林芝市，帕隆藏布河谷的扎木镇一带。",
+      "summary": "帕隆藏布沿峡谷向西流，到了扎木一带，谷底稍微宽了些。波密县城就在这段河谷里。",
+      "formation": "山间的河谷有宽有窄，帕隆藏布的部分河段还受断裂走向影响。通麦以下，河流穿过陡峭的峡谷，汇入雅鲁藏布江。",
+      "sections": [
+        [
+          "近处的山坡",
+          "波密县城海拔约 2,720 米，剖面样点为 2,728 米。沿剖面往东 5 千米以内，就有高度超过 4,100 米的山坡。"
+        ],
+        [
+          "向西去拉萨",
+          "波密和拉萨两处参考点的球面距离约 450 千米。直接连线会切过雅鲁藏布江大拐弯附近的高山和深谷，公路要绕行得远。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在地区",
+          "西藏自治区"
+        ],
+        [
+          "剖面样点海拔",
+          "2,728 米"
+        ],
+        [
+          "沿剖面距成都",
+          "813.5 千米"
+        ]
+      ],
+      "relatedIds": [
+        "brahmaputra",
+        "himalayas",
+        "lhasa"
+      ],
+      "tags": [
+        "西藏自治区",
+        "帕隆藏布",
+        "林芝",
+        "扎木镇",
+        "高山峡谷"
+      ],
+      "questions": [
+        "帕隆藏布是哪一条大江的支流？",
+        "穿过山地的剖面为什么比公路短？"
+      ],
+      "sources": [
+        {
+          "title": "中国科学院地理科学与资源研究所 · 帕隆藏布峡谷",
+          "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692345.html"
+        },
+        {
+          "title": "波密县人民政府 · 帕隆藏布河谷与扎木镇",
+          "url": "https://bomi.gov.cn/bmx/zjbm/201901/bdf119867ed94fd9ab8b58edb6d58aee.shtml"
+        },
+        {
+          "title": "波密县人民政府 · 2019 年县情资料中的波密至拉萨距离",
+          "url": "https://www.bomi.gov.cn/bmx/c100310/201901/a3207d5febbc4a40a5dc21a6cfd56177.shtml"
+        },
+        {
+          "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+          "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+        },
+        {
+          "title": "Copernicus DEM · GLO-90 地表高程",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license": "Copernicus GLO-90",
+          "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+        }
+      ]
+    },
+    {
+      "id": "lhasa",
+      "name": "拉萨",
+      "englishName": "Lhasa",
+      "aliases": [
+        "拉萨市",
+        "拉萨河谷"
+      ],
+      "category": "human",
+      "cityId": "city-ne-1159150879",
+      "cityCountry": "China",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "西藏自治区，拉萨河谷的平原上。",
+      "summary": "高原上的拉萨，城区海拔在 3,650 米左右。沿河谷向东的一段剖面，20 千米内的地表起伏却不到一百米。",
+      "formation": "拉萨河在山地间弯曲流淌，河边分布着冲积平地。城市沿着宽阔的谷底展开，到了两侧山坡前，平地就收窄下来。",
+      "sections": [
+        [
+          "山间的城市",
+          "从卫星影像上看，河谷里有成片的建筑和植被，周围的山地则显得崎岖。拉萨河是雅鲁藏布江的支流。"
+        ],
+        [
+          "高海拔，低起伏",
+          "剖面在城区附近结束，最后一个样点为 3,649 米。往东量约 20 千米，最高的样点为 3,738 米。从这里继续东去，地形又会迅速升高。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在地区",
+          "西藏自治区"
+        ],
+        [
+          "剖面样点海拔",
+          "3,649 米"
+        ],
+        [
+          "沿剖面距成都",
+          "1,263.0 千米"
+        ],
+        [
+          "取样位置",
+          "拉萨河谷，城市定位点东侧约 1.7 千米"
+        ]
+      ],
+      "relatedIds": [
+        "xizang",
+        "brahmaputra",
+        "bomi"
+      ],
+      "tags": [
+        "西藏自治区",
+        "青藏高原",
+        "拉萨河",
+        "河谷平原"
+      ],
+      "questions": [
+        "为什么海拔高的地方也有一片平地？",
+        "拉萨河流出城市以后，河水最终会汇入哪条大江？"
+      ],
+      "sources": [
+        {
+          "title": "拉萨市生态环境局 · 拉萨河河谷平原与山地",
+          "url": "https://sthjj.lasa.gov.cn/sthjj/xxgknb/202001/662e893fb62e46e691a9698104a86256/files/18d56241f07a43b1b02121b3149afd4c.pdf#page=7"
+        },
+        {
+          "title": "NASA 地球观测站 · 2005 年拉萨河谷的立体影像",
+          "url": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/"
+        },
+        {
+          "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布江从东流到南流",
+          "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html"
+        },
+        {
+          "title": "Copernicus DEM · GLO-90 地表高程",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "license": "Copernicus GLO-90",
+          "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "四川省生态环境厅 · 成都平原的冲积扇与地貌",
+      "url": "https://sthjt.sc.gov.cn/sthjt/c104183/2022/9/21/8b555493b0db4411b734cc78785c349d/files/%E5%BC%95%E5%A4%A7%E6%B5%8E%E5%B2%B7%E5%B7%A5%E7%A8%8B%E5%8F%97%E6%B0%B4%E5%8C%BA%E6%B0%B4%E6%B1%A1%E6%9F%93%E9%98%B2%E6%B2%BB%E8%A7%84%E5%88%92%EF%BC%882020-2050%E5%B9%B4%EF%BC%89-20230227145321853.pdf#page=6"
+    },
+    {
+      "title": "康定市人民政府 · 康定城的两河交汇处",
+      "url": "https://www.kangding.gov.cn/kdkdjj/article/107015"
+    },
+    {
+      "title": "理塘县人民政府 · 高城镇的位置与海拔",
+      "url": "https://www.gzlt.gov.cn/ltgk/article/146825"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+    },
+    {
+      "title": "昌都市人民政府 · 藏东三条大江的流向与河谷",
+      "url": "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml"
+    },
+    {
+      "title": "《地貌学》· 青藏高原东部地貌演化与河流下切",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0169555X22003713"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所 · 帕隆藏布峡谷",
+      "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692345.html"
+    },
+    {
+      "title": "波密县人民政府 · 帕隆藏布河谷与扎木镇",
+      "url": "https://bomi.gov.cn/bmx/zjbm/201901/bdf119867ed94fd9ab8b58edb6d58aee.shtml"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布大峡谷",
+      "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692352.html"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布江从东流到南流",
+      "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html"
+    },
+    {
+      "title": "NASA 地球观测站 · 2004 年雅鲁藏布江峡谷的立体影像",
+      "url": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/"
+    },
+    {
+      "title": "NASA 地球观测站 · 2005 年拉萨河谷的立体影像",
+      "url": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/"
+    },
+    {
+      "title": "拉萨市生态环境局 · 拉萨河河谷平原与山地",
+      "url": "https://sthjj.lasa.gov.cn/sthjj/xxgknb/202001/662e893fb62e46e691a9698104a86256/files/18d56241f07a43b1b02121b3149afd4c.pdf#page=7"
+    },
+    {
+      "title": "西藏自治区文化和旅游厅 · 二郎山的老路与两条隧道",
+      "url": "https://wlt.xizang.gov.cn/xwzx_69/xydt/202109/t20210928_263517.html"
+    },
+    {
+      "title": "巴塘县人民政府 · 国道 318 线沿金沙江至竹巴龙的大桥路段",
+      "url": "https://www.batang.gov.cn/gsgg1/article/272275"
+    },
+    {
+      "title": "波密县人民政府 · 2019 年县情资料中的波密至拉萨距离",
+      "url": "https://www.bomi.gov.cn/bmx/c100310/201901/a3207d5febbc4a40a5dc21a6cfd56177.shtml"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "从太平洋到安第斯，震源有多深？",
+  "lead": "2025 年，从智利北部外海到安第斯山一带，下面这份目录收录了 258 次地震。震级最大的一次，震源也最深吗？",
+  "finding": "纳斯卡板块从秘鲁—智利海沟向东斜插到南美洲板块之下。浅处的地震可能发生在两块板块的接触面上，也可能发生在上方地壳中。到了大陆下方一两百千米深处，沉入地幔的纳斯卡板块内部仍会发生地震。",
+  "caution": "这些震源散布在一条向东倾斜的带内。每个点只记录一次地震破裂开始的位置，连起这些点画不出板块的精确边界。",
+  "projection": "上图的震中是震源在地表的投影。下图从南向北看，把南纬 21° 至 24° 之间的震源按经度投到同一个东西向剖面，南北相距几百千米的地震也会靠在一起。两图横轴对齐，按南纬 22.5° 的比例近似换算，东西约 616 千米。深度沿用地震目录的参考面，不能从当地山顶或海底直接量起。",
+  "reading": "将西经 72° 至 66° 等分为三段，恰在分界经线上的地震归入东边一段。把每段内的震源深度从浅到深排列，取正中间的数，个数为偶数时取中间两数的平均。颜色每隔 100 千米换一次，方便在两图间追踪同一批地震。",
+  "limits": "目录中的震中和深度都由地震波记录推算。5 月 26 日和 7 月 23 日这两次地震的目录震中相距约 6 千米，水平定位误差分别约 10 千米和 7 千米，难凭这两个点分清谁更靠东。它们的震源深度却相差约 50 千米，远大于各自约 8 千米的深度误差。",
+  "uncertainty": "水平和深度误差分别取误差椭球主轴在水平面和竖直方向上的最大投影。台站资料不足时，深度可能按固定值给出，恰好 10 千米的记录尤其值得留意。震级标准误差只反映所用震级测定方法下的不确定性。",
+  "magnitudes": "mb 是短周期体波震级，mwr 和 mww 都是矩震级，前者用区域波形求得，后者用 W 相波形求得。各方法对同一次地震给出的数值可能不同。这里只按目录选定的震级筛选。小震可能漏记，不能用这些点推断下一次地震的时间、地点和震级。",
+  "processing": "从 USGS 的 ANSS 综合地震目录（ComCat）提取 2025 年全年（UTC）、南纬 21°–24°、西经 72°–66°、目录震级至少 4.0、类别为地震且已复核的全部 258 条记录。定位和震级来源均为美国地质调查局。保留发震时间、事件编号、经纬度、深度、震级及类型、水平与深度误差和震级误差。底图截取 NOAA ETOPO 2022 的 60 角秒高程格网，分层设色并加晕渲。",
+  "sources": [
+    {
+      "title": "美国地质调查局 · ANSS 综合地震目录（ComCat）",
+      "url": "https://doi.org/10.5066/F7MS3QZH",
+      "accessedAt": "2026-12-26",
+      "license": "USGS 自行制作的数据在美国属于公有领域，仅取定位和震级来源均为 us 的事件",
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "inputUrl": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-12-31T23:59:59.999&minlatitude=-24&maxlatitude=-21&minlongitude=-72&maxlongitude=-66&minmagnitude=4&eventtype=earthquake&reviewstatus=reviewed&orderby=time-asc",
+      "credit": "U.S. Geological Survey (2017). Advanced National Seismic System (ANSS) Comprehensive Catalog. U.S. Geological Survey. https://doi.org/10.5066/F7MS3QZH. 2025, 21°–24° S, 72°–66° W, M ≥ 4.0, accessed 2026-12-26."
+    },
+    {
+      "title": "USGS · 地震目录的深度、定位和误差字段",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php"
+    },
+    {
+      "title": "USGS · 震级的测定方法",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/magnitude-types"
+    },
+    {
+      "title": "USGS · 南美洲及纳斯卡板块的地震构造",
+      "url": "https://pubs.usgs.gov/of/2015/1031/e/"
+    },
+    {
+      "title": "USGS · 能否预测下一次地震？",
+      "url": "https://www.usgs.gov/faqs/can-you-predict-earthquakes"
+    },
+    {
+      "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+      "url": "https://doi.org/10.25921/fd45-gt74",
+      "version": "ETOPO 2022 v1，60 角秒表面高程",
+      "accessedAt": "2026-12-26",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputUrl": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+      "credit": "NOAA National Centers for Environmental Information (2022). ETOPO 2022 15 Arc-Second Global Relief Model. NOAA National Centers for Environmental Information. https://doi.org/10.25921/fd45-gt74. 60 arc-second surface elevation subset, accessed 2026-12-26."
+    }
+  ],
+  "inputs": {
+    "data/raw/quake-depth/andes-2025.csv": "f0e6da69ed08c3e18cf7fdd9caf930fee927af1d840fe45bd666b4c36aebd260",
+    "data/raw/etopo/ETOPO_2022_v1_60s_N90W180_surface.tif": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e"
+  },
+  "outputs": {
+    "src/components/reading-labs/QuakeDepthData.json": "f3792b19305d9ca167665259def51fc520632cc4b8098759c119a4292590baef",
+    "src/components/reading-labs/QuakeDepthRelief.webp": "705ecf3b0f0579856971c532f1b98f7970de99d9990f7123116113fa4581ac6e"
+  }
+}

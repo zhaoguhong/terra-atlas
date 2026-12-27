@@ -1,0 +1,74 @@
+[
+  {
+    "id": "atlantic-winter",
+    "coverage": [
+      "weather-climate",
+      "world-regions-countries"
+    ]
+  },
+  {
+    "id": "japan-arc",
+    "coverage": [
+      "land-sea-continent",
+      "world-regions-countries",
+      "environment-disasters"
+    ]
+  },
+  {
+    "id": "australia-coast",
+    "coverage": [
+      "population-settlement",
+      "world-regions-countries"
+    ]
+  },
+  {
+    "id": "nile-desert",
+    "coverage": [
+      "landforms-water",
+      "world-regions-countries"
+    ]
+  },
+  {
+    "id": "atacama-coast",
+    "coverage": [
+      "weather-climate",
+      "world-regions-countries"
+    ]
+  },
+  {
+    "id": "sea-level",
+    "coverage": [
+      "landforms-water",
+      "environment-disasters"
+    ]
+  },
+  {
+    "id": "china-seasons",
+    "coverage": [
+      "weather-climate",
+      "china-natural-patterns"
+    ]
+  },
+  {
+    "id": "sahara-amazon",
+    "coverage": [
+      "weather-climate",
+      "world-regions-countries"
+    ]
+  },
+  {
+    "id": "mountain-rain",
+    "coverage": [
+      "weather-climate",
+      "landforms-water",
+      "world-regions-countries"
+    ]
+  },
+  {
+    "id": "sichuan-tibet",
+    "coverage": [
+      "landforms-water",
+      "china-natural-patterns"
+    ]
+  }
+]

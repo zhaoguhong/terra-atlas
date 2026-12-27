@@ -1,16 +1,18 @@
 import {withPlaceNotes} from '../lib/place-notes'
+import type {PlaceGroup} from '../lib/place-groups'
 import {outsideMercator} from '../lib/geo'
 import PlaceNote from './PlaceNote'
 import ShapeComparison from './ShapeComparison'
 import {RiverTraceEntry} from './DiscoveryQuestions'
+import {PlaceStoryLinks} from './ReadingConnections'
 import SichuanComparison from './SichuanComparison'
-import {useLayoutEffect,useRef} from 'react'
+import {use,useLayoutEffect,useRef} from 'react'
 import {ArrowLeft,ArrowLeftRight,ArrowRight,Bookmark,BookOpen,ChevronDown,CloudSun,Layers,LocateFixed,MapPin,Share2,X} from 'lucide-react'
 import climateNotes from '../data/climate-notes.json'
 import featureBindings from '../data/feature-bindings.json'
 import climateLegend from '../../public/data/climate-legend.json'
 import {categoryInfo,cardsById} from '../lib/catalog'
-import {gridIndex,climateForCard,climateReferenceNote,isPeakLocation,useLocalJson,type Grid} from '../lib/learning'
+import {gridIndex,climateForCard,climateReferenceNote,monthlyUnavailable,isPeakLocation,useLocalJson,type Grid} from '../lib/learning'
 import type {ClimateNote,ClimateSeries,Selection,LayerState,MapObservation} from '../types'
 import ReadingFigure from './ReadingFigure'
 import {topics} from '../lib/topics'
@@ -19,17 +21,19 @@ import CountryContext from './CountryContext'
 import MobileSheetHandle from './MobileSheetHandle'
 import {useLandscapeLayout,useMobileLayout} from '../lib/mobile-layout'
 import {useReadingPosition} from '../lib/reading-position'
+import {useMapStoryReturn} from './useMapStoryReturn'
 import {selectionRepresentation,representationLabels} from '../lib/geometry-presentation'
 import TransportDetails from './TransportDetails'
 import './MapExtent.css'
 
-export default function KnowledgePanel({selection,favorite,note,onNote,countryId,sheet,onSheet,onClose,onFavorite,onLocate,onShare,onCompare,onFindClimate,onPick,onRelations,layers,onObserve,onClimate,onReadTopic,embedded=false}:{
+export default function KnowledgePanel({selection,group,favorite,note,onNote,countryId,sheet,onSheet,onClose,onFavorite,onLocate,onShare,onCompare,onFindClimate,onPick,onRelations,layers,onObserve,onClimate,onReadTopic,embedded=false}:{
+  group:Promise<PlaceGroup>|undefined;
   selection:Selection;favorite:boolean;note:string;onNote:(note:string)=>void;countryId:string|null;sheet:'peek'|'half'|'full';onSheet:(s:'peek'|'half'|'full')=>void;
   onClose:()=>void;onFavorite:()=>void;onLocate:()=>void;onShare:()=>void;onCompare:()=>void;onFindClimate:(id:string)=>void;onPick:(id:string)=>void;onRelations:(ids:string[])=>void;
   layers:LayerState;onObserve:(observation:MapObservation)=>void;onClimate:(code:string)=>void;onReadTopic?:(id:string)=>void;
   embedded?:boolean;
 }){
-  const card=withPlaceNotes(selection.card)
+  const card=withPlaceNotes(selection.card,group&&use(group))
   const monthly=useLocalJson<ClimateSeries>('data/learning-climate.json')
   const climate=climateForCard(monthly.data,card)
   const climateNote=climate&&climateReferenceNote(card,climate)
@@ -59,6 +63,7 @@ export default function KnowledgePanel({selection,favorite,note,onNote,countryId
   useLayoutEffect(()=>{
     if(scrollRef.current)scrollRef.current.scrollTop=0
   },[card.id,selection.subtype])
+  useMapStoryReturn(scrollRef,embedded?null:`place:${card.id}:${selection.subtype||''}`)
   useReadingPosition(scrollRef,embedded?null:`${card.id}:${selection.subtype||''}`)
   const coreExplanation=<>
       <section className="reading-section"><h3><LocateFixed size={14}/>它在哪里</h3><p>{card.location}</p></section>
@@ -90,6 +95,7 @@ export default function KnowledgePanel({selection,favorite,note,onNote,countryId
       <div className="card-actions"><button className="favorite-button" aria-pressed={favorite} onClick={onFavorite}><Bookmark size={14} fill={favorite?'currentColor':'none'}/>{favorite?'已收藏':'收藏地点'}</button><button onClick={onLocate}><LocateFixed size={14}/>定位</button><button aria-label="加入两地对比" onClick={onCompare}><ArrowLeftRight size={14}/>对比</button><button aria-label="分享这个地点" onClick={onShare}><Share2 size={15}/></button></div>
       {card.mediaIds?.[0]&&<ReadingFigure id={card.mediaIds[0]} compact/>}
       {onReadTopic&&<section className="card-topic-reading" aria-label="相关图文专题">{topics.filter(topic=>card.readingTopicIds?.includes(topic.id)||topic.stops.includes(card.id)).slice(0,3).map(topic=><button key={topic.id} onClick={()=>onReadTopic(topic.id)}><BookOpen size={14}/>{topic.title}<ArrowRight size={13}/></button>)}</section>}
+      <PlaceStoryLinks id={card.id}/>
       <dl className="facts">{card.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
       {!mobileLayout&&coreExplanation}
       <details className="place-expanded-details"><summary>展开地点介绍</summary>
@@ -97,6 +103,7 @@ export default function KnowledgePanel({selection,favorite,note,onNote,countryId
       {mobileLayout&&coreExplanation}
       {card.sections?.map((s,i)=><section key={i} className="reading-section"><h3>{s.title}</h3><p>{s.body}</p></section>)}
       {card.category!=='climate'&&<section className="reading-section" data-testid="card-climate"><h3><CloudSun size={14}/>定位点的长期气候</h3>{classification?<><button className="probe-climate" onClick={()=>onClimate(classification.code)}><i style={{background:classification.color}}/><span><strong>{classification.code} · {classification.name}</strong><small>查看气候特征与成因</small></span><ArrowRight size={15}/></button>{coordinateDetail&&<details className="climate-method"><summary>季节与温湿特点</summary><p>{coordinateDetail.seasons}</p></details>}</>:<p>{grid.error||(!grid.data?'正在读取分类格网…':'定位点所在格网暂无气候分类（海洋或无资料格网）。')}</p>}<p className="data-caption">Beck V3 · 1991–2020 · 0.5° 格网（对应定位点所在网格）。{isPeakLocation(card.id)&&'同一格网可能包含山谷和高峰，分类只反映这一带的气候，不能代表峰顶。'}</p>{grid.error&&<button className="text-button" onClick={grid.retry}>重试气候分类</button>}</section>}
+      {monthlyUnavailable(monthly.data,card)&&<p className="data-caption">这个定位点所在的半度格网缺少完整的气候资料，无法绘制当地的月气温与降水图。</p>}
       {climate&&<section className="reading-section"><h3>月气候参考 · {climate.name}</h3>{climateNote&&<p className="data-caption">{climateNote}</p>}<ClimateChart place={climate}/><button className="secondary-button" onClick={()=>onFindClimate(climate.id)}>找相近纬度的地方</button></section>}
       {countryId&&<CountryContext countryId={countryId}/>} 
       <section className="reading-section connections"><h3><Layers size={15}/>看看它们的联系</h3>{card.connections.map((c,i)=><p key={i}><span>{String(i+1).padStart(2,'0')}</span>{c}</p>)}{!!related.length&&<button className="secondary-button" onClick={()=>onRelations([card.id,...related])}>在地图上看这些联系 <Layers size={14}/></button>}</section>

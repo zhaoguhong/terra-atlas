@@ -62,7 +62,13 @@ def sha(path: Path, algorithm='sha256'):
 
 
 def write(path, obj):
-    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
+    raw = (json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n').encode()
+    if path.suffix == '.gz':
+        with path.open('wb') as stream, gzip.GzipFile(filename='', mode='wb', fileobj=stream, compresslevel=9, mtime=0) as packed:
+            packed.write(raw)
+        assert gzip.decompress(path.read_bytes()) == raw
+    else:
+        path.write_bytes(raw)
 
 
 def acquire(filename, url):
@@ -84,7 +90,15 @@ def record(source, inputs, outputs, validation):
     source['inputs'] = [{'path': str(p.relative_to(ROOT)), 'bytes': p.stat().st_size, 'sha256': sha(p)} for p in inputs]
     previous = next((s for s in manifest['sources'] if s['id'] == source['id']), None)
     source['retrievedAt'] = previous['retrievedAt'] if previous and previous.get('inputs') == source['inputs'] and previous.get('version') == source.get('version') else NOW()
-    source['outputs'] = [{'path': str(p.relative_to(ROOT)), 'bytes': p.stat().st_size, 'sha256': sha(p), **({'published': False, 'encoding': 'gzip', 'decodedSha256': hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest(), 'decodedBytes': len(gzip.decompress(p.read_bytes()))} if p == RESEARCH / 'learning-population.geojson.gz' else {})} for p in outputs]
+    source['outputs'] = []
+    for path in outputs:
+        artifact = {'path': str(path.relative_to(ROOT)), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+        if path.suffix == '.gz':
+            raw = gzip.decompress(path.read_bytes())
+            artifact.update(encoding='gzip', decodedSha256=hashlib.sha256(raw).hexdigest(), decodedBytes=len(raw))
+        if path.parent == RESEARCH:
+            artifact['published'] = False
+        source['outputs'].append(artifact)
     if previous:
         manifest['sources'][manifest['sources'].index(previous)] = source
     else:
@@ -157,7 +171,7 @@ def build_languages():
         p = {'id': 'language-' + r['id'], 'glottocode': r['id'], 'name': LANG_ZH.get(r['name'], r['name']), 'nameEn': r['name'], 'iso6393': r['iso639P3code'] or None, 'familyId': fid, 'family': f['name'], 'familyEn': f['nameEn'], 'color': f['color'], 'macroarea': macroareas.get(r['id'], ''), 'countryCodes': r['country_ids'].split() if r['country_ids'] else [], 'sourceId': 'glottolog-5.3', 'kind': 'language', 'level': 'language'}
         features.append({'type': 'Feature', 'id': p['id'], 'geometry': {'type': 'Point', 'coordinates': coords}, 'properties': p})
     note = '语言点是Glottolog所记录的地理参考位置，包含濒危或已消亡语言；不表示使用人口、官方地位、连续使用区或精确边界。仅language层级，未混入dialect或family。'
-    out = PUBLIC / 'learning-languages.geojson'
+    out = PUBLIC / 'learning-languages.geojson.gz'
     legend = PUBLIC / 'learning-language-families.json'
     write(out, {'type': 'FeatureCollection', 'sourceId': 'glottolog-5.3', 'version': '5.3', 'note': note, 'features': features})
     write(legend, {'sourceId': 'glottolog-5.3', 'version': '5.3', 'note': note, 'families': families})
@@ -257,7 +271,7 @@ def build_climate():
             valid &= np.all(np.isfinite(cube[i]) & (cube[i] != source.nodata), axis=0)
         legend = {row['value']: row['code'] for row in json.loads((PUBLIC / 'climate-legend.json').read_text())
                   if row['presentAtResolution']}
-        reviewed = sites['additionalChinaCentres'] + list(sites['climateExamples'].values())
+        reviewed = sites['additionalChinaCentres'] + list(sites['climateExamples'].values()) + list(sites['fieldCities'].values())
         capital_ids = {cid for cid,city in cities.items() if city['capital']}
         missing = []
         for city_id in reviewed + sorted(capital_ids - set(city_links.values())):
@@ -274,6 +288,16 @@ def build_climate():
         # Geography cards are opt-in. A new card is never sampled implicitly
         # from its category, its main feature or another card's point.
         cards = {card['id']:card for card in json.loads((ROOT / 'src/data/knowledge.json').read_text())}
+        for cid, city_id in sites['fieldCities'].items():
+            assert cards[cid]['cityId'] == city_id
+            assert cards[cid]['coordinates'] == cities[city_id]['center']
+        # Some coastal cells have a climate class but no complete monthly
+        # fields. Keep these separate from points we have not sampled.
+        unavailable = list(missing)
+        for cid in sites['incompleteCardIds']:
+            card = cards[cid]
+            assert not valid[sources[0].index(*card['coordinates'])]
+            unavailable.append(card.get('cityId', cid))
         card_ids = set(sites['referenceCardIds'])
         assert len(card_ids) == len(sites['referenceCardIds']) and not card_ids.intersection(city_links)
         for cid in sites['referenceCardIds']:
@@ -317,15 +341,15 @@ def build_climate():
         for s in sources: s.close()
         kg.close()
     out = PUBLIC / 'learning-climate.json'
-    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。新增地点仅采用定位点所在的有效格网。原有利马、开普敦和澳门样点沿用附近有完整数据的陆地格网，注明格心及距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
-    write(out, {'period':'1991–2020','resolution':0.5,'resolutionDegrees':0.5,'sourceId':'beck-v3-monthly-1991-2020','version':'V3, January 2026 correction','months':list(range(1,13)),'units':{'temperature':'°C','precipitation':'mm/month'},'note':note,'places':places})
+    note = '1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。新增地点仅采用定位点所在的有效格网。对已核实缺测的沿海和岛屿定位点，不以其他地区的数据代替。原有利马、开普敦和澳门样点沿用附近有完整数据的陆地格网，注明格心及距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。'
+    write(out, {'period':'1991–2020','resolution':0.5,'resolutionDegrees':0.5,'sourceId':'beck-v3-monthly-1991-2020','version':'V3, January 2026 correction','months':list(range(1,13)),'units':{'temperature':'°C','precipitation':'mm/month'},'note':note,'unavailablePointIds':unavailable,'places':places})
     record({'id':'beck-v3-monthly-1991-2020','title':'Beck V3 1991–2020月气温与降水气候平均', 'url':'https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074','downloadUrls':[url],'version':'V3, January 2026 correction; file 61012816','archiveMd5':expected_md5,'period':'1991–2020','license':'CC BY 4.0','licenseUrl':'https://creativecommons.org/licenses/by/4.0/','attribution':'Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6','processing':note,'siteSelection':{
         'path':'scripts/monthly-climate-sites.json','sha256':sha(site_file),
         'pointSources':['natural-earth-cities','src/data/knowledge.json'],
-        'method':'保留原有城市参考点坐标及 ID。按 Natural Earth 城市点 ID 取样，增选有完整月值的首都标记点和气候示例。精选卡片仅按清单中指定 ID 的定位点取样。',
+        'method':'保留原有城市参考点坐标及 ID。按 Natural Earth 城市点 ID 取样，增选有完整月值的首都标记点、气候示例和专题中的城市。精选卡片仅按清单中指定 ID 的定位点取样。',
     },'coverage':{'places':len(places),'months':12,'citySites':len(city_links),'cardSites':len(card_ids),
         'capitalSites':len(capital_ids)-len(missing),'climateTypes':len(legend)}},[archive,mean,std],[out],
-        {'valid':True,'capitalSitesWithoutCell':missing,'representedClimateTypes':sorted(set(city_types.values())),'archiveMd5Verified':True,'places':len(places),'months':12,'monthlyVariablesVerified':True,'coastalSamplesMoved':[p['id'] for p in places if p['sampling']!='containing grid cell'],'allFinite':True})
+        {'valid':True,'capitalSitesWithoutCell':missing,'incompleteCardIds':sites['incompleteCardIds'],'representedClimateTypes':sorted(set(city_types.values())),'archiveMd5Verified':True,'places':len(places),'months':12,'monthlyVariablesVerified':True,'coastalSamplesMoved':[p['id'] for p in places if p['sampling']!='containing grid cell'],'allFinite':True})
 
 
 RELIGIONS = [('christian','基督宗教','#628db6'),('muslim','伊斯兰教','#3c9a82'),('hindu','印度教','#d48b42'),('buddhist','佛教','#d4b650'),('jewish','犹太教','#a17ab4'),('folk','民间与传统宗教','#aa7857'),('other','其他宗教','#87939e'),('unaffiliated','无宗教归属','#788f72')]

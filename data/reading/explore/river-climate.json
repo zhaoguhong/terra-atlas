@@ -1,0 +1,230 @@
+{
+  "title": "沿着大河看雨季",
+  "intro": "同一条大河两侧的支流，雨季也在同一段时间吗？选一条河，比较 1 月和 7 月的降水。",
+  "rivers": [
+    {
+      "id": "nile",
+      "name": "尼罗河",
+      "hybas": 1030034260,
+      "question": "下游少雨，大河的水从哪里来？",
+      "explain": "阿斯旺这一格全年降水只有 1.5 毫米。向南看，青尼罗河上游的巴赫达尔，光 7 月就有约 374 毫米。埃塞俄比亚高地的夏雨使青尼罗河涨水，白尼罗河的来水则较平稳。两河在喀土穆汇合，河水继续向北穿过撒哈拉。",
+      "sites": [
+        {
+          "name": "巴赫达尔",
+          "water": "青尼罗河",
+          "id": "city-ne-1159150091",
+          "reach": "river-blue-nile-85"
+        },
+        {
+          "name": "朱巴",
+          "water": "白尼罗河上游",
+          "id": "city-ne-1159149449",
+          "reach": "river-mountain-nile"
+        },
+        {
+          "name": "阿斯旺",
+          "water": "尼罗河下游",
+          "id": "city-ne-1159149859",
+          "reach": "river-nile"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "亚马孙河",
+      "hybas": 6030007000,
+      "question": "赤道南北，哪边先进入多雨的月份？",
+      "explain": "1 月，南岸支流马代拉河边的韦柳港多雨。到 7 月，多雨的一方换成了北边的博阿维斯塔。南美热带雨带随季节移动，北岸的内格罗河水系和南岸的马代拉河水系接到的雨，往往错开几个月。两边的水沿支流汇入干流，再流过圣塔伦。",
+      "sites": [
+        {
+          "name": "博阿维斯塔",
+          "water": "布朗库河",
+          "id": "city-ne-1159151055",
+          "reach": "river-branco"
+        },
+        {
+          "name": "韦柳港",
+          "water": "马代拉河",
+          "id": "city-ne-1159150187",
+          "reach": "river-madeira"
+        },
+        {
+          "name": "圣塔伦",
+          "water": "亚马孙河干流",
+          "id": "city-ne-1159151009",
+          "reach": "river-amazon"
+        }
+      ]
+    },
+    {
+      "id": "ganges",
+      "name": "恒河",
+      "hybas": 4030025450,
+      "question": "夏季风带来的降水，集中在哪几个月？",
+      "explain": "恒河沿岸的坎普尔和巴特那，全年降水约有 85% 落在 6 至 9 月。东边的古瓦哈提在布拉马普特拉河边，4 月降水就已超过 180 毫米。这两条大河在孟加拉国会合。图中的汇水分区包括两河，季风降水之外，高山融雪也会补给河流。",
+      "sites": [
+        {
+          "name": "坎普尔",
+          "water": "恒河",
+          "id": "city-ne-1159151425",
+          "reach": "river-ganges"
+        },
+        {
+          "name": "巴特那",
+          "water": "恒河",
+          "id": "city-ne-1159151429",
+          "reach": "river-ganges"
+        },
+        {
+          "name": "古瓦哈提",
+          "water": "布拉马普特拉河",
+          "id": "city-ne-1159150029",
+          "reach": "river-brahmaputra"
+        }
+      ]
+    },
+    {
+      "id": "mississippi",
+      "name": "密西西比河",
+      "hybas": 7030047060,
+      "question": "东西两侧的支流，哪边全年都有较多降水？",
+      "explain": "沿密苏里河向西北看，俾斯麦冬季的月降水只有十几毫米。东边俄亥俄河畔的路易维尔，每个月都超过 80 毫米。两条支流先后汇入密西西比河，维克斯堡在两处汇口下游。只比较两座城的降水，还无法算出哪条支流贡献了多少水。",
+      "sites": [
+        {
+          "name": "俾斯麦",
+          "water": "密苏里河",
+          "id": "city-ne-1159150475",
+          "reach": "river-missouri"
+        },
+        {
+          "name": "路易维尔",
+          "water": "俄亥俄河",
+          "id": "city-ne-1159147439",
+          "reach": "river-ohio"
+        },
+        {
+          "name": "维克斯堡",
+          "water": "密西西比河干流",
+          "id": "city-ne-1159147427",
+          "reach": "river-mississippi"
+        }
+      ]
+    },
+    {
+      "id": "congo",
+      "name": "刚果河",
+      "hybas": 1030020040,
+      "question": "金沙萨天干时，北岸支流附近也少雨吗？",
+      "explain": "7 月，赤道以南的金沙萨和奇卡帕降水都不到 10 毫米，北边的班吉却接近 200 毫米。到 1 月，南边又比北边多雨。乌班吉河从北来，开赛河从南来，都在金沙萨上游汇入刚果河。还要考虑水走了多久，才能把两岸的雨季和下游的涨水时间联系起来。",
+      "sites": [
+        {
+          "name": "班吉",
+          "water": "乌班吉河",
+          "id": "city-ne-1159151111",
+          "reach": "river-uele"
+        },
+        {
+          "name": "奇卡帕",
+          "water": "开赛河",
+          "id": "city-ne-1159148477",
+          "reach": "river-kasai"
+        },
+        {
+          "name": "金沙萨",
+          "water": "刚果河干流",
+          "id": "city-ne-1159151539",
+          "reach": "river-congo-45"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    "取 1991—2020 年同一月份的多年平均降水量，包含降雪等固态降水折算的水量。城市圆点标在城镇位置，数值取所在的 0.5° 经纬网格。一个格子横跨数十公里，只能代表附近一片地方。年值由未取整的 12 个月相加得到。",
+    "取中心点落在所选汇水分区内的格子，边缘有些格子会跨过分水岭。彩色格子显示降水量，空白处没有取样。分区边界和河道经过简化，只画部分干支流和湖泊。各幅图的比例尺不同。",
+    "降水量用毫米表示，河流流量常用立方米每秒表示。要从降水推算下游来水，还得知道降水覆盖多大面积、有多少蒸发或暂存在土壤、冰雪和湖库里，以及各处的水何时才能汇到一起。"
+  ],
+  "processing": "从锁定的 BasinATLAS v1.0 第 3 级图层选择五个汇水分区。修复自交后按原精度分区筛选中心点在内的 6,119 个 0.5° 格，保留 Beck 1991—2020 年各月平均降水量的原始 1/16 毫米步长。取 15 处城镇原始点所在格。以各图中纬线为标准纬线作等距圆柱投影，概化分区边界、海岸线和部分干支流、湖岸。河段不补线。生成脚本为 scripts/build-river-climate-lab.py。",
+  "sources": {
+    "climate": {
+      "title": "Beck 等（2023）· 1991—2020 年逐月降水",
+      "url": "https://doi.org/10.1038/s41597-023-02549-6",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "V3，2026 年 1 月修正版。取 1991_2020/ensemble_mean_0p5.nc 中的 precipitation，保留逐月原值。图例按月降水量设色，不作气候类型划分。"
+    },
+    "basins": {
+      "title": "Linke 等（2019）· BasinATLAS v1.0",
+      "url": "https://doi.org/10.6084/m9.figshare.9890531.v1",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "按输入锁读取官方第 3 级几何和五个核心字段，按 HYBAS_ID 提取五个分区，显示边界以 0.095° 容差简化。底图源自 Lehner 与 Grill（2013），doi:10.1002/hyp.9740。"
+    },
+    "rivers": {
+      "title": "Natural Earth · 干支流",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "license": "Public domain",
+      "processing": "选取 1∶1000 万河段，容差 0.065°。班吉附近的乌班吉河在原图中与上游合在 Uele 线段内。"
+    },
+    "lakes": {
+      "title": "Natural Earth · 湖泊",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/",
+      "license": "Public domain",
+      "processing": "选取非洲部分 1∶1000 万湖泊，容差 0.055°。"
+    },
+    "land": {
+      "title": "Natural Earth · 海陆",
+      "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+      "license": "Public domain",
+      "processing": "用 1∶5000 万陆地裁切五幅图，容差 0.13°。"
+    },
+    "cities": {
+      "title": "Natural Earth · 城镇",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "license": "Public domain",
+      "processing": "按站内城镇标识选取 15 个沿河城镇，核对原始城镇位置、所选河段和汇水分区。"
+    },
+    "nile": {
+      "title": "尼罗河流域倡议组织 · 尼罗河流域状况报告第九章",
+      "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chapter%25209%2520-%2520Summary.pdf#page=2"
+    },
+    "amazon": {
+      "title": "Water · 内格罗河与马代拉河流域的雨季",
+      "url": "https://doi.org/10.3390/w10060738"
+    },
+    "ganges": {
+      "title": "NASA · 恒河与布拉马普特拉河的三角洲",
+      "url": "https://science.nasa.gov/earth/earth-observatory/ganges-river-delta-1326/"
+    },
+    "mississippi": {
+      "title": "NASA · 俄亥俄河汇入密西西比河",
+      "url": "https://science.nasa.gov/earth/earth-observatory/confluence-of-ohio-and-mississippi-rivers-at-cairo-il-6261/"
+    },
+    "missouri": {
+      "title": "NASA · 密苏里河与密西西比河交汇处的河谷",
+      "url": "https://science.nasa.gov/earth/earth-observatory/dense-fog-over-the-missouri-and-mississippi-rivers-79736/"
+    },
+    "congo": {
+      "title": "Hydrology and Earth System Sciences · 刚果河流域水文变化",
+      "url": "https://hess.copernicus.org/articles/26/1857/2022/"
+    },
+    "runoff": {
+      "title": "美国地质调查局 · 降水如何汇入河道",
+      "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins"
+    }
+  },
+  "inputs": {
+    "scripts/basin-atlas-inputs.lock.json": "b80f820deccb8fe57d038e470bf15c77effe371e3dbf5b258a33826ea8a2e35b",
+    "data/raw/learning/climate_data_0p5.zip": "40e957d5085bb21ffdb3cbcda1f0fca4c75e2981a6a98ae48ea9fefc72e31c71",
+    "public/data/land.geojson": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524",
+    "public/data/rivers.geojson": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324",
+    "public/data/lakes.geojson": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
+    "public/data/auxiliary-cities.geojson": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+    "data/raw/basin-atlas/BasinATLAS_v10_lev03.shp": "11af7e15d2d17f2bba0ac7d46e2856902cd79a67e6b0e7b7cd518422703f7b81",
+    "data/raw/basin-atlas/BasinATLAS_v10_lev03.shx": "8ae94a87bd9f72ae0321473726d0719311df64368bc547e7a6667297eaf0971b",
+    "data/raw/basin-atlas/BasinATLAS_v10_lev03.dbf": "4968e908f84ecf7fc541d606c3acca4663a70cab13aa565be11d5eef56747fa5",
+    "data/raw/basin-atlas/BasinATLAS_v10_lev03.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+  },
+  "outputs": {
+    "src/components/reading-labs/riverClimateData.json": "8a6066b1d3d040e1d2295fca9968e92a53e071f92884000cdc80765e526e1484"
+  }
+}

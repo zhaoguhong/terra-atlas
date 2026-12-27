@@ -13,8 +13,9 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import bindings from '../data/feature-bindings.json'
 import marineLabels from '../data/marine-labels.json'
+import naturalLabels from '../data/region-labels.json'
 import { categoryInfo, dataCard, knowledge, cardsById, matchCard } from '../lib/catalog'
-import { boundaryReference, geometryBounds, mapPadding, wrapLongitude, type Bounds } from '../lib/geo'
+import { boundaryReference, geometryBounds, mapPadding, outsideMercator, wrapLongitude, type Bounds } from '../lib/geo'
 import { greatCircleRoute, routeDistance, type Coordinate } from '../lib/measure'
 import {landscapeLayoutQuery} from '../lib/mobile-layout'
 import {applyMapAppearance} from '../lib/map-appearance'
@@ -53,6 +54,7 @@ export interface ElevationManifest { id: string; note: string; attribution: stri
 declare global { interface Window { __terraAtlas?: AtlasHandle } }
 export type BasinStatus = 'off'|'loading'|'ready'|'error'
 interface Props {
+  onLanguageAreas?: (rows:GeoProperties[])=>void;
   onBasinStatus?: (status:BasinStatus)=>void;
   selectedTransportId?: string;
   onTransportSelect?: (id:string, coordinates:Coordinate)=>void;
@@ -79,7 +81,6 @@ function sourcesForSelection(selection: Selection) {
 }
 function layerSources(layers:LayerState, thematic?:ThematicState) {
   const names: string[] = []
-  if (layers.terrain || layers.mountains) names.push('regions')
   if (layers.mountains) names.push('peaks', 'summits')
   if (layers.rivers) names.push('rivers')
   if (layers.lakes) names.push('lakes')
@@ -111,11 +112,12 @@ function indexedFeature(collection:Collection|undefined,id:string){
   }
   return index.get(id)
 }
+const referenceSources = new Set(['regions','study-regions','marine-regions','landform-regions','strait-regions'])
 function featuresForSelection(data: Data, selection: Selection): Feature<Geometry, GeoProperties>[] {
   return selectionIds(selection).flatMap(id=>{
     const name=selection.source||sourceForId(id)
     const feature=name&&indexedFeature(data[name],id)
-    return feature?[{...feature,properties:{...feature.properties,referenceExtent:['regions','study-regions','marine-regions','landform-regions'].includes(name!)}}]:[]
+    return feature?[{...feature,properties:{...feature.properties,referenceExtent:referenceSources.has(name!)}}]:[]
   })
 }
 // Only the visible marine label is a hit target. Fetch the polygon on demand.
@@ -123,6 +125,11 @@ const seas = marineLabels.map(label => point(label.center as Coordinate, {
   id:label.id, name:label.name, nameEn:label.nameEn, geoSource:'marine-regions',
   category:'terrain', curated:false, minZoom:Math.max(2.6, label.minZoom), rank:label.rank+3,
 }))
+// Keep label metadata outside the tile worker. A rendered point can have
+// stringified properties, and its geometry is not the region geometry.
+const regionLabels = naturalLabels.map(({id,name,nameEn,center,rank,minZoom,kind}) =>
+  point(center as Coordinate, {id,name,nameEn,rank,minZoom,geoSource:'regions',
+    category:kind === 'range' || kind === 'mountain' ? 'mountains' : 'terrain', curated:false, color:'#726c54'}))
 function labels(data: Data, members: string[] = []): Collection {
   const curated = knowledge.filter(k => !members.includes(k.id) && !['climate', 'religion', 'population', 'language', 'human'].includes(k.category)).map(k => point(k.coordinates, {
     id: k.id, name: k.name.split('：')[0], nameEn: k.englishName, category: k.category, curated: true,
@@ -133,8 +140,6 @@ function labels(data: Data, members: string[] = []): Collection {
       : ['yangtze','yellow-river','tibetan-plateau','sichuan-basin','tarim-basin','northeast-china-plain','north-china-plain'].includes(k.id) ? 1.8
       : k.category === 'mountains' ? 1.7 : 2.3,
   }))
-  const regionLabels = (data.regions?.features || []).filter(f => ['range', 'mountain', 'plateau', 'basin', 'desert', 'plain'].includes(f.properties.kind || '') && /[\u3400-\u9fff]/.test(f.properties.name) && !matchCard(f.properties) && f.properties.center)
-    .map(f => point(f.properties.center!, {...f.properties, geoSource: 'regions', category: f.properties.kind === 'range' || f.properties.kind === 'mountain' ? 'mountains' : 'terrain', curated: false, color: '#726c54'}))
   const peakLabels = (data.peaks?.features || []).filter(f => /[\u3400-\u9fff]/.test(f.properties.name) && !matchCard(f.properties) && f.properties.center)
     .map(f => point(f.properties.center!, {...f.properties, geoSource: 'peaks', category: 'mountains', curated: false, color: categoryInfo.mountains.color}))
   return {type: 'FeatureCollection', features: [...regionLabels, ...peakLabels, ...seas, ...curated]}
@@ -205,7 +210,7 @@ export default function AtlasMap(props: Props) {
     map.addControl(new maplibre.ScaleControl({maxWidth: 100, unit: 'metric'}), 'bottom-right')
     const status = () => {
       if (disposed || !readyReported || contextLost) return
-      const names: Record<string, string> = {places:'地名',selection:'选中地点',relations:'关联地点','relation-labels':'关联地点标注',religion:'宗教',measurement:'测距',transport:'中国交通线路','landform-regions':'中国地貌参考范围','marine-regions':'海域概化参考范围','study-regions':'四大地理区参考范围',cities:'城市与首都',basins:'流域分区',plates:'板块边界',land: '陆地', countries: '国家轮廓', regions: '自然区域', rivers: '河流', lakes: '湖泊', peaks: '山峰', summits: '主题山峰', climate: '气候', provinces: '中国省区', languages: '语言参考点', 'language-areas':'语言区域', human: '宗教', gazetteer: '地名搜索', elevation: '局部高程', 'elevation-everest-samples': '珠峰高程', 'elevation-fuji-samples': '富士山高程'}
+      const names: Record<string, string> = {places:'地名',selection:'选中地点',relations:'关联地点','relation-labels':'关联地点标注',religion:'宗教',measurement:'测距',transport:'中国交通线路','landform-regions':'中国地貌参考范围','marine-regions':'海域概化参考范围','strait-regions':'白令海峡水域分区','study-regions':'四大地理区参考范围',cities:'城市与首都',basins:'流域分区',plates:'板块边界',land: '陆地', countries: '国家轮廓', regions: '自然区域', rivers: '河流', lakes: '湖泊', peaks: '山峰', summits: '主题山峰', climate: '气候', provinces: '中国省区', languages: '语言参考点', 'language-areas':'语言区域', human: '宗教', gazetteer: '地名搜索', elevation: '局部高程', 'elevation-everest-samples': '珠峰高程', 'elevation-fuji-samples': '富士山高程'}
       current.current.onStatus(failed.size ? `部分图层加载失败（${[...failed].map(name => names[name] || name).join('、')}）。其他图层仍可探索，可点击重试。` : 'ready')
     }
     // A stale worker response must not make a newer successful overlay fail.
@@ -261,6 +266,7 @@ export default function AtlasMap(props: Props) {
       if (onlineRef.current?.handleError(event) || transportRef.current?.handleError(event)) return
       if (/WebGL|GPU|context/i.test(event.error.message)) current.current.onStatus('当前浏览器的图形加速不可用，请开启硬件加速或换用现代浏览器。')
       else if (initialized) current.current.onStatus('部分地图资源加载失败。已保留可用图层，可点击重试。')
+      else current.current.onStatus('地图样式加载失败。已保留阅读内容，请重试。')
     })
     const viewport = ():Bounds => {
       const bounds = map.getBounds()
@@ -329,7 +335,7 @@ export default function AtlasMap(props: Props) {
           const source = sourceForId(id)
           const feature = source && indexedFeature(data[source], id)
           if (feature) features.push({...feature, properties: {...feature.properties,
-            referenceExtent: ['regions','study-regions','marine-regions','landform-regions'].includes(source!)}})
+            referenceExtent:referenceSources.has(source!)}})
         }
       }
       const unique = [...new Map(features.map(feature => [feature.properties.id, feature])).values()]
@@ -360,7 +366,7 @@ export default function AtlasMap(props: Props) {
         refreshFrame = 0
         if (disposed || contextLost) return
         const selection = current.current.selection
-        if (changed.has('regions') || changed.has('peaks')) drawPlaces()
+        if (changed.has('peaks')) drawPlaces()
         if (selection && sourcesForSelection(selection).some(name => changed.has(name))) drawSelection()
         if (relationIds.some(id => (featureBindings[id] ?? [id]).some(key => changed.has(sourceForId(key) ?? '')))) updateRelations()
         if (changed.has('countries') || changed.has('human')) updateReligion()
@@ -462,6 +468,9 @@ export default function AtlasMap(props: Props) {
               return center ? {...feature, properties: {...feature.properties, center}} : feature
             })}
             data[name] = normalized
+            // Populate the picker as soon as decoding finishes. Waiting for
+            // WebGL to paint the layer needlessly blocks local searches.
+            if(name==='language-areas')current.current.onLanguageAreas?.(normalized.features.map(f=>f.properties))
             if (!['land', 'climate', 'religion', 'population'].includes(name)) catalogDirty = true
             // MapLibre destroys the style on context loss. Retain a response
             // that arrives in the meantime and submit it to the rebuilt source.
@@ -498,10 +507,25 @@ export default function AtlasMap(props: Props) {
       cancelAnimationFrame(frameRequest)
       frameRequest = requestAnimationFrame(() => { frameRequest = requestAnimationFrame(() => { if (!disposed) callback() }) })
     }
-    const fit = (features: Feature[], duration = 850) => {
+    const fit = (features: Feature[], duration = 850, vertex?:Coordinate) => {
       const bounds = geometryBounds(features)
       if (!bounds) return
       const padding = mapPadding(map.getContainer())
+      if(vertex&&!outsideMercator(vertex[1])){
+        // The reference is a real vertex, often off the box center. Each of
+        // the two opposite corners must fit in half the available viewport.
+        // One zoom level out halves both projected distances.
+        const [west,south,east,north]=bounds
+        const x=Math.min(east,Math.max(west,vertex[0]+360*Math.round(((west+east)/2-vertex[0])/360)))
+        const center:Coordinate=[x,vertex[1]]
+        const options={padding,absolutePadding:true}
+        const sw=map.cameraForBounds([[west,south],center],options)?.zoom
+        const ne=map.cameraForBounds([center,[east,north]],options)?.zoom
+        if(sw!==undefined&&ne!==undefined){
+          map.easeTo({center:vertex,zoom:Math.min(6.7,sw-1,ne-1),bearing:0,padding,duration:reducedMotion()?0:duration,essential:true})
+          return
+        }
+      }
       if (bounds[2] - bounds[0] < .005 && bounds[3] - bounds[1] < .005) map.flyTo({center: [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2], zoom: 5.5, padding, duration: reducedMotion() ? 0 : duration, essential: true})
       else map.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], {padding, absolutePadding: true, maxZoom: 6.7, duration: reducedMotion() ? 0 : duration, essential: true})
     }
@@ -606,7 +630,8 @@ export default function AtlasMap(props: Props) {
             const features = featuresForSelection(data, selection), hasArea = features.some(feature => feature.geometry.type !== 'Point' && feature.geometry.type !== 'MultiPoint')
             // A generalized reference area can stop short of its real label point
             // (e.g. the Arctic). Fit both, without altering the displayed geometry.
-            if (hasArea) fit([...features,point(selection.card.coordinates,{id:selection.card.id,name:selection.card.name,nameEn:selection.card.englishName})],duration)
+            if (hasArea && selection.source === 'plates') fit(features,duration,selection.card.coordinates)
+            else if (hasArea) fit([...features,point(selection.card.coordinates,{id:selection.card.id,name:selection.card.name,nameEn:selection.card.englishName})],duration)
             else {
               const peak = selection.card.category === 'mountains' && (selection.source === 'peaks' || sourcesForSelection(selection).some(source => ['peaks', 'summits'].includes(source)))
               const covered = elevationCoverage.some(bounds => inside(selection.card.coordinates, bounds))
@@ -678,10 +703,13 @@ export default function AtlasMap(props: Props) {
         map.stop()
         cancelAnimationFrame(frameRequest); pendingLocateEpoch = undefined
         pendingReframeCamera = undefined
-        relationIds = [...new Set(ids)]
+        const next = [...new Set(ids)]
+        const changed = next.length !== relationIds.length || next.some((id,index)=>id !== relationIds[index])
+        relationIds = next
         // Replace the previous theme immediately, even while its new data loads.
         updateRelations()
-        drawPlaces()
+        // Avoid rebuilding the label tiles for camera-only share links.
+        if (changed) drawPlaces()
         const names = relationSources(relationIds)
         await ensure(names,relationIds.flatMap(id=>featureBindings[id]||[id]))
         if (disposed || epoch !== cameraRequestEpoch) return
@@ -704,7 +732,21 @@ export default function AtlasMap(props: Props) {
       },
     }
     async function setup() {
-      if (!map.isStyleLoaded()) await new Promise<void>(resolve => map.once('load', () => resolve()))
+      // A style error may never be followed by load. Offer a retry on a
+      // stalled start too, without discarding a late successful first frame.
+      if (!map.isStyleLoaded()) await new Promise<void>(resolve => {
+        const timer=window.setTimeout(()=>{
+          if(!disposed&&!contextLost)current.current.onStatus('地图样式加载超时。已保留阅读内容，请重试。')
+        },15000)
+        function finish(){
+          clearTimeout(timer)
+          map.off('load',finish)
+          abort.signal.removeEventListener('abort',finish)
+          resolve()
+        }
+        abort.signal.addEventListener('abort',finish,{once:true})
+        map.on('load',finish)
+      })
       if (disposed) return
       addAtlasLayers(map, current.current.opacity)
       const transport = createTransportMap(map, error => {
@@ -739,7 +781,9 @@ export default function AtlasMap(props: Props) {
         }
         const source = feature.source === 'places' ? typeof raw.geoSource === 'string' ? raw.geoSource : sourceForId(raw.id) || 'regions' : feature.source
         const sourceFeature = indexedFeature(data[source],raw.id)
-        const label = source === 'marine-regions' && !sourceFeature ? marineLabels.find(item=>item.id===raw.id) : undefined
+        const label = sourceFeature ? undefined
+          : source === 'marine-regions' ? marineLabels.find(item=>item.id===raw.id)
+          : source === 'regions' ? naturalLabels.find(item=>item.id===raw.id) : undefined
         const properties:GeoProperties = label ? {...label,center:label.center as Coordinate}
           : {...(sourceFeature?.properties || raw),geometryType:sourceFeature?.geometry.type || feature.geometry.type}
         if (feature.source === 'climate') {

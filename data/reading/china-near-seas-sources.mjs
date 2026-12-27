@@ -3,10 +3,13 @@ const reference = (title, url, version, scope, license = '原网页或报告保�
   ({title, url, version, scope, license, accessedAt: '2026-12-01'})
 
 export const seaSources = {
-  bulletin: reference('自然资源部 · 2023年中国海洋生态预警监测公报（第一章）',
+  profiles: {...reference('NOAA NCEI · ETOPO 2022 全球地形与海底高程模型',
+    'https://doi.org/10.25921/fd45-gt74','ETOPO 2022 v1，60 角秒表面高程',
+    '在四个海区和台湾岛取东西向剖面，按网格中心高程估计水深。','CC0-1.0'),accessedAt:'2026-12-26'},
+  bulletin: reference('自然资源部 · 2023年中国海洋生态预警监测公报',
     'https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf',
-    '2023年公报，2024年6月发布，印刷页2—3',
-    '核对四个海区的位置、入海河流、滩涂、大陆架和深海盆地，以及同一公报中的四个平均水深。'),
+    '2023年公报，2024年6月发布，印刷页2—3及象山港监测章节',
+    '核对四个海区的位置、入海河流、滩涂、大陆架和深海盆地，以及同一公报中的四个平均水深和象山港的走向。'),
   coast: reference('中国海洋大学 · 中国的管辖海域（渤海、黄海、东海地理概况）',
     'https://aoc.ouc.edu.cn/2024/0820/c15171a481477/pagem.htm', '网页标注日期2024-07-17',
     '核对渤海两侧半岛、黄海与朝鲜半岛的位置、东海与南北相邻海区的关系。本文按自然地理组织，不使用管辖面积或法定界线。'),
@@ -25,6 +28,21 @@ export const seaSources = {
   zhoushan: reference('舟山市政协 · 舟山简介',
     'https://zszx.zhoushan.gov.cn/art/2021/2/26/art_1228991362_58898185.html', '2021-02-26版',
     '核对群岛与杭州湾、东海和上海的方位，大小岛屿和港口联系。未沿用港口年度排名。'),
+  transfer: {...reference('交通运输部 · “舟山—宜昌”粮食江海直达航线开通',
+    'https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261210_4229588.html','2026-12-10版',
+    '核对粮食从宁波舟山港到宜昌的分段中转方式、江海直达航线。'),accessedAt:'2026-12-26'},
+  tide: {...reference('钱塘观潮 · 杭州湾地形和钱塘江涌潮',
+    'https://swlgbj.yancheng.gov.cn/art/2014/9/15/art_23602_3345847.html','2014-09-15版',
+    '核对河口收窄、河床变浅对潮波的影响。'),accessedAt:'2026-12-26'},
+  coastMeasurement: {...reference('基于测绘学角度探讨海岸线及其测定方法',
+    'https://www.ams-journal.org.cn/website/article/doi/10.12362/j.issn.1671-6647.20240102001','DOI 10.12362/j.issn.1671-6647.20240102001',
+    '核对测量基准、岸线位置和类型的区别。'),accessedAt:'2026-12-26'},
+  shore: {...reference('Natural Earth · 1:1000 万陆地轮廓与主要岛屿',
+    'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/','Natural Earth Land 5.1.1',
+    '在同一大陆外环上量取四段 200 千米岸线，分别从两端以五种尺长重测。方法与校验记录见海岸线实验。','Public domain'),accessedAt:'2026-12-26'},
+  distance: {...reference('PROJ · 椭球面上两点之间的测地线',
+    'https://proj.org/en/stable/geodesic.html','PROJ 9.8.1，WGS84',
+    '按测地线累计岸线长度并确定圆规的落点。','MIT (PROJ)'),accessedAt:'2026-12-26'},
   hainan: reference('海南省人民政府 · 海南省概况（地理位置）',
     'https://fdi.mofcom.gov.cn/resource/pdf/2020/10/21/500426a68f8a4346a2bf69f16298aa9f.pdf', '商务部存档PDF，2020年，第一页',
     '核对海南岛与雷州半岛的相对位置、琼州海峡东西出入口以及省区和岛屿的范围区别。'),
@@ -43,7 +61,7 @@ export const seaSources = {
 }
 export const shortSource = ({title,url}) => ({title,url})
 export const chinaSeasReview = {
-  version: 'china-near-seas-2026-12-01', reviewedAt: '2026-12-01', topicId: 'china-near-seas',
+  version: 'china-near-seas-2026-12-26', reviewedAt: '2026-12-26', topicId: 'china-near-seas',
   processing: '沿中国大陆海岸编写正文和独立导读。平均水深直接取自自然资源部同一公报；地图使用锁定的地理要素，渤海海峡沿用地名参考点。数值和位置不由插图反推。',
   licenses: '原创正文、比较图表和地图编排采用 CC BY 4.0。地图的 Natural Earth 输入为公共领域。文献与资料保留各自权利，不复制其正文、配图或海图。',
   sources: Object.values(seaSources),

@@ -72,7 +72,8 @@
       "world-tectonics",
       "landform-processes",
       "landform-landscapes",
-      "earth-hazards"
+      "earth-hazards",
+      "sichuan-tibet"
     ],
     "mediaIds": [
       "tibet-lakes",
@@ -374,7 +375,8 @@
       "土地利用"
     ],
     "readingTopicIds": [
-      "china-terrain"
+      "china-terrain",
+      "china-seasons"
     ],
     "mediaIds": [
       "diagram-structures"
@@ -526,7 +528,9 @@
     ],
     "readingTopicIds": [
       "world-terrain",
-      "world-tectonics"
+      "world-tectonics",
+      "atacama-coast",
+      "sahara-amazon"
     ],
     "mediaIds": [
       "diagram-structures"
@@ -622,7 +626,8 @@
       "融雪"
     ],
     "readingTopicIds": [
-      "world-terrain"
+      "world-terrain",
+      "atlantic-winter"
     ],
     "mediaIds": [
       "diagram-structures"
@@ -853,7 +858,8 @@
       "china-rivers",
       "world-terrain",
       "map-climate",
-      "climate-change"
+      "climate-change",
+      "sichuan-tibet"
     ],
     "mediaIds": [
       "tibet-lakes"
@@ -1198,7 +1204,8 @@
     "readingTopicIds": [
       "china-terrain",
       "china-regions",
-      "landform-landscapes"
+      "landform-landscapes",
+      "beijing-water"
     ]
   },
   {
@@ -1267,6 +1274,9 @@
     "readingTopicIds": [
       "china-terrain",
       "china-regions"
+    ],
+    "mediaIds": [
+      "songhua-winter"
     ]
   },
   {
@@ -1333,7 +1343,8 @@
     ],
     "readingTopicIds": [
       "china-terrain",
-      "china-rivers"
+      "china-rivers",
+      "sichuan-tibet"
     ],
     "mapObservations": [
       {
@@ -1611,7 +1622,12 @@
     ],
     "readingTopicIds": [
       "drylands",
-      "landform-landscapes"
+      "landform-landscapes",
+      "nile-desert",
+      "sahara-amazon"
+    ],
+    "mediaIds": [
+      "sahara-dunes-iss"
     ]
   },
   {
@@ -1684,7 +1700,8 @@
     ],
     "readingTopicIds": [
       "world-terrain",
-      "world-rivers"
+      "world-rivers",
+      "sahara-amazon"
     ]
   },
   {
@@ -1914,7 +1931,8 @@
       "china-rivers",
       "landform-processes",
       "landform-landscapes",
-      "water-cycle"
+      "water-cycle",
+      "sichuan-tibet"
     ],
     "mediaIds": [
       "river-photo"
@@ -2232,7 +2250,8 @@
       "三角洲"
     ],
     "readingTopicIds": [
-      "china-rivers"
+      "china-rivers",
+      "sichuan-tibet"
     ],
     "mediaIds": [
       "diagram-river-system"
@@ -2453,7 +2472,8 @@
       "流域联系"
     ],
     "readingTopicIds": [
-      "world-rivers"
+      "world-rivers",
+      "nile-desert"
     ],
     "mediaIds": [
       "nile-lights",
@@ -2572,9 +2592,11 @@
       "支流物质"
     ],
     "readingTopicIds": [
-      "world-rivers"
+      "world-rivers",
+      "sahara-amazon"
     ],
     "mediaIds": [
+      "manaus-clouds-iss",
       "diagram-river-system"
     ]
   },
@@ -3394,7 +3416,8 @@
       "湖泊出口"
     ],
     "readingTopicIds": [
-      "world-rivers"
+      "world-rivers",
+      "nile-desert"
     ],
     "mediaIds": [
       "diagram-lake-balance"
@@ -4243,7 +4266,8 @@
       "工业交通"
     ],
     "readingTopicIds": [
-      "world-regional-comparison"
+      "world-regional-comparison",
+      "japan-arc"
     ]
   },
   {
@@ -4663,7 +4687,8 @@
     "readingTopicIds": [
       "map-climate",
       "drylands",
-      "world-regional-comparison"
+      "world-regional-comparison",
+      "australia-coast"
     ]
   },
   {
@@ -4738,7 +4763,8 @@
       "水资源"
     ],
     "readingTopicIds": [
-      "world-rivers"
+      "world-rivers",
+      "nile-desert"
     ]
   },
   {
@@ -4887,7 +4913,8 @@
     ],
     "readingTopicIds": [
       "energy-industry",
-      "world-regional-comparison"
+      "world-regional-comparison",
+      "atlantic-winter"
     ]
   },
   {
@@ -5106,7 +5133,8 @@
     ],
     "mapZoom": 3.4,
     "readingTopicIds": [
-      "world-regional-comparison"
+      "world-regional-comparison",
+      "atlantic-winter"
     ]
   },
   {
@@ -5318,7 +5346,8 @@
     "readingTopicIds": [
       "map-climate",
       "world-continents",
-      "world-polar-comparison"
+      "world-polar-comparison",
+      "sea-level"
     ]
   },
   {
@@ -5403,7 +5432,9 @@
       "map-population",
       "china-city-environment",
       "china-provinces",
-      "weather-systems"
+      "weather-systems",
+      "beijing-water",
+      "china-seasons"
     ]
   },
   {
@@ -5656,7 +5687,8 @@
     "readingTopicIds": [
       "china-regions",
       "china-city-environment",
-      "china-provinces"
+      "china-provinces",
+      "sichuan-tibet"
     ]
   },
   {
@@ -6235,7 +6267,8 @@
     "readingTopicIds": [
       "world-terrain",
       "world-tectonics",
-      "landform-landscapes"
+      "landform-landscapes",
+      "japan-arc"
     ],
     "mediaIds": [
       "volcano-photo"
@@ -6324,7 +6357,9 @@
     "mapZoom": 1.3,
     "readingTopicIds": [
       "world-oceans",
-      "transport-trade"
+      "transport-trade",
+      "atacama-coast",
+      "sea-level"
     ]
   },
   {
@@ -6406,7 +6441,10 @@
     "mapZoom": 1.5,
     "readingTopicIds": [
       "world-oceans",
-      "transport-trade"
+      "transport-trade",
+      "atlantic-winter",
+      "sea-level",
+      "sahara-amazon"
     ]
   },
   {
@@ -6759,16 +6797,16 @@
     "category": "regions",
     "region": "world",
     "coordinates": [
-      -169,
-      65.8
+      -168.5674,
+      65.781167
     ],
-    "summary": "宽仅八十多公里、水深不足五十米的浅海通道，一端隔开亚洲与北美洲，另一端把太平洋和北冰洋连成一体，更在冰期海平面下降时化作人类与动物迁徙的“白令陆桥”。",
-    "location": "位于俄罗斯楚科奇半岛与美国阿拉斯加之间，南接白令海，北通楚科奇海。",
-    "formation": "海底是平缓的浅水大陆架，冰期时大量海水锁在陆地冰盖中、海平面下降超百米，海峡露出海面连成宽阔陆地；冰后期海平面回升，海水重新灌入成为浅海峡。",
+    "summary": "亚洲和北美洲的大陆海岸在这里相距八十多公里。白令海峡把两岸隔开，海水却能穿过这道窄口，从太平洋流进北冰洋。上一次冰期，海面降得比海峡的底还低，两洲曾在这里连成一片。",
+    "location": "西岸是俄罗斯的楚科奇半岛，东岸是美国阿拉斯加的苏厄德半岛。海峡南接白令海，北通楚科奇海。大、小迪奥米德岛把中间的海面分成东西两条主水道。",
+    "formation": "白令海峡横跨一片宽阔的大陆架，水深大约 50 米。冰期里，降在陆地上的积雪年复一年压成冰，大量水留在冰盖里，海面随之下降。冰盖消融后，海水重新漫过大陆架，淹没了两洲之间的低地。",
     "connections": [
-      "国际日期变更线蜿蜒穿过海峡中央的大小迪奥米德岛之间，相距仅数公里的两座小岛竟相差整整一天。",
-      "相对温暖、富含营养盐的太平洋海水经此向北流入北冰洋，直接影响楚科奇海的海冰融化与海洋生态。",
-      "冬季严寒使海峡大面积封冻，夏季融冰后成为北极东北与西北航道进出太平洋的门户。"
+      "大、小迪奥米德岛只隔约 4 公里，国际日期变更线却从中间穿过。隔海相望时，西边的大岛往往已经是东边小岛的明天。",
+      "太平洋一侧的海面通常略高，海水总体向北流。强风有时会让水流短暂地掉转方向。",
+      "北上的海水把热量和营养盐带进楚科奇海，影响海冰消融和浮游生物的生长。"
     ],
     "relatedIds": [
       "pacific-ocean",
@@ -6778,38 +6816,78 @@
     ],
     "facts": [
       {
-        "label": "连接方向",
-        "value": "太平洋侧的白令海—北冰洋侧的楚科奇海"
+        "label": "相邻海域",
+        "value": "南侧白令海，北侧楚科奇海"
+      },
+      {
+        "label": "两座岛的间距",
+        "value": "约 4 千米"
+      },
+      {
+        "label": "东水道 A2-09 站水深",
+        "value": "57 米"
       }
     ],
     "sources": [
+      {
+        "title": "英国海洋数据中心 · SeaVoX v19 水域分区（2023，CC BY 4.0）",
+        "url": "https://doi.org/10.14284/590"
+      },
+      {
+        "title": "Marine Regions · 白令海峡水域记录 24122",
+        "url": "https://www.marineregions.org/gazetteer.php?id=24122&p=details"
+      },
+      {
+        "title": "华盛顿大学 · 2010 年白令海峡航次报告与 A2-09 站位表",
+        "url": "https://psc.apl.washington.edu/HLD/Bstrait/CruiseReportKhromov2010wEL_verOct11.pdf"
+      },
+      {
+        "title": "NOAA · 白令海峡东水道的宽度、水深与海流",
+        "url": "https://www.fisheries.noaa.gov/feature-story/strait-connecting-pacific-and-arctic-oceans-larger-previously-measured"
+      },
+      {
+        "title": "Woodgate 等 · 太平洋通往北冰洋的水道",
+        "url": "https://www.pmel.noaa.gov/rusalca/sites/default/files/atoms/files/THE_PACIFIC_GATEWAY_TO_THE_ARCTIC.pdf"
+      },
+      {
+        "title": "美国国家公园管理局 · 冰期的白令陆桥",
+        "url": "https://www.nps.gov/subjects/beringia/about.htm"
+      },
+      {
+        "title": "NASA · 迪奥米德群岛与国际日期变更线",
+        "url": "https://science.nasa.gov/earth/earth-observatory/yesterday-and-tomorrow-islands-91638/"
+      },
       {
         "title": "NASA · Ice and Clouds in the Bering Strait",
         "url": "https://science.nasa.gov/earth/earth-observatory/ice-and-clouds-in-the-bering-strait-42464/"
       }
     ],
-    "geometryNote": "海峡代表定位参考点。",
+    "geometryNote": "英国海洋数据中心 SeaVoX v19 的白令海峡分区包括两端较宽的水域。海岸经过概化，色面仅供辨认位置，不表示国界或航道。",
     "sections": [
       {
-        "title": "沧海变陆桥的冰期通道",
-        "body": "白令海峡今天看似隔开两洲，但在距今约两万年前的末次盛冰期，这里曾是一片宽达上千公里的苔原陆桥（白令陆桥）。考古与遗传学证据表明，早期人类和猛犸象、驯鹿等动物正是沿着这片无冰通道，从亚欧大陆一步步进入美洲。"
+        "title": "冰期露出了多大一片陆地",
+        "body": "末次盛冰期，全球海面比今天低了一百多米。今天海峡下方的浅海底露了出来，南边的白令海和北边的楚科奇海也有大片海床露出水面。这片南北绵延上千公里的陆地长着草、莎草和矮灌木。猛犸象和其他动物可以在这里觅食、迁徙，早期人群也曾在这里生活。今天留在水面上的迪奥米德群岛，当时只是陆地上的高处。"
       },
       {
-        "title": "浅窄水道牵动北极海冰",
-        "body": "尽管白令海峡又浅又窄，它却是太平洋海水进入北冰洋的唯一入口。北上的太平洋水团不仅带去丰富浮游生物，撑起鲸类与海鸟的夏季觅食场，其携带的热量也在加速北冰洋太平洋扇区夏季海冰的消退。"
+        "title": "海水怎样穿过两条水道",
+        "body": "要知道每天有多少水流向北冰洋，光量两岸之间的距离还不够。岛屿占去了一部分宽度，水下还有深浅不同的沟槽和浅滩。研究人员在海底固定仪器，连续记录不同深度的流速和方向。东水道的 A2-09 站水深 57 米，旁边的 A2W-09 站水深 54 米。把各处水流的速度和它们穿过的断面面积合起来，才能估算整条水道的流量。"
       }
     ],
     "questions": [
-      "为什么说白令海峡在两万年前不是海峡，而是一座连接亚洲和美洲的陆桥？",
-      "国际日期变更线穿过白令海峡时为什么要特意弯一下？"
+      "末次盛冰期的海面比今天低一百多米，为什么露出的陆地会远远超出今天海峡的两岸？",
+      "如果两条水道一样宽，流过的水量就一定相同吗？还需要量什么？"
     ],
     "tags": [
       "海陆变化",
       "洋区联系",
       "北极"
     ],
+    "mediaIds": [
+      "bering-ice"
+    ],
     "readingTopicIds": [
-      "transport-trade"
+      "transport-trade",
+      "world-oceans"
     ]
   },
   {
@@ -7044,7 +7122,8 @@
       "气候命名"
     ],
     "readingTopicIds": [
-      "transport-trade"
+      "transport-trade",
+      "nile-desert"
     ]
   },
   {
@@ -8692,7 +8771,8 @@
       "人地协调"
     ],
     "readingTopicIds": [
-      "china-rivers"
+      "china-rivers",
+      "beijing-water"
     ]
   },
   {
@@ -9486,7 +9566,8 @@
     ],
     "readingTopicIds": [
       "china-terrain",
-      "china-regions"
+      "china-regions",
+      "china-seasons"
     ]
   },
   {
@@ -12368,7 +12449,8 @@
     "mapRole": "place",
     "mapZoom": 4.3,
     "readingTopicIds": [
-      "china-provinces"
+      "china-provinces",
+      "sichuan-tibet"
     ]
   },
   {
@@ -14148,13 +14230,12 @@
       77,
       17
     ],
-    "summary": "德干高原占据印度半岛中南部，西缘耸立着截留季风的西高止山脉，西北部铺展着白垩纪巨量熔岩凝结的玄武岩台地，塑造出沃土黑棉土与雨影旱区并存的独特格局。",
+    "summary": "从印度西岸的孟买往东，越过西高止山便进入德干高原。高原北部有大片玄武岩，西缘则是季风带来的雨水迅速减少的地方。",
     "location": "印度半岛中南部，西倚西高止山脉，东临东高止山脉，北接温迪亚山脉与印度河—恒河平原。",
-    "formation": "约六千多万年前大规模裂隙式火山喷发倾泻出厚层玄武岩熔岩（德干暗色岩），经长期风化与河流侵蚀形成阶梯状台地与肥沃黑土；地势整体西高东低，引导哥达瓦里河、克里希纳河等大河自西向东注入孟加拉湾。",
+    "formation": "古代多次喷发的熔岩铺展、冷却，形成厚厚的玄武岩层。河流和风化作用切开岩层，在高原部分地区留下阶梯状的山坡。",
     "connections": [
-      "夏季西南季风从阿拉伯海吹来，撞上西高止山脉西坡降下倾盆暴雨，越过山脊后水汽骤减，使高原西侧内陆陷入相对干旱的雨影区。",
-      "玄武岩长期风化形成的黏重黑土保水能力强，孕育了印度最重要的棉花与油料作物产区。",
-      "高原西北部的洛纳尔湖坐落在玄武岩基底上的陨石撞击坑中，展现了火山岩基底与天体撞击两段截然不同的地质历史。"
+      "高原西缘的山地面向阿拉伯海。",
+      "西南季风越过山脊后，背风一侧的降水一般会减少。"
     ],
     "facts": [
       {
@@ -14168,17 +14249,17 @@
     ],
     "sections": [
       {
-        "title": "玄武岩阶梯与西高东低的水脉",
-        "body": "德干高原西北部的德干暗色岩是地球历史上规模最宏大的玄武岩熔岩区之一，层层叠叠的熔岩流经数千万年风化切割，呈现出标志性的阶梯状平顶山与宽缓河谷。高原西缘的西高止山脉陡峻连绵，东缘的东高止山脉较为低缓破碎，大河几乎清一色发源于西侧山地，一路东流切穿东高止山注入孟加拉湾。"
+        "title": "岩层为什么一层层露出来",
+        "body": "玄武岩熔岩流可以沿地面铺展很远。后来的岩浆又盖到已经冷却的岩层上。经过漫长的侵蚀，河谷和陡坡把这些先后叠置的岩层露在外面。"
       },
       {
-        "title": "西高止山脉背后的干湿反差",
-        "body": "尽管整个印度半岛都受西南季风支配，德干高原内部却远没有西海岸那样湿润。高耸的西高止山脉像一道巨型挡风墙，把来自阿拉伯海的充沛水汽大多留在了沿海狭长地带，山脉东侧的高原腹地降水量锐减，旱季漫长。当地农人一方面倚重保水性极佳的玄武岩黑土种植耐旱的棉花与高粱，一方面修建星罗棋布的蓄水塘与灌渠来度过漫长旱季。"
+        "title": "同一个七月，山两边下多少雨",
+        "body": "孟买靠近阿拉伯海，7 月降水约 930 毫米。高原上北纬 17°、东经 77° 附近的样点，同月约 152 毫米。两处都是 1991—2020 年半度格网的平均值。山后的旱区同样能迎来夏季的雨。"
       }
     ],
     "questions": [
-      "同样受印度西南季风影响，为什么西海岸孟买暴雨连连，翻过西高止山脉的德干高原内陆却明显干旱？",
-      "德干高原西北部的黑土为何特别适合在降水偏少的环境中种植棉花？"
+      "沿高原西缘的山坡向上，哪一侧先迎上季风？",
+      "雨影区一年中也有明显的雨季吗？"
     ],
     "tags": [
       "高原",
@@ -14196,6 +14277,14 @@
       {
         "title": "Natural Earth · 自然地理区域参考范围",
         "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      },
+      {
+        "title": "Beck 等 · V3 逐月气候数据与官方分类格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "印度气象局 · 西高止山与浦那的季风降雨",
+        "url": "https://mausamjournal.imd.gov.in/Vol13spl.pdf#page=73"
       }
     ],
     "relatedIds": [
@@ -14290,7 +14379,8 @@
     "mapZoom": 4,
     "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
     "readingTopicIds": [
-      "world-terrain"
+      "world-terrain",
+      "nile-desert"
     ]
   },
   {
@@ -14460,37 +14550,36 @@
       -69.5,
       -24
     ],
-    "summary": "阿塔卡马沙漠紧贴太平洋东岸，却是地球上最干旱的非极地荒漠之一。寒流、副热带下沉气流与安第斯山脉三重夹击，令这片盐沼与砾石遍布的土地常年滴雨难求，唯有清晨的海雾与高耸雪峰的融水点缀生机。",
+    "summary": "智利北部，太平洋沿岸常能见到低云和雾。越过海岸山地，内陆却有大片砾石荒漠和盐滩。海上有水汽，能化成雨落到地面的却很少。",
     "location": "南美洲西岸智利北部，夹在太平洋海岸山脉与安第斯山脉之间。",
-    "formation": "秘鲁寒流冷却近海空气、抑制对流，副热带高压常年下沉增温，东侧巍峨的安第斯山脉又彻底阻挡了来自大西洋的湿润信风，三重干化机制叠加造就了极端干旱环境。",
+    "formation": "近岸冷水使低层空气降温，下沉的空气在它上方增温，低云难以向高处发展。海岸山地和安第斯山又限制了水汽进入内陆的路径。",
     "connections": [
-      "近海强烈的秘鲁上升流带来低温海水，一方面抑制陆地降雨，另一方面将深海营养盐翻涌至表层，成就了世界著名的秘鲁渔场。",
-      "稀薄干燥的空气、极高的晴天率与远离光污染的环境，让阿塔卡马高原成为全球天文学家争相架设大型射电与光学望远镜的圣地。",
-      "极端干旱令古老湖盆蒸发浓缩出巨量硝酸盐与锂盐卤水，叠加安第斯斑岩铜矿带，使这里成为全球关键矿产宝库。"
+      "雾滴可以沾湿迎风的山坡，雨量计却不一定接得到雨。",
+      "适逢异常降雨，部分荒漠会短暂返绿。"
     ],
     "facts": [
       {
-        "label": "位置关系",
-        "value": "太平洋与安第斯之间"
+        "label": "位置",
+        "value": "太平洋与安第斯山之间"
       },
       {
-        "label": "关键区别",
-        "value": "海洋邻近不等于陆地湿润"
+        "label": "南纬 24° 样点",
+        "value": "年降水约 35 毫米，1991—2020 年半度格网"
       }
     ],
     "sections": [
       {
-        "title": "临海却极旱的三重密码",
-        "body": "大多数人以为靠海就会多雨，阿塔卡马却给出了最极端的反例。来自南极方向的秘鲁寒流流经海岸，把低空空气冷却得沉重稳定，水汽只能在近海凝结成低云和浓雾，极难抬升成雨；高空的副热带高压下沉气流进一步锁住干燥；东边平均海拔四千米以上的安第斯山脉又把亚马孙方向的湿气挡得严严实实。三道枷锁叠加，令部分气象站甚至连续多年测不到有效降雨。"
+        "title": "雾停在多高的地方",
+        "body": "冷湿空气贴着海面，遇到上方较暖的空气，向上的运动受到抑制。海岸山坡伸进这层低云，雾滴就能附在岩石和植物表面。越过山脊，低层水汽更难到达内陆。"
       },
       {
-        "title": "荒漠里的捕雾网、盐湖与星空",
-        "body": "即便滴雨未下，沿海清晨飘入的浓雾仍成为仙人掌和地衣的救命水源，当地居民甚至架起细密的“捕雾网”，从海雾中截留淡水供村落饮用。深入内陆高处，安第斯冰雪融水在封闭盆地汇聚后强烈蒸发，留下闪亮的白色盐壳与富含锂元素的卤水池。而几乎常年无云的澄澈夜空，则让阿塔卡马成为人类凝望宇宙深处的最佳窗口。"
+        "title": "一次降雨能留下什么",
+        "body": "阿塔卡马各处的降水相差很大。多年平均值也会把偶尔出现的大雨摊到各年。雨后，一些原本灰褐色的地面会出现绿斑，种子萌发、植物开花，卫星影像能记录下这段短暂的变化。"
       }
     ],
     "questions": [
-      "阿塔卡马紧挨着浩瀚的太平洋，为什么反而比许多深居内陆的沙漠还要干旱？",
-      "为什么同一段海岸，陆地上是寸草不生的极旱沙漠，近海却鱼群丰茂？"
+      "海岸有雾的时候，为什么山后的盐滩仍然干燥？",
+      "年平均降水量很少，能否说明每一年都没有大雨？"
     ],
     "tags": [
       "沿海沙漠",
@@ -14512,6 +14601,18 @@
       {
         "title": "Natural Earth · 自然地理区域参考范围",
         "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-geography-regions/"
+      },
+      {
+        "title": "Beck 等 · V3 逐月气候数据与官方分类格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "美国气象学会 · 阿塔卡马沙漠降雨的形成条件",
+        "url": "https://journals.ametsoc.org/view/journals/mwre/149/1/mwr-d-20-0038.1.xml"
+      },
+      {
+        "title": "NASA · 阿塔卡马的雨后植被",
+        "url": "https://science.nasa.gov/earth/earth-observatory/atacama-greening-144989/"
       }
     ],
     "relatedIds": [
@@ -14524,7 +14625,8 @@
     "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
     "readingTopicIds": [
       "map-climate",
-      "drylands"
+      "drylands",
+      "atacama-coast"
     ]
   },
   {
@@ -14959,7 +15061,8 @@
     "mapZoom": 3.5,
     "geometryNote": "亚马孙盆地中部雨林定位参考点。",
     "readingTopicIds": [
-      "world-ecosystems"
+      "world-ecosystems",
+      "sahara-amazon"
     ]
   },
   {
@@ -15256,13 +15359,13 @@
       -75,
       35
     ],
-    "summary": "墨西哥湾流是北大西洋西部一支强劲而温暖的洋流，犹如一条奔涌在冰冷大洋中的宽阔暖水带，将热带海域积蓄的巨量热能沿美国东岸一路向东北输送，深刻调节着大西洋两岸的天气与欧洲西部的冬日气候。",
-    "location": "北大西洋西部，流经佛罗里达海峡并沿美国东岸北上，于北卡罗来纳外海转向东北奔向欧洲；定位点位于北卡罗来纳近海。",
-    "formation": "盛行信风与中纬西风吹拂驱动大洋副热带环流，在地球自转科氏力随纬度变化的“西边界强化”效应下，海水在北大西洋西侧汇集成流速快、流量巨大的窄深暖流，并融入更大尺度的北大西洋经向翻转环流。",
+    "summary": "北美东岸外海有一道向北流的暖水。到了北卡罗来纳州的哈特拉斯角附近，海岸继续向北，湾流却转向东北，离岸进入大西洋。",
+    "location": "北大西洋西部。图上选取美国北卡罗来纳州近海的一处观察点。",
+    "formation": "信风和西风吹动北大西洋的表层海水。海盆西侧的回流集中在较窄的水带里，形成流速很快的西边界流。墨西哥湾流还参与大西洋南北方向的海水交换。",
     "connections": [
-      "墨西哥湾流向东北延伸为北大西洋暖流，不断向高空释放热量与水汽，使西风吹拂下的英国、挪威等西欧地区冬季远比同纬度北美东岸温暖。",
-      "暖流并非笔直平稳的传送带，在北卡罗来纳外海脱离陆坡后剧烈蜿蜒摆动，常常甩出直径上百公里的暖水涡与冷水涡。",
-      "暖水流经寒冷空气下方时，剧烈的海气热交换常催生沿美国东岸北上的温带气旋与大西洋风暴。"
+      "从佛罗里达海峡向北，暖水沿美国东岸流动。",
+      "热量随海水移动，也能穿过海面进入空气。",
+      "湾流离岸后有明显的弯曲，部分弯曲会分离成涡旋。"
     ],
     "facts": [
       {
@@ -15276,17 +15379,17 @@
     ],
     "sections": [
       {
-        "title": "穿越大洋的巨型热量传送带",
-        "body": "发端于墨西哥湾与加勒比海的暖水穿过狭窄的佛罗里达海峡，贴着美国东南海岸向北疾驰，每秒输送的水量超过全球所有河流总和的数倍。所谓“暖流”是相对周边同纬度海水而言：它把低纬太阳辐射加热的海水搬运到高纬，一路上不断向寒冷大气散发热能，虽然海水自身逐渐降温，却为整个北大西洋和欧洲西部撑起了一张巨大的保温毯。"
+        "title": "冬天，海里的热从哪里来？",
+        "body": "一部分热量是洋流从低纬带来的，还有一部分是当地海面在春夏吸收、储存在上层海水里的。入冬后，冷空气掠过较暖的海面，海水便把热量交给空气。西风把经过海洋调节的空气吹向欧洲。"
       },
       {
-        "title": "蜿蜒起舞的海洋涡旋",
-        "body": "在世界地图上，墨西哥湾流常被画成一根整齐平滑的红箭头，真实的卫星海温图像却精彩得多。当它流过北卡罗来纳州的哈特拉斯角、离开浅水大陆架进入深海后，流轴会像平原大河一样剧烈蛇曲，时不时掐断形成独立旋转的暖心涡和冷心涡。这些涡旋携带着不同温度、盐度与浮游生物水团四处游荡，深刻影响着大西洋渔业与沿海天气。"
+        "title": "温暖的水为什么出现在湾流北侧？",
+        "body": "湾流离开陆架后，暖水和冷水的交界会伸出很长的弯。一个向北的弯若在根部合拢，便能把一团相对温暖的海水留在北面的冷水中，形成暖心涡。相反方向的弯也能在南面的暖水中留下冷心涡。"
       }
     ],
     "questions": [
-      "为什么伦敦和挪威沿岸的纬度比中国哈尔滨还高，冬季港口却大多不结冰？",
-      "真实的墨西哥湾流为什么不像地图上画的直线箭头，反而像河流一样剧烈弯曲甚至甩出大漩涡？"
+      "同在大西洋两岸，冬季的风都是从海上吹来的吗？",
+      "一团暖水脱离主流以后，怎样在海表温度图上认出它？"
     ],
     "tags": [
       "洋流",
@@ -15296,6 +15399,22 @@
       {
         "title": "NOAA · Ocean currents",
         "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-currents"
+      },
+      {
+        "title": "Seager 等（2002）· 冬季海洋放热与北大西洋两岸的气温",
+        "url": "https://ocp.ldeo.columbia.edu/res/div/ocp/gs/pubs/Seager_etal_QJ_2002.pdf"
+      },
+      {
+        "title": "Palter（2015）· 墨西哥湾流在欧洲气候中的作用",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-marine-010814-015656"
+      },
+      {
+        "title": "NOAA · 海盆两侧的边界流",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html"
+      },
+      {
+        "title": "NOAA 地球流体动力学实验室 · 海洋中尺度涡",
+        "url": "https://www.gfdl.noaa.gov/ocean-mesoscale-eddies/"
       }
     ],
     "relatedIds": [
@@ -15306,7 +15425,8 @@
     "mapZoom": 3.5,
     "geometryNote": "北卡罗来纳外海墨西哥湾流观察定位点。",
     "readingTopicIds": [
-      "map-climate"
+      "map-climate",
+      "atlantic-winter"
     ]
   },
   {
@@ -15322,13 +15442,12 @@
       -78,
       -12
     ],
-    "summary": "秘鲁沿岸强劲的东南信风将表层温暖海水推离海岸，深层冰冷且富含硝酸盐与磷酸盐的海水随之翻涌而上。这股持续的上升流在阳光照耀下催生出繁茂浮游植物，撑起全球最高产的鳀鱼渔场之一。",
+    "summary": "秘鲁沿岸，风常沿着海岸吹向赤道。海面附近的一层水向外海移动，下面较冷的水上升来补充，也把浮游植物需要的养分带到阳光照得到的水里。",
     "location": "南美洲西岸、秘鲁中部近海东南太平洋海域。",
-    "formation": "东南信风常年沿秘鲁海岸吹拂，受南半球地球自转偏向力（埃克曼输运）影响，表层海水向西偏离海岸；为填补空缺，海底数百米深处的低温高营养盐海水源源不断向上补充，形成强盛的沿岸上升流。",
+    "formation": "在南半球，受风影响的表层海水合起来向风吹去方向的左侧输送。在秘鲁沿岸，向赤道吹的风让海水向外海移动，于是近岸出现上升流。",
     "connections": [
-      "冰冷的上升海水抑制了近海对流降雨，令一岸之隔的秘鲁与智利北部化作极旱沙漠，却同时把近海变成生机勃勃的海洋粮仓。",
-      "浮游植物爆发养活了密如乌云的秘鲁鳀鱼群，进而滋养出庞大的海鸟、海狮种群，海鸟在干旱近海岛屿上留下的巨厚鸟粪曾是著名的天然磷肥。",
-      "当厄尔尼诺现象发生时，东南信风减弱、暖水堆积东岸，上升流受阻导致营养盐断供，鳀鱼群骤减，连带冲击全球鱼粉供应与沿岸生态。"
+      "水从下面升上来，海表温度降低。",
+      "在有光的水层里，养分能被浮游植物利用。"
     ],
     "facts": [
       {
@@ -15342,17 +15461,17 @@
     ],
     "sections": [
       {
-        "title": "深海冷水上涌点亮海洋食物网",
-        "body": "大洋表层阳光充足，但营养盐早被消耗殆尽；深海黑暗寒冷，却沉降积蓄了丰富的氮、磷等肥料。秘鲁沿岸的上升流正好打通了上下两层——东南信风与地球自转联手把表层海水推向外海，深层肥沃的冷水顺着大陆坡翻涌到阳光普照的表层。硅藻等浮游植物瞬间爆发，把近海染成生机勃勃的蓝绿色，直接撑起世界级的鳀鱼捕捞业。"
+        "title": "冷水里为什么有这么多养分？",
+        "body": "海面附近的生物死亡后，一些有机物向下沉。微生物分解它们，释放出含氮、磷等元素的营养盐。上升流让这些营养盐重新回到透光的水层，浮游植物因而能大量繁殖。"
       },
       {
-        "title": "厄尔尼诺来袭时的生态急刹车",
-        "body": "这片丰饶海域对太平洋大气环流极为敏感。每隔数年，当赤道太平洋信风减弱、西部暖水向东回涌引发厄尔尼诺时，一层厚厚的温暖海水压在秘鲁近海表层，切断了深海冷水的上升通道。表层营养盐骤降，浮游植物锐减，鳀鱼被迫潜往深水或南迁，依赖鱼群维生的海鸟与海狮大量饥荒，而一旁的干旱海岸反倒可能迎来罕见的倾盆暴雨。"
+        "title": "当较暖的表层水变厚",
+        "body": "厄尔尼诺期间，南美洲近海温暖的表层水可能变厚。即使仍有水向上补充，它也可能来自较浅、养分较少的水层。浮游植物得到的养分随之改变，影响以浮游生物为食的鱼类。"
       }
     ],
     "questions": [
-      "为什么深海冷水翻涌到表层，反而能让秘鲁近海的鱼群比温暖的热带大洋还要密集？",
-      "厄尔尼诺现象发生时，为什么秘鲁渔民的鳀鱼渔获量常常大幅跳水？"
+      "沿岸风向北吹，表层海水为什么会离开海岸？",
+      "较深处的养分怎样重新进入透光的水层？"
     ],
     "tags": [
       "上升流",
@@ -15392,37 +15511,36 @@
       73.2,
       19.1
     ],
-    "summary": "印度季风是地球上声势最浩大的季节风系转换。每年六月前后，携带着印度洋滚滚水汽的西南季风准时登陆，把炙烤干裂的南亚大地瞬间唤醒；而西高止山脉与喜马拉雅山脉的迎风抬升，更雕琢出旱涝悬殊的降水版图。",
+    "summary": "孟买的 7 月降水约 930 毫米，1 月只有约 1 毫米。印度西岸面朝同一片海，半年之间，风吹来的方向和带到岸上的水汽都变了。",
     "location": "南亚及印度洋北部，以印度西岸孟买附近为典型季风登陆观察点。",
-    "formation": "夏季亚欧大陆（尤其是青藏高原与印度北部平原）剧烈增温形成低压中心，吸引南半球东南信风越过赤道右偏化作强劲西南季风，裹挟阿拉伯海与孟加拉湾充沛水汽奔涌入陆；冬季大陆冷却高压盘踞，风向反转为干凉的东北季风。",
+    "formation": "南亚的海陆温差与热带雨带的季节移动，改变了海面和陆地上空的气压分布。夏季，大量湿空气随西南季风进入印度半岛。",
     "connections": [
-      "西南季风撞上西高止山脉与东北部卡西丘陵（乞拉朋齐）降下惊人暴雨，翻过山脊后的德干高原内陆与西北塔尔沙漠则明显少雨。",
-      "南亚数亿农民高度依赖六至九月的雨季播种水稻、棉花与豆类，季风来得过晚、中途停歇过长或暴雨成灾，都会直接牵动粮食收成。",
-      "季风描述的是风向与水汽输送的季节反转，与本站采用 Beck V3（1991–2020）的 Köppen–Geiger A–E 气候分区相辅相成，从不同维度刻画南亚气候。"
+      "西南风把阿拉伯海上的湿空气带到西高止山。",
+      "东北季风经过孟加拉湾后，又能给印度东南海岸送去雨水。"
     ],
     "facts": [
       {
-        "label": "概念重点",
-        "value": "季节性风系变化"
+        "label": "孟买 6 至 9 月降水",
+        "value": "约 2,375 毫米，占全年的约 95%（1991—2020 年格网）"
       },
       {
-        "label": "观察问题",
-        "value": "何时来雨、雨下在何处"
+        "label": "资料分辨率",
+        "value": "0.5°"
       }
     ],
     "sections": [
       {
-        "title": "海陆热力与高原联手导演的风向反转",
-        "body": "季风并非一场突如其来的暴雨，而是横跨大洋与大陆的盛行风季节性大逆转。春季末尾，印度次大陆酷热难耐，高耸的青藏高原如同一个巨大的高空加热炉，加剧了南北气压梯度。六月初，饱含水汽的西南季风轰然登陆喀拉拉邦，一路北推席卷孟买与恒河平原；待到十月大陆降温，风向悄然调转，干爽的东北季风重新主导南亚的冬春旱季。"
+        "title": "山坡把风中的水汽变成了雨",
+        "body": "西南季风从阿拉伯海吹到西高止山，气流沿坡上升、冷却，水汽在云中凝结。越过山脊之后，空气下沉、增温。迎风坡和背风坡隔着一道山脊，降水便能差出许多。"
       },
       {
-        "title": "牵动十余亿人饭碗的雨季节拍",
-        "body": "对印度农业而言，比全年总雨量更关键的是季风的“节奏”。如果六月季风准时到来且雨量匀称，恒河平原与半岛农田便能顺利插秧丰收；若雨季中途出现长达数周的“季风中断”，或者短短几天倒下全月暴雨，便会同时引发旱灾与洪涝。修建水库、开凿水井与调整播种期，正是南亚社会世世代代与善变季风共处的生存功课。"
+        "title": "换了风向，换了迎风的海岸",
+        "body": "秋冬季节，印度西岸转入少雨期。从东北方吹来的空气经过孟加拉湾时又会得到水汽。对着海湾的印度东南部海岸，反而能在这段时间迎来丰沛的降水。"
       }
     ],
     "questions": [
-      "为什么印度一年的降水绝大多数都集中在六月到九月这短短四个月里？",
-      "即使两个年份的全年总降水量差不多，为什么印度农民有时大丰收，有时却颗粒无收？"
+      "为什么同一股西南风给孟买和德干高原带来的雨量不同？",
+      "东北季风怎样从孟加拉湾补充水汽？"
     ],
     "tags": [
       "季风",
@@ -15436,6 +15554,18 @@
       {
         "title": "World Bank · For Mekong Delta Farmers, Diversification is the Key to Climate Resilience",
         "url": "https://www.worldbank.org/en/news/feature/2021/10/21/for-mekong-delta-farmers-diversification-is-the-key-to-climate-resilience"
+      },
+      {
+        "title": "Beck 等 · V3 逐月气候数据与官方分类格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "印度气象局 · 西高止山与浦那的季风降雨",
+        "url": "https://mausamjournal.imd.gov.in/Vol13spl.pdf#page=73"
+      },
+      {
+        "title": "印度气象局 · 西南季风与东北季风",
+        "url": "https://mausam.imd.gov.in/met-oly/Met-Olympiad-Study-Material-Senior.pdf#page=37"
       }
     ],
     "relatedIds": [
@@ -15942,7 +16072,9 @@
     "geometryNote": "鹿特丹港区附近定位参考点。",
     "readingTopicIds": [
       "transport-trade",
-      "energy-industry"
+      "energy-industry",
+      "atlantic-winter",
+      "sea-level"
     ],
     "mediaIds": [
       "port-photo"
@@ -16693,7 +16825,7 @@
     ],
     "sources": [
       {
-        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报",
         "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
       },
       {
@@ -16764,7 +16896,7 @@
     ],
     "sources": [
       {
-        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报",
         "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
       },
       {
@@ -16840,7 +16972,7 @@
     ],
     "sources": [
       {
-        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报",
         "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
       },
       {
@@ -16916,7 +17048,7 @@
     ],
     "sources": [
       {
-        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报",
         "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
       },
       {
@@ -16930,7 +17062,8 @@
     ],
     "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
     "readingTopicIds": [
-      "china-near-seas"
+      "china-near-seas",
+      "china-seasons"
     ]
   },
   {
@@ -17064,7 +17197,7 @@
         "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnh/202009/t20200910_5692447.html"
       },
       {
-        "title": "自然资源部 · 2023年中国海洋生态预警监测公报（第一章）",
+        "title": "自然资源部 · 2023年中国海洋生态预警监测公报",
         "url": "https://www.gov.cn/lianbo/bumen/202406/P020240613437680507415.pdf"
       },
       {
@@ -17213,7 +17346,11 @@
     ],
     "geometryNote": "Natural Earth 海南岛主岛概化标注参考范围。",
     "readingTopicIds": [
-      "china-near-seas"
+      "china-near-seas",
+      "china-seasons"
+    ],
+    "mediaIds": [
+      "hainan-clouds"
     ]
   },
   {
@@ -17295,10 +17432,11 @@
       }
     ],
     "readingTopicIds": [
-      "china-rivers"
+      "china-rivers",
+      "sichuan-tibet"
     ],
     "mediaIds": [
-      "diagram-river-system"
+      "yarlung-bend"
     ]
   },
   {
@@ -17620,7 +17758,8 @@
       }
     ],
     "readingTopicIds": [
-      "china-rivers"
+      "china-rivers",
+      "china-seasons"
     ],
     "mediaIds": [
       "diagram-river-system"
@@ -17702,7 +17841,8 @@
       }
     ],
     "readingTopicIds": [
-      "china-rivers"
+      "china-rivers",
+      "sichuan-tibet"
     ],
     "mediaIds": [
       "diagram-river-system"
@@ -17853,7 +17993,8 @@
       }
     ],
     "readingTopicIds": [
-      "world-rivers"
+      "world-rivers",
+      "sahara-amazon"
     ],
     "mediaIds": [
       "diagram-river-system"
@@ -18004,7 +18145,8 @@
       }
     ],
     "readingTopicIds": [
-      "world-rivers"
+      "world-rivers",
+      "australia-coast"
     ],
     "mediaIds": [
       "diagram-river-system"
@@ -19053,10 +19195,4102 @@
       }
     ],
     "readingTopicIds": [
-      "world-terrain"
+      "world-terrain",
+      "australia-coast"
     ],
     "mediaIds": [
       "diagram-structures"
+    ]
+  },
+  {
+    "id": "han-river",
+    "name": "汉江",
+    "englishName": "Han River (China)",
+    "aliases": [
+      "汉水",
+      "Han Jiang",
+      "Hanjiang"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      107.0156,
+      33.0384
+    ],
+    "summary": "汉中盆地北靠秦岭，南倚米仓山。从两边山谷流下来的溪水，起初一股向南、一股向北，到了盆地里却都能搭上同一条向东的水路。横贯盆地的这条河就是汉江。",
+    "location": "汉江又称汉水，源出陕西宁强，东经汉中、安康进入湖北，流过襄阳，在武汉汇入长江。",
+    "formation": "盆地四周高，河谷所在的地带低。支流顺着两侧的坡降汇到谷底，干流再沿谷底的坡降向东流。盆地东边有河谷通向下游，水能流出去，汉中也就属于长江流域。",
+    "connections": [
+      "秦岭主脊把汉中一侧的来水和关中一侧流向渭河的水分开。",
+      "南水北调中线从汉江上的丹江口水库取水。"
+    ],
+    "relatedIds": [
+      "qinling",
+      "wei-river",
+      "yangtze",
+      "south-north-water",
+      "hubei"
+    ],
+    "facts": [
+      {
+        "label": "陕西段沿岸城市",
+        "value": "汉中、安康"
+      },
+      {
+        "label": "汇入长江处",
+        "value": "湖北武汉"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从汉中一路向下游",
+        "body": "汉江穿过的低地一段宽、一段窄。在汉中，河道两边容得下连片农田和城镇。出了盆地，两旁山坡逼近河道，河谷收窄。沿着同一条河走，山间盆地和峡谷便串在一起。"
+      },
+      {
+        "title": "武汉上游的两条水路",
+        "body": "从武汉逆流而上，沿汉江可以到襄阳、丹江口，沿长江干流可以到宜昌。汉江的水在宜昌下游才汇入长江，所以汉中的来水能经过武汉、湖口，却不会沿着干流经过宜昌。"
+      }
+    ],
+    "questions": [
+      "汉中盆地里的水从哪一边流出去？",
+      "从武汉逆流到丹江口，为什么不用经过宜昌？"
+    ],
+    "tags": [
+      "汉中盆地",
+      "秦岭南坡",
+      "襄阳",
+      "武汉汇流"
+    ],
+    "geometryNote": "Natural Earth 概化河线从汉中盆地西部延至武汉，分为四段。高亮只表示中国汉江的河道走向。",
+    "sources": [
+      {
+        "title": "生态环境部 · 汉江（汉中段）",
+        "url": "https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal1/tmal/202310/t20231027_1044197.shtml"
+      },
+      {
+        "title": "湖北省水利厅 · 汉江中下游部分闸站改造工程水土保持监测总结报告",
+        "url": "https://slt.hubei.gov.cn/fbjd/tzgg/201904/P020250507568116117642.pdf#page=6"
+      },
+      {
+        "title": "汉中市地方志办公室 · 河流",
+        "url": "https://hzdqw.hanzhong.gov.cn/hzdfz/zyhj/202508/f98baa5ed1f1493bb77c29e6c4ff3eb4.shtml"
+      },
+      {
+        "title": "陕西省生态环境厅 · 陕西省秦岭污染防治专项规划",
+        "url": "https://sthjt.shaanxi.gov.cn/xxgk/fdnr/zcgh/202105/P020250227647255162702.pdf#page=89"
+      },
+      {
+        "title": "南水北调中线雄安调蓄库工程环境影响报告书 · 中线一期输水线路",
+        "url": "https://www.xushui.gov.cn/xxgk/uploadfile/20210719104642592.pdf#page=100"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers",
+      "beijing-water"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ],
+    "mapObservations": [
+      {
+        "label": "看汉中所在汇水分区",
+        "camera": {
+          "center": [
+            107.0156,
+            33.0384
+          ],
+          "zoom": 6.4
+        },
+        "layer": "basins",
+        "feature": {
+          "id": "basin-hybas-4030009880",
+          "label": "查看 434 号分区资料",
+          "description": "汉中和宜昌都落在第 3 级分区 434 内。这个分区还包括长江干流和其他支流的汇水区。"
+        },
+        "sources": [
+          {
+            "title": "HydroATLAS · BasinATLAS v1.0 汇水分区",
+            "url": "https://www.hydrosheds.org/hydroatlas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wei-river",
+    "name": "渭河",
+    "englishName": "Wei River",
+    "aliases": [
+      "渭水",
+      "Wei He",
+      "Weihe"
+    ],
+    "category": "rivers",
+    "region": "china",
+    "coordinates": [
+      108.8424,
+      34.3824
+    ],
+    "summary": "在陕西眉县，山溪从秦岭北坡冲下来，河床上堆着大石块和砂砾。溪水一路向北，到关中平原汇进渭河，才随干流折向东去。隔着秦岭，汉中一侧的山溪却在往南流。",
+    "location": "渭河发源于甘肃渭源，向东穿过陕西关中平原，在潼关附近汇入黄河。",
+    "formation": "关中平原南边紧挨秦岭，山口到渭河的距离短，山溪在短距离内就要降下很大一截。北边的泾河向更远的黄土高原伸展，汇集许多沟谷的来水。渭河两岸由此形成了很不对称的支流网。",
+    "connections": [
+      "泾河在高陵一带从北岸汇入渭河。",
+      "秦岭南坡流向汉中的溪水经汉江进入长江。"
+    ],
+    "relatedIds": [
+      "qinling",
+      "han-river",
+      "yellow-river",
+      "shaanxi"
+    ],
+    "facts": [
+      {
+        "label": "源区",
+        "value": "甘肃渭源"
+      },
+      {
+        "label": "汇入黄河处",
+        "value": "陕西潼关附近"
+      }
+    ],
+    "sections": [
+      {
+        "title": "秦岭在河的哪一岸",
+        "body": "沿着渭河从宝鸡向西安走，面朝下游，右手是南面的秦岭，左手是北面的黄土高原。眉县一带北流的山溪汇入干流时，来水方向几乎与干流垂直。"
+      },
+      {
+        "title": "河口还在内陆",
+        "body": "潼关附近，渭河从西边赶来，黄河从北边南下，两河汇合后转向东流。从这里继续追渭河带来的泥沙，要沿着黄河往三门峡方向找。"
+      }
+    ],
+    "questions": [
+      "眉县一带的山溪向北流，为什么会从渭河的南岸汇入？",
+      "在潼关附近，渭河与黄河分别从哪个方向流来？"
+    ],
+    "tags": [
+      "关中平原",
+      "秦岭北坡",
+      "泾渭交汇",
+      "潼关"
+    ],
+    "geometryNote": "Natural Earth 概化河线表示甘肃至陕西潼关附近的渭河干流。入黄口两条河线之间有小间隙，不能据此确定汇流点的精确位置。",
+    "sources": [
+      {
+        "title": "陕西地方志 · 眉县志，地貌",
+        "url": "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/bjs_16199/201405/P020240923614534067327.pdf#page=66"
+      },
+      {
+        "title": "生态环境部公示资料 · 渭河流域水系与下游支流",
+        "url": "https://www.mee.gov.cn/ywdt/gs/wqgs_1/201712/W020171208524310443465.pdf#page=58"
+      },
+      {
+        "title": "陕西省生态环境厅 · 陕西省秦岭污染防治专项规划",
+        "url": "https://sthjt.shaanxi.gov.cn/xxgk/fdnr/zcgh/202105/P020250227647255162702.pdf#page=89"
+      }
+    ],
+    "readingTopicIds": [
+      "china-rivers"
+    ],
+    "mediaIds": [
+      "diagram-river-system"
+    ],
+    "mapObservations": [
+      {
+        "label": "看西安附近的汇水分区",
+        "camera": {
+          "center": [
+            108.8424,
+            34.3824
+          ],
+          "zoom": 6.4
+        },
+        "layer": "basins",
+        "feature": {
+          "id": "basin-hybas-4030007850",
+          "label": "查看 432 号分区资料",
+          "description": "西安附近的渭河位于第 3 级分区 432。这个分区还包括黄河干流和其他支流的汇水区。"
+        },
+        "sources": [
+          {
+            "title": "HydroATLAS · BasinATLAS v1.0 汇水分区",
+            "url": "https://www.hydrosheds.org/hydroatlas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miyun-reservoir",
+    "name": "密云水库",
+    "englishName": "Miyun Reservoir",
+    "aliases": [
+      "Miyun Reservoir",
+      "Miyun Shuiku",
+      "密云水库调蓄工程"
+    ],
+    "coordinates": [
+      116.89642,
+      40.50993
+    ],
+    "mapZoom": 9,
+    "geometryNote": "GeoNames 2035741 水库定位点。本站的 Natural Earth 湖泊数据未提供对应库区水面。",
+    "location": "北京东北部，燕山南麓，潮白河水系。",
+    "summary": "白河和潮河从不同的河谷进入密云水库。北京既能从这里引水进城，也能把南水北调中线的一部分来水反向送进库里。",
+    "formation": "两座主坝分别拦住白河和潮河，山间低地蓄起相连的水面。",
+    "relatedIds": [
+      "beijing",
+      "guanting-reservoir",
+      "danjiangkou-reservoir"
+    ],
+    "tags": [
+      "潮河",
+      "白河",
+      "京密引水渠",
+      "调蓄"
+    ],
+    "questions": [
+      "水库的两座主坝各拦住了哪条河？",
+      "同一条引水渠为何能向两个方向输水？"
+    ],
+    "sources": [
+      {
+        "title": "北京市水务局 · 密云水库的两座主坝和建库历程",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202008/t20200819_1985953.html"
+      },
+      {
+        "title": "北京市水务局 · 京密引水渠的线路与供水历程",
+        "url": "https://swj.beijing.gov.cn/swdt/swyw/202606/t20260610_4693988.html"
+      },
+      {
+        "title": "北京市人民政府 · 当密云水库遇上“南水”",
+        "url": "https://www.beijing.gov.cn/ywdt/gzdt/202411/t20241126_3949726.html"
+      },
+      {
+        "title": "北京市水务局 · 2025 年度水资源公报，第 12～13 页",
+        "url": "https://swj.beijing.gov.cn/zwgk/szygb/202605/P020260520541745105564.pdf"
+      },
+      {
+        "title": "GeoNames · 密云水库 2035741，CC BY 4.0",
+        "url": "https://www.geonames.org/2035741/miyun-shuiku.html"
+      }
+    ],
+    "category": "lakes",
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "竣工年份",
+        "value": "1960 年"
+      },
+      {
+        "label": "2025 年末蓄水量",
+        "value": "34.10 亿立方米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两条河，一座水库",
+        "body": "分隔河谷的山脊有高有低。水位上升，河水淹过低处，两条河谷中的水面连成一片，较高的山头仍能露出水面。蓄水量变化时，岸边的半岛和库中岛也会跟着变样。"
+      },
+      {
+        "title": "水为什么能往回走",
+        "body": "京密引水渠从密云向城区送水。南水北调中线通水后，调度人员又能借助泵站和管道，把团城湖调节池的部分来水反向送到山里的水库。"
+      }
+    ],
+    "connections": [
+      "分隔河谷的山脊有高有低。",
+      "京密引水渠从密云向城区送水。"
+    ],
+    "readingTopicIds": [
+      "beijing-water"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "id": "guanting-reservoir",
+    "name": "官厅水库",
+    "englishName": "Guanting Reservoir",
+    "aliases": [
+      "Guanting Reservoir",
+      "Guanting Shuiku"
+    ],
+    "mapZoom": 9,
+    "geometryNote": "Natural Earth 概化水库水面，库岸随水位变化。",
+    "location": "北京西北，永定河进入官厅山峡的地方。",
+    "summary": "官厅水库在永定河上游拦蓄洪水。隔着北京北部的山地，东北方向的密云水库调节的是另一片流域的来水。",
+    "formation": "大坝设在山峡入口，河水被拦住后，在上游较开阔的谷地里展开。",
+    "relatedIds": [
+      "beijing",
+      "miyun-reservoir",
+      "hebei"
+    ],
+    "tags": [
+      "永定河",
+      "官厅山峡",
+      "防洪"
+    ],
+    "questions": [
+      "峡谷入口处拦河筑坝，水面向哪一侧展开？",
+      "一年中先后进入水库的水量，能比年末蓄在库里的水量更大吗？"
+    ],
+    "sources": [
+      {
+        "title": "北京市水务局 · 永定河上的官厅水库",
+        "url": "https://swj.beijing.gov.cn/bmxx/shms/agzyjyjd/202306/t20230627_3147482.html"
+      },
+      {
+        "title": "北京市水务局 · 2025 年北京市水务统计年鉴，表 1 及指标解释",
+        "url": "https://swj.beijing.gov.cn/zwgk/swtjnj/202608/P020260812621092343468.pdf"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万湖泊与水库",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/"
+      }
+    ],
+    "category": "lakes",
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "竣工年份",
+        "value": "1954 年"
+      },
+      {
+        "label": "所在河流",
+        "value": "永定河"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把洪峰留在峡谷上游",
+        "body": "一场大雨使上游支流同时涨水，洪峰顺河谷往下游走。水库先拦下一部分水，再逐步向下游释放，就能减小同一时刻涌入下游河道的流量。"
+      },
+      {
+        "title": "来得多，流走的也多",
+        "body": "2025 年全年可利用来水量达到 22.91 亿立方米。年末蓄水量从上一年底的 6.67 亿立方米增至 6.87 亿立方米，两次年末存量之差远小于全年来水量。"
+      }
+    ],
+    "connections": [
+      "一场大雨使上游支流同时涨水，洪峰顺河谷往下游走。",
+      "2025 年全年可利用来水量达到 22.91 亿立方米。"
+    ],
+    "coordinates": [
+      115.6363,
+      40.3173
+    ],
+    "readingTopicIds": [
+      "beijing-water"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "id": "danjiangkou-reservoir",
+    "name": "丹江口水库",
+    "englishName": "Danjiangkou Reservoir",
+    "aliases": [
+      "Danjiangkou Reservoir",
+      "Danjiangkou Shuiku",
+      "丹江口库区"
+    ],
+    "mapZoom": 8,
+    "geometryNote": "Natural Earth 概化水库水面。图中没有画引水线路。",
+    "location": "湖北、河南交界，汉江干流上。",
+    "summary": "丹江口水库的水可以沿汉江去武汉，也可以从东岸的陶岔渠首进入南水北调中线总干渠，流向北方。",
+    "formation": "汉江干流筑坝蓄水，库水沿干流和支流谷地向上游延伸，形成多条狭长的库湾。",
+    "relatedIds": [
+      "han-river",
+      "south-north-water",
+      "miyun-reservoir"
+    ],
+    "tags": [
+      "汉江",
+      "南水北调",
+      "陶岔渠首",
+      "跨流域调水"
+    ],
+    "questions": [
+      "库区横跨哪两个省？",
+      "从丹江口水库流往武汉和北京的水，各走哪条水路？"
+    ],
+    "sources": [
+      {
+        "title": "北京市人民政府 · 从丹江口水库到团城湖",
+        "url": "https://www.beijing.gov.cn/ywdt/gzdt/202306/t20230622_3143285.html"
+      },
+      {
+        "title": "水利部淮河水利委员会 · 南水北调中线陶岔渠首工程",
+        "url": "https://www.hrc.gov.cn/u/cms/www/201804/20084421efll.pdf#page=1"
+      },
+      {
+        "title": "武汉市硚口区人民政府 · 汉江下游与入江口",
+        "url": "https://www.qiaokou.gov.cn/qkxw/zwzt/xczt/cjzt/gzdt/202405/P020240511310619629026.pdf#page=4"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万湖泊与水库",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/"
+      }
+    ],
+    "category": "lakes",
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在流域",
+        "value": "长江流域"
+      },
+      {
+        "label": "中线渠首",
+        "value": "河南省淅川县陶岔村"
+      }
+    ],
+    "sections": [
+      {
+        "title": "库岸为什么这样曲折",
+        "body": "水位抬高以后，原来的支流谷地变成一道道水湾。两条谷地之间较高的山脊伸入水面，形成半岛。水面由此分出许多枝杈。"
+      },
+      {
+        "title": "水从哪里离开水库",
+        "body": "从大坝下泄的水沿汉江继续向下游流。另一部分水能从河南淅川的陶岔渠首进入人工渠道，沿南水北调中线北上，离开长江流域。"
+      }
+    ],
+    "connections": [
+      "水位抬高以后，原来的支流谷地变成一道道水湾。",
+      "从大坝下泄的水沿汉江继续向下游流。"
+    ],
+    "coordinates": [
+      111.5671,
+      32.7857
+    ],
+    "readingTopicIds": [
+      "beijing-water"
+    ],
+    "mediaIds": [
+      "diagram-lake-balance"
+    ]
+  },
+  {
+    "id": "port-aux-basques",
+    "name": "巴斯克港",
+    "englishName": "Channel-Port aux Basques",
+    "aliases": [
+      "Channel-Port aux Basques",
+      "Port aux Basques",
+      "纽芬兰岛巴斯克港"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159143969",
+    "mapZoom": 6,
+    "location": "加拿大纽芬兰与拉布拉多省，纽芬兰岛西南角，隔海与新斯科舍省相望。",
+    "summary": "客车和货车从北悉尼搭轮渡抵达巴斯克港，驶下船就能接上岛上的公路。隔着北大西洋，法国洛里昂几乎和它在同一纬度。",
+    "formation": "纽芬兰岛西南岸靠近新斯科舍省，港口把横跨海峡的渡轮航线与岛上公路接在一起。",
+    "relatedIds": [
+      "lorient",
+      "atlantic-ocean",
+      "north-america-continent"
+    ],
+    "tags": [
+      "纽芬兰岛",
+      "加拿大",
+      "轮渡",
+      "西风带"
+    ],
+    "questions": [
+      "巴斯克港在纽芬兰岛的哪一角？",
+      "同纬度的洛里昂为什么冬季更暖？"
+    ],
+    "sources": [
+      {
+        "title": "巴斯克港市镇 · 纽芬兰岛西南岸的位置与交通",
+        "url": "https://www.portauxbasques.ca/wp-content/uploads/2022/04/Business-Information-Guide.pdf"
+      },
+      {
+        "title": "Marine Atlantic · 北悉尼至巴斯克港的全年渡轮航线",
+        "url": "https://www.marineatlantic.ca/about-us"
+      },
+      {
+        "title": "加拿大海岸警卫队 · 加拿大东部冬季风向、海冰与洋流",
+        "url": "https://www.canada.ca/en/canadian-coast-guard/corporate/publications/ice-navigation-in-canadian-waters/chapter-3-ice-climatology-environmental-conditions.html"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "轮渡对岸",
+        "value": "北悉尼（新斯科舍省）"
+      },
+      {
+        "label": "航程",
+        "value": "96 海里"
+      },
+      {
+        "label": "气温年较差",
+        "value": "约 23.3℃（1991—2020 年，所在格网）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "公路接上一段海路",
+        "body": "从新斯科舍省北悉尼到巴斯克港，航线长 96 海里，全年运营。客运和货运车辆随船过海，在港口上下船，继续下一段陆路行程。"
+      },
+      {
+        "title": "出海的冷空气",
+        "body": "巴斯克港一带冬季常受北美大陆冷空气影响。港口所在的半度格网 1 月均温约 −6.1℃，8 月升到 16.1℃。月平均气温低于冰点，不能直接推断港湾是否结冰。"
+      }
+    ],
+    "connections": [
+      "从新斯科舍省北悉尼到巴斯克港，航线长 96 海里，全年运营。",
+      "巴斯克港一带冬季常受北美大陆冷空气影响。"
+    ],
+    "country": "Canada",
+    "coordinates": [
+      -59.15004,
+      47.56701
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "atlantic-winter"
+    ]
+  },
+  {
+    "id": "lorient",
+    "name": "洛里昂",
+    "englishName": "Lorient",
+    "aliases": [
+      "Lorient",
+      "布列塔尼洛里昂"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159141935",
+    "mapZoom": 6,
+    "location": "法国西北部，布列塔尼半岛南岸，港湾向大西洋敞开。",
+    "summary": "几条河流在洛里昂汇入海湾。港内有渔船、货轮和摆渡船，出了湾口就是大西洋。冬天从大西洋吹来的风，常比同纬度内陆的空气暖。",
+    "formation": "布拉韦河等河流的入海口形成共同的港湾，河口水道把港区、沿岸居民点和外海连在一起。",
+    "relatedIds": [
+      "port-aux-basques",
+      "western-europe",
+      "atlantic-ocean"
+    ],
+    "tags": [
+      "法国",
+      "布列塔尼",
+      "河口港",
+      "海洋性气候"
+    ],
+    "questions": [
+      "冬季的西风到达洛里昂之前经过了什么海面？",
+      "同纬度内陆的气温年较差有什么不同？"
+    ],
+    "sources": [
+      {
+        "title": "洛里昂城市圈 · 河口、港池与格鲁瓦岛航线",
+        "url": "https://www.lorient-agglo.bzh/actus/agenda/evenement/news/une-application-numerique-pour-redecouvrir-la-rade-autrement/"
+      },
+      {
+        "title": "Seager 等（2002）· 盛行风、季节储热与大西洋两岸冬温差",
+        "url": "https://ocp.ldeo.columbia.edu/res/div/ocp/gs/pubs/Seager_etal_QJ_2002.pdf"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在半岛",
+        "value": "布列塔尼半岛"
+      },
+      {
+        "label": "格网中心纬度",
+        "value": "北纬 47.75°"
+      },
+      {
+        "label": "气温年较差",
+        "value": "约 11.0℃（1991—2020 年，所在格网）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一个海湾的几种用法",
+        "body": "渔船驶进专用的渔港，货船进入商港，同一海湾里还有游艇泊位。乘客既能坐船到海湾对岸的城镇，也能出湾前往格鲁瓦岛。"
+      },
+      {
+        "title": "冬夏之间只差十一度",
+        "body": "洛里昂所在半度格网最冷的 2 月均温约 7.1℃，最暖的 8 月约 18.1℃。向东来到布达佩斯所在的同纬度格网，冬季更冷，夏季更热，气温年较差超过 22℃。"
+      }
+    ],
+    "connections": [
+      "渔船驶进专用的渔港，货船进入商港，同一海湾里还有游艇泊位。",
+      "洛里昂所在半度格网最冷的 2 月均温约 7.1℃，最暖的 8 月约 18.1℃。"
+    ],
+    "country": "France",
+    "coordinates": [
+      -3.36658,
+      47.75041
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "atlantic-winter"
+    ]
+  },
+  {
+    "id": "japan-trench",
+    "name": "日本海沟",
+    "englishName": "Japan Trench",
+    "aliases": [
+      "Japan Trench",
+      "日本海溝",
+      "Nihon Kaiko"
+    ],
+    "category": "terrain",
+    "coordinates": [
+      144.3083333,
+      39.8583333
+    ],
+    "mapZoom": 5.5,
+    "geometryNote": "只标出 NOAA ETOPO 2022 的一个沟底格网中心。取岩手山所在的纬度带，在东经 142° 至 146° 间选最低格。点位不代表海沟范围或完整轴线。",
+    "location": "日本本州东北部以东的太平洋海底，南起房总半岛外海，向北延伸到青森县东面的海域。",
+    "summary": "从岩手山向东跨过海岸，海底一路降到七千多米深。再向东走，海底又抬升了。夹在两边的这条深槽叫日本海沟。",
+    "formation": "太平洋板块在这里向西俯冲到日本列岛下方。海底向下弯折，形成了一条沿岛弧延伸的深槽。",
+    "relatedIds": [
+      "tohoku-2011",
+      "iwate-volcano",
+      "japan"
+    ],
+    "tags": [
+      "海沟",
+      "岛弧",
+      "太平洋板块",
+      "俯冲"
+    ],
+    "questions": [
+      "从沟底往东走，海水会一直变深吗？",
+      "日本海沟和本州的火山列为什么相隔这么远？"
+    ],
+    "sources": [
+      {
+        "title": "日本气象厅 · 日本海沟、千岛海沟的位置与地震类型",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html"
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74"
+      },
+      {
+        "title": "日本气象厅 · 东北地方的活火山及代表点坐标",
+        "url": "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html"
+      },
+      {
+        "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+        "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "样点水深",
+        "value": "约 7380 米"
+      },
+      {
+        "label": "俯冲的板块",
+        "value": "太平洋板块"
+      }
+    ],
+    "sections": [
+      {
+        "title": "沟底离火山多远",
+        "body": "沿岩手山所在的纬度向东，约 283 千米才到图上标出的沟底样点。接近海沟时板片埋得还浅，往西钻到本州下方才逐渐变深。"
+      },
+      {
+        "title": "海沟和震中各在哪里",
+        "body": "2011 年东北地方太平洋近海地震的震中在沟底以西。破裂从地下的板块接触面开始，随后向海沟一侧和南北两边扩展。"
+      }
+    ],
+    "connections": [
+      "沿岩手山所在的纬度向东，约 283 千米才到图上标出的沟底样点。",
+      "2011 年东北地方太平洋近海地震的震中在沟底以西。"
+    ],
+    "readingTopicIds": [
+      "japan-arc"
+    ]
+  },
+  {
+    "id": "iwate-volcano",
+    "name": "岩手山",
+    "englishName": "Mount Iwate",
+    "aliases": [
+      "Mount Iwate",
+      "岩手火山",
+      "Iwatesan",
+      "Iwate-san"
+    ],
+    "category": "mountains",
+    "coordinates": [
+      140.9895,
+      39.8599
+    ],
+    "mapZoom": 8,
+    "geometryNote": "地图沿用 Natural Earth 山峰点 peak-1159105549。文中测距采用日本气象厅的火山代表点，两点相距约 1.3 千米。峰点不表示山体范围。",
+    "location": "日本本州东北部岩手县，盛冈市区西北方，奥羽山脉一带。",
+    "summary": "岩手山位于本州东北部的火山前缘。西侧较老的山体已经被沟谷切开，东侧的喷发物覆盖了旧地形，山坡相对平顺。",
+    "formation": "俯冲板片带来的水参与地幔岩石的部分熔融。岩浆上升，多次喷发的熔岩和碎屑逐渐堆成山体。",
+    "relatedIds": [
+      "japan-trench",
+      "tohoku-2011",
+      "fujisan"
+    ],
+    "tags": [
+      "岩手县",
+      "奥羽山脉",
+      "活火山",
+      "火山前缘"
+    ],
+    "questions": [
+      "岩手山东西两侧的坡面为什么看起来不同？",
+      "两次喷发都流出了熔岩吗？"
+    ],
+    "sources": [
+      {
+        "title": "日本气象厅 · 东北地方的活火山及代表点坐标",
+        "url": "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html"
+      },
+      {
+        "title": "日本国土地理院 · 岩手山和东北地方的火山前缘",
+        "url": "https://www.gsi.go.jp/common/000265787.pdf#page=9"
+      },
+      {
+        "title": "日本气象厅 · 岩手山有记录以来的火山活动",
+        "url": "https://www.data.jma.go.jp/vois/data/sendai/207_Iwatesan/207_history.html"
+      },
+      {
+        "title": "日本地质调查综合中心 · 岛弧岩浆的形成条件",
+        "url": "https://www.gsj.jp/data/openfile/no0560/gsj_openfile_560.pdf#page=41"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万山峰点，岩手山",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "山峰海拔",
+        "value": "2038 米"
+      },
+      {
+        "label": "烧走熔岩流长度",
+        "value": "约 3.4 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "向北和向南看",
+        "body": "岩手山以北有八幡平、八甲田山，以南有栗驹山、藏王山。这列火山向南北延伸，西边靠日本海的一侧还能找到岩木山和鸟海山。"
+      },
+      {
+        "title": "两次喷发留下的东西",
+        "body": "1732 年东北山腰的熔岩沿坡流了约 3.4 千米，留下烧走熔岩流。1919 年西侧的大地狱谷发生水蒸气喷发，蒸汽将碎石抛出。"
+      }
+    ],
+    "connections": [
+      "岩手山以北有八幡平、八甲田山，以南有栗驹山、藏王山。",
+      "1732 年东北山腰的熔岩沿坡流了约 3.4 千米，留下烧走熔岩流。"
+    ],
+    "readingTopicIds": [
+      "japan-arc"
+    ],
+    "mediaIds": [
+      "diagram-structures"
+    ]
+  },
+  {
+    "id": "tohoku-2011",
+    "name": "2011 年日本东北地震震中",
+    "englishName": "2011 Tohoku earthquake epicenter",
+    "aliases": [
+      "2011 Tohoku earthquake epicenter",
+      "2011 年日本东北地方太平洋近海地震震中",
+      "2011 年三陆近海地震",
+      "东北地方太平洋冲地震",
+      "东日本大地震",
+      "Tohoku-oki"
+    ],
+    "category": "terrain",
+    "coordinates": [
+      142.861,
+      38.1035
+    ],
+    "mapZoom": 6,
+    "geometryNote": "日本气象厅给出的震中坐标为北纬 38°06.21′、东经 142°51.66′，转为十进制度。点位表示初始破裂处的地表投影，不表示断层破裂范围。",
+    "location": "日本本州东北部三陆近海，牡鹿半岛东南偏东约 130 千米。",
+    "summary": "日本当地时间 2011 年 3 月 11 日 14 时 46 分，日本东北地方外海发生大地震。地图上的震中是断层开始破裂处正上方的一个点。",
+    "formation": "太平洋板块向西俯冲，板块接触面上原本卡住的部位突然滑动。破裂继续向外扩展，释放出地震波。",
+    "relatedIds": [
+      "japan-trench",
+      "iwate-volcano",
+      "japan"
+    ],
+    "tags": [
+      "震中",
+      "三陆近海",
+      "板块交界",
+      "牡鹿半岛"
+    ],
+    "questions": [
+      "一个震中符号能表示多大一片断层的破裂吗？",
+      "牡鹿半岛的测站为什么向太平洋一侧移动？"
+    ],
+    "sources": [
+      {
+        "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+        "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4"
+      },
+      {
+        "title": "日本气象厅 · 日本及周边显著地震的震源参数",
+        "url": "https://www.data.jma.go.jp/eqev/data/sourceprocess/"
+      },
+      {
+        "title": "日本国土地理院 · 2011 年地震时牡鹿半岛的地面位移",
+        "url": "https://www.gsi.go.jp/chibankansi/chikakukansi_tohoku2.html"
+      },
+      {
+        "title": "日本气象厅 · 地震如何发生",
+        "url": "https://www.jma.go.jp/jma/kishou/know/jishin/jishin/about_eq.html"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "震源深度",
+        "value": "约 24 千米"
+      },
+      {
+        "label": "矩震级",
+        "value": "9.0（日本气象厅）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一个点和一片断层",
+        "body": "破裂从深约 24 千米的震源开始，扩展到了海沟附近。日本气象厅的分析显示，整个震源区从岩手县外海延伸到茨城县外海，长约 450 千米。"
+      },
+      {
+        "title": "岸上的测站动了",
+        "body": "牡鹿半岛上的卫星定位观测站向东南偏东移动约 5.3 米，同时下沉约 1.2 米。这个数值记录了半岛上一处地面的移动，沿海其他地方的移动量各不相同。"
+      }
+    ],
+    "connections": [
+      "破裂从深约 24 千米的震源开始，扩展到了海沟附近。",
+      "牡鹿半岛上的卫星定位观测站向东南偏东移动约 5.3 米，同时下沉约 1.2 米。"
+    ],
+    "readingTopicIds": [
+      "japan-arc"
+    ]
+  },
+  {
+    "id": "sydney",
+    "name": "悉尼",
+    "englishName": "Sydney",
+    "aliases": [
+      "Sydney",
+      "雪梨",
+      "澳大利亚悉尼"
+    ],
+    "cityId": "city-ne-1159151623",
+    "category": "human",
+    "mapZoom": 8,
+    "location": "澳大利亚东岸，新南威尔士州首府。杰克逊港从太平洋一侧伸入陆地，博塔尼湾在市中心以南。",
+    "summary": "老城区临着杰克逊港，一度供应定居点饮水的小溪已藏到街道下。今天给悉尼运来大批集装箱的船，却驶进了南面的另一个海湾。",
+    "formation": "曲折的港湾给船只提供停泊处。后来船身越造越大，集装箱还要在陆地上成排堆放，港区便向有条件修建深水泊位和堆场的博塔尼湾发展。",
+    "relatedIds": [
+      "melbourne",
+      "darwin",
+      "great-dividing-range"
+    ],
+    "tags": [
+      "杰克逊港",
+      "悉尼湾",
+      "博塔尼湾",
+      "集装箱"
+    ],
+    "questions": [
+      "从悉尼老城区向南走，海岸还会在哪儿向内陆凹进去？",
+      "一个货箱在港口附近的仓库拆开，里面的货物还可能去哪里？"
+    ],
+    "sources": [
+      {
+        "title": "澳大利亚统计局 · 2025 年首府都市区常住人口",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25"
+      },
+      {
+        "title": "澳大利亚统计局 · 首府都市区怎样划分",
+        "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas"
+      },
+      {
+        "title": "悉尼市政府 · 杰克逊港南岸的加迪加尔人",
+        "url": "https://www.cityofsydney.nsw.gov.au/history/aboriginal-histories"
+      },
+      {
+        "title": "悉尼水务 · 坦克溪和早期供水",
+        "url": "https://www.sydneywater.com.au/about/who-we-are/heritage-conservation.html"
+      },
+      {
+        "title": "新南威尔士州港口运营方 NSW Ports · 博塔尼港",
+        "url": "https://www.nswports.com.au/port-botany"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "大悉尼常住人口",
+        "value": "约 564 万人，2025 年 6 月底"
+      },
+      {
+        "label": "博塔尼港布罗瑟森船坞启用",
+        "value": "1979 年 12 月"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从溪水到暗渠",
+        "body": "杰克逊港南岸是加迪加尔人的传统居地。英国殖民者到来后，曾取用流进悉尼湾的坦克溪水。城镇扩张和污染使溪水逐渐失去饮用价值，后来部分河段改成了街道下面的暗渠。"
+      },
+      {
+        "title": "箱子上岸以后",
+        "body": "博塔尼港各集装箱码头都有货运铁路接入。货箱可以换火车进内陆，也能就近送到仓库拆箱。运营方估计，约八成进口箱离港后的运距不超过 40 千米。"
+      }
+    ],
+    "connections": [
+      "杰克逊港南岸是加迪加尔人的传统居地。",
+      "博塔尼港各集装箱码头都有货运铁路接入。"
+    ],
+    "country": "Australia",
+    "coordinates": [
+      151.21255,
+      -33.87137
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "australia-coast"
+    ]
+  },
+  {
+    "id": "darwin",
+    "name": "达尔文",
+    "englishName": "Darwin",
+    "aliases": [
+      "Darwin",
+      "澳大利亚达尔文",
+      "达尔文市",
+      "達爾文"
+    ],
+    "cityId": "city-ne-1159151155",
+    "category": "human",
+    "mapZoom": 8,
+    "location": "澳大利亚大陆北岸，北领地首府，城区临达尔文港。",
+    "summary": "达尔文和海洋的联系由来已久。拉拉基亚人曾在这里同远来的渔民交易，今天港湾里既有集装箱船，也有装运矿产品的船。",
+    "formation": "天然深水港能容纳大船，陆地上的城镇却隔得很远。运矿石的船一趟可以装走大批货物，周围的人口规模和给住户送货需要的车次却是另外两回事。",
+    "relatedIds": [
+      "australia",
+      "sydney",
+      "perth"
+    ],
+    "tags": [
+      "北领地",
+      "达尔文港",
+      "拉拉基亚人",
+      "季风"
+    ],
+    "questions": [
+      "达尔文的海岸面向哪些岛屿？",
+      "这里一年下了很多雨，为什么旱季还要依靠湿季留下的水？"
+    ],
+    "sources": [
+      {
+        "title": "澳大利亚统计局 · 2025 年首府都市区常住人口",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25"
+      },
+      {
+        "title": "澳大利亚统计局 · 首府都市区怎样划分",
+        "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas"
+      },
+      {
+        "title": "达尔文市政府 · 拉拉基亚人的贸易与城市沿革",
+        "url": "https://www.darwin.nt.gov.au/community/about-darwin/history"
+      },
+      {
+        "title": "达尔文市政府 · 深水港与货运设施",
+        "url": "https://discover.darwin.nt.gov.au/invest/infrastructure"
+      },
+      {
+        "title": "澳大利亚政府 · 北部地区的发展与交通条件",
+        "url": "https://www.infrastructure.gov.au/territories-regions/regional-australia/office-northern-australia/northern-australia-action-plan-2024-2029/policy-statement-northern-australia"
+      },
+      {
+        "title": "澳大利亚气象局 · 北部季风的起落",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon"
+      },
+      {
+        "title": "Beck 等（2023）· 1991–2020 年月降水量集合均值，V3，0.5°",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "大达尔文常住人口",
+        "value": "约 16 万人，2025 年 6 月底"
+      },
+      {
+        "label": "旧镇改名达尔文",
+        "value": "1911 年"
+      }
+    ],
+    "sections": [
+      {
+        "title": "湿季过后",
+        "body": "季风活跃时，西北风带来海上的水汽。到了七月，干燥的东南信风占上风。达尔文以南约 38 千米的格网，1991 至 2020 年一月平均降水约 431 毫米，七月约 1 毫米。"
+      },
+      {
+        "title": "比城名更古老的往来",
+        "body": "这里是拉拉基亚人的家园。他们与邻近族群以及来自今天印度尼西亚一带的渔民做生意。欧洲殖民者在港边建立的镇最初称帕默斯顿，1911 年才改用达尔文这个名字。"
+      }
+    ],
+    "connections": [
+      "季风活跃时，西北风带来海上的水汽。",
+      "这里是拉拉基亚人的家园。"
+    ],
+    "country": "Australia",
+    "coordinates": [
+      130.85004,
+      -12.42535
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "australia-coast"
+    ]
+  },
+  {
+    "id": "perth",
+    "name": "珀斯",
+    "englishName": "Perth",
+    "aliases": [
+      "Perth",
+      "澳大利亚珀斯",
+      "柏斯",
+      "伯斯"
+    ],
+    "cityId": "city-ne-1159151475",
+    "category": "human",
+    "mapZoom": 8,
+    "location": "西澳大利亚州首府，位于澳大利亚大陆西南部。市中心靠天鹅河北岸，下游通向印度洋。",
+    "summary": "轮船从印度洋进入弗里曼特尔港，要通过天鹅河口。珀斯市中心还在上游，河流和沿岸的淡水湖早就把这两处地方连在了一起。",
+    "formation": "天鹅河口原有石灰岩浅滩。开凿、疏浚后，海轮能驶入内港，城里和内陆矿区也有了通往海上的深水门户。",
+    "relatedIds": [
+      "australia",
+      "darwin",
+      "melbourne"
+    ],
+    "tags": [
+      "西澳大利亚州",
+      "天鹅河",
+      "弗里曼特尔港",
+      "海水淡化"
+    ],
+    "questions": [
+      "从天鹅河入海口到珀斯市中心，要往哪个方向走？",
+      "夏季雨水少，城里的供水从哪些地方来？"
+    ],
+    "sources": [
+      {
+        "title": "澳大利亚统计局 · 2025 年首府都市区常住人口",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25"
+      },
+      {
+        "title": "澳大利亚统计局 · 首府都市区怎样划分",
+        "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas"
+      },
+      {
+        "title": "珀斯市政府 · 天鹅河与沿岸聚落",
+        "url": "https://perth.wa.gov.au/council/about-council/history-of-the-council"
+      },
+      {
+        "title": "澳大利亚气象局 · 副热带高压脊",
+        "url": "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/subtropical-ridge"
+      },
+      {
+        "title": "西澳大利亚州政府 Culture WA · 弗里曼特尔港与金矿区输水工程",
+        "url": "https://culture.wa.gov.au/feature/c-y-oconnor/"
+      },
+      {
+        "title": "西澳大利亚水务公司 · 珀斯一个世纪的供水变化",
+        "url": "https://pw-cdn.watercorporation.com.au/our-water/perths-water-supply/how-our-water-sources-have-changed"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "大珀斯常住人口",
+        "value": "约 245 万人，2025 年 6 月底"
+      },
+      {
+        "label": "弗里曼特尔新港启用",
+        "value": "1897 年"
+      }
+    ],
+    "sections": [
+      {
+        "title": "冬雨夏用",
+        "body": "西南角冬季常有带雨的冷锋经过，夏天却很干。珀斯过去很依赖水库蓄水。入库水量减少后，地下水和淡化海水也承担了供水任务。"
+      },
+      {
+        "title": "向内陆送水",
+        "body": "金矿区吸引来大批人口，少雨的内陆却难以就地取得足够的淡水。1903 年，从珀斯以东蒙达灵通往东部金矿区的长距离输水管线完工，泵站把水一路送往内陆。"
+      }
+    ],
+    "connections": [
+      "西南角冬季常有带雨的冷锋经过，夏天却很干。",
+      "金矿区吸引来大批人口，少雨的内陆却难以就地取得足够的淡水。"
+    ],
+    "country": "Australia",
+    "coordinates": [
+      115.83805,
+      -31.95307
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "australia-coast"
+    ]
+  },
+  {
+    "id": "melbourne",
+    "name": "墨尔本",
+    "englishName": "Melbourne",
+    "aliases": [
+      "Melbourne",
+      "澳大利亚墨尔本",
+      "墨爾本"
+    ],
+    "cityId": "city-ne-1159151565",
+    "category": "human",
+    "mapZoom": 8,
+    "location": "澳大利亚大陆东南部，维多利亚州首府。雅拉河穿过市区，在菲利普港湾北端入海。",
+    "summary": "墨尔本的老码头沿雅拉河展开。大船在海湾里停泊，旅客还要走完从海湾到城里的最后一程，后来这段路有了火车。",
+    "formation": "淘金热带来的客流推动了港口与铁路的衔接。等到运输改用集装箱，河道又需要拓宽和加深，河边原有的沼泽地上建起了新船坞。",
+    "relatedIds": [
+      "sydney",
+      "perth",
+      "murray-river"
+    ],
+    "tags": [
+      "维多利亚州",
+      "雅拉河",
+      "菲利普港湾",
+      "铁路码头"
+    ],
+    "questions": [
+      "从墨尔本市区沿雅拉河向下游走，先到开阔大洋还是海湾？",
+      "客轮换成集装箱船，码头旁边要多腾出哪些地方？"
+    ],
+    "sources": [
+      {
+        "title": "澳大利亚统计局 · 2025 年首府都市区常住人口",
+        "url": "https://www.abs.gov.au/statistics/people/population/regional-population/2024-25"
+      },
+      {
+        "title": "澳大利亚统计局 · 首府都市区怎样划分",
+        "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/greater-capital-city-statistical-areas"
+      },
+      {
+        "title": "维多利亚州立图书馆 · 从铁路码头进入墨尔本",
+        "url": "https://blogs.slv.vic.gov.au/our-stories/the-gateway-to-melbourne-station-pier/"
+      },
+      {
+        "title": "维多利亚州立图书馆 · 雅拉河上的女王码头",
+        "url": "https://blogs.slv.vic.gov.au/such-was-life/queens-wharf/"
+      },
+      {
+        "title": "墨尔本港 · 斯旺森船坞的兴建",
+        "url": "https://www.portofmelbourne.com/about-us/port-history/swanson-dock-history/"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "大墨尔本常住人口",
+        "value": "约 544 万人，2025 年 6 月底"
+      },
+      {
+        "label": "铁路码头启用",
+        "value": "1854 年 9 月"
+      }
+    ],
+    "sections": [
+      {
+        "title": "停在河口外的大船",
+        "body": "雅拉河上船来船往，大船在繁忙的河港里转身并不方便。有些船留在霍布森湾，乘客坐小船进河，或在湾边上岸再从陆路进城。"
+      },
+      {
+        "title": "港口向哪里扩展",
+        "body": "1854 年，湾边启用了能衔接铁路的码头。一个多世纪后，墨尔本又为集装箱运输专门开辟斯旺森船坞。前一次是为了接住靠岸的人流和货流，后一次还得给岸上的装卸设备和货箱留出大片场地。"
+      }
+    ],
+    "connections": [
+      "雅拉河上船来船往，大船在繁忙的河港里转身并不方便。",
+      "1854 年，湾边启用了能衔接铁路的码头。"
+    ],
+    "country": "Australia",
+    "coordinates": [
+      144.97307,
+      -37.81809
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "australia-coast"
+    ]
+  },
+  {
+    "id": "juba",
+    "name": "朱巴",
+    "englishName": "Juba",
+    "aliases": [
+      "Juba",
+      "山地尼罗河畔的朱巴"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159149449",
+    "mapZoom": 6,
+    "location": "南苏丹南部，山地尼罗河畔，苏德湿地上游。",
+    "summary": "从朱巴的河港向北，河水将流进地势平缓的苏德湿地。向南追，水源能一直追到赤道附近的湖群。",
+    "formation": "从艾伯特湖流出的河水抵达南苏丹后，沿山地尼罗河北流。朱巴位于这条水路上，河岸的码头把城镇和下游聚落联系起来。",
+    "relatedIds": [
+      "victoria",
+      "nile",
+      "khartoum"
+    ],
+    "tags": [
+      "南苏丹",
+      "白尼罗河",
+      "东非湖群",
+      "苏德湿地"
+    ],
+    "questions": [
+      "从朱巴逆流而上，会先到艾伯特湖还是维多利亚湖？",
+      "朱巴下游的湿地为什么能缓和洪水？"
+    ],
+    "sources": [
+      {
+        "title": "朱巴市议会 · 山地尼罗河畔的河港",
+        "url": "https://jcc.gov.ss/en/about-juba"
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 《尼罗河流域状况报告》第二章，河网、苏德湿地与水量",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf"
+      },
+      {
+        "title": "《湿地公约》秘书处 · 苏德湿地的洪水、草场与生计",
+        "url": "https://www.ramsar.org/news/sudans-designation-sudd-marshes-world-environment-day-2006"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在国家",
+        "value": "南苏丹"
+      },
+      {
+        "label": "所在河段",
+        "value": "山地尼罗河"
+      },
+      {
+        "label": "年降水量",
+        "value": "约 1,069 毫米（所在格网，1991—2020 年）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从湖群流来的水",
+        "body": "在乌干达，湖水从维多利亚湖流出，穿过基奥加湖和艾伯特湖。河流进入南苏丹后称山地尼罗河，朱巴就建在它的岸边。"
+      },
+      {
+        "title": "河流在前方铺开",
+        "body": "从朱巴往北，河流进入大片低平的湿地。水漫出浅河槽，沿着草地铺开。部分河水蒸发或经植物蒸腾回到空气里，另一部分缓缓流向下游。"
+      }
+    ],
+    "connections": [
+      "在乌干达，湖水从维多利亚湖流出，穿过基奥加湖和艾伯特湖。",
+      "从朱巴往北，河流进入大片低平的湿地。"
+    ],
+    "country": "South Sudan",
+    "coordinates": [
+      31.58003,
+      4.82998
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "nile-desert"
+    ]
+  },
+  {
+    "id": "khartoum",
+    "name": "喀土穆",
+    "englishName": "Khartoum",
+    "aliases": [
+      "Khartoum",
+      "喀土穆汇流口",
+      "卡土穆"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159151275",
+    "mapZoom": 6,
+    "location": "苏丹中部，青尼罗河和白尼罗河在这里汇合。",
+    "summary": "喀土穆南面是白尼罗河，东面是青尼罗河。旱季看起来较细的青尼罗河，一到高原雨季就能送来远超白尼罗河的水量。",
+    "formation": "两条河在这里汇合，来自赤道湖区和高原雨季的水一起流向苏丹北部。沿岸的灌溉农田从河道引水，分布在城市周围。",
+    "relatedIds": [
+      "juba",
+      "ethiopian-highlands",
+      "atbara"
+    ],
+    "tags": [
+      "苏丹",
+      "青尼罗河",
+      "白尼罗河",
+      "汇流口"
+    ],
+    "questions": [
+      "顺着青尼罗河往上游走，要到哪里找塔纳湖？",
+      "为什么只看一张枯水期的照片很难判断哪条河夏季水量更大？"
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 2013 年 4 月 26 日，喀土穆的两河汇流口",
+        "url": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/"
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 《尼罗河流域状况报告》第二章，河网、苏德湿地与水量",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf"
+      },
+      {
+        "title": "RivDIS · 青尼罗河喀土穆站月均流量",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.219385"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在国家",
+        "value": "苏丹"
+      },
+      {
+        "label": "在此汇合",
+        "value": "白尼罗河、青尼罗河"
+      },
+      {
+        "label": "年降水量",
+        "value": "约 130 毫米（所在格网，1991—2020 年）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "卫星拍到的旱季",
+        "body": "2013 年 4 月 26 日，卫星从上空拍下两条河，白尼罗河的水面比青尼罗河宽。要知道实际流过了多少水，还得了解河流的深度和流速。"
+      },
+      {
+        "title": "雨季的洪水从东面来",
+        "body": "埃塞俄比亚高原的夏雨集中汇进青尼罗河。1973—1982 年，青尼罗河喀土穆站的 8 月平均流量约为每秒 5,228 立方米，4 月只有 168 立方米。"
+      }
+    ],
+    "connections": [
+      "2013 年 4 月 26 日，卫星从上空拍下两条河，白尼罗河的水面比青尼罗河宽。",
+      "埃塞俄比亚高原的夏雨集中汇进青尼罗河。"
+    ],
+    "country": "Sudan",
+    "capital": true,
+    "coordinates": [
+      32.53223,
+      15.59002
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "nile-desert"
+    ],
+    "mediaIds": [
+      "nile-confluence"
+    ]
+  },
+  {
+    "id": "atbara",
+    "name": "阿特巴拉",
+    "englishName": "Atbara",
+    "aliases": [
+      "Atbara",
+      "Atbarah",
+      "阿特巴拉城"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159147975",
+    "mapZoom": 6,
+    "location": "苏丹东北部，阿特巴拉河汇入尼罗河的地方。",
+    "summary": "脚下的河谷一年只有几十毫米的雨，东南方向却有一条能带来夏季洪水的河。过了阿特巴拉，尼罗河再也没有这样大的支流补给。",
+    "formation": "来自埃塞俄比亚高原的河水沿阿特巴拉河流向西北，在这座城市附近汇进尼罗河。两河的汇流口连通了多雨的高原和干燥的荒漠河谷。",
+    "relatedIds": [
+      "khartoum",
+      "ethiopian-highlands",
+      "aswan"
+    ],
+    "tags": [
+      "苏丹",
+      "阿特巴拉河",
+      "夏季洪水",
+      "汇流口"
+    ],
+    "questions": [
+      "阿特巴拉河往上游通向哪片高原？",
+      "过了这座城市，尼罗河为什么还能继续流过荒漠？"
+    ],
+    "sources": [
+      {
+        "title": "联合国粮农组织 · 《非洲灌溉统计》苏丹篇，尼罗河干流与阿特巴拉河",
+        "url": "https://www.fao.org/4/A0232E/a0232e.pdf#page=544"
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 《尼罗河流域水资源图集》第七章，纳赛尔湖蒸发量估算",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520Basin%2520Water%2520Resources%2520Atlas_chapter%25207.pdf#page=31"
+      },
+      {
+        "title": "尼罗河流域倡议组织 · 《尼罗河流域状况报告》第二章，河网、苏德湿地与水量",
+        "url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在国家",
+        "value": "苏丹"
+      },
+      {
+        "label": "河口位置",
+        "value": "在喀土穆下游"
+      },
+      {
+        "label": "年降水量",
+        "value": "约 52 毫米（所在格网，1991—2020 年）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "雨落在河流的上游",
+        "body": "阿特巴拉附近年平均降水约 52 毫米，雨量最多的月份是 8 月。阿特巴拉河能在夏季涨水，主要靠高原上更为丰沛的降水。"
+      },
+      {
+        "title": "干流的最后一次大补给",
+        "body": "青尼罗河和白尼罗河在南面的喀土穆已经汇合。到了阿特巴拉，高原来水又从东南面汇入一次。继续往北，尼罗河干流穿过干旱河谷，流向埃及。"
+      }
+    ],
+    "connections": [
+      "阿特巴拉附近年平均降水约 52 毫米，雨量最多的月份是 8 月。",
+      "青尼罗河和白尼罗河在南面的喀土穆已经汇合。"
+    ],
+    "country": "Sudan",
+    "coordinates": [
+      33.97998,
+      17.70999
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "nile-desert"
+    ]
+  },
+  {
+    "id": "aswan",
+    "name": "阿斯旺",
+    "englishName": "Aswan",
+    "aliases": [
+      "Aswan",
+      "阿斯旺市",
+      "Assuan"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159149859",
+    "mapZoom": 6,
+    "location": "埃及南部，尼罗河干流沿岸，纳赛尔湖北端的高坝下游。",
+    "summary": "阿斯旺周围一年平均只有约 1.5 毫米降水，身旁却流过一条大河。城南两座先后建起的水坝，改变了下游农田一年中等水的时间。",
+    "formation": "尼罗河穿过这里，城南的低坝和高坝先后拦蓄上游来水。高坝上游形成了跨越埃及和苏丹的长湖，能在洪水过去后继续供水。",
+    "relatedIds": [
+      "nile",
+      "egypt",
+      "atbara"
+    ],
+    "tags": [
+      "埃及",
+      "尼罗河",
+      "阿斯旺高坝",
+      "阿斯旺低坝",
+      "纳赛尔湖"
+    ],
+    "questions": [
+      "顺着阿斯旺上游的水库南行，能到哪个国家？",
+      "调节水库的放水量，为什么会改变坝下流量最大的月份？"
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 阿斯旺高坝的建设与位置",
+        "url": "https://science.nasa.gov/earth/earth-observatory/aswan-high-dam-85992/"
+      },
+      {
+        "title": "美国地质调查局 · 阿斯旺低坝的建成与加高",
+        "url": "https://pubs.usgs.gov/circ/1964/0483/report.pdf#page=21"
+      },
+      {
+        "title": "联合国粮农组织 · 地表水库的蒸发与阿斯旺高坝开始蓄水的时间",
+        "url": "https://www.fao.org/4/v5400e/v5400e0c.htm"
+      },
+      {
+        "title": "NASA 地球观测站 · 纳赛尔湖与埃及农田灌溉",
+        "url": "https://science.nasa.gov/earth/earth-observatory/fueled-by-the-nile-146932/"
+      },
+      {
+        "title": "RivDIS · 尼罗河阿斯旺坝站月均流量",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.218345"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在国家",
+        "value": "埃及"
+      },
+      {
+        "label": "上游水库",
+        "value": "纳赛尔湖"
+      },
+      {
+        "label": "年降水量",
+        "value": "约 1.5 毫米（所在格网，1991—2020 年）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从低坝到高坝",
+        "body": "1902 年建成的低坝已经能把一部分汛期来水存起来。1964 年，高坝开始蓄水。它的水库更大，能把丰水年份的一部分来水留下来，等到以后使用。"
+      },
+      {
+        "title": "农田何时用上水",
+        "body": "1954—1963 年，阿斯旺坝站各月的平均流量以 9 月最高。到了 1973—1982 年，最高的月份变成了 7 月。引水灌溉的农田在洪水到来前也能得到水。"
+      }
+    ],
+    "connections": [
+      "1902 年建成的低坝已经能把一部分汛期来水存起来。",
+      "1954—1963 年，阿斯旺坝站各月的平均流量以 9 月最高。"
+    ],
+    "country": "Egypt",
+    "coordinates": [
+      32.89891,
+      24.08751
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "nile-desert"
+    ]
+  },
+  {
+    "id": "iquique",
+    "name": "伊基克",
+    "englishName": "Iquique",
+    "aliases": [
+      "Iquique",
+      "智利伊基克",
+      "伊基克港"
+    ],
+    "category": "human",
+    "mapZoom": 7,
+    "location": "智利北部太平洋岸，阿塔卡马沙漠西缘。",
+    "summary": "从伊基克沿太平洋岸向南，平地上有一座机场。再往南的高地上，研究人员把网架在风中，接住从海上吹来的雾滴。",
+    "formation": "近岸冷水使贴海空气降温，水汽容易凝结成低云。海岸平地可以很干，伸进云里的山坡却常有雾。",
+    "relatedIds": [
+      "alto-patache",
+      "atacama-desert",
+      "antofagasta"
+    ],
+    "tags": [
+      "智利",
+      "海雾",
+      "沿海沙漠"
+    ],
+    "questions": [
+      "为什么海边低云很多，雨量筒接到的水却很少？",
+      "机场站和气候格的年降水量为什么会差很多？"
+    ],
+    "sources": [
+      {
+        "title": "智利气象局 · 伊基克机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/200006"
+      },
+      {
+        "title": "智利气象局 · 伊基克机场站位置",
+        "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/200006"
+      },
+      {
+        "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+        "url": "https://www.mdpi.com/2071-1050/15/22/15720"
+      },
+      {
+        "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159150927",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "沿岸大洋",
+        "value": "太平洋"
+      },
+      {
+        "label": "机场站年降水",
+        "value": "0.9 毫米（1991—2020 年）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "机场的雨量筒",
+        "body": "迭戈·阿拉塞纳机场在伊基克以南，气象站海拔 48 米。1991—2020 年，这座站的年降水量只有 0.9 毫米。"
+      },
+      {
+        "title": "半度格网里还有山坡",
+        "body": "机场站所在的气候格东西横跨约 52 千米，年降水估计约 26 毫米。格子容得下海岸和山坡，用这一个数代表海边的机场会高估当地雨量。"
+      }
+    ],
+    "connections": [
+      "迭戈·阿拉塞纳机场在伊基克以南，气象站海拔 48 米。",
+      "机场站所在的气候格东西横跨约 52 千米，年降水估计约 26 毫米。"
+    ],
+    "country": "Chile",
+    "coordinates": [
+      -70.12997,
+      -20.24999
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "atacama-coast"
+    ]
+  },
+  {
+    "id": "alto-patache",
+    "name": "阿尔托帕塔切高地",
+    "englishName": "Alto Patache",
+    "aliases": [
+      "Alto Patache",
+      "阿尔托帕塔切",
+      "帕塔切雾绿洲",
+      "Alto Patache fog oasis"
+    ],
+    "category": "terrain",
+    "mapZoom": 8,
+    "location": "智利北部伊基克以南，太平洋岸的迎海高地。",
+    "summary": "雾从海上吹来，穿过竖起的集雾网。网丝上攒起的水滴沿网面往下淌，流进下面的集水槽。",
+    "formation": "沿岸低云碰到抬高的山坡便成了山间的雾。山坡朝着盛行风，风把细小的雾滴带到网丝和植物表面。",
+    "relatedIds": [
+      "iquique",
+      "pacific-ocean",
+      "atacama-desert"
+    ],
+    "tags": [
+      "智利",
+      "集雾网",
+      "雾绿洲",
+      "camanchaca"
+    ],
+    "questions": [
+      "为什么集雾网要竖起来迎着风？",
+      "离海只有几千米的山坡，为什么比海滩更常进入云层？"
+    ],
+    "sources": [
+      {
+        "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+        "url": "https://www.mdpi.com/2071-1050/15/22/15720"
+      },
+      {
+        "title": "智利天主教大学阿塔卡马沙漠中心 · 阿尔托帕塔切的海雾",
+        "url": "https://cda.uc.cl/wp-content/uploads/2024/02/Guia_AltoPatache_2019_compressed.pdf#page=10"
+      },
+      {
+        "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+      }
+    ],
+    "coordinates": [
+      -70.15,
+      -20.8166667
+    ],
+    "geometryNote": "取 Albornoz 等（2023）第 2.1 节的研究地参考点，南纬 20°49′、西经 70°09′。只标高地概位，不代表具体网架位置或雾绿洲边界。",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "距海岸",
+        "value": "约 4 千米"
+      },
+      {
+        "label": "研究地平均海拔",
+        "value": "约 780 米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "海岸上方的雾",
+        "body": "这片研究地离海岸约 4 千米，平均海拔约 780 米。山坡经常伸进低云里，形成荒漠里一小片靠雾补水的绿洲。"
+      },
+      {
+        "title": "同一张网，两个季节",
+        "body": "2023 年发表的一项研究中，一平方米的标准集雾网在 2 月平均每天收到 0.41 升水，7 月达到 6.18 升。网面竖直迎风，接水方式与开口朝上的雨量筒不同。"
+      }
+    ],
+    "connections": [
+      "这片研究地离海岸约 4 千米，平均海拔约 780 米。",
+      "2023 年发表的一项研究中，一平方米的标准集雾网在 2 月平均每天收到 0.41 升水，7 月达到 6.18 升。"
+    ],
+    "readingTopicIds": [
+      "atacama-coast"
+    ],
+    "mediaIds": [
+      "alto-patache-fog"
+    ]
+  },
+  {
+    "id": "antofagasta",
+    "name": "安托法加斯塔",
+    "englishName": "Antofagasta",
+    "aliases": [
+      "Antofagasta",
+      "安托法加斯塔港",
+      "安托法加斯塔市"
+    ],
+    "category": "human",
+    "mapZoom": 7,
+    "location": "智利北部太平洋岸，伊基克以南。",
+    "summary": "从安托法加斯塔海边往高处走，空气有时反倒更暖。探空气球能把这种上下温度的倒转记录下来。",
+    "formation": "海面附近的空气受冷水影响，高处的空气下沉增温。上下之间的逆温限制空气抬升，沿海常有低云而少有大雨。",
+    "relatedIds": [
+      "iquique",
+      "calama",
+      "atacama-desert"
+    ],
+    "tags": [
+      "智利",
+      "探空",
+      "逆温",
+      "海岸"
+    ],
+    "questions": [
+      "为什么上暖下冷时，低层空气很难升到高处？",
+      "2015 年 3 月的降水量为什么会超过年降水常年值？"
+    ],
+    "sources": [
+      {
+        "title": "智利气象局 · 安托法加斯塔机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/230001"
+      },
+      {
+        "title": "智利气象局 · 安托法加斯塔机场站位置",
+        "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/230001"
+      },
+      {
+        "title": "NOAA NCEI · 安托法加斯塔站探空记录",
+        "url": "https://doi.org/10.7289/V5X63K0Q"
+      },
+      {
+        "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+        "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf"
+      },
+      {
+        "title": "智利气象局 · 塞罗莫雷诺机场站历年月降水",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/aguaCaidaHistoricaMensual/230001"
+      },
+      {
+        "title": "Bozkurt 等 · 2015 年 3 月阿塔卡马强降水的成因",
+        "url": "https://repositorio.uchile.cl/bitstream/handle/2250/145520/Impact-of-Warmer-Eastern.pdf?isAllowed=y&sequence=1"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159150929",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "机场站年降水",
+        "value": "4.4 毫米（1991—2020 年）"
+      },
+      {
+        "label": "2015 年 3 月降水",
+        "value": "24.2 毫米（同一站）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "气球升高，气温也升高",
+        "body": "2008 年 10 月 15 日，安托法加斯塔站一次探空测得，约 795 米处只有 8.2℃。再升约 700 米，气温反而达到 18.2℃。"
+      },
+      {
+        "title": "雨集中在少数日子里",
+        "body": "市区以北的塞罗莫雷诺机场站，1991—2020 年年降水常年值为 4.4 毫米。2015 年 3 月，高空低压和海上来的湿空气带来了罕见的降水过程，该站整月降水达 24.2 毫米。"
+      }
+    ],
+    "connections": [
+      "2008 年 10 月 15 日，安托法加斯塔站一次探空测得，约 795 米处只有 8.2℃。",
+      "市区以北的塞罗莫雷诺机场站，1991—2020 年年降水常年值为 4.4 毫米。"
+    ],
+    "country": "Chile",
+    "coordinates": [
+      -70.4,
+      -23.64999
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "atacama-coast"
+    ]
+  },
+  {
+    "id": "calama",
+    "name": "卡拉马",
+    "englishName": "Calama",
+    "aliases": [
+      "Calama",
+      "智利卡拉马",
+      "卡拉馬"
+    ],
+    "category": "human",
+    "mapZoom": 7,
+    "location": "智利北部内陆，安第斯山西麓，安托法加斯塔东北方。",
+    "summary": "卡拉马附近的机场站海拔超过两千米，一年平均降水仍不到十毫米。往东到了安第斯高原，夏天才常有从南美内陆送来的水汽。",
+    "formation": "卡拉马隔着海岸山脉，太平洋上的低云难以深入。夏季高原上的降水又很少能延伸到这么靠西的地方。",
+    "relatedIds": [
+      "antofagasta",
+      "andes",
+      "atacama-desert"
+    ],
+    "tags": [
+      "智利",
+      "安第斯山麓",
+      "高原夏雨"
+    ],
+    "questions": [
+      "卡拉马和太平洋之间隔着什么地形？",
+      "安第斯高原的夏雨主要从哪一面获得水汽？"
+    ],
+    "sources": [
+      {
+        "title": "智利气象局 · 卡拉马机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/220002"
+      },
+      {
+        "title": "智利气象局 · 卡拉马机场站位置",
+        "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/220002"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+        "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf"
+      },
+      {
+        "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159148551",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "机场站海拔",
+        "value": "2,326 米"
+      },
+      {
+        "label": "机场站年降水",
+        "value": "6.8 毫米（1991—2020 年）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "干旱的山麓",
+        "body": "埃尔洛阿机场站海拔 2,326 米。1991—2020 年，站里的年降水量只有 6.8 毫米。"
+      },
+      {
+        "title": "夏季的水汽从东边来",
+        "body": "沿机场站所在的纬度带向东，进入安第斯高地后，降水明显增多。夏天偏东风把湿空气从大陆内部送上高原，白天强烈的日照又有利于空气上升。"
+      }
+    ],
+    "connections": [
+      "埃尔洛阿机场站海拔 2,326 米。",
+      "沿机场站所在的纬度带向东，进入安第斯高地后，降水明显增多。"
+    ],
+    "country": "Chile",
+    "coordinates": [
+      -68.91999,
+      -22.45001
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "atacama-coast"
+    ]
+  },
+  {
+    "id": "san-francisco-gauge",
+    "name": "旧金山验潮站",
+    "englishName": "San Francisco Tide Station",
+    "aliases": [
+      "San Francisco Tide Station",
+      "旧金山湾验潮站",
+      "旧金山潮位站",
+      "金门海峡验潮站",
+      "9414290"
+    ],
+    "category": "human",
+    "mapZoom": 9,
+    "coordinates": [
+      -122.46589,
+      37.806305
+    ],
+    "geometryNote": "采用 NOAA CO-OPS 9414290 站的官方定位点，仅标验潮站位置。",
+    "location": "美国加利福尼亚州旧金山湾口，金门大桥南端以东。栈桥把验潮屋同南岸连在一起。",
+    "summary": "金门海峡把太平洋的潮汐带进旧金山湾。南岸这座红顶站房的下方，海水每天涨落。岸上分散的水准标志让相隔多年的潮高记录有了可比的刻度。",
+    "formation": "港湾在潮汐作用下反复进水、退水。验潮站追踪的是水面相对岸上标志的高度，仪器更新时，还得把新旧水尺的高度差量清楚。",
+    "relatedIds": [
+      "boston-gauge",
+      "juneau-gauge",
+      "pacific-ocean"
+    ],
+    "tags": [
+      "旧金山湾",
+      "金门海峡",
+      "潮汐",
+      "水准标志"
+    ],
+    "questions": [
+      "在岸上固定一把尺，陆地下沉会怎样改变读数？",
+      "同一个高潮时刻，水尺能量出海浪冲上沙滩有多远吗？"
+    ],
+    "sources": [
+      {
+        "title": "NOAA · 旧金山验潮站与水位观测",
+        "url": "https://oceanservice.noaa.gov/facts/tide-gauge.html"
+      },
+      {
+        "title": "NOAA · 旧金山湾验潮屋与码头",
+        "url": "https://farallones.noaa.gov/about/pier.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站潮位基准",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric"
+      },
+      {
+        "title": "NOAA CO-OPS · 旧金山站已核验逐时水位",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=9414290&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA CO-OPS · 验潮基准的测量和应用",
+        "url": "https://tidesandcurrents.noaa.gov/publications/tidal_datums_and_their_applications.pdf"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "NOAA 站号",
+        "value": "9414290"
+      },
+      {
+        "label": "平均潮差",
+        "value": "124.8 厘米，1983–2001 年"
+      }
+    ],
+    "sections": [
+      {
+        "title": "跨过一个多世纪的刻度",
+        "body": "旧金山湾一带从 1854 年起就留下了验潮记录。这期间站址和设备都发生过变化。把水面读数和岸上的水准标志联系起来，才能把不同时期的记录接在一起。"
+      },
+      {
+        "title": "碰线和越线",
+        "body": "2022 年 3 月 20 日 08 时（GMT），这座站的水面比平均高高潮面低 10 厘米。若把它抬高 40 厘米，水面恰好碰到教学用的 30 厘米参考线。再加一厘米，它就越过去了。"
+      }
+    ],
+    "connections": [
+      "旧金山湾一带从 1854 年起就留下了验潮记录。",
+      "2022 年 3 月 20 日 08 时（GMT），这座站的水面比平均高高潮面低 10 厘米。"
+    ],
+    "readingTopicIds": [
+      "sea-level"
+    ],
+    "mediaIds": [
+      "san-francisco-gauge-photo"
+    ]
+  },
+  {
+    "id": "boston-gauge",
+    "name": "波士顿验潮站",
+    "englishName": "Boston Tide Station",
+    "aliases": [
+      "Boston Tide Station",
+      "波士顿港验潮站",
+      "波士顿潮位站",
+      "8443970"
+    ],
+    "category": "human",
+    "mapZoom": 9,
+    "coordinates": [
+      -71.05028,
+      42.35389
+    ],
+    "geometryNote": "采用 NOAA CO-OPS 8443970 站的官方定位点，仅标验潮站位置。",
+    "location": "美国马萨诸塞州波士顿港，北大道桥西北端附近。",
+    "summary": "波士顿港的平均潮差接近三米。风把海水推向岸边时，遇到的是低潮还是高潮，能让最后读到的水位相差好几米。",
+    "formation": "波士顿面向大西洋，潮汐波经过大陆架传入海湾。潮汐之外，风和气压也能改变港内水位。只看天文潮预报，画不出所有整点的实际起伏。",
+    "relatedIds": [
+      "san-francisco-gauge",
+      "grand-isle-gauge",
+      "atlantic-ocean"
+    ],
+    "tags": [
+      "波士顿港",
+      "天文潮",
+      "高潮",
+      "风暴增水"
+    ],
+    "questions": [
+      "实测偏离预报最多的那一刻，水面一定最高吗？",
+      "如果涨潮前后连着四个整点越线，能算作四次高潮吗？"
+    ],
+    "sources": [
+      {
+        "title": "NOAA CO-OPS · 波士顿验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/8443970.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站潮位基准",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8443970/datums.json?units=metric"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站已核验逐时水位",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=hourly_height&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA CO-OPS · 波士顿站逐时天文潮预报",
+        "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20220101&end_date=20221231&station=8443970&product=predictions&interval=h&datum=MHHW&time_zone=gmt&units=metric&format=json&application=TerraAtlas"
+      },
+      {
+        "title": "NOAA · 岸线、风和气压怎样影响潮位",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "NOAA 站号",
+        "value": "8443970"
+      },
+      {
+        "label": "平均潮差",
+        "value": "289.3 厘米，1983–2001 年"
+      }
+    ],
+    "sections": [
+      {
+        "title": "大幅偏差遇上低潮",
+        "body": "2022 年 1 月 29 日 19 时（GMT），预报的水面在平均高高潮面以下 321.1 厘米。实测比预报高出 108.3 厘米，却还没有回到平均高高潮面。"
+      },
+      {
+        "title": "小一些的偏差遇上高潮",
+        "body": "12 月 23 日 15 时（GMT），预报的水面已高出平均高高潮面 36.7 厘米。实测又高出预报 68.2 厘米，成为这一年全站整点读数中的最高值。"
+      }
+    ],
+    "connections": [
+      "2022 年 1 月 29 日 19 时（GMT），预报的水面在平均高高潮面以下 321.1 厘米。",
+      "12 月 23 日 15 时（GMT），预报的水面已高出平均高高潮面 36.7 厘米。"
+    ],
+    "readingTopicIds": [
+      "sea-level"
+    ]
+  },
+  {
+    "id": "juneau-gauge",
+    "name": "朱诺验潮站",
+    "englishName": "Juneau Tide Station",
+    "aliases": [
+      "Juneau Tide Station",
+      "朱诺潮位站",
+      "阿拉斯加朱诺验潮站",
+      "9452210"
+    ],
+    "category": "human",
+    "mapZoom": 9,
+    "coordinates": [
+      -134.4106,
+      58.2988
+    ],
+    "geometryNote": "采用 NOAA CO-OPS 9452210 站的官方定位点，仅标验潮站位置。",
+    "location": "美国阿拉斯加东南部，朱诺城边的加斯蒂诺水道。",
+    "summary": "冰川消退以后，岸上卸去了一部分重量。朱诺的陆地仍在抬升，验潮记录中当地的相对海平面反而呈长期下降趋势。",
+    "formation": "冰压下的地壳在冰量减少后逐渐回升。岸上的测量标志也随着地面抬升，海面相对这个标志就会变低。",
+    "relatedIds": [
+      "grand-isle-gauge",
+      "san-francisco-gauge",
+      "pacific-ocean"
+    ],
+    "tags": [
+      "朱诺",
+      "冰川消退",
+      "地壳回升",
+      "相对海平面"
+    ],
+    "questions": [
+      "冰川融水流入大海，附近水尺的读数为什么反而能下降？",
+      "怎样区分岸在升高，还是海水本身在降低？"
+    ],
+    "sources": [
+      {
+        "title": "NOAA CO-OPS · 朱诺验潮站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9452210.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 朱诺验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/9452210.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+        "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf"
+      },
+      {
+        "title": "NOAA · 追踪海面的上升与下降",
+        "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "NOAA 站号",
+        "value": "9452210"
+      },
+      {
+        "label": "水道",
+        "value": "加斯蒂诺水道"
+      }
+    ],
+    "sections": [
+      {
+        "title": "港边的参照物",
+        "body": "朱诺站的潮位记录要和附近水准标志对照。即便仪器运转正常，读数也会随整片海岸的升降而变，因为固定仪器的码头和这些标志可能一起升降。"
+      },
+      {
+        "title": "冰川留下的影响",
+        "body": "阿拉斯加东南部有些海岸仍在响应冰川的消退。朱诺站记录的长期相对海平面下降，说明在这段观测时期，岸上升得比当地水面还快。"
+      }
+    ],
+    "connections": [
+      "朱诺站的潮位记录要和附近水准标志对照。",
+      "阿拉斯加东南部有些海岸仍在响应冰川的消退。"
+    ],
+    "readingTopicIds": [
+      "sea-level"
+    ]
+  },
+  {
+    "id": "grand-isle-gauge",
+    "name": "格兰德岛验潮站",
+    "englishName": "Grand Isle Tide Station",
+    "aliases": [
+      "Grand Isle Tide Station",
+      "格兰德艾尔验潮站",
+      "路易斯安那格兰德岛",
+      "Grand Isle, East Point",
+      "8761724"
+    ],
+    "category": "human",
+    "mapZoom": 9,
+    "coordinates": [
+      -89.9567,
+      29.2633
+    ],
+    "geometryNote": "采用 NOAA CO-OPS 8761724 站的官方定位点，仅标验潮站位置。",
+    "location": "美国路易斯安那州南部，密西西比河三角洲附近的格兰德岛东端。",
+    "summary": "在河流堆出的三角洲海岸，脚下的沉积层还会慢慢压实。格兰德岛验潮站记录到的相对海平面长期上升，里面也有陆地下沉的影响。",
+    "formation": "泥沙一层层积起来，重力让下层沉积物的孔隙逐渐缩小。地面往下走时，海面即使维持原来的高度，岸上读到的水位也会升高。",
+    "relatedIds": [
+      "juneau-gauge",
+      "boston-gauge",
+      "atlantic-ocean"
+    ],
+    "tags": [
+      "格兰德岛",
+      "密西西比河三角洲",
+      "沉降",
+      "相对海平面"
+    ],
+    "questions": [
+      "同样的海面升幅，陆地也在下沉时，水尺上读到的升幅会更大还是更小？",
+      "远离河口的一段岩岸，地下也有同样厚的松软泥沙吗？"
+    ],
+    "sources": [
+      {
+        "title": "NOAA CO-OPS · 格兰德岛验潮站位置",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8761724.json"
+      },
+      {
+        "title": "NOAA CO-OPS · 格兰德岛验潮站水准标志",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/8761724.html"
+      },
+      {
+        "title": "NOAA CO-OPS · 阿拉斯加与路易斯安那的相对海平面",
+        "url": "https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_68.pdf"
+      },
+      {
+        "title": "NOAA · 追踪海面的上升与下降",
+        "url": "https://www.noaa.gov/explainers/tracking-sea-level-rise-and-fall"
+      }
+    ],
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "NOAA 站号",
+        "value": "8761724"
+      },
+      {
+        "label": "所在州",
+        "value": "路易斯安那州"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从水面量到岸边",
+        "body": "验潮屋旁的水面和岸上的测量标志之间，有一段可以反复量出的高差。如果标志跟着地面沉下去，相同的潮水就会碰到水尺上更高的刻度。"
+      },
+      {
+        "title": "和朱诺相反的变化",
+        "body": "NOAA 整理的长期记录中，格兰德岛和阿拉斯加的朱诺站呈现相反的变化方向。前者所在的三角洲有沉降，后者所在的冰川海岸还在抬升。"
+      }
+    ],
+    "connections": [
+      "验潮屋旁的水面和岸上的测量标志之间，有一段可以反复量出的高差。",
+      "NOAA 整理的长期记录中，格兰德岛和阿拉斯加的朱诺站呈现相反的变化方向。"
+    ],
+    "readingTopicIds": [
+      "sea-level"
+    ]
+  },
+  {
+    "id": "mohe",
+    "name": "漠河",
+    "englishName": "Mohe",
+    "aliases": [
+      "Mohe",
+      "漠河市",
+      "漠河气象站"
+    ],
+    "category": "human",
+    "coordinates": [
+      122.533,
+      52.967
+    ],
+    "geometryNote": "取 NOAA NCEI 站点名录中漠河站的参考坐标。只作气候取样定位，不描绘行政范围或站址变化。",
+    "mapZoom": 6,
+    "location": "黑龙江省西北部，大兴安岭北麓，向北可到黑龙江畔。",
+    "summary": "漠河的黑夜在冬至前后长达近 17 小时。半年以后，太阳升得高了，白昼也变得差不多有这么长。",
+    "formation": "漠河接近北纬 53°，冬至正午的太阳只比地平线高约 14°。来自亚洲大陆北部的冷空气又常吹到这里，1 月的平均气温低至零下 26.6℃。",
+    "relatedIds": [
+      "greater-khingan",
+      "amur",
+      "harbin"
+    ],
+    "tags": [
+      "黑龙江省",
+      "大兴安岭",
+      "冬至",
+      "夏至",
+      "长昼"
+    ],
+    "questions": [
+      "漠河冬至和夏至的正午太阳高度相差多少？",
+      "漠河夏天的白昼很长，为什么冬天反而格外短？"
+    ],
+    "sources": [
+      {
+        "title": "漠河市人民政府 · 漠河的地理位置与旱田作物",
+        "url": "https://mohe.gov.cn/mohe/c101079/202408/c13_290762.shtml"
+      },
+      {
+        "title": "NOAA NCEI · ISD 站点名录，漠河 501360-99999",
+        "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+      },
+      {
+        "title": "NOAA 全球监测实验室 · 太阳高度与日出时角",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+      },
+      {
+        "title": "中国驻立陶宛代办处 · 中国的冬季风与夏季风",
+        "url": "https://lt.china-office.gov.cn/ljzg/zgjk/zrdl/200405/t20040528_2910225.htm"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在省份",
+        "value": "黑龙江省"
+      },
+      {
+        "label": "1 月均温",
+        "value": "−26.6℃"
+      },
+      {
+        "label": "7 月均温",
+        "value": "18.4℃"
+      },
+      {
+        "label": "降水最多的月份",
+        "value": "7 月"
+      },
+      {
+        "label": "气候资料",
+        "value": "1991—2020 年，定位点所在的 0.5° 格网"
+      }
+    ],
+    "sections": [
+      {
+        "title": "夏天的长白昼",
+        "body": "夏至正午，太阳升到约 60°，比冬至高了约 47°。一整天里，能晒到太阳的时间比冬至多出九个多小时。"
+      },
+      {
+        "title": "冰雪退后的田野",
+        "body": "漠河所在的半度格网，5 月平均气温只有 9℃，7 月可达 18.4℃，10 月又降到零下。当地农田以旱田为主，种有大豆、玉米和马铃薯。"
+      }
+    ],
+    "connections": [
+      "夏至正午，太阳升到约 60°，比冬至高了约 47°。",
+      "漠河所在的半度格网，5 月平均气温只有 9℃，7 月可达 18.4℃，10 月又降到零下。"
+    ],
+    "readingTopicIds": [
+      "china-seasons"
+    ]
+  },
+  {
+    "id": "harbin",
+    "name": "哈尔滨",
+    "englishName": "Harbin",
+    "aliases": [
+      "Harbin",
+      "哈尔滨市",
+      "松花江哈尔滨段",
+      "哈爾濱市",
+      "哈爾濱"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159151397",
+    "mapZoom": 6,
+    "location": "黑龙江省，松花江干流两岸。",
+    "summary": "哈尔滨的 4 月均温已经高于冰点。真正到了江边，每年哪一天能看见冰排随水流动，还要看那年春天怎样回暖。",
+    "formation": "松花江穿过哈尔滨。入冬后气温下降，江面结冰。到了春天，低温和降雪有时还会回来，冰层消融的快慢也会改变。",
+    "relatedIds": [
+      "songhua-river",
+      "heilongjiang",
+      "mohe"
+    ],
+    "tags": [
+      "黑龙江省",
+      "松花江",
+      "开江",
+      "河冰"
+    ],
+    "questions": [
+      "同一条松花江，为什么要逐段记录开江时间？",
+      "4 月均温已经高于冰点，能据此判断河面上没有冰了吗？"
+    ],
+    "sources": [
+      {
+        "title": "黑龙江省人民政府 · 2025 年 4 月 3 日松花江干流哈尔滨段开江",
+        "url": "https://www.hlj.gov.cn/hlj/c107856/202504/c00_31827274.shtml"
+      },
+      {
+        "title": "黑龙江省人民政府 · 2025 年 4 月 14 日松花江干流全线开江",
+        "url": "https://www.hlj.gov.cn/hlj/c107857/202504/c00_31830520.shtml"
+      },
+      {
+        "title": "黑龙江省气象局 · 2010 年 4 月低温和暴雪对松花江冰情的影响",
+        "url": "https://www.weather.com.cn/heilongjiang/qxfw/qhfwcp/yqhyxpj/05/449000.shtml"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在省份",
+        "value": "黑龙江省"
+      },
+      {
+        "label": "1 月均温",
+        "value": "−18.2℃"
+      },
+      {
+        "label": "7 月均温",
+        "value": "23.5℃"
+      },
+      {
+        "label": "降水最多的月份",
+        "value": "7 月"
+      },
+      {
+        "label": "气候资料",
+        "value": "1991—2020 年，定位点所在的 0.5° 格网"
+      }
+    ],
+    "sections": [
+      {
+        "title": "开江有早有晚",
+        "body": "2010 年春天，低温和暴雪让哈尔滨江段的河冰消融得慢。2025 年 4 月 3 日，水文部门记录到老头湾开江，比常年提前了 3 天。"
+      },
+      {
+        "title": "往下游再等几天",
+        "body": "松花江离开哈尔滨后还要流经佳木斯、富锦，才汇入黑龙江。2025 年 4 月 14 日，富锦段开江，干流到这时才全线开江。"
+      }
+    ],
+    "connections": [
+      "2010 年春天，低温和暴雪让哈尔滨江段的河冰消融得慢。",
+      "松花江离开哈尔滨后还要流经佳木斯、富锦，才汇入黑龙江。"
+    ],
+    "country": "China",
+    "coordinates": [
+      126.64804,
+      45.75193
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "china-seasons"
+    ]
+  },
+  {
+    "id": "wuhan",
+    "name": "武汉",
+    "englishName": "Wuhan",
+    "aliases": [
+      "Wuhan",
+      "武汉市",
+      "江城武汉",
+      "武漢市",
+      "武漢"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159151367",
+    "mapZoom": 6,
+    "location": "湖北省东部，汉江与长江交汇处。",
+    "summary": "武汉常年的梅雨期横跨 6 月和 7 月。两个月的降水量合在一起，约占全年降水量的三分之一。",
+    "formation": "入夏后，东亚季风带来的水汽不断输送到长江中下游。雨带在这里停留时，一场接一场的雨可以反复落在同一片平原上。",
+    "relatedIds": [
+      "yangtze",
+      "yangtze-middle-lower-plain",
+      "hubei"
+    ],
+    "tags": [
+      "湖北省",
+      "汉江",
+      "长江",
+      "梅雨"
+    ],
+    "questions": [
+      "武汉最热的月份，是否也是降水最多的月份？",
+      "只算 6 月的雨量，会漏掉梅雨期的哪一部分？"
+    ],
+    "sources": [
+      {
+        "title": "武汉市人民政府 · 武汉地理位置与水系",
+        "url": "https://www.wuhan.gov.cn/zjwh/whgk/202003/t20200316_976488.shtml"
+      },
+      {
+        "title": "武汉市水务局 · 武汉常年的入梅、出梅时间",
+        "url": "https://swj.wuhan.gov.cn/tzdt/gzdt/202606/t20260604_2773311.html"
+      },
+      {
+        "title": "《气候杂志》· 东亚夏季风与雨带的季节性移动",
+        "url": "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在省份",
+        "value": "湖北省"
+      },
+      {
+        "label": "1 月均温",
+        "value": "4.4℃"
+      },
+      {
+        "label": "7 月均温",
+        "value": "29.1℃"
+      },
+      {
+        "label": "降水最多的月份",
+        "value": "7 月"
+      },
+      {
+        "label": "气候资料",
+        "value": "1991—2020 年，定位点所在的 0.5° 格网"
+      }
+    ],
+    "sections": [
+      {
+        "title": "梅雨横跨两个月",
+        "body": "武汉常年在 6 月中旬入梅，7 月中旬出梅。以城市所在的半度格网看，两个月的降水量都超过 210 毫米，只差 6 毫米。"
+      },
+      {
+        "title": "出梅以后仍然炎热",
+        "body": "从 7 月到 8 月，月降水量从约 222 毫米减到 116 毫米。月平均气温却只从 29.1℃ 降到 28.5℃，暑热远未结束。"
+      }
+    ],
+    "connections": [
+      "武汉常年在 6 月中旬入梅，7 月中旬出梅。",
+      "从 7 月到 8 月，月降水量从约 222 毫米减到 116 毫米。"
+    ],
+    "country": "China",
+    "coordinates": [
+      114.26807,
+      30.58198
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "china-seasons"
+    ]
+  },
+  {
+    "id": "guangzhou",
+    "name": "广州",
+    "englishName": "Guangzhou",
+    "aliases": [
+      "Guangzhou",
+      "广州市",
+      "廣州市",
+      "Canton",
+      "廣州"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159151331",
+    "mapZoom": 6,
+    "location": "广东省，珠江三角洲北部。",
+    "summary": "广州 6 月的降水量约 364 毫米，几乎是北京 7 月的两倍。这时广州最热的月份还没到。",
+    "formation": "暖湿气流从海上来到华南，遇到较冷的空气，容易被抬高而成云致雨。夏秋之交，南海和西北太平洋的热带气旋也能给广州带来大雨。",
+    "relatedIds": [
+      "pearl-river",
+      "guangdong",
+      "south-china-sea"
+    ],
+    "tags": [
+      "广东省",
+      "珠江三角洲",
+      "前汛期",
+      "台风雨"
+    ],
+    "questions": [
+      "广州的前汛期跨哪三个月？",
+      "如果只看最热月，容易漏掉哪一段集中的雨水？"
+    ],
+    "sources": [
+      {
+        "title": "广州市人民政府 · 广州汛期的降雨特点",
+        "url": "https://www.gz.gov.cn/gkmlpt/content/9/9758/post_9758695.html"
+      },
+      {
+        "title": "《气候杂志》· 东亚夏季风与雨带的季节性移动",
+        "url": "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在省份",
+        "value": "广东省"
+      },
+      {
+        "label": "1 月均温",
+        "value": "14.0℃"
+      },
+      {
+        "label": "7 月均温",
+        "value": "29.2℃"
+      },
+      {
+        "label": "降水最多的月份",
+        "value": "6 月"
+      },
+      {
+        "label": "气候资料",
+        "value": "1991—2020 年，定位点所在的 0.5° 格网"
+      }
+    ],
+    "sections": [
+      {
+        "title": "入夏时的雨",
+        "body": "广州把 4 月至 6 月称为前汛期。这三个月的平均降水量逐月增加，合计约 876 毫米，占全年的四成多。"
+      },
+      {
+        "title": "夏末仍有台风雨",
+        "body": "进入后汛期，雨量有时会随着台风的路径大幅变化。城市定位点所在的格网，8 月常年平均降水量达到约 274 毫米，比 7 月还多。"
+      }
+    ],
+    "connections": [
+      "广州把 4 月至 6 月称为前汛期。",
+      "进入后汛期，雨量有时会随着台风的路径大幅变化。"
+    ],
+    "country": "China",
+    "coordinates": [
+      113.26179,
+      23.12472
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "china-seasons"
+    ]
+  },
+  {
+    "id": "sanya",
+    "name": "三亚",
+    "englishName": "Sanya",
+    "aliases": [
+      "Sanya",
+      "三亚市",
+      "三亞市",
+      "三亞"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159146975",
+    "mapZoom": 6,
+    "location": "海南省，海南岛南端，面向南海。",
+    "summary": "三亚的月均温从 6 月起缓慢下降，月降水量却一路增到 9 月。到 1 月，海边仍很温暖，雨已经少得多了。",
+    "formation": "三亚地处低纬，冬至正午太阳仍能升到约 48°。来自大陆的东北季风和来自南海的西南季风交替影响这里，干季与雨季格外分明。",
+    "relatedIds": [
+      "hainan-island",
+      "hainan-province",
+      "south-china-sea"
+    ],
+    "tags": [
+      "海南省",
+      "海风",
+      "热带气旋",
+      "雨季"
+    ],
+    "questions": [
+      "三亚雨量最多的月份比最热的月份晚多久？",
+      "海风把水汽送上了岛，山坡怎样帮助云团形成？"
+    ],
+    "sources": [
+      {
+        "title": "三亚市自然资源和规划局 · 三亚的季风与干湿季",
+        "url": "https://zgj.sanya.gov.cn/zgjsite/gzdt/201206/0369a6a1336d4c1da0d3084675380afe.shtml"
+      },
+      {
+        "title": "NASA 地球观测站 · 2020 年 5 月海南岛上空的云团",
+        "url": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/"
+      },
+      {
+        "title": "《气候杂志》· 海南岛九月、十月降水的年际变化",
+        "url": "https://journals.ametsoc.org/view/journals/clim/26/22/jcli-d-12-00728.1.xml"
+      },
+      {
+        "title": "NOAA 全球监测实验室 · 太阳高度与日出时角",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+      },
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在省份",
+        "value": "海南省"
+      },
+      {
+        "label": "1 月均温",
+        "value": "20.2℃"
+      },
+      {
+        "label": "7 月均温",
+        "value": "27.9℃"
+      },
+      {
+        "label": "降水最多的月份",
+        "value": "9 月"
+      },
+      {
+        "label": "气候资料",
+        "value": "1991—2020 年，定位点所在的 0.5° 格网"
+      }
+    ],
+    "sections": [
+      {
+        "title": "最暖月过后的雨季",
+        "body": "三亚 6 月均温为 28.2℃，9 月均温降到 26.9℃。这三个月间，月降水量从约 207 毫米增加到 325 毫米。"
+      },
+      {
+        "title": "海风、山地与台风",
+        "body": "白天陆地升温快，海风把水汽送向岛内。气流顺着山坡抬升，容易形成云雨。进入秋季，经过海南岛附近的热带气旋仍能带来大雨。"
+      }
+    ],
+    "connections": [
+      "三亚 6 月均温为 28.2℃，9 月均温降到 26.9℃。",
+      "白天陆地升温快，海风把水汽送向岛内。"
+    ],
+    "country": "China",
+    "coordinates": [
+      109.50403,
+      18.2591
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "china-seasons"
+    ]
+  },
+  {
+    "id": "in-salah",
+    "name": "因萨拉赫",
+    "englishName": "In Salah",
+    "aliases": [
+      "In Salah",
+      "因萨拉赫绿洲",
+      "阿尔及利亚因萨拉赫",
+      "I-n-Salah"
+    ],
+    "category": "human",
+    "mapZoom": 6,
+    "location": "北非阿尔及利亚中部，撒哈拉沙漠腹地。",
+    "summary": "因萨拉赫是撒哈拉里的绿洲。棕榈林的灌溉水曾沿地下引水渠流来，而这里一年下的雨还不到马瑙斯最少雨那个月的四分之一。",
+    "formation": "沙漠上空的空气很干，副热带又常有下沉气流。下沉的空气受到压缩，温度升高，水汽更难凝结成云。",
+    "relatedIds": [
+      "sahara",
+      "niamey",
+      "manaus"
+    ],
+    "tags": [
+      "阿尔及利亚",
+      "绿洲",
+      "地下水",
+      "撒哈拉"
+    ],
+    "questions": [
+      "为什么棕榈树能长在周围一片干旱的地方？",
+      "9 月上空的水汽量最大，这个月也是降水最多的时候吗？"
+    ],
+    "sources": [
+      {
+        "title": "阿尔及利亚国家旅游局 · 因萨拉赫绿洲",
+        "url": "https://ont.dz/en/destination/in-salah-wilaya/"
+      },
+      {
+        "title": "Remini 和 Achour · 因萨拉赫的地下引水渠",
+        "url": "https://asjp.cerist.dz/en/article/54966"
+      },
+      {
+        "title": "英国气象局 · 哈德莱环流和信风",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+        "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159149031",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "纬度",
+        "value": "约北纬 27.2°"
+      },
+      {
+        "label": "附近年降水量",
+        "value": "约 16 毫米（1991—2020 年半度格）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "水从沙地下流来",
+        "body": "当地人沿高原边缘开挖引水渠，把含水层里的水引进绿洲。棕榈树根旁的水可以沿着水渠从地下流来。看到绿洲里棕榈树茂盛，很难猜出周围沙地有多缺雨。"
+      },
+      {
+        "title": "上空最湿的一个月",
+        "body": "附近再分析格点 9 月的整层水汽量全年最高，相当于约 18 毫米深的水。这个月的降水只有约 0.7 毫米，中层空气仍然偏向下沉。"
+      }
+    ],
+    "connections": [
+      "当地人沿高原边缘开挖引水渠，把含水层里的水引进绿洲。",
+      "附近再分析格点 9 月的整层水汽量全年最高，相当于约 18 毫米深的水。"
+    ],
+    "country": "Algeria",
+    "coordinates": [
+      2.46661,
+      27.21664
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "sahara-amazon"
+    ]
+  },
+  {
+    "id": "niamey",
+    "name": "尼亚美",
+    "englishName": "Niamey",
+    "aliases": [
+      "Niamey",
+      "尼日尔首都",
+      "尼日尔尼亚美",
+      "尼阿美"
+    ],
+    "category": "human",
+    "mapZoom": 6,
+    "location": "西非尼日尔西南部，尼日尔河畔的萨赫勒地带。",
+    "summary": "尼亚美是尼日尔的首都。雨季里，来自几内亚湾方向的湿空气能一路深入内陆。到了 8 月，尼亚美的平均降水量甚至超过亚马孙河畔的马瑙斯。",
+    "formation": "北半球夏季，雨带随西非季风向北推进。到了旱季，来自撒哈拉方向的干燥东北风更常影响这里。",
+    "relatedIds": [
+      "niger-river",
+      "in-salah",
+      "manaus"
+    ],
+    "tags": [
+      "尼日尔",
+      "萨赫勒",
+      "西非季风",
+      "雨季"
+    ],
+    "questions": [
+      "哪个季节从大西洋来的湿空气最容易到达这里？",
+      "8 月的雨量超过马瑙斯，为什么全年却少得多？"
+    ],
+    "sources": [
+      {
+        "title": "联合国教科文组织终身学习研究所 · 尼亚美与尼日尔河",
+        "url": "https://www.uil.unesco.org/en/learning-cities/arrondissement-communal-niamey-1"
+      },
+      {
+        "title": "英国气象局哈德莱中心等 · 萨赫勒地区的西非季风",
+        "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/government/sahel-climate-risk-report-final.pdf"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159150605",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在河流",
+        "value": "尼日尔河"
+      },
+      {
+        "label": "附近年降水量",
+        "value": "约 436 毫米（1991—2020 年半度格）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一年里最湿的四个月",
+        "body": "从 6 月到 9 月，尼亚美所在气候格平均收到约 401 毫米雨，占全年的 92% 左右。单是 8 月就有约 158 毫米，比 10 月到次年 5 月这八个月加起来还多。"
+      },
+      {
+        "title": "同一条经线的北边",
+        "body": "尼亚美和因萨拉赫所在的半度格都以东经 2.25° 为中心。往北约 1,500 千米，盛夏季风很难到达，因萨拉赫的 8 月雨量还不到 1 毫米。"
+      }
+    ],
+    "connections": [
+      "从 6 月到 9 月，尼亚美所在气候格平均收到约 401 毫米雨，占全年的 92% 左右。",
+      "尼亚美和因萨拉赫所在的半度格都以东经 2.25° 为中心。"
+    ],
+    "country": "Niger",
+    "capital": true,
+    "coordinates": [
+      2.11471,
+      13.51865
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "sahara-amazon"
+    ]
+  },
+  {
+    "id": "manaus",
+    "name": "马瑙斯",
+    "englishName": "Manaus",
+    "aliases": [
+      "Manaus",
+      "马瑙斯市",
+      "巴西马瑙斯",
+      "瑪瑙斯",
+      "玛瑙斯"
+    ],
+    "category": "human",
+    "mapZoom": 6,
+    "location": "巴西北部，内格罗河与索利蒙伊斯河交汇处附近。",
+    "summary": "从太空看，马瑙斯在深色的内格罗河岸边。河水流向东边的大西洋，热带大西洋上空的水汽又随偏东风进入亚马孙低地。",
+    "formation": "偏东风给内陆送来海上蒸发的水，森林也通过叶片向上空补充水汽。潮湿空气在低层聚集、上升冷却，就容易凝成云。",
+    "relatedIds": [
+      "amazon-rainforest",
+      "amazon-river",
+      "amazon-basin",
+      "niamey"
+    ],
+    "tags": [
+      "巴西",
+      "亚马孙雨林",
+      "大西洋",
+      "水汽"
+    ],
+    "questions": [
+      "站在马瑙斯河边，哪一边是大西洋？",
+      "整层水汽只有约 52 毫米时，为什么一个月能下 300 多毫米雨？"
+    ],
+    "sources": [
+      {
+        "title": "NASA 地球观测站 · 马瑙斯附近的河流与云",
+        "url": "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Dominguez 等 · 追踪亚马孙流域蒸发的水去了哪里",
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JD035259"
+      },
+      {
+        "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+        "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159151005",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "纬度",
+        "value": "约南纬 3.1°"
+      },
+      {
+        "label": "附近年降水量",
+        "value": "约 2,339 毫米（1991—2020 年半度格）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "汇合处的云影",
+        "body": "马瑙斯附近，一深一浅两股河水汇到一起。2004 年 7 月 7 日，国际空间站上的航天员还拍到了林地上空的白云和投在地面上的云影。"
+      },
+      {
+        "title": "从多雨的 3 月到少雨的 8 月",
+        "body": "马瑙斯所在半度格 3 月平均约有 322 毫米降水，8 月降到约 67 毫米。往北越过赤道，到了流域北部的一些地方，6 月至 8 月反而赶上了雨季高峰。"
+      }
+    ],
+    "connections": [
+      "马瑙斯附近，一深一浅两股河水汇到一起。",
+      "马瑙斯所在半度格 3 月平均约有 322 毫米降水，8 月降到约 67 毫米。"
+    ],
+    "country": "Brazil",
+    "coordinates": [
+      -60.00196,
+      -3.09809
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "sahara-amazon"
+    ],
+    "mediaIds": [
+      "manaus-clouds-iss"
+    ]
+  },
+  {
+    "id": "hokitika",
+    "name": "霍基蒂卡",
+    "englishName": "Hokitika",
+    "aliases": [
+      "Hokitika",
+      "霍基蒂卡机场",
+      "新西兰霍基蒂卡"
+    ],
+    "category": "human",
+    "mapZoom": 7,
+    "location": "新西兰南岛西海岸，塔斯曼海与南阿尔卑斯山之间。",
+    "summary": "从塔斯曼海吹来的湿风在霍基蒂卡附近登陆，再往内陆就要爬上高山。这里的机场一年平均能收到近三米深的降水。",
+    "formation": "南岛西海岸迎着盛行西风。湿空气沿山坡上升，膨胀降温，容易凝结成云，山地和海岸都常有降水。",
+    "relatedIds": [
+      "christchurch",
+      "aoraki",
+      "tekapo-ews"
+    ],
+    "tags": [
+      "新西兰",
+      "塔斯曼海",
+      "西风",
+      "迎风坡"
+    ],
+    "questions": [
+      "从海上往东南走，地势先怎样变化？",
+      "机场有大量实测降水，为什么气候格可以留白？"
+    ],
+    "sources": [
+      {
+        "title": "新西兰地球科学研究院 · 1991—2020 年月雨量和降水日数",
+        "url": "https://niwa.co.nz/climate-and-weather/climate-data-and-activities"
+      },
+      {
+        "title": "新西兰地球科学研究院 · 南岛西海岸的气候",
+        "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/west-coast"
+      },
+      {
+        "title": "新西兰地球科学研究院 · 南岛西部的山地降水",
+        "url": "https://niwa.co.nz/sites/default/files/West_Coast_Climatology_NIWA_web.pdf"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159151655",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "机场站海拔",
+        "value": "39 米"
+      },
+      {
+        "label": "机场站年雨量",
+        "value": "2,920.8 毫米（1991—2020 年平均）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "海边的雨量筒",
+        "body": "霍基蒂卡机场气象站海拔 39 米，离地图上的聚落定位点约 2 千米。1991—2020 年，机场平均一年有约 172 天降水达到 1 毫米。"
+      },
+      {
+        "title": "雨量多，气候图却有空格",
+        "body": "机场站在东经 170.984°，格线以东是另一块地形。站点所在的半度格包括一片海面，降水资料缺测，无法用相邻一格直接代替。"
+      }
+    ],
+    "connections": [
+      "霍基蒂卡机场气象站海拔 39 米，离地图上的聚落定位点约 2 千米。",
+      "机场站在东经 170.984°，格线以东是另一块地形。"
+    ],
+    "country": "New Zealand",
+    "coordinates": [
+      171.00995,
+      -42.70724
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "mountain-rain"
+    ]
+  },
+  {
+    "id": "christchurch",
+    "name": "克赖斯特彻奇",
+    "englishName": "Christchurch",
+    "aliases": [
+      "Christchurch",
+      "基督城",
+      "基督城机场",
+      "克赖斯特彻奇机场"
+    ],
+    "category": "human",
+    "mapZoom": 7,
+    "location": "新西兰南岛东岸，坎特伯雷平原东部，靠近太平洋。",
+    "summary": "克赖斯特彻奇也叫基督城。城北的怀马卡里里河从雪山流来，穿过开阔的农田和砾石滩，在东海岸入海。",
+    "formation": "西北气流翻过南阿尔卑斯山，下沉到东边的平原时常变得干热。南风和东风也能从海上送来水汽，给平原带来降雨。",
+    "relatedIds": [
+      "hokitika",
+      "aoraki",
+      "tekapo-ews"
+    ],
+    "tags": [
+      "新西兰",
+      "坎特伯雷平原",
+      "焚风",
+      "砾石滩"
+    ],
+    "questions": [
+      "基督城在主山脊的哪一侧？",
+      "为什么西北风带给山地一场雨，吹到平原却常常干热？"
+    ],
+    "sources": [
+      {
+        "title": "新西兰地球科学研究院 · 1991—2020 年月雨量和降水日数",
+        "url": "https://niwa.co.nz/climate-and-weather/climate-data-and-activities"
+      },
+      {
+        "title": "NASA 地球观测站 · 怀马卡里里河与坎特伯雷平原",
+        "url": "https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/"
+      },
+      {
+        "title": "新西兰地球科学研究院 · 坎特伯雷的高山和雨影",
+        "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/canterbury"
+      },
+      {
+        "title": "新西兰百科全书 Te Ara · 坎特伯雷平原的风与雨",
+        "url": "https://teara.govt.nz/en/canterbury-region/page-4"
+      },
+      {
+        "title": "新西兰地球科学研究院 · 分水岭上的雨与山下的河水",
+        "url": "https://webstatic.niwa.co.nz/library/NIWAsts68.pdf"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "cityId": "city-ne-1159151701",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在平原",
+        "value": "坎特伯雷平原"
+      },
+      {
+        "label": "机场站年雨量",
+        "value": "617.7 毫米（1991—2020 年平均）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "和西海岸几乎一样高",
+        "body": "城西北的机场气象站海拔 37 米，只比霍基蒂卡机场低 2 米。两站却隔着南阿尔卑斯山，西边机场的年雨量约为这里的 4.7 倍。"
+      },
+      {
+        "title": "山里的雨与平原上的水",
+        "body": "即使平原上没有降雨，山里的一场大雨也能让河水上涨。宽河床上水道分分合合，沿途有许多靠灌溉补水的农田。"
+      }
+    ],
+    "connections": [
+      "城西北的机场气象站海拔 37 米，只比霍基蒂卡机场低 2 米。",
+      "即使平原上没有降雨，山里的一场大雨也能让河水上涨。"
+    ],
+    "country": "New Zealand",
+    "coordinates": [
+      172.63002,
+      -43.53502
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "mountain-rain"
+    ],
+    "mediaIds": [
+      "canterbury-fields-oli"
+    ]
+  },
+  {
+    "id": "aoraki",
+    "name": "库克山",
+    "englishName": "Aoraki / Mount Cook",
+    "aliases": [
+      "Aoraki / Mount Cook",
+      "阿奥拉基",
+      "奥拉基",
+      "奥拉基山",
+      "库克山站"
+    ],
+    "category": "mountains",
+    "mapZoom": 7,
+    "location": "新西兰南岛南阿尔卑斯山中段，靠近太平洋和塔斯曼海水系的分水岭。",
+    "summary": "库克山是新西兰最高峰。向东南望去，冰川挖出的谷地通向狭长的湖泊和麦肯齐盆地。靠近主山脊的山谷和更远的湖边，雨量差距很大。",
+    "formation": "湿润的西风越过高山，雨雪常落在主山脊附近。风力增强时，云里的雪和冰粒还能被带过分水岭，落到东南侧的山谷。",
+    "relatedIds": [
+      "tekapo-ews",
+      "hokitika",
+      "christchurch"
+    ],
+    "tags": [
+      "新西兰",
+      "南阿尔卑斯山",
+      "高山降水",
+      "分水岭"
+    ],
+    "questions": [
+      "从库克山往东南，谷地里有哪些湖泊？",
+      "气候表上的“库克山”测站和峰顶相差多高？"
+    ],
+    "sources": [
+      {
+        "title": "奥塔哥大学测量学院 · 重新测定库克山的高度",
+        "url": "https://www.otago.ac.nz/surveying/research/geodetic/aoraki2013-surveying-the-height-of-aoraki-mt-cook"
+      },
+      {
+        "title": "新西兰自然保护部 · 奥拉基／库克山国家公园",
+        "url": "https://www.doc.govt.nz/aorakinationalpark/"
+      },
+      {
+        "title": "新西兰地球科学研究院 · 1991—2020 年月雨量和降水日数",
+        "url": "https://niwa.co.nz/climate-and-weather/climate-data-and-activities"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万山峰定位点",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_geography_regions_elevation_points.geojson"
+      },
+      {
+        "title": "NASA 地球观测站 · 从太空看南岛山地两侧",
+        "url": "https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/"
+      },
+      {
+        "title": "新西兰百科全书 Te Ara · 麦肯齐盆地和山谷中的湖泊",
+        "url": "https://teara.govt.nz/en/south-canterbury-region/print"
+      },
+      {
+        "title": "Sinclair 等 · 1994 年 11 月南阿尔卑斯山的跨山降水",
+        "url": "https://journals.ametsoc.org/abstract/journals/apme/36/5/1520-0450_1997_036_0428_fatdas_2.0.co_2.xml"
+      }
+    ],
+    "coordinates": [
+      170.1411,
+      -43.5957
+    ],
+    "geometryNote": "标示 Natural Earth 峰点 peak-1159107729。峰高取奥塔哥大学验证的新值。库克山气象站另在山谷里。",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "峰顶海拔",
+        "value": "3,724 米"
+      },
+      {
+        "label": "山谷气象站",
+        "value": "海拔 730 米，站号 18125"
+      }
+    ],
+    "sections": [
+      {
+        "title": "山顶到底有多高？",
+        "body": "奥塔哥大学测得库克山峰顶海拔 3,724 米。1991 年山体崩塌后，测绘人员根据航拍照片估算的峰高是 3,754 米。此后山脊继续受到侵蚀。奥塔哥大学用较新的航拍照片重建了山顶的三维模型，又在 2013 年到峰顶附近实测，验证了新的高度。"
+      },
+      {
+        "title": "山峰与同名的气象站",
+        "body": "库克山气象站在峰点南偏西约 16 千米的山谷里，站点海拔 730 米。气候表里 4,132.3 毫米的年雨量属于这个山谷里的站点，峰顶的雨雪量还得另测。"
+      }
+    ],
+    "connections": [
+      "奥塔哥大学测得库克山峰顶海拔 3,724 米。",
+      "库克山气象站在峰点南偏西约 16 千米的山谷里，站点海拔 730 米。"
+    ],
+    "readingTopicIds": [
+      "mountain-rain"
+    ],
+    "mediaIds": [
+      "southern-alps-iss"
+    ]
+  },
+  {
+    "id": "tekapo-ews",
+    "name": "特卡波湖气象站",
+    "englishName": "Lake Tekapo EWS",
+    "aliases": [
+      "Lake Tekapo EWS",
+      "特卡波湖站",
+      "蒂卡波湖气象站",
+      "特卡波气象站",
+      "蒂卡波湖站",
+      "麦肯齐盆地"
+    ],
+    "category": "human",
+    "mapZoom": 8,
+    "location": "新西兰南岛麦肯齐盆地，特卡波湖南端以西。",
+    "summary": "特卡波湖站的海拔比库克山站高 32 米，年雨量却只有后者的约八分之一。两站之间直线相隔约 41 千米。",
+    "formation": "湖泊所在的山谷曾被冰川挖深。如今这里离南阿尔卑斯山的主山脊较远，西北气流越山后下沉增温，盆地处在雨影里。",
+    "relatedIds": [
+      "aoraki",
+      "christchurch",
+      "hokitika"
+    ],
+    "tags": [
+      "新西兰",
+      "雨影区",
+      "麦肯齐盆地",
+      "特卡波湖"
+    ],
+    "questions": [
+      "这里离南阿尔卑斯山主山脊有多远？",
+      "哪一组资料更能说明湖边测站实际接到的雨量？"
+    ],
+    "sources": [
+      {
+        "title": "新西兰地球科学研究院 · 1991—2020 年月雨量和降水日数",
+        "url": "https://niwa.co.nz/climate-and-weather/climate-data-and-activities"
+      },
+      {
+        "title": "新西兰百科全书 Te Ara · 麦肯齐盆地和山谷中的湖泊",
+        "url": "https://teara.govt.nz/en/south-canterbury-region/print"
+      },
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74"
+      },
+      {
+        "title": "新西兰地球科学研究院 · 坎特伯雷的高山和雨影",
+        "url": "https://niwa.co.nz/climate-and-weather/regional-climatologies/canterbury"
+      }
+    ],
+    "coordinates": [
+      170.44319,
+      -44.00173
+    ],
+    "geometryNote": "取新西兰地球科学研究院工作簿中 24945 号测站坐标，南纬 44.00173°、东经 170.44319°。定位点表示测站，未绑定特卡波湖水面。",
+    "region": "world",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "站点海拔",
+        "value": "762 米"
+      },
+      {
+        "label": "年雨量",
+        "value": "534.8 毫米（1991—2020 年平均）"
+      }
+    ],
+    "sections": [
+      {
+        "title": "湖泊和雨影",
+        "body": "湖水占据了冰川留下的谷地，湖边大块平地却相当干燥。1991—2020 年，测站平均每年降水达到 1 毫米的日子约有 75 天。"
+      },
+      {
+        "title": "半度格还包括山坡",
+        "body": "站点所在半度格的地形采样从约 360 米到 1,920 米。气候格的年降水估计约 838 毫米，超过了站点实测的约 535 毫米。"
+      }
+    ],
+    "connections": [
+      "湖水占据了冰川留下的谷地，湖边大块平地却相当干燥。",
+      "站点所在半度格的地形采样从约 360 米到 1,920 米。"
+    ],
+    "readingTopicIds": [
+      "mountain-rain"
+    ]
+  },
+  {
+    "id": "chengdu",
+    "name": "成都",
+    "englishName": "Chengdu",
+    "aliases": [
+      "Chengdu",
+      "成都市",
+      "成都平原"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159151533",
+    "mapZoom": 7,
+    "location": "四川盆地西部，成都平原上。",
+    "summary": "成都平原的西面靠着青藏高原东缘的山地。朝康定的方向切一条剖面，开头 40 千米的地面起伏只有几十米。",
+    "formation": "岷江等河流把山中的沙石带到山口，水流分散，沙石沉积下来。几片扇形的堆积地连在一起，构成了开阔的成都平原。",
+    "relatedIds": [
+      "sichuan-basin",
+      "sichuan",
+      "kangding"
+    ],
+    "tags": [
+      "四川省",
+      "成都平原",
+      "岷江",
+      "冲积扇",
+      "四川盆地"
+    ],
+    "questions": [
+      "岷江等河流带出山的沙石，为什么会在山口堆积？",
+      "只看成都和拉萨的海拔，沿途哪些大起伏会被漏掉？"
+    ],
+    "sources": [
+      {
+        "title": "四川省生态环境厅 · 成都平原的冲积扇与地貌",
+        "url": "https://sthjt.sc.gov.cn/sthjt/c104183/2022/9/21/8b555493b0db4411b734cc78785c349d/files/%E5%BC%95%E5%A4%A7%E6%B5%8E%E5%B2%B7%E5%B7%A5%E7%A8%8B%E5%8F%97%E6%B0%B4%E5%8C%BA%E6%B0%B4%E6%B1%A1%E6%9F%93%E9%98%B2%E6%B2%BB%E8%A7%84%E5%88%92%EF%BC%882020-2050%E5%B9%B4%EF%BC%89-20230227145321853.pdf#page=6"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+      },
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在地区",
+        "value": "四川省"
+      },
+      {
+        "label": "剖面样点海拔",
+        "value": "500 米"
+      },
+      {
+        "label": "所在平原",
+        "value": "成都平原"
+      }
+    ],
+    "sections": [
+      {
+        "title": "哪一段最平",
+        "body": "剖面从成都市区海拔约 500 米的地方起步。前 40 千米，最低的样点为 490 米，最高的也只有 515 米。"
+      },
+      {
+        "title": "从平原走向高山",
+        "body": "往西走，盆地边缘的山地比平原高出几千米。剖面在大渡河谷东侧已经升到 4,730 米，比拉萨河谷的样点还高。"
+      }
+    ],
+    "connections": [
+      "剖面从成都市区海拔约 500 米的地方起步。",
+      "往西走，盆地边缘的山地比平原高出几千米。"
+    ],
+    "country": "China",
+    "coordinates": [
+      104.06807,
+      30.67195
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "sichuan-tibet"
+    ]
+  },
+  {
+    "id": "kangding",
+    "name": "康定",
+    "englishName": "Kangding",
+    "aliases": [
+      "Kangding",
+      "康定市",
+      "康定河谷",
+      "打箭炉"
+    ],
+    "category": "human",
+    "coordinates": [
+      101.963,
+      30.052
+    ],
+    "geometryNote": "取本站川藏示例中的康定参考点。只标示地形取样位置，不绘制城镇边界。",
+    "mapZoom": 7,
+    "location": "四川省甘孜藏族自治州，折多河与雅拉河交汇的山间谷地。",
+    "summary": "从成都向西看，剖面跨过大渡河谷，又翻过山岭，到康定附近时，地面再一次降到了谷地。",
+    "formation": "折多河、雅拉河沿山谷流到康定，两条河在老城一带相会。两边的坡地向上伸展，河边可供房屋和街道落脚的平地集中在狭长的谷底。",
+    "relatedIds": [
+      "chengdu",
+      "litang",
+      "sichuan"
+    ],
+    "tags": [
+      "四川省",
+      "横断山",
+      "折多河",
+      "雅拉河",
+      "川藏线"
+    ],
+    "questions": [
+      "康定老城附近有哪两条河相会？",
+      "往西再走，理塘与康定之间还有哪一条大河？"
+    ],
+    "sources": [
+      {
+        "title": "康定市人民政府 · 康定城的两河交汇处",
+        "url": "https://www.kangding.gov.cn/kdkdjj/article/107015"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+      },
+      {
+        "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+        "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+      },
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在地区",
+        "value": "四川省"
+      },
+      {
+        "label": "剖面样点海拔",
+        "value": "2,556 米"
+      },
+      {
+        "label": "沿剖面距成都",
+        "value": "213.4 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "谷底也有两千多米高",
+        "body": "康定参考点的地表高程是 2,556 米。从这里沿剖面向西看 5 千米，最高样点比这里高出 1,400 米。"
+      },
+      {
+        "title": "西去还有一道深谷",
+        "body": "从康定往理塘的剖面先爬上高地，又降进雅砻江谷。两地之间的起伏远比起点和终点的海拔差复杂。"
+      }
+    ],
+    "connections": [
+      "康定参考点的地表高程是 2,556 米。",
+      "从康定往理塘的剖面先爬上高地，又降进雅砻江谷。"
+    ],
+    "readingTopicIds": [
+      "sichuan-tibet"
+    ]
+  },
+  {
+    "id": "litang",
+    "name": "理塘",
+    "englishName": "Litang",
+    "aliases": [
+      "Litang",
+      "理塘县",
+      "理塘高原",
+      "高城镇"
+    ],
+    "category": "human",
+    "coordinates": [
+      100.269,
+      29.997
+    ],
+    "geometryNote": "取本站川藏示例中的理塘参考点。只标示地形取样位置，不绘制城镇边界。",
+    "mapZoom": 7,
+    "location": "四川省甘孜藏族自治州西南部，雅砻江与金沙江之间的高地。",
+    "summary": "理塘县城所在的高城镇，海拔在四千米上下。再向西去金沙江，途中还要遇到高出这里一千多米的山地。",
+    "formation": "雅砻江和金沙江向南流，深切进横断山区。夹在两条河之间的高地上，沿途既有陡峭的山脊，也保留着起伏较小的地段。",
+    "relatedIds": [
+      "kangding",
+      "zhubalong",
+      "tibetan-plateau"
+    ],
+    "tags": [
+      "四川省",
+      "高城镇",
+      "横断山",
+      "金沙江",
+      "海拔"
+    ],
+    "questions": [
+      "为什么县城海拔与剖面样点的读数会有差别？",
+      "理塘到竹巴龙的剖面上，最高点离哪一端更近？"
+    ],
+    "sources": [
+      {
+        "title": "理塘县人民政府 · 高城镇的位置与海拔",
+        "url": "https://www.gzlt.gov.cn/ltgk/article/146825"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 横断山脉",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html"
+      },
+      {
+        "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+        "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+      },
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在地区",
+        "value": "四川省"
+      },
+      {
+        "label": "剖面样点海拔",
+        "value": "3,960 米"
+      },
+      {
+        "label": "沿剖面距成都",
+        "value": "376.6 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "同一个地名，两处高度",
+        "body": "理塘县政府公布的高城镇海拔约 4,014 米，剖面在理塘参考点读到 3,960 米。城镇占有一片地方，选点不同，地表高程就会有差别。"
+      },
+      {
+        "title": "先升再降",
+        "body": "从理塘到竹巴龙，沿剖面的间距约 124 千米。中间最高的样点为 5,720 米，最后降到金沙江边的 2,470 米。"
+      }
+    ],
+    "connections": [
+      "理塘县政府公布的高城镇海拔约 4,014 米，剖面在理塘参考点读到 3,960 米。",
+      "从理塘到竹巴龙，沿剖面的间距约 124 千米。"
+    ],
+    "readingTopicIds": [
+      "sichuan-tibet"
+    ]
+  },
+  {
+    "id": "zhubalong",
+    "name": "竹巴龙",
+    "englishName": "Zhubalong",
+    "aliases": [
+      "Zhubalong",
+      "竹巴龙乡",
+      "竹巴龙金沙江河谷"
+    ],
+    "category": "human",
+    "coordinates": [
+      99.010706,
+      29.771517
+    ],
+    "geometryNote": "取本站川藏示例中的竹巴龙参考点。坐标据金沙江上段调查的第 12 号站位换算，标示河漫滩江段附近。",
+    "mapZoom": 7,
+    "location": "四川省巴塘县，金沙江畔，川藏公路过江处附近。",
+    "summary": "在竹巴龙的金沙江边，地表模型给出的海拔是 2,470 米。沿剖面向东 5 千米之内，山地就比这个低点高出一千七百多米。",
+    "formation": "金沙江在这里沿横断山间的谷地向下游流去。陡峭的山坡之间，河岸也有较缓的河漫滩。调查人员在这样的江段选取了采样站位。",
+    "relatedIds": [
+      "litang",
+      "yangtze",
+      "mekong"
+    ],
+    "tags": [
+      "四川省",
+      "金沙江",
+      "河漫滩",
+      "巴塘",
+      "竹巴龙乡"
+    ],
+    "questions": [
+      "从河边量起，东侧 5 千米内最高点高了多少？",
+      "山脊换到更远的一道，量出的高差会怎样变？"
+    ],
+    "sources": [
+      {
+        "title": "《湖泊科学》· 金沙江上段调查，附表一第 12 号竹巴龙乡站位",
+        "url": "https://jlakes.alljournals.cn/hpkx/article/pdf/20240420#page=13"
+      },
+      {
+        "title": "巴塘县人民政府 · 国道 318 线沿金沙江至竹巴龙的大桥路段",
+        "url": "https://www.batang.gov.cn/gsgg1/article/272275"
+      },
+      {
+        "title": "昌都市人民政府 · 藏东三条大江的流向与河谷",
+        "url": "https://www.changdu.gov.cn/cdrmzf/c100661/202005/6fc40e188b634524b2af01084624ebbf.shtml"
+      },
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在地区",
+        "value": "四川省"
+      },
+      {
+        "label": "剖面样点海拔",
+        "value": "2,470 米"
+      },
+      {
+        "label": "沿剖面距成都",
+        "value": "500.5 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "落到同一个坐标",
+        "body": "一次金沙江上段大型底栖动物调查，把竹巴龙乡列为第 12 号站位，记录海拔 2,476 米。卫星地表模型在最近的格点读到 2,470 米，相差 6 米。"
+      },
+      {
+        "title": "从河滩量到山脊",
+        "body": "从这个点沿剖面向东，只看 5 千米，最高样点为 4,186 米。扩大到 20 千米，最高样点达到 5,091 米。"
+      }
+    ],
+    "connections": [
+      "一次金沙江上段大型底栖动物调查，把竹巴龙乡列为第 12 号站位，记录海拔 2,476 米。",
+      "从这个点沿剖面向东，只看 5 千米，最高样点为 4,186 米。"
+    ],
+    "readingTopicIds": [
+      "sichuan-tibet"
+    ]
+  },
+  {
+    "id": "bomi",
+    "name": "波密",
+    "englishName": "Bomi",
+    "aliases": [
+      "Bomi",
+      "波密县",
+      "扎木镇",
+      "帕隆藏布河谷"
+    ],
+    "category": "human",
+    "coordinates": [
+      95.768,
+      29.86
+    ],
+    "geometryNote": "取本站川藏示例中的波密参考点。只标示地形取样位置，不绘制城镇边界。",
+    "mapZoom": 7,
+    "location": "西藏自治区林芝市，帕隆藏布河谷的扎木镇一带。",
+    "summary": "帕隆藏布沿峡谷向西流，到了扎木一带，谷底稍微宽了些。波密县城就在这段河谷里。",
+    "formation": "山间的河谷有宽有窄，帕隆藏布的部分河段还受断裂走向影响。通麦以下，河流穿过陡峭的峡谷，汇入雅鲁藏布江。",
+    "relatedIds": [
+      "brahmaputra",
+      "himalayas",
+      "lhasa"
+    ],
+    "tags": [
+      "西藏自治区",
+      "帕隆藏布",
+      "林芝",
+      "扎木镇",
+      "高山峡谷"
+    ],
+    "questions": [
+      "帕隆藏布是哪一条大江的支流？",
+      "穿过山地的剖面为什么比公路短？"
+    ],
+    "sources": [
+      {
+        "title": "中国科学院地理科学与资源研究所 · 帕隆藏布峡谷",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692345.html"
+      },
+      {
+        "title": "波密县人民政府 · 帕隆藏布河谷与扎木镇",
+        "url": "https://bomi.gov.cn/bmx/zjbm/201901/bdf119867ed94fd9ab8b58edb6d58aee.shtml"
+      },
+      {
+        "title": "波密县人民政府 · 2019 年县情资料中的波密至拉萨距离",
+        "url": "https://www.bomi.gov.cn/bmx/c100310/201901/a3207d5febbc4a40a5dc21a6cfd56177.shtml"
+      },
+      {
+        "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+        "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+      },
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在地区",
+        "value": "西藏自治区"
+      },
+      {
+        "label": "剖面样点海拔",
+        "value": "2,728 米"
+      },
+      {
+        "label": "沿剖面距成都",
+        "value": "813.5 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "近处的山坡",
+        "body": "波密县城海拔约 2,720 米，剖面样点为 2,728 米。沿剖面往东 5 千米以内，就有高度超过 4,100 米的山坡。"
+      },
+      {
+        "title": "向西去拉萨",
+        "body": "波密和拉萨两处参考点的球面距离约 450 千米。直接连线会切过雅鲁藏布江大拐弯附近的高山和深谷，公路要绕行得远。"
+      }
+    ],
+    "connections": [
+      "波密县城海拔约 2,720 米，剖面样点为 2,728 米。",
+      "波密和拉萨两处参考点的球面距离约 450 千米。"
+    ],
+    "readingTopicIds": [
+      "sichuan-tibet"
+    ]
+  },
+  {
+    "id": "lhasa",
+    "name": "拉萨",
+    "englishName": "Lhasa",
+    "aliases": [
+      "Lhasa",
+      "拉萨市",
+      "拉萨河谷",
+      "拉薩市",
+      "lasa",
+      "拉薩"
+    ],
+    "category": "human",
+    "cityId": "city-ne-1159150879",
+    "mapZoom": 7,
+    "location": "西藏自治区，拉萨河谷的平原上。",
+    "summary": "高原上的拉萨，城区海拔在 3,650 米左右。沿河谷向东的一段剖面，20 千米内的地表起伏却不到一百米。",
+    "formation": "拉萨河在山地间弯曲流淌，河边分布着冲积平地。城市沿着宽阔的谷底展开，到了两侧山坡前，平地就收窄下来。",
+    "relatedIds": [
+      "xizang",
+      "brahmaputra",
+      "bomi"
+    ],
+    "tags": [
+      "西藏自治区",
+      "青藏高原",
+      "拉萨河",
+      "河谷平原"
+    ],
+    "questions": [
+      "为什么海拔高的地方也有一片平地？",
+      "拉萨河流出城市以后，河水最终会汇入哪条大江？"
+    ],
+    "sources": [
+      {
+        "title": "拉萨市生态环境局 · 拉萨河河谷平原与山地",
+        "url": "https://sthjj.lasa.gov.cn/sthjj/xxgknb/202001/662e893fb62e46e691a9698104a86256/files/18d56241f07a43b1b02121b3149afd4c.pdf#page=7"
+      },
+      {
+        "title": "NASA 地球观测站 · 2005 年拉萨河谷的立体影像",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/"
+      },
+      {
+        "title": "中国科学院地理科学与资源研究所 · 雅鲁藏布江从东流到南流",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html"
+      },
+      {
+        "title": "Copernicus DEM · GLO-90 地表高程",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "license": "Copernicus GLO-90",
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      }
+    ],
+    "region": "china",
+    "mapRole": "place",
+    "facts": [
+      {
+        "label": "所在地区",
+        "value": "西藏自治区"
+      },
+      {
+        "label": "剖面样点海拔",
+        "value": "3,649 米"
+      },
+      {
+        "label": "沿剖面距成都",
+        "value": "1,263.0 千米"
+      },
+      {
+        "label": "取样位置",
+        "value": "拉萨河谷，城市定位点东侧约 1.7 千米"
+      }
+    ],
+    "sections": [
+      {
+        "title": "山间的城市",
+        "body": "从卫星影像上看，河谷里有成片的建筑和植被，周围的山地则显得崎岖。拉萨河是雅鲁藏布江的支流。"
+      },
+      {
+        "title": "高海拔，低起伏",
+        "body": "剖面在城区附近结束，最后一个样点为 3,649 米。往东量约 20 千米，最高的样点为 3,738 米。从这里继续东去，地形又会迅速升高。"
+      }
+    ],
+    "connections": [
+      "从卫星影像上看，河谷里有成片的建筑和植被，周围的山地则显得崎岖。",
+      "剖面在城区附近结束，最后一个样点为 3,649 米。"
+    ],
+    "country": "China",
+    "coordinates": [
+      91.10001,
+      29.64502
+    ],
+    "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+    "readingTopicIds": [
+      "sichuan-tibet"
+    ],
+    "mediaIds": [
+      "lhasa-valley"
     ]
   }
 ]

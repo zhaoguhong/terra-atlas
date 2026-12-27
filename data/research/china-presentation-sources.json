@@ -31,7 +31,7 @@
     },
     {
       "path": "scripts/build-learning-data.py",
-      "sha256": "a0661261eb00ed52280e969bbcc03a5deecb6ff1a63ed9a0f6d9e49f12365409"
+      "sha256": "d13814e0220504059f62c0596206bdea85803b56067d206274c7f933a369522a"
     },
     {
       "path": "public/data/learning-provinces.geojson",

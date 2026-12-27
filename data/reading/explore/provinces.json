@@ -1,0 +1,1069 @@
+{
+  "id": "provinces",
+  "title": "只看地形，能认出哪个省区？",
+  "updatedAt": "2026-12-26",
+  "groups": [
+    "华北与东北",
+    "华东",
+    "中南",
+    "西南",
+    "西北",
+    "台湾与港澳"
+  ],
+  "items": [
+    {
+      "id": "beijing",
+      "name": "北京市",
+      "chapter": "province-beijing",
+      "group": 0,
+      "line": [
+        "西山",
+        "北京平原"
+      ],
+      "choices": [
+        "tianjin",
+        "hebei",
+        "hubei"
+      ],
+      "question": "西边和北边都有山，平地朝哪个方向敞开？",
+      "water": "永定河从西面的山地冲进平原。",
+      "where": "河北从北、西、南三面环绕着这里，东南紧邻天津。",
+      "ref": 2,
+      "marks": [
+        "西山",
+        "燕山"
+      ]
+    },
+    {
+      "id": "tianjin",
+      "name": "天津市",
+      "chapter": "province-tianjin",
+      "group": 0,
+      "line": [
+        "蓟北山地",
+        "海河平原"
+      ],
+      "choices": [
+        "beijing",
+        "shanghai",
+        "jiangsu"
+      ],
+      "question": "山地只占最北端的一小角，平原一直伸到海边。",
+      "water": "海河穿过城中，在东南方向流入渤海湾。",
+      "where": "从北京沿着平原向东南走，到了海边就来到这里。",
+      "ref": 3,
+      "marks": [
+        "渤海湾",
+        "海河平原"
+      ]
+    },
+    {
+      "id": "hebei",
+      "name": "河北省",
+      "chapter": "province-hebei",
+      "group": 0,
+      "line": [
+        "太行山",
+        "河北平原"
+      ],
+      "choices": [
+        "shanxi",
+        "henan",
+        "shandong"
+      ],
+      "question": "西边有长长的山地，北边另有高地。平原为什么像缺了一大块？",
+      "water": "西边的太行山和北边的燕山围着一片向东南倾斜的平原。",
+      "where": "北京和天津嵌在这片省域之间。",
+      "ref": 4,
+      "marks": [
+        "太行山",
+        "坝上高原"
+      ]
+    },
+    {
+      "id": "shanxi",
+      "name": "山西省",
+      "chapter": "province-shanxi",
+      "group": 0,
+      "line": [
+        "吕梁山",
+        "太行山"
+      ],
+      "choices": [
+        "shaanxi",
+        "hebei",
+        "henan"
+      ],
+      "question": "两侧都有南北走向的山地，低处像一串断续的长槽。",
+      "water": "汾河把中南部几个盆地串了起来。",
+      "where": "向东翻过太行山，便到河北，向西隔黄河望见陕西。",
+      "ref": 5,
+      "marks": [
+        "吕梁山",
+        "太行山"
+      ]
+    },
+    {
+      "id": "inner-mongolia",
+      "name": "内蒙古自治区",
+      "chapter": "province-inner-mongolia",
+      "group": 0,
+      "line": [
+        "河套平原",
+        "阿拉善高原"
+      ],
+      "choices": [
+        "xinjiang",
+        "gansu",
+        "heilongjiang"
+      ],
+      "question": "省区跨度很大，东北端的山地与中西部的高原相接。",
+      "water": "黄河沿阴山南麓转弯，沿岸铺开一片灌溉平原。",
+      "where": "最东部靠近黑龙江省，向西一直延伸到甘肃以北。",
+      "ref": 6,
+      "marks": [
+        "大兴安岭",
+        "河套平原"
+      ]
+    },
+    {
+      "id": "liaoning",
+      "name": "辽宁省",
+      "chapter": "province-liaoning",
+      "group": 0,
+      "line": [
+        "辽西丘陵",
+        "辽东山地"
+      ],
+      "choices": [
+        "shandong",
+        "jilin",
+        "hebei"
+      ],
+      "question": "两边是山丘，中间的低地通向海湾，东边还伸出一条半岛。",
+      "water": "辽河从平原穿过，在辽东湾入海。",
+      "where": "北接吉林，西南连着河北，半岛伸向黄海和渤海之间。",
+      "ref": 7,
+      "marks": [
+        "辽西丘陵",
+        "辽东半岛"
+      ]
+    },
+    {
+      "id": "jilin",
+      "name": "吉林省",
+      "chapter": "province-jilin",
+      "group": 0,
+      "line": [
+        "长白山",
+        "西部低地"
+      ],
+      "choices": [
+        "heilongjiang",
+        "liaoning",
+        "hebei"
+      ],
+      "question": "哪边是连绵的山脊，哪边是开阔的平原？",
+      "water": "松花江上游离开东南的山地后，向西北流入平原。",
+      "where": "从辽宁往北、黑龙江省往南，都能走进这里。",
+      "ref": 8,
+      "marks": [
+        "长白山",
+        "西部低地"
+      ]
+    },
+    {
+      "id": "heilongjiang",
+      "name": "黑龙江省",
+      "chapter": "province-heilongjiang",
+      "group": 0,
+      "line": [
+        "松嫩平原",
+        "三江平原"
+      ],
+      "choices": [
+        "jilin",
+        "inner-mongolia",
+        "hebei"
+      ],
+      "question": "平原分成两大片，一片在西南，另一片在东边。",
+      "water": "松花江流经省内，在东部汇入与省同名的河流。",
+      "where": "西边接内蒙古，南边接吉林，北面隔河与俄罗斯相望。",
+      "ref": 9,
+      "marks": [
+        "小兴安岭",
+        "三江平原"
+      ]
+    },
+    {
+      "id": "shanghai",
+      "name": "上海市",
+      "chapter": "province-shanghai",
+      "group": 1,
+      "line": [
+        "黄浦江口",
+        "浦东"
+      ],
+      "choices": [
+        "jiangsu",
+        "tianjin",
+        "zhejiang"
+      ],
+      "question": "宽阔的入海水道里，哪一座长岛把江水分成了两股？",
+      "water": "黄浦江从南边汇入长江，江口以南的地面十分低平。",
+      "where": "这座城市北面和西面靠江苏，西南接浙江。",
+      "ref": 10,
+      "marks": [
+        "佘山",
+        "崇明岛"
+      ]
+    },
+    {
+      "id": "jiangsu",
+      "name": "江苏省",
+      "chapter": "province-jiangsu",
+      "group": 1,
+      "line": [
+        "苏北平原",
+        "洪泽湖"
+      ],
+      "choices": [
+        "anhui",
+        "shanghai",
+        "shandong"
+      ],
+      "question": "由北到南大多是低平地，成片的湖泊分布在平原上。",
+      "water": "淮河与长江都经过这里，南端还有太湖。",
+      "where": "北面是山东，西面是安徽，东南与上海相接。",
+      "ref": 11,
+      "marks": [
+        "洪泽湖",
+        "太湖"
+      ]
+    },
+    {
+      "id": "zhejiang",
+      "name": "浙江省",
+      "chapter": "province-zhejiang",
+      "group": 1,
+      "line": [
+        "浙西南山地",
+        "金衢盆地"
+      ],
+      "choices": [
+        "fujian",
+        "jiangsu",
+        "jiangxi"
+      ],
+      "question": "西南群山间藏着一片盆地，东北的平原则一直伸到海湾。",
+      "water": "钱塘江流过省会，向东北注入喇叭形的海湾。",
+      "where": "南边接福建，北边靠江苏和上海，东边的海上岛屿密集。",
+      "ref": 12,
+      "marks": [
+        "金衢盆地",
+        "杭嘉湖平原"
+      ]
+    },
+    {
+      "id": "anhui",
+      "name": "安徽省",
+      "chapter": "province-anhui",
+      "group": 1,
+      "line": [
+        "淮北平原",
+        "黄山"
+      ],
+      "choices": [
+        "jiangsu",
+        "henan",
+        "hubei"
+      ],
+      "question": "北边地势低平，南边群山起伏，中间横穿着一条大江。",
+      "water": "从北往南先过淮河，再过长江，过江后还能遇见黄山。",
+      "where": "江苏以西、江西以北，西面还与河南、湖北相接。",
+      "ref": 13,
+      "marks": [
+        "大别山",
+        "淮北平原"
+      ]
+    },
+    {
+      "id": "fujian",
+      "name": "福建省",
+      "chapter": "province-fujian",
+      "group": 1,
+      "line": [
+        "武夷山",
+        "泉州平原"
+      ],
+      "choices": [
+        "zhejiang",
+        "guangdong",
+        "jiangxi"
+      ],
+      "question": "山地几乎一直延伸到海边，平地只在一些河口展开。",
+      "water": "闽江从内陆群山中穿过，在东部海湾入海。",
+      "where": "武夷山那边是江西，隔海峡相望的是台湾。",
+      "ref": 14,
+      "marks": [
+        "武夷山",
+        "福州盆地"
+      ]
+    },
+    {
+      "id": "jiangxi",
+      "name": "江西省",
+      "chapter": "province-jiangxi",
+      "group": 1,
+      "line": [
+        "罗霄山脉",
+        "赣江谷地"
+      ],
+      "choices": [
+        "hunan",
+        "anhui",
+        "fujian"
+      ],
+      "question": "三面是山，低地向北敞开，水汇到北边的大湖。",
+      "water": "赣江自南向北，经湖泊通向长江。",
+      "where": "西邻湖南，东边越过武夷山就到福建。",
+      "ref": 15,
+      "marks": [
+        "罗霄山脉",
+        "鄱阳湖"
+      ]
+    },
+    {
+      "id": "shandong",
+      "name": "山东省",
+      "chapter": "province-shandong",
+      "group": 1,
+      "line": [
+        "鲁西平原",
+        "泰山"
+      ],
+      "choices": [
+        "liaoning",
+        "hebei",
+        "jiangsu"
+      ],
+      "question": "西部是平原，中部有隆起的山地，东端突入海中。",
+      "water": "黄河离开平原，在北部海岸入海。",
+      "where": "南邻江苏，半岛向东伸到渤海与黄海之间。",
+      "ref": 16,
+      "marks": [
+        "泰山",
+        "黄河口"
+      ]
+    },
+    {
+      "id": "henan",
+      "name": "河南省",
+      "chapter": "province-henan",
+      "group": 2,
+      "line": [
+        "豫西山地",
+        "黄淮平原"
+      ],
+      "choices": [
+        "hebei",
+        "anhui",
+        "hubei"
+      ],
+      "question": "西面山地以东是大片平原，西南角另有一处向南敞开的盆地。",
+      "water": "黄河从西部山峡进入平原。西南盆地的水却汇往汉江。",
+      "where": "从陕西沿黄河往东走，经过这里再到山东。",
+      "ref": 17,
+      "marks": [
+        "太行山",
+        "黄淮平原"
+      ]
+    },
+    {
+      "id": "hubei",
+      "name": "湖北省",
+      "chapter": "province-hubei",
+      "group": 2,
+      "line": [
+        "三峡",
+        "江汉平原"
+      ],
+      "choices": [
+        "hunan",
+        "jiangxi",
+        "chongqing"
+      ],
+      "question": "西边的峡谷到了中部突然敞开，低平处水网密布。",
+      "water": "长江穿出峡谷，继续向东与汉江相会。",
+      "where": "向西进入重庆，向北毗邻河南，向南越过长江就接近湖南。",
+      "ref": 18,
+      "marks": [
+        "三峡",
+        "江汉平原"
+      ]
+    },
+    {
+      "id": "hunan",
+      "name": "湖南省",
+      "chapter": "province-hunan",
+      "group": 2,
+      "line": [
+        "武陵山",
+        "洞庭湖平原"
+      ],
+      "choices": [
+        "jiangxi",
+        "hubei",
+        "guangxi"
+      ],
+      "question": "南部和西部都有山地，北边的低地像一个开口。",
+      "water": "湘、资、沅、澧四水向北汇入大湖，再流往长江。",
+      "where": "南岭以南便是广东、广西，东边隔山与江西相接。",
+      "ref": 19,
+      "marks": [
+        "武陵山",
+        "洞庭湖平原"
+      ]
+    },
+    {
+      "id": "guangdong",
+      "name": "广东省",
+      "chapter": "province-guangdong",
+      "group": 2,
+      "line": [
+        "粤北山地",
+        "潮汕平原"
+      ],
+      "choices": [
+        "guangxi",
+        "fujian",
+        "zhejiang"
+      ],
+      "question": "北边是山地，南边河口敞开，西南还伸出一块半岛。",
+      "water": "西江、北江、东江汇入同一片三角洲水网。",
+      "where": "紧邻香港、澳门，隔琼州海峡与海南相望。",
+      "ref": 20,
+      "marks": [
+        "雷州半岛",
+        "珠江三角洲"
+      ]
+    },
+    {
+      "id": "guangxi",
+      "name": "广西壮族自治区",
+      "chapter": "province-guangxi",
+      "group": 2,
+      "line": [
+        "桂西山地",
+        "桂中盆地"
+      ],
+      "choices": [
+        "guangdong",
+        "guizhou",
+        "yunnan"
+      ],
+      "question": "北边和西边的山地环抱着中部低地，南边可以通海。",
+      "water": "西江水系向东流，大部分河水经邻省入海。",
+      "where": "东接广东，北靠贵州和湖南，西南与越南接壤。",
+      "ref": 21,
+      "marks": [
+        "北部湾",
+        "桂中盆地"
+      ]
+    },
+    {
+      "id": "hainan-province",
+      "name": "海南省",
+      "chapter": "province-hainan-province",
+      "group": 2,
+      "line": [
+        "海口",
+        "三亚"
+      ],
+      "choices": [
+        "taiwan-province",
+        "guangdong",
+        "fujian"
+      ],
+      "question": "主岛中南部高，四周低。河流会朝哪个方向入海？",
+      "water": "南渡江、昌化江和万泉河从中部山地流向不同海岸。",
+      "where": "隔着琼州海峡，北边就是广东的雷州半岛。",
+      "ref": 22,
+      "marks": [
+        "五指山",
+        "昌化江流域"
+      ]
+    },
+    {
+      "id": "chongqing",
+      "name": "重庆市",
+      "chapter": "province-chongqing",
+      "group": 3,
+      "line": [
+        "两江汇合处",
+        "三峡"
+      ],
+      "choices": [
+        "sichuan",
+        "guizhou",
+        "hubei"
+      ],
+      "question": "西边一列列细长的山脊彼此近乎平行，东北部的河道穿过峡谷。",
+      "water": "嘉陵江在城中汇入长江，江水向东穿过三峡。",
+      "where": "西接四川，东邻湖北，南边与贵州相连。",
+      "ref": 23,
+      "marks": [
+        "大巴山地",
+        "武陵山地"
+      ]
+    },
+    {
+      "id": "sichuan",
+      "name": "四川省",
+      "chapter": "province-sichuan",
+      "group": 3,
+      "line": [
+        "川西高原",
+        "四川盆地"
+      ],
+      "choices": [
+        "qinghai",
+        "chongqing",
+        "yunnan"
+      ],
+      "question": "西部山高谷深，东部低地里还有许多起伏。哪里最平？",
+      "water": "岷江从西部山地流向盆地，在山前铺开一片平原。",
+      "where": "沿长江从这里向东，就会进入重庆。",
+      "ref": 24,
+      "marks": [
+        "大雪山",
+        "成都平原"
+      ]
+    },
+    {
+      "id": "guizhou",
+      "name": "贵州省",
+      "chapter": "province-guizhou",
+      "group": 3,
+      "line": [
+        "乌蒙山",
+        "黔东南山地"
+      ],
+      "choices": [
+        "yunnan",
+        "guangxi",
+        "chongqing"
+      ],
+      "question": "高原表面被河谷切开，连片的平地很难找。",
+      "water": "乌江穿行在山谷间，向北汇入长江。",
+      "where": "西面是云南，北边是四川和重庆，南边与广西相接。",
+      "ref": 25,
+      "marks": [
+        "乌蒙山",
+        "乌江"
+      ]
+    },
+    {
+      "id": "yunnan",
+      "name": "云南省",
+      "chapter": "province-yunnan",
+      "group": 3,
+      "line": [
+        "横断山地",
+        "滇池"
+      ],
+      "choices": [
+        "sichuan",
+        "guizhou",
+        "xizang"
+      ],
+      "question": "西北角的山脊和峡谷交替排列，中部高地里嵌着湖盆。",
+      "water": "金沙江、澜沧江和怒江在西北的群山间并行。",
+      "where": "往北可到四川，向南与老挝和越南接壤，西边紧邻缅甸。",
+      "ref": 26,
+      "marks": [
+        "横断山地",
+        "红河谷地"
+      ]
+    },
+    {
+      "id": "xizang",
+      "name": "西藏自治区",
+      "chapter": "province-xizang",
+      "group": 3,
+      "line": [
+        "羌塘高原",
+        "雅鲁藏布江"
+      ],
+      "choices": [
+        "qinghai",
+        "xinjiang",
+        "sichuan"
+      ],
+      "question": "北部是广阔的高地，南部高山之间横着一条长河谷。",
+      "water": "雅鲁藏布江一路向东，在高原边缘绕了一个大弯。",
+      "where": "北邻新疆、青海，东面通往四川，南边是喜马拉雅山。",
+      "ref": 27,
+      "marks": [
+        "喜马拉雅山",
+        "羌塘高原"
+      ]
+    },
+    {
+      "id": "shaanxi",
+      "name": "陕西省",
+      "chapter": "province-shaanxi",
+      "group": 4,
+      "line": [
+        "关中平原",
+        "汉中盆地"
+      ],
+      "choices": [
+        "shanxi",
+        "gansu",
+        "henan"
+      ],
+      "question": "北部沟壑纵横，中部东西向的低地和南边的盆地隔着一道山。",
+      "water": "渭河在山北流向黄河，汉江在山南流向长江。",
+      "where": "从山西向西跨过黄河，便到了这里。",
+      "ref": 28,
+      "marks": [
+        "秦岭",
+        "关中平原"
+      ]
+    },
+    {
+      "id": "gansu",
+      "name": "甘肃省",
+      "chapter": "province-gansu",
+      "group": 4,
+      "line": [
+        "兰州",
+        "陇南山地"
+      ],
+      "choices": [
+        "inner-mongolia",
+        "ningxia",
+        "shaanxi"
+      ],
+      "question": "省域狭长，西北有一条低地走廊，东南山岭密集。",
+      "water": "祁连山的来水滋养着走廊中的绿洲，黄河从省会穿城而过。",
+      "where": "从陕西向西北走，沿这条走廊能进入新疆。",
+      "ref": 29,
+      "marks": [
+        "祁连山",
+        "河西走廊"
+      ]
+    },
+    {
+      "id": "qinghai",
+      "name": "青海省",
+      "chapter": "province-qinghai",
+      "group": 4,
+      "line": [
+        "柴达木盆地",
+        "江河源区"
+      ],
+      "choices": [
+        "xizang",
+        "xinjiang",
+        "sichuan"
+      ],
+      "question": "西北有一块大盆地。对照图例，盆底的海拔也低吗？",
+      "water": "长江和黄河都从南部高原发源，省内还分布着内陆湖泊。",
+      "where": "北接甘肃，南接西藏，西北与新疆相邻。",
+      "ref": 30,
+      "marks": [
+        "祁连山",
+        "江河源区"
+      ]
+    },
+    {
+      "id": "ningxia",
+      "name": "宁夏回族自治区",
+      "chapter": "province-ningxia",
+      "group": 4,
+      "line": [
+        "贺兰山",
+        "六盘山"
+      ],
+      "choices": [
+        "gansu",
+        "shaanxi",
+        "inner-mongolia"
+      ],
+      "question": "北边的平原紧挨着一列山地，到了南端又能看见高山。",
+      "water": "黄河自西南方向进入这片平原，灌渠把水引入田间。",
+      "where": "西南接甘肃，向北顺黄河而下就到内蒙古。",
+      "ref": 31,
+      "marks": [
+        "贺兰山",
+        "六盘山"
+      ]
+    },
+    {
+      "id": "xinjiang",
+      "name": "新疆维吾尔自治区",
+      "chapter": "province-xinjiang",
+      "group": 4,
+      "line": [
+        "准噶尔盆地",
+        "昆仑山"
+      ],
+      "choices": [
+        "qinghai",
+        "inner-mongolia",
+        "xizang"
+      ],
+      "question": "两片大盆地之间横着一条长山脉，较大的盆地在哪一边？",
+      "water": "塔里木河沿南边大盆地的北缘流淌。",
+      "where": "向东通往甘肃、青海，往南越过昆仑山地可到西藏。",
+      "ref": 32,
+      "marks": [
+        "天山",
+        "阿尔泰山"
+      ]
+    },
+    {
+      "id": "taiwan-province",
+      "name": "台湾省",
+      "chapter": "province-taiwan-province",
+      "group": 5,
+      "line": [
+        "嘉南平原",
+        "中央山脉"
+      ],
+      "choices": [
+        "hainan-province",
+        "fujian",
+        "zhejiang"
+      ],
+      "question": "主岛中间有纵贯南北的山地，东西两侧哪边平原更宽？",
+      "water": "山脉东面还有一条狭长低地，隔着海岸山地才能到太平洋。",
+      "where": "西隔海峡与福建相望，海峡里还能看见澎湖群岛。",
+      "ref": 36,
+      "marks": [
+        "中央山脉",
+        "嘉南平原"
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "name": "香港特别行政区",
+      "chapter": "province-hong-kong",
+      "group": 5,
+      "line": [
+        "大帽山",
+        "九龙"
+      ],
+      "choices": [
+        "macao",
+        "shanghai",
+        "guangdong"
+      ],
+      "question": "岸边山脊密集，一道狭长的海湾分隔半岛和岛屿。",
+      "water": "维多利亚港两岸背后都能看见山地。",
+      "where": "位于珠江口东侧，北接广东深圳。",
+      "ref": 37,
+      "marks": [
+        "大帽山",
+        "大屿山"
+      ]
+    },
+    {
+      "id": "macao",
+      "name": "澳门特别行政区",
+      "chapter": "province-macao",
+      "group": 5,
+      "line": [
+        "氹仔",
+        "路环"
+      ],
+      "choices": [
+        "hong-kong",
+        "shanghai",
+        "tianjin"
+      ],
+      "question": "一侧是半岛，另一侧两块丘陵之间已经连成平地。",
+      "water": "填海形成的平地把氹仔和路环连在了一起。",
+      "where": "位于珠江口西侧，北边与广东珠海陆路相通。",
+      "ref": 40,
+      "marks": [
+        "路环",
+        "氹仔"
+      ]
+    }
+  ],
+  "order": [
+    "sichuan",
+    "jiangsu",
+    "heilongjiang",
+    "hainan-province",
+    "shaanxi",
+    "guangdong",
+    "shanxi",
+    "xinjiang",
+    "liaoning",
+    "jiangxi",
+    "taiwan-province",
+    "beijing",
+    "yunnan",
+    "shandong",
+    "shanghai",
+    "ningxia",
+    "hunan",
+    "hong-kong",
+    "fujian",
+    "qinghai",
+    "tianjin",
+    "guangxi",
+    "jilin",
+    "chongqing",
+    "anhui",
+    "macao",
+    "gansu",
+    "zhejiang",
+    "hubei",
+    "inner-mongolia",
+    "guizhou",
+    "hebei",
+    "xizang",
+    "henan"
+  ],
+  "pairs": [
+    {
+      "ids": [
+        "sichuan",
+        "qinghai"
+      ],
+      "name": "盆地有多高",
+      "text": "四川盆地与柴达木盆地都在山地之间。四川盆地的低处逐渐转绿，柴达木盆地的底部却仍是高原的褐色。盆地说的是四周高、中间低，盆底的海拔可以相差几千米。"
+    },
+    {
+      "ids": [
+        "hunan",
+        "jiangxi"
+      ],
+      "name": "两湖朝北",
+      "text": "两地的低处都向北展开。湖南的水从四面汇进洞庭湖，江西的赣江向北流入鄱阳湖。顺着湖口再往下游走，都能到长江。"
+    },
+    {
+      "ids": [
+        "shaanxi",
+        "shanxi"
+      ],
+      "name": "隔河看山",
+      "text": "黄河两岸的两省都有盆地。向西到陕西，关中平原和汉中盆地被东西向的秦岭隔开。向东到山西，太行山、吕梁山之间的盆地却大致南北相连。"
+    },
+    {
+      "ids": [
+        "beijing",
+        "tianjin"
+      ],
+      "name": "山前到海边",
+      "text": "北京西面和北面的山地在天津图上退到了最北端。两地的平原相连，沿河往东南走，地面逐渐接近海平面。"
+    },
+    {
+      "ids": [
+        "hainan-province",
+        "taiwan-province"
+      ],
+      "name": "海岛的两面",
+      "text": "海南岛中南部隆起，河流从山地分头奔向海岸。台湾岛的山脉纵贯南北，西侧平原宽，东边山地离海岸很近。"
+    },
+    {
+      "ids": [
+        "hong-kong",
+        "macao"
+      ],
+      "name": "珠江口两岸",
+      "text": "珠江口东岸，香港的山脊紧靠港湾。往西到澳门，几处丘陵之间能看到平坦的填海区。两张图都保留了周围的陆地和水道，比例尺相差很大。"
+    }
+  ],
+  "scope": "34 幅图沿用《中国34个省级行政区》的地形与河湖。省区范围取自 Natural Earth 的概化资料，供学习定位，未收录的小岛礁没有另行推绘。海南主图以海南岛为中心，右下附图保留资料收录的其他岛屿。上海、香港和澳门显示 2021 年观测的水面，图中也包括邻近陆地。",
+  "methods": "从原图的两个地名定位点 A、B 之间拉一条直线，按绘制地形图时使用的同一批 Mapzen 高程瓦片取样。沿线分段估算地面距离。海拔读数取整到米，只描述图示样线。地名标在一处代表点上，读数不能代替山顶高程或整个省区的高差。",
+  "sources": [
+    {
+      "title": "中国政府网资料 · 中华人民共和国行政区划",
+      "url": "https://www.locpg.gov.cn/2022-06/07/c_1211652713.htm"
+    },
+    {
+      "title": "中国政府网 · 台湾基本情况（地理范围口径）",
+      "url": "https://www.gov.cn/guoqing/2020-07/28/content_5530577.htm"
+    },
+    {
+      "title": "北京市人民政府 · 北京概况与地理自然",
+      "url": "https://www.beijing.gov.cn/renwen/bjgk/"
+    },
+    {
+      "title": "天津市人民政府 · 海洋主体功能区规划自然条件",
+      "url": "https://www.tj.gov.cn/zwgk/szfwj/tjsrmzf/202005/t20200519_2365827.html"
+    },
+    {
+      "title": "河北省文化和旅游厅 · 河北自然地理解读",
+      "url": "https://whly.hebei.gov.cn/c/2019-05-09/557248.html"
+    },
+    {
+      "title": "山西省自然资源厅 · 自然资源统一确权登记总体工作方案",
+      "url": "https://zrzyt.shanxi.gov.cn/zwgk/zwgkjbml/zcfg/gfzhl/202109/t20210903_1845788.shtml"
+    },
+    {
+      "title": "内蒙古自治区人民政府 · 自然地理",
+      "url": "https://www.nmg.gov.cn/asnmg/yxnmg/zrdl/"
+    },
+    {
+      "title": "辽宁省人民政府 · 主体功能区规划自然条件",
+      "url": "https://www.ln.gov.cn/web/zwgkx/zfxxgk1/zc/xzgfxwj/szf/szfwj/2023010421545165331/index.shtml"
+    },
+    {
+      "title": "吉林省人民政府 · 地理地貌",
+      "url": "https://www.jl.gov.cn/shengqing/jlgk/dldm/"
+    },
+    {
+      "title": "黑龙江省人民政府 · 地形地貌",
+      "url": "https://www.hlj.gov.cn/hlj/c108480/list_left_tt.shtml"
+    },
+    {
+      "title": "上海市人民政府 · Geography（2024年末面积）",
+      "url": "https://english.shanghai.gov.cn/en-Overview/20231209/705180b43f794c1ca43f4d1ddaa049a2.html"
+    },
+    {
+      "title": "江苏省人民政府 · Overview of Jiangsu",
+      "url": "https://en.jiangsu.gov.cn/col/col88905/index.html"
+    },
+    {
+      "title": "浙江省人民政府新闻办公室 · Geography",
+      "url": "https://www.ezhejiang.gov.cn/2019-08/02/c_420288.htm"
+    },
+    {
+      "title": "安徽省人民政府 · 安徽省国土空间规划自然禀赋",
+      "url": "https://www.ahhuoshan.gov.cn/group3/M00/68/E4/wKgSG2Yg2gOAT2avAGMA_l-tT1w196.pdf"
+    },
+    {
+      "title": "福建省人民政府 · 主体功能区规划",
+      "url": "https://zfgb.fujian.gov.cn/3456"
+    },
+    {
+      "title": "江西省自然资源厅 · 十四五国土空间生态修复规划",
+      "url": "https://www.dingnan.gov.cn/dnxxxgk/gmjjhshfzgh/202203/ab6ad65d2e0a45ce80c01e42b999df2d.shtml"
+    },
+    {
+      "title": "山东省情资料库 · 自然地理",
+      "url": "https://shandong-chorography.org/database/f063/section/19/article/2/?reflow=original"
+    },
+    {
+      "title": "河南省涉台公共资料 · 地理概况",
+      "url": "https://ytsc.rootinhenan.gov.cn/sitesources/ytsc/page_pc/hngk/article491327f391ce412d8f70c2fb2e6eee0d.html"
+    },
+    {
+      "title": "湖北省自然资源厅 · 第一次地理国情普查地形地貌",
+      "url": "https://zrzyt.hubei.gov.cn/bmdt/ztzl/hbsdycqgdlgqpcgb/gbfb/201910/t20191031_209613.shtml"
+    },
+    {
+      "title": "湖南省民政厅 · 湖南行政区划概况（自然地理段）",
+      "url": "https://mzt.hunan.gov.cn/yw/qhdm/200812/t20081226_3722479.html"
+    },
+    {
+      "title": "广东省人民政府 · 主体功能区规划自然状况",
+      "url": "https://www.gd.gov.cn/zwgk/gongbao/2012/31/content/mpost_3363740.html"
+    },
+    {
+      "title": "广西壮族自治区人民政府 · 国土空间规划（科协转载）",
+      "url": "https://www.kczg.org.cn/article/detail?id=6319786"
+    },
+    {
+      "title": "海南省林业局 · 热带生态系统与湿地",
+      "url": "https://lyj.hainan.gov.cn/xxgk/0100/0101/201202/t20120220_1388558.html"
+    },
+    {
+      "title": "重庆市人民政府 · 重庆概况地理",
+      "url": "https://wap.cq.gov.cn/zjcq/sqgk/cqsq/202412/t20241231_14378525.html"
+    },
+    {
+      "title": "四川省人民政府 · 国土空间生态修复规划",
+      "url": "https://www.sc.gov.cn/10462/10778/10876/2022/7/8/57f745e2c9f74c66a606f4c88cbe96db/files/484782a06c0144d39954782ac50d7696.pdf"
+    },
+    {
+      "title": "贵州省自然资源厅 · 2021年自然资源公报",
+      "url": "https://zrzy.guizhou.gov.cn/wzgb/zwgk/zdlyxxgk/tjsj/202301/P020230109380185262566.pdf"
+    },
+    {
+      "title": "云南宣传网 · 云南省基本情况（2024）",
+      "url": "https://www.ynxc.gov.cn/html/2024/yns_0418/11831.html"
+    },
+    {
+      "title": "西藏自治区人民政府 · 自然地理",
+      "url": "https://www.xizang.gov.cn/rsxz/zrdl/202306/t20230607_359670.html"
+    },
+    {
+      "title": "陕西省人民政府 · 国土空间规划",
+      "url": "https://www.shaanxi.gov.cn/zfxxgk/fdzdgknr/ghxx/gtzygh/202406/P020240622343901996974.pdf"
+    },
+    {
+      "title": "甘肃省人民政府 · 国土空间规划",
+      "url": "https://www.lzxq.gov.cn/system/2024/07/26/031038275.shtml"
+    },
+    {
+      "title": "青海省人民政府 · 十四五规划自然区域与生态保护",
+      "url": "https://hdgyy.qinghai.gov.cn/cms/zfxxgk/show.html?id=228"
+    },
+    {
+      "title": "宁夏回族自治区人民政府 · 自然资源保护和利用规划",
+      "url": "https://www.nx.gov.cn/zwgk/qzfwj/202109/t20210924_3045970_wap.html"
+    },
+    {
+      "title": "新疆交通运输厅 · 三山两盆与新疆地理",
+      "url": "https://jtyst.xinjiang.gov.cn/xjjtysj/zxdt/202407/a0284b35255f42b49c4531b0dbbd81d9.shtml"
+    },
+    {
+      "title": "中国科学院地理资源所 · 塔里木盆地",
+      "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692366.html"
+    },
+    {
+      "title": "NASA · A Wall of Dust in the Tarim Basin",
+      "url": "https://science.nasa.gov/earth/earth-observatory/a-wall-of-dust-in-the-tarim-basin-152076/"
+    },
+    {
+      "title": "中国科学院地球环境所 · 塔里木盆地的前生今世",
+      "url": "https://ieexa.cas.cn/kp/kpwz/202203/t20220311_6388467.html"
+    },
+    {
+      "title": "台湾行政院 · 土地（自然地形段）",
+      "url": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4"
+    },
+    {
+      "title": "香港天文台 · 地形雨与1981—2010降雨分布",
+      "url": "https://www.weather.gov.hk/en/education/weather/rain/00045-why-is-there-more-rain-in-tai-mo-shan-.html"
+    },
+    {
+      "title": "香港海事处 · Hong Kong Fact Sheet — the Port",
+      "url": "https://www.mardep.gov.hk/en/materials-and-publications/publications/hk-fact-sheet/index.html"
+    },
+    {
+      "title": "中国政府网 · 粤港澳大湾区发展规划纲要（2019）",
+      "url": "https://app.www.gov.cn/govdata/gov/201902/18/435204/article.html"
+    },
+    {
+      "title": "澳门旅游局 · 地理位置及时间",
+      "url": "https://www.macaotourism.gov.mo/zh-hant/article/about-macao/location-and-time"
+    },
+    {
+      "title": "Mapzen / Tilezen Terrain Tiles · 高程及署名",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    },
+    {
+      "title": "Natural Earth · 地理范围与河湖",
+      "url": "https://www.naturalearthdata.com/downloads/"
+    },
+    {
+      "title": "ESA WorldCover 2021 v200 · 近岸水面",
+      "url": "https://esa-worldcover.org/en/data-access"
+    },
+    {
+      "title": "Creative Commons · CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "coasts": "上海、香港、澳门三幅图用 ESA WorldCover 2021 v200 识别水面。水面和沿海负高程读数在剖面上留空。高程与岸线的资料年代不同，滩涂、填海区、低平地上的几米起伏要谨慎看待。",
+  "credits": "Mapzen / Tilezen 采用 USGS SRTM、GMTED2010 和 NOAA ETOPO1 等高程资料。近岸水面取自 ESA WorldCover 的第 80 类，按原图范围重采样。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium，CC BY 4.0。"
+}

@@ -1,13 +1,7 @@
 import overview from '../data/language-colors.json' with {type:'json'}
 import type {ThematicState} from '../types'
 
-export const climateGroups = [
-  {id:'A',name:'热带',color:'#1f9c83',note:'全年温暖'},
-  {id:'B',name:'干旱',color:'#d6a25a',note:'水分不足'},
-  {id:'C',name:'温和',color:'#91b556',note:'冬季较温和'},
-  {id:'D',name:'寒冷',color:'#8a85ba',note:'冬季寒冷'},
-  {id:'E',name:'极地与高寒',color:'#7f9aa9',note:'暖季仍寒冷'},
-] as const
+export {climateGroups} from './climate-groups.ts'
 
 export const languageFamilies = [
   {id:'indo1319',name:'印欧语系',color:'#c18a31'},
@@ -36,10 +30,8 @@ export function languageCategory(id:string) {
 }
 
 export interface LanguageAreaMeta {
-  note:string; period:string; sourceId:string;
-  languages:{id:string;name:string;nameEn:string;familyId:string;count:number}[];
-  families?:{id:string;name:string;nameEn:string;count:number}[];
-  [key:string]:unknown;
+  note?:string
+  languages:{id:string;name:string;nameEn:string;familyId:string}[]
 }
 
 export function familyColor(id:string):string {

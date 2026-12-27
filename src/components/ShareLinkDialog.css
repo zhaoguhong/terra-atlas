@@ -1,0 +1,11 @@
+.share-link-dialog {
+  position:fixed;inset:0;z-index:100;width:min(460px,90vw);height:fit-content;margin:auto;
+  padding:20px 24px 25px;color:var(--ink);border:1px solid var(--line);
+  background:var(--surface);border-radius:15px;box-shadow:var(--shadow)
+}
+.share-link-dialog::backdrop {background:#0a1c17a6}
+.share-link-dialog>div {display:flex;align-items:center;justify-content:space-between}
+.share-link-dialog strong {font:700 20px var(--font-title)}
+.share-link-dialog button {display:grid;place-items:center;min-width:42px;min-height:42px;color:inherit;margin-right:-9px}
+.share-link-dialog label {display:block;margin-top:9px;color:var(--ink-muted);font-size:14px}
+.share-link-dialog input {display:block;box-sizing:border-box;width:100%;font:400 16px/1.6 system-ui;padding:10px;margin-top:14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--surface-raised)}

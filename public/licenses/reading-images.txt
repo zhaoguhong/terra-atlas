@@ -1,9 +1,10 @@
 山河图 · 专题照片署名
 
-照片保留各自许可，不统一采用项目原创内容许可。实景照片来自 Wikimedia Commons，卫星影像来自 NASA Earth Observatory。逐图处理方式见公开的 reading-sources.json。
+实景照片来自 Wikimedia Commons、NOAA 和公开授权的研究论文，卫星影像与国际空间站摄影来自 NASA。原图和目录缩略图保留各自许可。逐图处理方式见 data/reading-sources.json 和 data/explore-sources.json。
 
 丹霞山红层崖壁
 文件：media/reading/danxia-photo.jpg
+目录缩略图：media/previews/danxia-photo.webp（等比例缩小，转为 WebP）
 作者：xiquinhosilva
 原作：https://commons.wikimedia.org/wiki/File:39002-Danxiashan_(48989060302).jpg
 许可：CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
@@ -16,6 +17,7 @@
 
 澳大利亚十二使徒岩岸
 文件：media/reading/coast-photo.jpg
+目录缩略图：media/previews/coast-photo.webp（等比例缩小，转为 WebP）
 作者：Brian W. Schaller
 原作：https://commons.wikimedia.org/wiki/File:A192,_Port_Campbell_National_Park,_Australia,_Twelve_Apostles_sea_stacks_from_helicopter,_2007.JPG
 许可：FAL — http://artlibre.org/licence/lal/en
@@ -34,84 +36,255 @@
 
 河口湖望富士山
 文件：media/reading/volcano-photo.jpg
+目录缩略图：media/previews/volcano-photo.webp（等比例缩小，转为 WebP）
 作者：Midori
 原作：https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG
 许可：CC BY 3.0 — https://creativecommons.org/licenses/by/3.0
 
 广西龙脊梯田
 文件：media/reading/terraces-photo.jpg
+目录缩略图：media/previews/terraces-photo.webp（等比例缩小，转为 WebP）
 作者：Rutger van der Maar
 原作：https://commons.wikimedia.org/wiki/File:Longji_Rice_Terraces_004.jpg
 许可：CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
 
 鹿特丹港航拍
 文件：media/reading/port-photo.jpg
+目录缩略图：media/previews/port-photo.webp（等比例缩小，转为 WebP）
 作者：Olivier Cleynen
 原作：https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_port_of_Rotterdam_in_2017_(4).jpg
 许可：CC BY 4.0 — https://creativecommons.org/licenses/by/4.0
 
 桂林漓江岩溶景观
 文件：media/reading/guilin-photo.jpg
+目录缩略图：media/previews/guilin-photo.webp（等比例缩小，转为 WebP）
 作者：Huangdan2060
 原作：https://commons.wikimedia.org/wiki/File:Li_River_and_mountains_in_Yangshuo_County,_Guilin56.jpg
 许可：CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
 
 一月的塔里木盆地
 文件：media/reading/tarim-january.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011026_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：NASA GSFC / MODIS Rapid Response Team
 原作：https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 八月的塔里木盆地
 文件：media/reading/tarim-august.webp
+目录缩略图：media/previews/tarim-august.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011218_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：NASA GSFC / MODIS Rapid Response Team
 原作：https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 1985 年的马莫雷河
 文件：media/reading/mamore-1985.webp
+目录缩略图：media/previews/mamore-1985.webp（等比例缩小，转为 WebP）
+互动目录缩略图：media/previews/interactive-satellite.webp（等比例缩小）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_tm5_1985162_lrg.jpg
+处理：按原图像素框 (410, 800, 1520, 1600) 裁取局部，等比缩小并转为 WebP。
 作者：NASA Earth Observatory / Jesse Allen，USGS Landsat 数据
 原作：https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 2014 年的马莫雷河
 文件：media/reading/mamore-2014.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_oli_2014194_lrg.jpg
+处理：按原图像素框 (410, 800, 1520, 1600) 裁取局部，等比缩小并转为 WebP。
 作者：NASA Earth Observatory / Jesse Allen，USGS Landsat 数据
 原作：https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 从喜马拉雅山脊到高原湖群
 文件：media/reading/tibet-lakes.webp
+目录缩略图：media/previews/tibet-lakes.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/36000/36252/tibet_tmo_2008353_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：NASA GSFC / Jeff Schmaltz，MODIS Rapid Response Team
 原作：https://science.nasa.gov/earth/earth-observatory/tibet-36252/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 尼罗河谷的夜间灯光
 文件：media/reading/nile-lights.webp
+目录缩略图：media/previews/nile-lights.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79807/nile_vir_2012287_lrg.jpg
+处理：按原图像素框 (1060, 1050, 2350, 2300) 裁取局部，等比缩小并转为 WebP。
 作者：NASA Earth Observatory / Jesse Allen、Robert Simmon，Suomi NPP VIIRS 数据
 原作：https://science.nasa.gov/earth/earth-observatory/city-lights-illuminate-the-nile-79807/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 白令海峡以南的海冰
 文件：media/reading/bering-ice.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/8000/8511/Alaska_AMO_2008036_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：NASA GSFC / Jeff Schmaltz，MODIS Rapid Response Team
 原作：https://science.nasa.gov/earth/earth-observatory/sea-ice-in-the-bering-strait-8511/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 南极半岛边缘的拉森冰架
 文件：media/reading/larsen-shelf.webp
+目录缩略图：media/previews/larsen-shelf.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/1000/1102/landsat_larsen_feb2000_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：Landsat 7 Science Team / NASA GSFC
 原作：https://science.nasa.gov/earth/earth-observatory/larsen-ice-shelf-antarctica-1102/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 从卫星看飓风伊莎贝尔
 文件：media/reading/isabel-eye.webp
+目录缩略图：media/previews/isabel-eye.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/12000/12120/Isabel_amo2003253_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：NASA GSFC / Jacques Descloitres，MODIS Land Rapid Response Team
 原作：https://science.nasa.gov/earth/earth-observatory/hurricane-isabel-12120/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 长江口外的冬季泥沙
 文件：media/reading/yangtze-sediment.webp
+目录缩略图：media/previews/yangtze-sediment.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/152000/152478/yangtzeriversediment_vir2_20240212_lrg.jpg
+处理：保留完整画幅，等比缩小并转为 WebP。
 作者：NASA Earth Observatory / Wanmei Liang，NOAA-20 VIIRS 数据
 原作：https://science.nasa.gov/earth/earth-observatory/sediment-fans-out-over-the-yangtze-bank-152478/
 许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+阿尔托帕塔切海岸山坡上的集雾网
+文件：media/reading/alto-patache-fog.webp
+目录缩略图：media/previews/alto-patache-fog.webp（等比例缩小，转为 WebP）
+原始文件：https://mdpi-res.com/sustainability/sustainability-15-15720/article_deploy/html/images/sustainability-15-15720-g001.png?1699422328=
+处理：保留原图完整构图，等比缩小并转为 WebP。
+作者：Francisco Albornoz、Camilo del Río、Virginia Carter、Rodrigo Escobar、Lucas Vásquez（2023），图 1
+原作：https://www.mdpi.com/2071-1050/15/22/15720
+许可：CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+喀土穆的两条尼罗河
+文件：media/reading/nile-confluence.webp
+目录缩略图：media/previews/nile-confluence.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/81000/81186/khartoum_ali_2013116_lrg.jpg
+处理：自然色影像，保留完整画面，等比缩小并转为 WebP。
+作者：NASA Earth Observatory / Jesse Allen、Robert Simmon，NASA EO-1 团队 ALI 数据
+原作：https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+金门大桥附近的旧金山验潮站
+文件：media/reading/san-francisco-gauge-photo.jpg
+目录缩略图：media/previews/san-francisco-gauge-photo.webp（等比例缩小，转为 WebP）
+原始文件：https://oceanservice.noaa.gov/facts/tides.jpg
+处理：使用 NOAA National Ocean Service 发布的原图，未裁切或重编码。
+作者：NOAA National Ocean Service
+原作：https://oceanservice.noaa.gov/facts/tide-gauge.html
+许可：Public domain — https://oceanservice.noaa.gov/about/faq.html
+
+积雪覆盖的松花江下游
+文件：media/reading/songhua-winter.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/80000/80004/ISS033-E-022759_lrg.jpg
+处理：按 NASA 发布图的原始构图等比缩小，转为 WebP。
+作者：NASA 约翰逊航天中心 / 国际空间站远征 33 乘组，ISS033-E-22759
+原作：https://science.nasa.gov/earth/earth-observatory/agricultural-fields-under-snow-china-80004/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+海南岛午后的积雨云
+文件：media/reading/hainan-clouds.webp
+目录缩略图：media/previews/hainan-clouds.webp（等比例缩小，转为 WebP）
+互动目录缩略图：media/previews/interactive-china-seasons.webp（等比例缩小）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/146000/146761/hainancloud_amo_2020132_lrg.jpg
+处理：按 NASA 发布图的原始构图等比缩小，转为 WebP。
+作者：NASA Earth Observatory / Lauren Dauphin，Aqua MODIS 数据由 NASA EOSDIS/LANCE 和 GIBS/Worldview 提供
+原作：https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+撒哈拉沙漠里的沙丘链
+文件：media/reading/sahara-dunes-iss.webp
+目录缩略图：media/previews/sahara-dunes-iss.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/87000/87798/iss046e048626_lrg.jpg
+处理：按 NASA 发布图的原始构图等比缩小，转为 WebP。
+作者：NASA 约翰逊航天中心 / 国际空间站远征 46 乘组，ISS046-E-48626
+原作：https://science.nasa.gov/earth/earth-observatory/dunes-of-the-grand-erg-oriental-87798/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+马瑙斯附近的两条河与林地上空的云
+文件：media/reading/manaus-clouds-iss.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/5000/5254/ISS009-E-15488_color_lrg.jpg
+处理：保留 NASA 发布图的完整构图与原始尺寸，转为 WebP。
+作者：NASA 约翰逊航天中心 / 国际空间站远征 9 乘组，ISS009-E-15488
+原作：https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+南阿尔卑斯山两侧的海岸和湖谷
+文件：media/reading/southern-alps-iss.webp
+目录缩略图：media/previews/southern-alps-iss.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/148000/148290/iss064e044615_lrg.jpg
+处理：保留 NASA 发布图的完整构图与原始尺寸，转为 WebP。
+作者：NASA 约翰逊航天中心 / 国际空间站远征 64 乘组，ISS064-E-44615
+原作：https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+怀马卡里里河与坎特伯雷平原
+文件：media/reading/canterbury-fields-oli.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/89000/89616/eyrewell_oli_2015290_lrg.jpg
+处理：保留完整画面，等比缩小并转为 WebP。
+作者：NASA 地球观测站 / Joshua Stevens，使用美国地质调查局 Landsat 8 OLI 数据
+原作：https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+雪山之间的雅鲁藏布江大拐弯
+文件：media/reading/yarlung-bend.webp
+目录缩略图：media/previews/yarlung-bend.webp（等比例缩小，转为 WebP）
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/80000/80558/yarlungtsangpo_lrg.jpg
+处理：保留 NASA 发布的假彩色立体合成图，等比缩小并转为 WebP。
+作者：NASA / GSFC / METI / ERSDAC / JAROS / 美日 ASTER 科学团队
+原作：https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+拉萨河谷中的平地与城区
+文件：media/reading/lhasa-valley.webp
+原始文件：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/40000/40334/lhasa_ast_2005328_lrg.jpg
+处理：保留 NASA 发布的假彩色立体图，等比缩小并转为 WebP。
+作者：NASA / Jesse Allen，数据来自 NASA / GSFC / METI / ERSDAC / JAROS / 美日 ASTER 科学团队
+原作：https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/
+许可：NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+互动地理 · 卫星影像对照
+NASA 影像使用说明 — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+马莫雷河 · Landsat 5 TM 与 Landsat 8 OLI
+作者：NASA Earth Observatory / Jesse Allen，USGS Landsat 数据
+处理：两期采用相同的原图裁框，左上角为 (410, 800)，右下角为 (1520, 1600)。本站将裁取的画面转为 WebP，保留原图朝向。
+1985-06-11 · media/reading/mamore-1985.webp
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_tm5_1985162_lrg.jpg
+2014-07-13 · media/reading/mamore-2014.webp
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_oli_2014194_lrg.jpg
+
+塔里木盆地 · Terra MODIS
+作者：NASA Goddard Space Flight Center / MODIS Rapid Response Team
+处理：两期都保留完整画幅，等比缩小后转为 WebP。
+2011-01-26 · media/reading/tarim-january.webp
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011026_lrg.jpg
+2011-08-06 · media/reading/tarim-august.webp
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011218_lrg.jpg
+
+咸海 · Terra MODIS
+作者：NASA Earth Observatory / Jesse Allen，LAADS 数据
+处理：原样使用 NASA 发布的两张 JPEG。黑色的历史湖岸线、英文标注与比例尺均来自原图。
+2000-08-25 · explore-data/satellite/aralsea_tmo_2000238.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84437/aralsea_tmo_2000238.jpg
+2014-08-19 · explore-data/satellite/aralsea_tmo_2014231.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84437/aralsea_tmo_2014231.jpg
+
+拉斯维加斯 · Landsat 5 TM · 真彩色
+作者：NASA / Jesse Allen 与 Robert Simmon，USGS Global Visualization Viewer 提供 Landsat 5 数据
+处理：原样使用 NASA 文章中的六幅横向 JPEG。部分年份有英文地名和比例尺，标注的出现和消失与地表变化无关。
+1984-10-22 · explore-data/satellite/vegas_tm5_1984.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1984.jpg
+1989-05-29 · explore-data/satellite/vegas_tm5_1989.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1989.jpg
+1994-06-28 · explore-data/satellite/vegas_tm5_1994.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1994.jpg
+1999-05-09 · explore-data/satellite/vegas_tm5_1999.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1999.jpg
+2004-06-07 · explore-data/satellite/vegas_tm5_2004.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_2004.jpg
+2009-01-12 · explore-data/satellite/vegas_tm5_2009.jpg
+原图：https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_2009.jpg

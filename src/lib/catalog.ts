@@ -7,6 +7,7 @@ import {createFeatureCardIndex,createSearchIndex} from './search'
 export const knowledge = raw as Knowledge[]
 export const cardsById=new Map(knowledge.map(card=>[card.id,card]))
 const featureCards = createFeatureCardIndex(knowledge, bindings)
+for(const card of knowledge)if(card.cityId)featureCards.set(card.cityId,card)
 export const curatedSearchIndex = createSearchIndex(knowledge,cardSearchNames)
 export const categoryInfo: Record<Category, { name: string; color: string; description: string }> = {
   mountains: { name: '山脉', color: '#846848', description: '观察山脉的走向与地形分界' },

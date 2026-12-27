@@ -1,0 +1,895 @@
+{
+  "article": {
+    "id": "china-seasons",
+    "title": "从漠河到海南，中国的四季怎样变化？",
+    "presentation": "essay",
+    "updatedAt": "2026-12-26",
+    "introduction": "9 月，漠河的月平均气温已经降到 7.9℃，北京还在 20℃ 以上。再往南走，到海南岛南端的三亚，气温比最热的 6 月低了 1.3℃，雨量却比那时多出一百多毫米。同一个秋分，有的地方快要结冰，有的地方正逢一年里雨水最多的时候。",
+    "sections": [
+      {
+        "id": "winter-gap",
+        "title": "冬天相差近 47℃，夏天为什么只差约 10℃？",
+        "caseIds": [
+          "mohe",
+          "greater-khingan",
+          "songhua-river",
+          "sanya"
+        ],
+        "paragraphs": [
+          "2012 年 11 月 18 日，国际空间站飞过中国东北。松花江下游，积雪衬出了方方正正的农田，夹在农田里的村庄呈现出一小片一小片的灰色。沿黑龙江往上游走，到了大兴安岭北麓的漠河，11 月的月平均气温已低至零下 16.6℃。",
+          "到了 1 月，漠河平均零下 26.6℃，海南岛南端的三亚却有 20.2℃。两地相差近 47℃。这里比较的是 1991—2020 年的月平均气温，取各地定位点所在的半度格网。每个格子南北长约 56 千米。山谷和山顶的气温可能很不一样，在这里却只占一个数。",
+          "冬至这一天，漠河正午的太阳只比地平线高约 14°。阳光斜斜地落下来，同样一束光摊在更大的地面上，照到每平方米的能量就少。漠河白昼只有约 7 小时 20 分，三亚却有近 11 小时，正午太阳能升到约 48°。冬天从西伯利亚和蒙古高原吹来的冷空气南下，北方首当其冲，到了华南，冷空气的势力通常已经减弱。",
+          "半年后，漠河正午的太阳仍然比三亚低，白昼却比三亚长了约三个半小时。夏至前后有将近 17 个小时，太阳都在漠河的地平线以上。漫长的白昼补回了一部分太阳高度的差距。到了 7 月，漠河月均温升到 18.4℃，三亚为 27.9℃。两地的差距缩小到了 9.5℃。"
+        ],
+        "mediaIds": [
+          "songhua-winter"
+        ],
+        "mediaAfterParagraph": {
+          "songhua-winter": 0
+        }
+      },
+      {
+        "id": "paired-terms",
+        "title": "春分与秋分，太阳走过相同的路",
+        "caseIds": [
+          "mohe",
+          "beijing",
+          "guangzhou"
+        ],
+        "paragraphs": [
+          "春分和秋分，太阳都直射赤道。在北京，假定四周地平线平坦，忽略大气折射，这两天太阳都从正东升起，正午升到正南约 50° 高的位置，再从正西落下。白昼各约 12 小时。",
+          "可是到了 3 月，北京的月平均气温只有 7.1℃，9 月却有 20.8℃。春分以前，地面挨过了白昼短、黑夜长的冬天。阳光逐日增强，土壤和水体要慢慢吸热才能暖起来。到了秋分，白昼虽已比夏至短了将近 3 小时，地面和水体还在向空气释放夏天积下的热。",
+          "太阳直射点向北移、向南移的时候，各有一次经过赤道。换个纬度也能找到这样成对的日子。比如立夏和立秋，太阳都直射北纬约 16.3°。在漠河，这两个节气所在的 5 月和 8 月相差 6.5℃，在三亚却相差不到 0.1℃。那里一年到头太阳都高，海水升温和降温又慢，月份之间的温差小得多。"
+        ],
+        "activity": "china-seasons"
+      },
+      {
+        "id": "spring",
+        "title": "春天到了，江面上的冰哪天化开？",
+        "caseIds": [
+          "harbin",
+          "songhua-river",
+          "beijing",
+          "mohe"
+        ],
+        "paragraphs": [
+          "哈尔滨的 3 月平均气温是零下 2.7℃，4 月升到 7.7℃。从冰点以下到了冰点以上，松花江究竟在哪一天开江？",
+          "黑龙江省水文水资源中心记录了 2025 年春天的两个时刻。4 月 3 日上午 11 时，松花江干流哈尔滨段在老头湾开江。直到 4 月 14 日下午 5 时，下游富锦段也开了江，干流才全线开江。换到 2010 年春天，哈尔滨接连遇上低温和暴雪，河冰化得慢，开江也比常年晚。同一条江的不同河段，开江能隔上十来天。",
+          "气象部门说某地入春，又有另一套依据。按《气候季节划分》国家标准，判断某一年的入季日期，需要把每天的平均气温按连续五天求平均。今天往前数五天，明天再往前数五天，得到一串滑动平均值。还要看这些数值在接下来的日子里能否持续达到标准。只留一个月的平均数，就看不出哪几天中途又冷了下来。",
+          "树木也有自己的春天。研究人员把北京 48 种木本植物的初次开花日期逐年记下来，发现 1990—2007 年的始花期比 1963—1989 年平均提前了 5.4 天。不同树种提前的天数有多有少，还有个别树种明显推迟了。日历上的立春依旧在 2 月上旬，哪一种花什么时候开，却要到树下去看。"
+        ]
+      },
+      {
+        "id": "rain-calendar",
+        "title": "从珠江到松花江，夏雨怎么往北走？",
+        "caseIds": [
+          "guangzhou",
+          "wuhan",
+          "yangtze-middle-lower-plain",
+          "beijing",
+          "harbin"
+        ],
+        "paragraphs": [
+          "5 月，广州一带的月降水量已有 316 毫米，北京只有 34 毫米。到了 7 月，北京一个月就能下约 193 毫米，占全年降水量的三分之一还多。最热的月份，雨也最多，这在北京、郑州、沈阳和哈尔滨都看得见。到了南方，有些地方最热的时候，雨量最多的月份已经过去了。",
+          "春末夏初，从海上吹来的暖湿气流加强。水汽随风到达华南，和偏北的气流相遇。暖湿空气被抬高，温度降低，水汽凝成云滴，雨就容易下起来。在广州，4 月到 6 月称为前汛期，冷暖空气交锋带来的降雨很多。6 月的月降水量约 364 毫米，比最热的 7 月多约 120 毫米。",
+          "雨带北移时，常常在一处停留多日，随后又很快移到更北的地方。6 月中旬前后，长江中下游进入梅雨时节。湿润的气流不断送来水汽，雨带上的一场场雨接连扫过相近的地方。武汉常年从 6 月中旬到 7 月中旬都在梅雨期里，这里 6 月和 7 月的平均降水量都超过 210 毫米。",
+          "盛夏，主雨带进一步北上，华北和东北的降水明显增多。南方仍然会下雨，沿海还常有台风带来的大雨。落到某个地点，最湿的月份有时很难分出高下。长沙的 5 月和 6 月分别为 216.6 毫米和 216.1 毫米，两个月合起来看，更能显出这段多雨的时节。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "十个地点，气温和雨量各在哪个月最高？",
+            "columns": [
+              "地点",
+              "1 月均温（℃）",
+              "7 月均温（℃）",
+              "最暖月",
+              "降水最多的月份"
+            ],
+            "rows": [
+              [
+                "漠河",
+                "−26.6",
+                "18.4",
+                "7 月",
+                "7 月"
+              ],
+              [
+                "哈尔滨",
+                "−18.2",
+                "23.5",
+                "7 月",
+                "7 月"
+              ],
+              [
+                "沈阳",
+                "−10.6",
+                "25.1",
+                "7 月",
+                "7 月"
+              ],
+              [
+                "北京",
+                "−3.6",
+                "27.2",
+                "7 月",
+                "7 月"
+              ],
+              [
+                "郑州",
+                "0.7",
+                "27.5",
+                "7 月",
+                "7 月"
+              ],
+              [
+                "武汉",
+                "4.4",
+                "29.1",
+                "7 月",
+                "7 月"
+              ],
+              [
+                "长沙",
+                "5.6",
+                "29.6",
+                "7 月",
+                "5 月"
+              ],
+              [
+                "广州",
+                "14.0",
+                "29.2",
+                "7 月",
+                "6 月"
+              ],
+              [
+                "海口",
+                "17.6",
+                "28.8",
+                "7 月",
+                "8 月"
+              ],
+              [
+                "三亚",
+                "20.2",
+                "27.9",
+                "6 月",
+                "9 月"
+              ]
+            ],
+            "note": "按纬度从北往南排列。Beck 等（2023）V3，1991—2020 年，0.5° 格网。漠河用气象站名录坐标定位，其余取 Natural Earth 城市定位点。各月用多年平均值比较，先找最大值再舍入。"
+          }
+        ]
+      },
+      {
+        "id": "island-rains",
+        "title": "三亚最热在 6 月，雨最多却要等到 9 月",
+        "caseIds": [
+          "hainan-island",
+          "sanya",
+          "south-china-sea"
+        ],
+        "paragraphs": [
+          "跨过琼州海峡，到了海南岛，雨水和气温的先后又变了。三亚最热的 6 月，平均气温 28.2℃，降水量约 207 毫米。随后的三个月，气温一点点降，雨量却逐月增多，到 9 月达到 325 毫米。10 月还有 270 毫米。这个时候，北京的月降水量已降到 21 毫米左右。",
+          "海就在岛的四周。白天，岛上的陆地比海面升温快，近地面的空气从海上吹向陆地。不同方向的海风在岛内相遇，暖湿空气上升，遇到山坡又容易被抬高。2020 年 5 月 11 日下午，卫星拍到一大团云聚在海南岛中部山地上空，沿海好些地方却仍然晴朗。",
+          "这幅影像记录的是一个下午。要解释入秋后的雨量，还得把眼光放到岛外。夏末秋初，南海和西北太平洋的热带气旋仍然活跃。它们把海上的水汽卷向陆地，外围的雨带也能给岛上带来大雨。热带气旋经过的次数和路径年年不同，海南岛 9 月和 10 月的降水量也随之起伏。",
+          "岛上各地迎风、背风的位置不同。北岸海口所在的格子，月降水量在 8 月就达到最高，南岸三亚还要再等一个月。到了次年 1 月，三亚平均仍有 20.2℃，月降水量却只有 15 毫米，连 9 月的二十分之一都不到。北方的四季，松花江上的冰封了又开。到了三亚，干季和雨季的交替格外分明。"
+        ],
+        "mediaIds": [
+          "hainan-clouds"
+        ],
+        "mediaAfterParagraph": {
+          "hainan-clouds": 1
+        }
+      }
+    ],
+    "questions": [
+      {
+        "question": "夏至前后，漠河白昼比三亚长，为什么还是三亚更暖？",
+        "answer": "白昼长短只决定能晒多久。漠河正午太阳高度约 60°，三亚约 85°，漠河早晚很长一段时间里阳光斜射。当地还要从漫长寒冷的冬天里暖起来，三亚最冷的 1 月，月平均气温就已超过漠河最暖的 7 月。"
+      },
+      {
+        "question": "知道哈尔滨 4 月的平均气温，能推算今年开江的日期吗？",
+        "answer": "长期平均值抹平了各年的冷暖，也丢掉了一个月里每天的先后顺序。月均温相同的两年，暴雪可以落在不同的日子。开江日期要看水文部门对相应河段的观测。"
+      },
+      {
+        "question": "北京和三亚，哪边 9 月的雨水更接近 7 月？",
+        "answer": "三亚 9 月约 325 毫米，比 7 月多约 78 毫米。北京 9 月约 54 毫米，比 7 月少约 139 毫米。北方的盛夏雨季已经过去，南海上的热带气旋还可以给海南岛带来大雨。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "知识共享署名 4.0 许可",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "NOAA NCEI · 全球综合地面气象资料 ISD",
+        "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database"
+      },
+      {
+        "title": "NOAA NCEI · ISD 站点名录，漠河 501360-99999",
+        "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      },
+      {
+        "title": "Natural Earth · 1∶5000 万陆地轮廓",
+        "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万河湖",
+        "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+      },
+      {
+        "title": "香港天文台 · 二十四节气与太阳黄经",
+        "url": "https://www.hko.gov.hk/sc/gts/time/24solarterms.htm"
+      },
+      {
+        "title": "美国海军天文台 · 黄经与太阳赤纬的换算",
+        "url": "https://aa.usno.navy.mil/faq/sun_approx"
+      },
+      {
+        "title": "NOAA 全球监测实验室 · 太阳高度与日出时角",
+        "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+      },
+      {
+        "title": "美国国家气象局 · 太阳高度、日照与季节性气温滞后",
+        "url": "https://www.weather.gov/cle/seasons"
+      },
+      {
+        "title": "《气候杂志》· 东亚夏季风与雨带的季节性移动",
+        "url": "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml"
+      },
+      {
+        "title": "《气候杂志》· 海南岛九月、十月降水的年际变化",
+        "url": "https://journals.ametsoc.org/view/journals/clim/26/22/jcli-d-12-00728.1.xml"
+      },
+      {
+        "title": "中国驻立陶宛代办处 · 中国的冬季风与夏季风",
+        "url": "https://lt.china-office.gov.cn/ljzg/zgjk/zrdl/200405/t20040528_2910225.htm"
+      },
+      {
+        "title": "漠河市人民政府 · 漠河的地理位置与旱田作物",
+        "url": "https://mohe.gov.cn/mohe/c101079/202408/c13_290762.shtml"
+      },
+      {
+        "title": "NASA 地球观测站 · 2012 年 11 月松花江下游的雪地",
+        "url": "https://science.nasa.gov/earth/earth-observatory/agricultural-fields-under-snow-china-80004/"
+      },
+      {
+        "title": "NASA 地球观测站 · 2020 年 5 月海南岛上空的云团",
+        "url": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/"
+      },
+      {
+        "title": "国家标准 GB/T 42074—2022《气候季节划分》",
+        "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2CC96F656DE7E1641FEA09766A87FDD3"
+      },
+      {
+        "title": "黑龙江省人民政府 · 2025 年 4 月 3 日松花江干流哈尔滨段开江",
+        "url": "https://www.hlj.gov.cn/hlj/c107856/202504/c00_31827274.shtml"
+      },
+      {
+        "title": "黑龙江省人民政府 · 2025 年 4 月 14 日松花江干流全线开江",
+        "url": "https://www.hlj.gov.cn/hlj/c107857/202504/c00_31830520.shtml"
+      },
+      {
+        "title": "《大气科学进展》· 北京 48 种木本植物的始花期，1963—2007 年",
+        "url": "https://doi.org/10.1007/s00376-010-9219-8"
+      },
+      {
+        "title": "武汉市人民政府 · 武汉地理位置与水系",
+        "url": "https://www.wuhan.gov.cn/zjwh/whgk/202003/t20200316_976488.shtml"
+      },
+      {
+        "title": "武汉市水务局 · 武汉常年的入梅、出梅时间",
+        "url": "https://swj.wuhan.gov.cn/tzdt/gzdt/202606/t20260604_2773311.html"
+      },
+      {
+        "title": "广州市人民政府 · 广州汛期的降雨特点",
+        "url": "https://www.gz.gov.cn/gkmlpt/content/9/9758/post_9758695.html"
+      },
+      {
+        "title": "三亚市自然资源和规划局 · 三亚的季风与干湿季",
+        "url": "https://zgj.sanya.gov.cn/zgjsite/gzdt/201206/0369a6a1336d4c1da0d3084675380afe.shtml"
+      },
+      {
+        "title": "黑龙江省气象局 · 2010 年 4 月低温和暴雪对松花江冰情的影响",
+        "url": "https://www.weather.com.cn/heilongjiang/qxfw/qhfwcp/yqhyxpj/05/449000.shtml"
+      }
+    ]
+  },
+  "guide": {
+    "summary": "漠河与三亚，1 月均温相差近 47℃，7 月只差约 10℃。两地雨量最多的月份也不同。",
+    "sections": [
+      {
+        "title": "北方夏日格外长",
+        "sectionId": "winter-gap",
+        "body": "冬至前后，漠河的白昼只有七个多小时，正午的阳光也斜斜地照进来，偏北风又送来冷空气。到了夏至，白昼长达近 17 小时。漠河与三亚的温差，到夏天就缩小了许多。"
+      },
+      {
+        "title": "等到江面解冻",
+        "sectionId": "spring",
+        "body": "春分和秋分的太阳一样高，春分时北方的大地却刚过完漫长的冬天。2025 年，松花江哈尔滨段到了 4 月 3 日才开江。又过了 11 天，下游富锦段也开了江。"
+      },
+      {
+        "title": "雨水来得有早有晚",
+        "sectionId": "rain-calendar",
+        "body": "入夏，海上来的暖湿气流给华南带来大雨。随后，主雨带从长江一带移向华北、东北。北京最热也最多雨的月份都是 7 月。三亚 6 月最热，到 9 月，南海上的热带气旋仍会带来大雨，这时月降水量才达到最高。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "mohe",
+        "prompt": "从漠河沿黑龙江向下游走，松花江在哪一侧汇入？"
+      },
+      {
+        "id": "wuhan",
+        "prompt": "沿长江向东，武汉下游还有哪些平原和湖泊同处梅雨带？"
+      },
+      {
+        "id": "sanya",
+        "prompt": "从三亚往北看，海南岛的山地集中在什么位置？"
+      }
+    ]
+  },
+  "group": "climate",
+  "region": "china",
+  "keywords": [
+    "中国四季",
+    "漠河",
+    "哈尔滨",
+    "太阳高度",
+    "南北温差",
+    "二十四节气",
+    "物候",
+    "季风雨带",
+    "梅雨",
+    "广州",
+    "三亚",
+    "海南岛",
+    "干湿季"
+  ],
+  "aliases": {
+    "winter-gap": [
+      "漠河",
+      "冬季风",
+      "南北温差",
+      "夏至日",
+      "冬至日",
+      "东北雪地",
+      "太阳高度"
+    ],
+    "paired-terms": [
+      "二十四节气",
+      "昼长",
+      "春分",
+      "秋分",
+      "立夏",
+      "立秋",
+      "太阳直射点",
+      "季节滞后"
+    ],
+    "spring": [
+      "气候季节划分",
+      "气象入春",
+      "物候",
+      "始花期",
+      "松花江开江",
+      "河冰",
+      "哈尔滨"
+    ],
+    "rain-calendar": [
+      "季风雨带",
+      "雨热同季",
+      "前汛期",
+      "梅雨",
+      "武汉",
+      "广州",
+      "华北雨季",
+      "最暖月",
+      "最湿月"
+    ],
+    "island-rains": [
+      "海南岛雨季",
+      "热带气旋",
+      "三亚",
+      "海口",
+      "干湿季",
+      "海风",
+      "积雨云"
+    ]
+  },
+  "coverId": "hainan-clouds",
+  "relatedTopicIds": [
+    "earth-seasons",
+    "china-regions",
+    "map-climate"
+  ],
+  "layers": [
+    "terrain",
+    "borders",
+    "provinces",
+    "rivers",
+    "lakes"
+  ],
+  "geometryNote": "漠河取气象站名录中的定位点，其他城市取 Natural Earth 聚落定位点。气候值取各点所在的 0.5° 格网。河湖、山地用于说明位置，图中没有画出雨带或入季界线。",
+  "places": [
+    {
+      "id": "mohe",
+      "name": "漠河",
+      "englishName": "Mohe",
+      "aliases": [
+        "漠河市",
+        "漠河气象站"
+      ],
+      "category": "human",
+      "coordinates": [
+        122.533,
+        52.967
+      ],
+      "geometryNote": "取 NOAA NCEI 站点名录中漠河站的参考坐标。只作气候取样定位，不描绘行政范围或站址变化。",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "黑龙江省西北部，大兴安岭北麓，向北可到黑龙江畔。",
+      "summary": "漠河的黑夜在冬至前后长达近 17 小时。半年以后，太阳升得高了，白昼也变得差不多有这么长。",
+      "formation": "漠河接近北纬 53°，冬至正午的太阳只比地平线高约 14°。来自亚洲大陆北部的冷空气又常吹到这里，1 月的平均气温低至零下 26.6℃。",
+      "sections": [
+        [
+          "夏天的长白昼",
+          "夏至正午，太阳升到约 60°，比冬至高了约 47°。一整天里，能晒到太阳的时间比冬至多出九个多小时。"
+        ],
+        [
+          "冰雪退后的田野",
+          "漠河所在的半度格网，5 月平均气温只有 9℃，7 月可达 18.4℃，10 月又降到零下。当地农田以旱田为主，种有大豆、玉米和马铃薯。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在省份",
+          "黑龙江省"
+        ],
+        [
+          "1 月均温",
+          "−26.6℃"
+        ],
+        [
+          "7 月均温",
+          "18.4℃"
+        ],
+        [
+          "降水最多的月份",
+          "7 月"
+        ],
+        [
+          "气候资料",
+          "1991—2020 年，定位点所在的 0.5° 格网"
+        ]
+      ],
+      "relatedIds": [
+        "greater-khingan",
+        "amur",
+        "harbin"
+      ],
+      "tags": [
+        "黑龙江省",
+        "大兴安岭",
+        "冬至",
+        "夏至",
+        "长昼"
+      ],
+      "questions": [
+        "漠河冬至和夏至的正午太阳高度相差多少？",
+        "漠河夏天的白昼很长，为什么冬天反而格外短？"
+      ],
+      "sources": [
+        {
+          "title": "漠河市人民政府 · 漠河的地理位置与旱田作物",
+          "url": "https://mohe.gov.cn/mohe/c101079/202408/c13_290762.shtml"
+        },
+        {
+          "title": "NOAA NCEI · ISD 站点名录，漠河 501360-99999",
+          "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+        },
+        {
+          "title": "NOAA 全球监测实验室 · 太阳高度与日出时角",
+          "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+        },
+        {
+          "title": "中国驻立陶宛代办处 · 中国的冬季风与夏季风",
+          "url": "https://lt.china-office.gov.cn/ljzg/zgjk/zrdl/200405/t20040528_2910225.htm"
+        },
+        {
+          "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ]
+    },
+    {
+      "id": "harbin",
+      "name": "哈尔滨",
+      "englishName": "Harbin",
+      "aliases": [
+        "哈尔滨市",
+        "松花江哈尔滨段"
+      ],
+      "category": "human",
+      "cityId": "city-ne-1159151397",
+      "cityCountry": "China",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "黑龙江省，松花江干流两岸。",
+      "summary": "哈尔滨的 4 月均温已经高于冰点。真正到了江边，每年哪一天能看见冰排随水流动，还要看那年春天怎样回暖。",
+      "formation": "松花江穿过哈尔滨。入冬后气温下降，江面结冰。到了春天，低温和降雪有时还会回来，冰层消融的快慢也会改变。",
+      "sections": [
+        [
+          "开江有早有晚",
+          "2010 年春天，低温和暴雪让哈尔滨江段的河冰消融得慢。2025 年 4 月 3 日，水文部门记录到老头湾开江，比常年提前了 3 天。"
+        ],
+        [
+          "往下游再等几天",
+          "松花江离开哈尔滨后还要流经佳木斯、富锦，才汇入黑龙江。2025 年 4 月 14 日，富锦段开江，干流到这时才全线开江。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在省份",
+          "黑龙江省"
+        ],
+        [
+          "1 月均温",
+          "−18.2℃"
+        ],
+        [
+          "7 月均温",
+          "23.5℃"
+        ],
+        [
+          "降水最多的月份",
+          "7 月"
+        ],
+        [
+          "气候资料",
+          "1991—2020 年，定位点所在的 0.5° 格网"
+        ]
+      ],
+      "relatedIds": [
+        "songhua-river",
+        "heilongjiang",
+        "mohe"
+      ],
+      "tags": [
+        "黑龙江省",
+        "松花江",
+        "开江",
+        "河冰"
+      ],
+      "questions": [
+        "同一条松花江，为什么要逐段记录开江时间？",
+        "4 月均温已经高于冰点，能据此判断河面上没有冰了吗？"
+      ],
+      "sources": [
+        {
+          "title": "黑龙江省人民政府 · 2025 年 4 月 3 日松花江干流哈尔滨段开江",
+          "url": "https://www.hlj.gov.cn/hlj/c107856/202504/c00_31827274.shtml"
+        },
+        {
+          "title": "黑龙江省人民政府 · 2025 年 4 月 14 日松花江干流全线开江",
+          "url": "https://www.hlj.gov.cn/hlj/c107857/202504/c00_31830520.shtml"
+        },
+        {
+          "title": "黑龙江省气象局 · 2010 年 4 月低温和暴雪对松花江冰情的影响",
+          "url": "https://www.weather.com.cn/heilongjiang/qxfw/qhfwcp/yqhyxpj/05/449000.shtml"
+        },
+        {
+          "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ]
+    },
+    {
+      "id": "wuhan",
+      "name": "武汉",
+      "englishName": "Wuhan",
+      "aliases": [
+        "武汉市",
+        "江城武汉"
+      ],
+      "category": "human",
+      "cityId": "city-ne-1159151367",
+      "cityCountry": "China",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "湖北省东部，汉江与长江交汇处。",
+      "summary": "武汉常年的梅雨期横跨 6 月和 7 月。两个月的降水量合在一起，约占全年降水量的三分之一。",
+      "formation": "入夏后，东亚季风带来的水汽不断输送到长江中下游。雨带在这里停留时，一场接一场的雨可以反复落在同一片平原上。",
+      "sections": [
+        [
+          "梅雨横跨两个月",
+          "武汉常年在 6 月中旬入梅，7 月中旬出梅。以城市所在的半度格网看，两个月的降水量都超过 210 毫米，只差 6 毫米。"
+        ],
+        [
+          "出梅以后仍然炎热",
+          "从 7 月到 8 月，月降水量从约 222 毫米减到 116 毫米。月平均气温却只从 29.1℃ 降到 28.5℃，暑热远未结束。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在省份",
+          "湖北省"
+        ],
+        [
+          "1 月均温",
+          "4.4℃"
+        ],
+        [
+          "7 月均温",
+          "29.1℃"
+        ],
+        [
+          "降水最多的月份",
+          "7 月"
+        ],
+        [
+          "气候资料",
+          "1991—2020 年，定位点所在的 0.5° 格网"
+        ]
+      ],
+      "relatedIds": [
+        "yangtze",
+        "yangtze-middle-lower-plain",
+        "hubei"
+      ],
+      "tags": [
+        "湖北省",
+        "汉江",
+        "长江",
+        "梅雨"
+      ],
+      "questions": [
+        "武汉最热的月份，是否也是降水最多的月份？",
+        "只算 6 月的雨量，会漏掉梅雨期的哪一部分？"
+      ],
+      "sources": [
+        {
+          "title": "武汉市人民政府 · 武汉地理位置与水系",
+          "url": "https://www.wuhan.gov.cn/zjwh/whgk/202003/t20200316_976488.shtml"
+        },
+        {
+          "title": "武汉市水务局 · 武汉常年的入梅、出梅时间",
+          "url": "https://swj.wuhan.gov.cn/tzdt/gzdt/202606/t20260604_2773311.html"
+        },
+        {
+          "title": "《气候杂志》· 东亚夏季风与雨带的季节性移动",
+          "url": "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml"
+        },
+        {
+          "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ]
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "englishName": "Guangzhou",
+      "aliases": [
+        "广州市"
+      ],
+      "category": "human",
+      "cityId": "city-ne-1159151331",
+      "cityCountry": "China",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "广东省，珠江三角洲北部。",
+      "summary": "广州 6 月的降水量约 364 毫米，几乎是北京 7 月的两倍。这时广州最热的月份还没到。",
+      "formation": "暖湿气流从海上来到华南，遇到较冷的空气，容易被抬高而成云致雨。夏秋之交，南海和西北太平洋的热带气旋也能给广州带来大雨。",
+      "sections": [
+        [
+          "入夏时的雨",
+          "广州把 4 月至 6 月称为前汛期。这三个月的平均降水量逐月增加，合计约 876 毫米，占全年的四成多。"
+        ],
+        [
+          "夏末仍有台风雨",
+          "进入后汛期，雨量有时会随着台风的路径大幅变化。城市定位点所在的格网，8 月常年平均降水量达到约 274 毫米，比 7 月还多。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在省份",
+          "广东省"
+        ],
+        [
+          "1 月均温",
+          "14.0℃"
+        ],
+        [
+          "7 月均温",
+          "29.2℃"
+        ],
+        [
+          "降水最多的月份",
+          "6 月"
+        ],
+        [
+          "气候资料",
+          "1991—2020 年，定位点所在的 0.5° 格网"
+        ]
+      ],
+      "relatedIds": [
+        "pearl-river",
+        "guangdong",
+        "south-china-sea"
+      ],
+      "tags": [
+        "广东省",
+        "珠江三角洲",
+        "前汛期",
+        "台风雨"
+      ],
+      "questions": [
+        "广州的前汛期跨哪三个月？",
+        "如果只看最热月，容易漏掉哪一段集中的雨水？"
+      ],
+      "sources": [
+        {
+          "title": "广州市人民政府 · 广州汛期的降雨特点",
+          "url": "https://www.gz.gov.cn/gkmlpt/content/9/9758/post_9758695.html"
+        },
+        {
+          "title": "《气候杂志》· 东亚夏季风与雨带的季节性移动",
+          "url": "https://journals.ametsoc.org/view/journals/clim/33/18/jcliD190888.xml"
+        },
+        {
+          "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ]
+    },
+    {
+      "id": "sanya",
+      "name": "三亚",
+      "englishName": "Sanya",
+      "aliases": [
+        "三亚市"
+      ],
+      "category": "human",
+      "cityId": "city-ne-1159146975",
+      "cityCountry": "China",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "海南省，海南岛南端，面向南海。",
+      "summary": "三亚的月均温从 6 月起缓慢下降，月降水量却一路增到 9 月。到 1 月，海边仍很温暖，雨已经少得多了。",
+      "formation": "三亚地处低纬，冬至正午太阳仍能升到约 48°。来自大陆的东北季风和来自南海的西南季风交替影响这里，干季与雨季格外分明。",
+      "sections": [
+        [
+          "最暖月过后的雨季",
+          "三亚 6 月均温为 28.2℃，9 月均温降到 26.9℃。这三个月间，月降水量从约 207 毫米增加到 325 毫米。"
+        ],
+        [
+          "海风、山地与台风",
+          "白天陆地升温快，海风把水汽送向岛内。气流顺着山坡抬升，容易形成云雨。进入秋季，经过海南岛附近的热带气旋仍能带来大雨。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在省份",
+          "海南省"
+        ],
+        [
+          "1 月均温",
+          "20.2℃"
+        ],
+        [
+          "7 月均温",
+          "27.9℃"
+        ],
+        [
+          "降水最多的月份",
+          "9 月"
+        ],
+        [
+          "气候资料",
+          "1991—2020 年，定位点所在的 0.5° 格网"
+        ]
+      ],
+      "relatedIds": [
+        "hainan-island",
+        "hainan-province",
+        "south-china-sea"
+      ],
+      "tags": [
+        "海南省",
+        "海风",
+        "热带气旋",
+        "雨季"
+      ],
+      "questions": [
+        "三亚雨量最多的月份比最热的月份晚多久？",
+        "海风把水汽送上了岛，山坡怎样帮助云团形成？"
+      ],
+      "sources": [
+        {
+          "title": "三亚市自然资源和规划局 · 三亚的季风与干湿季",
+          "url": "https://zgj.sanya.gov.cn/zgjsite/gzdt/201206/0369a6a1336d4c1da0d3084675380afe.shtml"
+        },
+        {
+          "title": "NASA 地球观测站 · 2020 年 5 月海南岛上空的云团",
+          "url": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/"
+        },
+        {
+          "title": "《气候杂志》· 海南岛九月、十月降水的年际变化",
+          "url": "https://journals.ametsoc.org/view/journals/clim/26/22/jcli-d-12-00728.1.xml"
+        },
+        {
+          "title": "NOAA 全球监测实验室 · 太阳高度与日出时角",
+          "url": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+        },
+        {
+          "title": "Beck 等（2023）· 全球月气候数据 V3，2026 年 1 月修订",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "中国驻立陶宛代办处 · 中国的冬季风与夏季风",
+      "url": "https://lt.china-office.gov.cn/ljzg/zgjk/zrdl/200405/t20040528_2910225.htm"
+    },
+    {
+      "title": "漠河市人民政府 · 漠河的地理位置与旱田作物",
+      "url": "https://mohe.gov.cn/mohe/c101079/202408/c13_290762.shtml"
+    },
+    {
+      "title": "NASA 地球观测站 · 2012 年 11 月松花江下游的雪地",
+      "url": "https://science.nasa.gov/earth/earth-observatory/agricultural-fields-under-snow-china-80004/"
+    },
+    {
+      "title": "NASA 地球观测站 · 2020 年 5 月海南岛上空的云团",
+      "url": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/"
+    },
+    {
+      "title": "国家标准 GB/T 42074—2022《气候季节划分》",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2CC96F656DE7E1641FEA09766A87FDD3"
+    },
+    {
+      "title": "黑龙江省人民政府 · 2025 年 4 月 3 日松花江干流哈尔滨段开江",
+      "url": "https://www.hlj.gov.cn/hlj/c107856/202504/c00_31827274.shtml"
+    },
+    {
+      "title": "黑龙江省人民政府 · 2025 年 4 月 14 日松花江干流全线开江",
+      "url": "https://www.hlj.gov.cn/hlj/c107857/202504/c00_31830520.shtml"
+    },
+    {
+      "title": "《大气科学进展》· 北京 48 种木本植物的始花期，1963—2007 年",
+      "url": "https://doi.org/10.1007/s00376-010-9219-8"
+    },
+    {
+      "title": "武汉市人民政府 · 武汉地理位置与水系",
+      "url": "https://www.wuhan.gov.cn/zjwh/whgk/202003/t20200316_976488.shtml"
+    },
+    {
+      "title": "武汉市水务局 · 武汉常年的入梅、出梅时间",
+      "url": "https://swj.wuhan.gov.cn/tzdt/gzdt/202606/t20260604_2773311.html"
+    },
+    {
+      "title": "广州市人民政府 · 广州汛期的降雨特点",
+      "url": "https://www.gz.gov.cn/gkmlpt/content/9/9758/post_9758695.html"
+    },
+    {
+      "title": "三亚市自然资源和规划局 · 三亚的季风与干湿季",
+      "url": "https://zgj.sanya.gov.cn/zgjsite/gzdt/201206/0369a6a1336d4c1da0d3084675380afe.shtml"
+    },
+    {
+      "title": "黑龙江省气象局 · 2010 年 4 月低温和暴雪对松花江冰情的影响",
+      "url": "https://www.weather.com.cn/heilongjiang/qxfw/qhfwcp/yqhyxpj/05/449000.shtml"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "china-terrain": {
+    "cover": "china-plateaus-illustration",
+    "original": "a0cebc56883c7dbebd7bac9497d1ce7d366088a9b077b85e4d39f8b6684aeaa3",
+    "sha256": "f9dfca4626e93b38b191a1bf3d39ec21e57ae402ccc892ca2d042d4bf500b89e"
+  },
+  "china-rivers": {
+    "cover": "yangtze-sediment",
+    "original": "d24a7db792a1ea544ee98bf54e9b10a359b8c38b325202aca4a891a87941e954",
+    "sha256": "be1c5470607ad642037df5c35a5778a9c7b8b46abc9dc9249ddcce9c83cb97c5"
+  },
+  "world-terrain": {
+    "cover": "tibet-lakes",
+    "original": "433973d0b0ee9258f03fc1e0773c9e931561c4f9f0bae3e46b54234aaccecb5a",
+    "sha256": "7ab8449bc75609a3303c029908bd72a690f07b4481d89e5b202c3a3ccefd2633"
+  },
+  "world-rivers": {
+    "cover": "mamore-1985",
+    "original": "90ec51a338a2a93ca8dce5e4409096210d779635dad45ebd8d94107d43b01dc7",
+    "sha256": "f779f5193b444ab3ce9f14ae12ae5acff25d9859307ea8f67d97788eeebc223c"
+  },
+  "map-climate": {
+    "cover": "rain-shadow-landscape-illustration",
+    "original": "36a55302ffbcac47519d09d1acf91f2ccb2f71eb3e11a13f6551a9dfe6ab8ebc",
+    "sha256": "1d65573f09d280ecfcc4e3534fd978dc42879e7bcf248581f1c55c497e082da3"
+  },
+  "map-population": {
+    "cover": "nile-lights",
+    "original": "50596588aefcd9d9cdaadef86abd048c7c337b25ecbc189cadf0c8a0a249e3e4",
+    "sha256": "7a5a0eed72b391cd6a7200149137cd0cc4eea4ebfc63e5d4f9f7aaec3fb8d1cd"
+  },
+  "map-religion": {
+    "cover": "diagram-culture-statistics",
+    "original": "949ac82c34a35b2887fb77c682edca630cc06225714bd4563eb46de3b0ef81d3",
+    "sha256": "9960fc334cda12459beb3ebb7d343fe1feb08b384dfd3548aa1692feea0cb938"
+  },
+  "map-language": {
+    "cover": "language-world-areas",
+    "original": "5f286f03e479100420739ea6d62bf37994c8b16042f16ef711f2e60dd5e9f3e2",
+    "sha256": "c752db9386c02a99453b24aeb75e0302550e7d4bcfff10c4d62dfee5a239c3eb"
+  },
+  "drylands": {
+    "cover": "tarim-august",
+    "original": "c84fe52e6285f90ee5fad87981d90b96c1c9c5d91cd27fc4d6f51744bbc665fc",
+    "sha256": "313bf76bb002def7d88aa15221fe2adcbfdf5fb6f4391f084e1acd46b725132d"
+  },
+  "china-regions": {
+    "cover": "terraces-photo",
+    "original": "a0797809b5c3232427691fd7c7ec8f57ede47247f09d615afa788e70bf0202f8",
+    "sha256": "fc1da6d3a6355d6156f4032d5ab17fd6726d937ed598eacf084bf83e630d8f36"
+  },
+  "china-city-environment": {
+    "cover": "city-water-landscape-illustration",
+    "original": "5eaa9fc554f42a44ad53ee0b130c60fe5701ff7fcf595a557b2fe957d71b831f",
+    "sha256": "d0953c0660e5ed29d7a0600722dd53bb5149b4add7acf456ef178864d099f21f"
+  },
+  "transport-trade": {
+    "cover": "port-photo",
+    "original": "ca7bdf93dfc576a05ecce97b50f6f582889d8d8808844f73bddddea586ea03f5",
+    "sha256": "bbd8c7afc0b0bd3efe59038bacbbeae3aff37c748e4f593f42f9abc8f2bd222e"
+  },
+  "earth-seasons": {
+    "cover": "diagram-seasons",
+    "original": "038d5f9670300bf0addd68f687d6db4fa811f3a5931f25da0885fe952c5a6db3",
+    "sha256": "7a11fc6caa22e3127e1eb3a39e0b64c8bbf696573c0fe95cf903288829101b85"
+  },
+  "earth-map-reading": {
+    "cover": "guilin-photo",
+    "original": "2d048be4681271525b5d304d7b2e748d4fb64221da0fc3245d740714acabe2ce",
+    "sha256": "f9d42e2d532202549e70a7e8d08613362bec9fe070137e55529e1e2ebb5475a2"
+  },
+  "china-provinces": {
+    "cover": "relief-sichuan",
+    "original": "dcc07e60c25b7ddb69bff380d9ad56ff6c63c48ef9f3fb2fa87ed176b1ba3eb7",
+    "sha256": "7d8983c42e0716ddfdf30cef3540fb4a9b646ce308762ec129f711ce0ed1afb8"
+  },
+  "energy-industry": {
+    "cover": "diagram-energy",
+    "original": "ef12219166549f2316ff6def7e18ca33285fc18470d01114bb2e56dc5d7f715f",
+    "sha256": "aad2aeb63eec974e0c28dd1e876952fb741df07714685c0c307b542366f7d7de"
+  },
+  "world-continents": {
+    "cover": "world-land-ocean-map",
+    "original": "74e72db0bc547658298aa954d1c45825be5390bc81ed8c0191b42ce69e30bff4",
+    "native": true
+  },
+  "world-oceans": {
+    "cover": "world-oceans-map",
+    "original": "7c14568731e1b012dfcb5b677561b4392526113dd10fb87757c95f953fc7167e",
+    "native": true
+  },
+  "world-regional-comparison": {
+    "cover": "diagram-region-method",
+    "original": "f91d93c3e5aa593dee027f691d79513dfda1f741292d27756fd91ecb187b8349",
+    "sha256": "ee045b2506ec3750ea6a09cebe53724308ff1247cc2038c246553f209ac4cb76"
+  },
+  "world-tectonics": {
+    "cover": "volcano-photo",
+    "original": "a55fe64758160bd71f93eb7d921c8611a869531d6ea1fc10a36edead8d19af15",
+    "sha256": "e56450158713b69bd7641b446ff9b179feab682ceb36f391bdea3ec615cb74c3"
+  },
+  "world-ecosystems": {
+    "cover": "ecosystem-landscapes-illustration",
+    "original": "af8927ceb65a87d99bd36e809e75d3a147b47026e9ea574dee897b1a66851aa1",
+    "sha256": "01e26931fc5d1f2c75e0e3e6d726b8733331c2bb4afc38eb41c31f07f8d46464"
+  },
+  "world-polar-comparison": {
+    "cover": "larsen-shelf",
+    "original": "d3e80bdbda9cfe9dac41baa5fa40f124583a11ca4eddcb111a5b32a779e590a7",
+    "sha256": "1d396cdfd23e180f07757f1b3975c0181705d567ed3c3144e65ccc57f67c865c"
+  },
+  "landform-processes": {
+    "cover": "danxia-photo",
+    "original": "43b240c08c746c3f5ea50d6315d4ae3a75d0bac45050a29626734d5cd1bbdf92",
+    "sha256": "2d1085bf62eb4b21050c0925fd9e23950b1818d259c945c441fc62be2d31c1b5"
+  },
+  "landform-landscapes": {
+    "cover": "karst-landscape-illustration",
+    "original": "e4c1ae96747f5c7c83a33c86b06c82bcd61e7e23856fd16cc0b3f7a8cc1c7df1",
+    "sha256": "3fcb797cb13da4a9cc14293a1292cf0e7c4d0212d408779aa2d956876dc5f314"
+  },
+  "water-cycle": {
+    "cover": "watershed-landscape-illustration",
+    "original": "86152726a0b28e76afc14ed0489ab8a8aaf6dda0af15402c94b3f0de16aee0d7",
+    "sha256": "0223649bc26397a7b82e82729b10a4067bf7c3a82fc195e0de18bd5bbc40d4db"
+  },
+  "earth-hazards": {
+    "cover": "diagram-loess",
+    "original": "edf461d4019f9e23b386c315446387ad31edb4ed6d979bdb6d4b2b8671d3f835",
+    "sha256": "3eee1496f1aafbeb5f786cd1f287055ed9cc87674c6f8234c76156cbd7496407"
+  },
+  "weather-systems": {
+    "cover": "isabel-eye",
+    "original": "7218cb2454f50746b351a78a7bb275784a466f0694e56e462627cfd73c1aae9c",
+    "sha256": "ae405691eb9f381a1f83e89aae6b41eddffc549737d491268814a2a88c890a9a"
+  },
+  "climate-change": {
+    "cover": "polar-worlds-illustration",
+    "original": "e694f43e0d7dde2b7a98de292a8c995d5958014ecc1e10424b2a723ce0d250c9",
+    "sha256": "b8878c33cab086fd1f266e2cbee3c1e4567bb347b21483fe5f1e0e209591145b"
+  },
+  "china-near-seas": {
+    "cover": "coast-photo",
+    "original": "390c59085e0a032f1bb866c744d6c8cf1ef697ca57bd11e2b1cf3fed46f8fff2",
+    "sha256": "c3d555a55028c65669b697db04a9bab6d30dfadde5125bf187af337379cc0563"
+  },
+  "beijing-water": {
+    "cover": "relief-beijing",
+    "original": "5f62a71bec62053a5732b5b403a4e16cc46f5607d193622eb50c2aefea2e8e5e",
+    "sha256": "9abe5d215f75c8d45397bce8b6b744ad80b73ffffc5d29b625c82fb7a59c182e"
+  },
+  "atlantic-winter": {
+    "cover": "atlantic-sea-january",
+    "original": "a7dfa576a46f4041e43bd4018f541dd969fb525a067fb464453bff635fb651e4",
+    "sha256": "42d541cd7b121242b633de6f37e1da970f2c08b2c552594b8e032375a982cdaa"
+  },
+  "japan-arc": {
+    "cover": "tohoku-depth",
+    "original": "2c4954039ad6b5d39362ad4497d1efc51c47ec149fede08bd4b04727fdc4482a",
+    "sha256": "f507e1472621f75c3b09cd644ba4e7614e8020e87a854611d739fb058a863092"
+  },
+  "australia-coast": {
+    "cover": "australia-rain",
+    "original": "a44f9c8a851c13619f767a2271770bdf39dbd4e7afaf4c437beefd4bc1b924a6",
+    "sha256": "815c212bab88f3fe2f1763d3748464da52c86e63e947baf27ac3107197ee3ab6"
+  },
+  "nile-desert": {
+    "cover": "nile-confluence",
+    "original": "6ce4565378f16fd3db1524e196f9d7145d2034d10f6dbbfc5b3c8ae05ae7c2d8",
+    "sha256": "670e2dfcdd7954e7c06d6c68a101107f7bc4ec5b0f825d6aec0be57b25096e95"
+  },
+  "atacama-coast": {
+    "cover": "alto-patache-fog",
+    "original": "be112771e68a74fa81227bf7766b1c83fe2edf3db12fee16ff749cdae06f5fe8",
+    "sha256": "fc0a3cf1f0b8f84e855b2710a8234431c2b247f785fbc7b734abc92b3e5aaed2"
+  },
+  "sea-level": {
+    "cover": "san-francisco-gauge-photo",
+    "original": "c9dec2d124cfaffc3bbee1861b9a0f4b14512628a32375589489e05ded861dd0",
+    "sha256": "3af30a71af91e982f69f41078b19a76c88837a504da923ae5165f38ca1587adb"
+  },
+  "china-seasons": {
+    "cover": "hainan-clouds",
+    "original": "f1ff6fbc23ce77dc011089972cf51fd6a654fb28e8e901a80bf12005ebe593b9",
+    "sha256": "2aeee37aca718af72169528a3c3d9ea4f00bb4a7e2c1f430b77f8d75aca4abc4"
+  },
+  "sahara-amazon": {
+    "cover": "sahara-dunes-iss",
+    "original": "d88896baaf3ab97e8bc820df0b374791f94a5e3f2e030fe11179f3393eb26353",
+    "sha256": "c0561ec4522d45f8b89ed045934b310c3a6585840faa9a3621ffaec495369047"
+  },
+  "mountain-rain": {
+    "cover": "southern-alps-iss",
+    "original": "2f6070edc630851c8e178abe77e07490326d8d7e142a8bccbcbf893806e642f9",
+    "sha256": "5acb4d6bfeb94e9361ee63f720cefaa94c86cb858cab5215d9fa91a737f08c64"
+  },
+  "sichuan-tibet": {
+    "cover": "yarlung-bend",
+    "original": "296eca2d4df3367d5313ad398e02fc7d0838a6048d9c219282ce16054b59354e",
+    "sha256": "e3cfa0806574625adac784427911ebdd56f461dee8b5cd54662722441397b73a"
+  }
+}

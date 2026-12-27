@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
+import {mapPath} from './svg-map-path.mjs'
 import {chinaSeasPlaces} from '../data/reading/china-near-seas-places.mjs'
 import {seaSources} from '../data/reading/china-near-seas-sources.mjs'
 
@@ -37,7 +38,7 @@ function geometryPath(geometry,map){
   return polygonList(geometry).filter(polygon=>{
     const xs=polygon[0].map(p=>p[0]),ys=polygon[0].map(p=>p[1])
     return Math.max(...xs)>=west&&Math.min(...xs)<=east&&Math.max(...ys)>=south&&Math.min(...ys)<=north
-  }).map(polygon=>polygon.map(ring=>ring.map((p,i)=>(i?'L':'M')+map.xy(p).join(',')).join('')+'Z').join('')).join('')
+  }).map(polygon=>polygon.map(ring=>mapPath(ring,map.xy)).join('')).join('')
 }
 function baseMap(id,land,map,{longitudes=[-120,-60,0,60,120],latitudes=[-60,-30,0,30,60]}={}){
   const {x,y,width,height,xy,bounds}=map,[west,south,east,north]=bounds
@@ -60,7 +61,7 @@ function middleYangtzeMap(bindings){
   const colors=['#d9dfc1','#e9d6ae','#dbccc4']
   const areas=provinces.map(f=>`<path d="${geometryPath(f.geometry,map)}" fill="${colors[provinceIds.indexOf(f.properties.id)]}" stroke="#857c6d" stroke-width="2" fill-rule="evenodd"/>`).join('')
   const lakeShapes=lakes.map(f=>`<path d="${geometryPath(f.geometry,map)}" fill="#80b7c9" stroke="#317a8e" stroke-width="2"/>`).join('')
-  const riverLine=river.geometry.coordinates.map(segment=>segment.map((coord,i)=>(i?'L':'M')+map.xy(coord).join(',')).join('')).join('')
+  const riverLine=river.geometry.coordinates.map(segment=>mapPath(segment,map.xy,{closed:false})).join('')
   const labels=[[111.7,31.65,'湖北'],[111.3,27.25,'湖南'],[115.65,26.4,'江西']].map(([lon,lat,name])=>text(...map.xy([lon,lat]),name,54,ink,'middle',halo)).join('')
   // Attach each leader to the published river or shoreline itself. The
   // approximate label position only selects the nearby part of that geometry.

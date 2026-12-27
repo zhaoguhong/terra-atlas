@@ -1,6 +1,7 @@
 export function sourceForId(id: string): string | undefined {
   if(id.startsWith('region-cn-zhang2025-'))return 'landform-regions'
   if(id.startsWith('region-marine-ne-'))return 'marine-regions'
+  if(id.startsWith('region-marine-seavox-'))return 'strait-regions'
   if(id.startsWith('region-cn-jiang2023-'))return 'study-regions'
   if(id.startsWith('city-ne-'))return 'cities'
   if(id.startsWith('basin-hybas-'))return 'basins'

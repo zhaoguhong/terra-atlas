@@ -236,7 +236,9 @@
   "gibraltar-strait": [
     "region-marine-ne-1159117067"
   ],
-  "bering-strait": [],
+  "bering-strait": [
+    "region-marine-seavox-24122"
+  ],
   "suez-canal": [],
   "panama-canal": [],
   "mediterranean": [
@@ -588,5 +590,61 @@
   ],
   "great-dividing-range": [
     "region-1159104295"
-  ]
+  ],
+  "han-river": [
+    "river-han-270"
+  ],
+  "wei-river": [
+    "river-wei"
+  ],
+  "miyun-reservoir": [],
+  "guanting-reservoir": [
+    "lake-1159125653"
+  ],
+  "danjiangkou-reservoir": [
+    "lake-1159125505"
+  ],
+  "port-aux-basques": [],
+  "lorient": [],
+  "japan-trench": [],
+  "iwate-volcano": [
+    "peak-1159105549"
+  ],
+  "tohoku-2011": [],
+  "sydney": [],
+  "darwin": [],
+  "perth": [],
+  "melbourne": [],
+  "juba": [],
+  "khartoum": [],
+  "atbara": [],
+  "aswan": [],
+  "iquique": [],
+  "alto-patache": [],
+  "antofagasta": [],
+  "calama": [],
+  "san-francisco-gauge": [],
+  "boston-gauge": [],
+  "juneau-gauge": [],
+  "grand-isle-gauge": [],
+  "mohe": [],
+  "harbin": [],
+  "wuhan": [],
+  "guangzhou": [],
+  "sanya": [],
+  "in-salah": [],
+  "niamey": [],
+  "manaus": [],
+  "hokitika": [],
+  "christchurch": [],
+  "aoraki": [
+    "peak-1159107729"
+  ],
+  "tekapo-ews": [],
+  "chengdu": [],
+  "kangding": [],
+  "litang": [],
+  "zhubalong": [],
+  "bomi": [],
+  "lhasa": []
 }

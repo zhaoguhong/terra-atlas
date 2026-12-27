@@ -1,6 +1,53 @@
 // Coordinates are vertices of the published Natural Earth lines. The Liao
 // locator is upstream of the historical split, not on the old seaward route.
+const qinlingSource={title:'陕西省生态环境厅 · 陕西省秦岭污染防治专项规划',url:'https://sthjt.shaanxi.gov.cn/xxgk/fdnr/zcgh/202105/P020250227647255162702.pdf#page=89'}
 export default [
+  {
+    id:'han-river', name:'汉江', englishName:'Han River (China)', aliases:['汉水','Han Jiang','Hanjiang'],
+    category:'rivers', region:'china', coordinates:[107.0156,33.0384], featureIds:['river-han-270'],
+    summary:'汉中盆地北靠秦岭，南倚米仓山。从两边山谷流下来的溪水，起初一股向南、一股向北，到了盆地里却都能搭上同一条向东的水路。横贯盆地的这条河就是汉江。',
+    location:'汉江又称汉水，源出陕西宁强，东经汉中、安康进入湖北，流过襄阳，在武汉汇入长江。',
+    formation:'盆地四周高，河谷所在的地带低。支流顺着两侧的坡降汇到谷底，干流再沿谷底的坡降向东流。盆地东边有河谷通向下游，水能流出去，汉中也就属于长江流域。',
+    connections:['秦岭主脊把汉中一侧的来水和关中一侧流向渭河的水分开。','南水北调中线从汉江上的丹江口水库取水。'],
+    relatedIds:['qinling','wei-river','yangtze','south-north-water','hubei'],
+    facts:[{label:'陕西段沿岸城市',value:'汉中、安康'},{label:'汇入长江处',value:'湖北武汉'}],
+    sections:[
+      {title:'从汉中一路向下游',body:'汉江穿过的低地一段宽、一段窄。在汉中，河道两边容得下连片农田和城镇。出了盆地，两旁山坡逼近河道，河谷收窄。沿着同一条河走，山间盆地和峡谷便串在一起。'},
+      {title:'武汉上游的两条水路',body:'从武汉逆流而上，沿汉江可以到襄阳、丹江口，沿长江干流可以到宜昌。汉江的水在宜昌下游才汇入长江，所以汉中的来水能经过武汉、湖口，却不会沿着干流经过宜昌。'},
+    ],
+    questions:['汉中盆地里的水从哪一边流出去？','从武汉逆流到丹江口，为什么不用经过宜昌？'],
+    tags:['汉中盆地','秦岭南坡','襄阳','武汉汇流'],
+    geometryNote:'Natural Earth 概化河线从汉中盆地西部延至武汉，分为四段。高亮只表示中国汉江的河道走向。',
+    sources:[
+      {title:'生态环境部 · 汉江（汉中段）',url:'https://www.mee.gov.cn/home/ztbd/2023/mlhh2/yxal1/tmal/202310/t20231027_1044197.shtml'},
+      {title:'湖北省水利厅 · 汉江中下游部分闸站改造工程水土保持监测总结报告',url:'https://slt.hubei.gov.cn/fbjd/tzgg/201904/P020250507568116117642.pdf#page=6'},
+      {title:'汉中市地方志办公室 · 河流',url:'https://hzdqw.hanzhong.gov.cn/hzdfz/zyhj/202508/f98baa5ed1f1493bb77c29e6c4ff3eb4.shtml'},
+      qinlingSource,
+      {title:'南水北调中线雄安调蓄库工程环境影响报告书 · 中线一期输水线路',url:'https://www.xushui.gov.cn/xxgk/uploadfile/20210719104642592.pdf#page=100'},
+    ],
+  },
+  {
+    id:'wei-river', name:'渭河', englishName:'Wei River', aliases:['渭水','Wei He','Weihe'],
+    category:'rivers', region:'china', coordinates:[108.8424,34.3824], featureIds:['river-wei'],
+    summary:'在陕西眉县，山溪从秦岭北坡冲下来，河床上堆着大石块和砂砾。溪水一路向北，到关中平原汇进渭河，才随干流折向东去。隔着秦岭，汉中一侧的山溪却在往南流。',
+    location:'渭河发源于甘肃渭源，向东穿过陕西关中平原，在潼关附近汇入黄河。',
+    formation:'关中平原南边紧挨秦岭，山口到渭河的距离短，山溪在短距离内就要降下很大一截。北边的泾河向更远的黄土高原伸展，汇集许多沟谷的来水。渭河两岸由此形成了很不对称的支流网。',
+    connections:['泾河在高陵一带从北岸汇入渭河。','秦岭南坡流向汉中的溪水经汉江进入长江。'],
+    relatedIds:['qinling','han-river','yellow-river','shaanxi'],
+    facts:[{label:'源区',value:'甘肃渭源'},{label:'汇入黄河处',value:'陕西潼关附近'}],
+    sections:[
+      {title:'秦岭在河的哪一岸',body:'沿着渭河从宝鸡向西安走，面朝下游，右手是南面的秦岭，左手是北面的黄土高原。眉县一带北流的山溪汇入干流时，来水方向几乎与干流垂直。'},
+      {title:'河口还在内陆',body:'潼关附近，渭河从西边赶来，黄河从北边南下，两河汇合后转向东流。从这里继续追渭河带来的泥沙，要沿着黄河往三门峡方向找。'},
+    ],
+    questions:['眉县一带的山溪向北流，为什么会从渭河的南岸汇入？','在潼关附近，渭河与黄河分别从哪个方向流来？'],
+    tags:['关中平原','秦岭北坡','泾渭交汇','潼关'],
+    geometryNote:'Natural Earth 概化河线表示甘肃至陕西潼关附近的渭河干流。入黄口两条河线之间有小间隙，不能据此确定汇流点的精确位置。',
+    sources:[
+      {title:'陕西地方志 · 眉县志，地貌',url:'https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/bjs_16199/201405/P020240923614534067327.pdf#page=66'},
+      {title:'生态环境部公示资料 · 渭河流域水系与下游支流',url:'https://www.mee.gov.cn/ywdt/gs/wqgs_1/201712/W020171208524310443465.pdf#page=58'},
+      qinlingSource,
+    ],
+  },
   {
     id:'brahmaputra', name:'雅鲁藏布江—布拉马普特拉河', englishName:'Yarlung Tsangpo – Brahmaputra',
     aliases:['雅鲁藏布江','雅江','马泉河','布拉马普特拉河','贾木那河','Yarlung Zangbo','Brahmaputra','Dihang','Jamuna'],

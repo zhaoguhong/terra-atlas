@@ -1,0 +1,42 @@
+.planner-library form>div,.route-library-list>div,.route-library-confirm{display:flex;gap:8px;align-items:center}
+.planner dialog.planner-library{scroll-padding-top:60px}
+.planner-library fieldset{margin:0;padding:0;border:0;min-width:0}
+.planner-library header{position:sticky;top:-14px;z-index:1;background:var(--route-card)}
+.planner-library form{padding:10px 0 4px;border-top:1px solid var(--route-line)}
+.planner-library label{display:block;margin-bottom:7px;font-size:13px;font-weight:600}
+.planner-library input:not([hidden]){flex:1;min-width:0;border:1px solid var(--route-line);border-radius:7px;background:var(--route-paper);color:var(--route-ink);font:inherit;padding:8px 9px;min-height:42px}
+.planner-library p,.route-library-list small{color:var(--route-muted);font-size:12px;margin:6px 0;line-height:1.65}
+.planner .planner-library button{display:flex;justify-content:center;align-items:center;gap:6px;min-width:40px;min-height:42px;border-radius:7px;color:var(--route-green);font-size:13px}
+.planner .planner-library button:hover{background:var(--route-tint)}
+.planner .planner-library button[type=submit]{background:var(--route-green);color:var(--route-card);padding:8px 12px}
+.planner-library [role=status]:not(:empty),.planner-library [role=alert]{font-size:13px;padding:7px 9px;background:var(--route-tint);border-radius:6px;margin-top:8px}
+.planner-library [role=alert],.planner .route-library-confirm button:last-child{color:var(--route-accent)}
+.route-library-list h3{font:600 13px/1.5 system-ui,sans-serif;margin:15px 0 8px}
+.route-library-list>div{border-top:1px solid var(--route-line);padding-block:4px}
+.planner .route-library-list>div>button:first-child{justify-content:space-between;text-align:left;flex:1;min-width:0;padding:6px}
+.route-library-list b{font-size:14px;color:var(--route-ink)}
+.route-library-list small{display:block;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.route-library-list span{min-width:0;flex:1}
+.route-library-list .route-library-facts{display:flex;flex-wrap:wrap;gap:0 10px}
+.route-library-facts span{flex:none}
+.route-library-list svg{flex-shrink:0}
+.route-library-confirm{width:100%;font-size:13px}
+.planner-library .route-library-rename{width:100%;min-width:0;border:0}
+.planner-library .route-library-rename :is(button,label),.route-library-update button{flex-shrink:0}
+.planner-library :is(.route-library-list,.route-library-update,[role=status]){overflow-wrap:anywhere}
+.route-library-update{font-size:13px;margin-top:10px;padding:10px;border:1px solid var(--route-line);border-radius:8px}
+.route-library-update summary{padding-block:6px;color:var(--route-green);cursor:pointer}
+.route-library-update summary span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--route-muted);font-size:12px}
+.route-library-update ol{padding-left:20px;font-size:12px;margin:0 0 8px}
+.route-library-update .route-library-confirm{justify-content:flex-end}
+.route-library-update button{padding-inline:10px;background:var(--route-tint)}
+.planner-library footer{margin-top:12px;border-top:1px solid var(--route-line);padding-top:9px}
+.planner-library footer p{margin-bottom:0}
+.planner-library footer button{border:1px solid var(--route-line)}
+@media(pointer:coarse){
+  .planner .planner-library button{min-height:44px;min-width:44px}
+  .planner-library input:not([hidden]){font-size:16px}
+}
+@media(max-width:360px){
+  .planner dialog.planner-library{padding-inline:13px}
+}

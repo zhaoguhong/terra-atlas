@@ -1,0 +1,96 @@
+{
+  "sources": [
+    {
+      "title": "Mapzen / Tilezen Terrain Tiles · Terrarium",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "各原始高程源分别署名，详见 Tilezen 说明",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "processing": "Terrarium 第 7 级，网格间距约 1 公里。按输入锁校验。区域地形图由高程分层设色并计算山影。西安至汉中沿 WGS84 大地线保留 201 个原剖面最近邻样点，两侧高程双线性取样，在倾斜视图中放大高差。"
+    },
+    {
+      "title": "Natural Earth · 地形图陆地与河流",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "license": "Public domain",
+      "processing": "以 1∶5000 万陆地数据区分海陆，截取 1∶1000 万河流中与故事有关的河段，保留原线段间的间隙。东经 115.75° 的淮河位置按该线与概化河道的交点估算。"
+    },
+    {
+      "title": "BasinATLAS v1.0 · Linke 等（2019）",
+      "url": "https://doi.org/10.6084/m9.figshare.9890531.v1",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "按官方归档锁定的第 3 级几何，取 432 和 434 分区公共边的秦岭片段，转换坐标并简化显示。交点用简化前几何复核。分区底图来自 Lehner 与 Grill（2013），doi:10.1002/hyp.9740。"
+    },
+    {
+      "title": "Beck 等（2023）· 1991–2020 月气温与降水",
+      "url": "https://doi.org/10.1038/s41597-023-02549-6",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "V3，2026 年 1 月修正版，0.5° 格网。提取剖面三处所在格的 12 个月均值和东经 115.75° 的十个相邻格点。月降水相加得到年降水，格网值不代表山顶或气象站的实测值。"
+    },
+    {
+      "title": "© OpenStreetMap 贡献者 · 汉江、长江河道",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "processing": "区域地图单独读取本站 2026 年 11 月 30 日快照，使用从汉中经武汉到长江口的简化河段，河口只取一条出海水道。"
+    }
+  ],
+  "inputs": {
+    "src/data/qinling-route.json": "4535a9701bf372e655296e491db5b3342f842ed669d2db1fe589a520570589b4",
+    "scripts/basin-atlas-inputs.lock.json": "b80f820deccb8fe57d038e470bf15c77effe371e3dbf5b258a33826ea8a2e35b",
+    "data/reading/province-relief-tiles.json": "727398872f78d3ebc50abecd1ff45a833e0c20cff3d951070d650a950e00d235",
+    "public/data/land.geojson": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524",
+    "public/data/rivers.geojson": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324",
+    "public/explore-data/yangtze/reaches.geojson": "c7c38b665d4dc8180e06198ed834ffd281f6cfe1072c8452905bf3443ce47976"
+  },
+  "tileKeys": [
+    "7/101/48.png",
+    "7/101/49.png",
+    "7/101/50.png",
+    "7/101/51.png",
+    "7/101/52.png",
+    "7/101/53.png",
+    "7/102/48.png",
+    "7/102/49.png",
+    "7/102/50.png",
+    "7/102/51.png",
+    "7/102/52.png",
+    "7/102/53.png",
+    "7/103/48.png",
+    "7/103/49.png",
+    "7/103/50.png",
+    "7/103/51.png",
+    "7/103/52.png",
+    "7/103/53.png",
+    "7/104/48.png",
+    "7/104/49.png",
+    "7/104/50.png",
+    "7/104/51.png",
+    "7/104/52.png",
+    "7/104/53.png",
+    "7/105/48.png",
+    "7/105/49.png",
+    "7/105/50.png",
+    "7/105/51.png",
+    "7/105/52.png",
+    "7/105/53.png",
+    "7/106/48.png",
+    "7/106/49.png",
+    "7/106/50.png",
+    "7/106/51.png",
+    "7/106/52.png",
+    "7/106/53.png",
+    "7/107/48.png",
+    "7/107/49.png",
+    "7/107/50.png",
+    "7/107/51.png",
+    "7/107/52.png",
+    "7/107/53.png"
+  ],
+  "beckArchiveSha256": "40e957d5085bb21ffdb3cbcda1f0fca4c75e2981a6a98ae48ea9fefc72e31c71",
+  "outputs": {
+    "data/reading/explore/qinling-geo.json": "a9957979cd719ff198c75c7b83d964f66311bda8973cda4a02bb3402ddfbb97d",
+    "public/explore-data/qinling/relief.u16": "6f52f793dc1b5e58b0d8f77e3fc4e00a247ce39d637e9ee56627d28560f8d3aa",
+    "public/explore-data/qinling/east.webp": "adcdd65cee6765d88df8cc841825d96089d9e4a3d90283ce6f89e4b4b3263d37"
+  }
+}

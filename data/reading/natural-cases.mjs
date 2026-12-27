@@ -14,4 +14,5 @@ export default [
   ['world-rivers', 'world-river-contrast', 'module-3', 'irrigation', '印度河与墨累河的灌溉', ['indus', 'murray-river']],
   ['world-rivers', 'world-river-contrast', 'module-4', 'arctic', '西伯利亚向北流的三条大河', ['ob-river', 'yenisei', 'lena']],
   ['world-rivers', 'world-lakes', 'closed', 'inland-water', '伏尔加河与咸海的水量收支', ['volga', 'aral-sea']],
+  ['china-rivers', 'china-rivers', 'large-rivers', 'qinling-waters', '秦岭两侧的渭河与汉江', ['wei-river', 'han-river']],
 ]

@@ -1,4 +1,6 @@
-import {useId,useRef,useState} from 'react'
+import {useContext,useId,useState} from 'react'
+import {ExperimentScope,useLabState} from '../lib/lab-state'
+import {useStudyDialog} from './useStudyDialog'
 import {ChevronLeft,ChevronRight,Snowflake,X} from 'lucide-react'
 import source from '../../public/data/season-snow.json'
 import './SeasonSnowMap.css'
@@ -34,27 +36,30 @@ function SnowFrame({month,region}:{month:number;region:typeof regions[number]}){
 }
 
 export default function SeasonSnowMap(){
-  const dialog=useRef<HTMLDialogElement>(null)
   const title=useId()
   const [open,setOpen]=useState(false)
-  const [month,setMonth]=useState(1),[regionIndex,setRegion]=useState(0)
+  const dialog=useStudyDialog(open)
+  const experiment=useContext(ExperimentScope)
+  const [month,setMonth]=useLabState<number>(experiment?'snow-month':'map-snow-month',1,
+    m=>Number.isInteger(m)&&m>=1&&m<=source.months.length)
+  const [regionIndex,setRegion]=useLabState<number>(experiment?'snow-region':'map-snow-region',0,
+    r=>Number.isInteger(r)&&r>=0&&r<regions.length)
   const region=regions[regionIndex]
   return <>
-    <button className="secondary-button" onClick={()=>{setOpen(true);dialog.current?.showModal()}}><Snowflake size={15}/>逐月观察全球积雪</button>
-    <dialog ref={dialog} className="season-snow-dialog" aria-labelledby={title} onClose={()=>setOpen(false)}>
-      {open&&<>
-        <header><h2 id={title}>一年中的积雪</h2><button className="icon-button" aria-label="关闭积雪地图" onClick={()=>dialog.current?.close()}><X size={18}/></button></header>
-        <div className="season-snow-controls"><strong>{source.year} 年 {month} 月</strong><label>观察范围 <select value={regionIndex} onChange={event=>setRegion(Number(event.target.value))}>{regions.map((r,i)=><option key={r.name} value={i}>{r.name}</option>)}</select></label></div>
-        <SnowFrame key={month} region={region} month={month}/>
-        <div className="season-snow-month"><button aria-label="上个月" disabled={month===1} onClick={()=>setMonth(month-1)}><ChevronLeft size={18}/></button>
-          <input type="range" min={1} max={12} value={month} aria-label="积雪观测月份" aria-valuetext={month+'月'} onChange={event=>setMonth(Number(event.target.value))}/>
-          <button aria-label="下个月" disabled={month===12} onClick={()=>setMonth(month+1)}><ChevronRight size={18}/></button></div>
-        <p className="season-snow-key">月平均积雪覆盖率</p>
-        <div className="season-snow-legend">{legendLabels.map((label,i)=><span key={label}><i style={{background:source.palette[i+2]}}/>{label}</span>)}<span><i style={{background:source.palette[1]}}/>陆地底色</span></div>
-        <p>蓝色越深，月平均积雪覆盖的格网面积比例越高。陆地底色同时包含零覆盖与无有效观测的地方，极夜和云层会影响卫星观测。</p>
-        <small>Terra 卫星 MODIS · 原始格网 0.05° · 显示图 0.25° · 海陆底图 Natural Earth</small>
-        <footer><a href={source.doi} target="_blank" rel="noreferrer">Hall 与 Riggs（2021）· NASA NSIDC DAAC ↗</a><a href={import.meta.env.BASE_URL+'data/season-snow.json'} target="_blank" rel="noreferrer">处理记录 ↗</a></footer>
-      </>}
-    </dialog>
+    <button className="secondary-button" aria-haspopup="dialog" onClick={()=>setOpen(true)}><Snowflake size={15}/>逐月观察全球积雪</button>
+    {experiment&&<small className="snow-summary">{source.year} 年 {month} 月 · {region.name}</small>}
+    {open&&<dialog ref={dialog} className="season-snow-dialog" aria-labelledby={title} onClose={()=>setOpen(false)}>
+      <header><h2 id={title}>一年中的积雪</h2><button className="icon-button" aria-label="关闭积雪地图" onClick={()=>dialog.current?.close()}><X size={18}/></button></header>
+      <div className="season-snow-controls"><strong>{source.year} 年 {month} 月</strong><label>观察范围 <select value={regionIndex} onChange={event=>setRegion(Number(event.target.value))}>{regions.map((r,i)=><option key={r.name} value={i}>{r.name}</option>)}</select></label></div>
+      <SnowFrame key={month} region={region} month={month}/>
+      <div className="season-snow-month"><button aria-label="上个月" disabled={month===1} onClick={()=>setMonth(month-1)}><ChevronLeft size={18}/></button>
+        <input type="range" min={1} max={12} value={month} aria-label="积雪观测月份" aria-valuetext={month+'月'} onChange={event=>setMonth(Number(event.target.value))}/>
+        <button aria-label="下个月" disabled={month===12} onClick={()=>setMonth(month+1)}><ChevronRight size={18}/></button></div>
+      <p className="season-snow-key">月平均积雪覆盖率</p>
+      <div className="season-snow-legend">{legendLabels.map((label,i)=><span key={label}><i style={{background:source.palette[i+2]}}/>{label}</span>)}<span><i style={{background:source.palette[1]}}/>陆地底色</span></div>
+      <p>蓝色越深，月平均积雪覆盖的格网面积比例越高。陆地底色同时包含零覆盖与无有效观测的地方，极夜和云层会影响卫星观测。</p>
+      <small>Terra 卫星 MODIS · 原始格网 0.05° · 显示图 0.25° · 海陆底图 Natural Earth</small>
+      <footer><a href={source.doi} target="_blank" rel="noreferrer">Hall 与 Riggs（2021）· NASA NSIDC DAAC ↗</a><a href={import.meta.env.BASE_URL+'data/season-snow.json'} target="_blank" rel="noreferrer">处理记录 ↗</a></footer>
+    </dialog>}
   </>
 }

@@ -1,9 +1,12 @@
+import {use} from 'react'
 import {ArrowRight, X} from 'lucide-react'
 import {withPlaceNotes} from '../lib/place-notes'
+import type {PlaceGroup} from '../lib/place-groups'
 import type {Knowledge} from '../types'
 
 type Props = {
   card: Knowledge
+  group: Promise<PlaceGroup>|undefined
   current: number
   count: number
   revealed: boolean
@@ -12,8 +15,8 @@ type Props = {
   onNext: () => void
 }
 
-export default function PracticePanel({card, current, count, revealed, onReveal, onClose, onNext}: Props) {
-  const {name, questions, sections, formation} = withPlaceNotes(card)
+export default function PracticePanel({card, group, current, count, revealed, onReveal, onClose, onNext}: Props) {
+  const {name, questions, sections, formation} = withPlaceNotes(card,group&&use(group))
   return <aside className="practice-panel panel" aria-label="探索回顾">
     <div className="knowledge-top">
       <span>回顾 {current} / {count}</span>

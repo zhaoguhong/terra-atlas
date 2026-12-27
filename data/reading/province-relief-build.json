@@ -4,7 +4,7 @@
     "public/data/learning-provinces.geojson": "5ad64c1b66842805f34345f0d588530b5b029f57b4ef92a5f860414fdd2a8d20",
     "data/reading/province-relief-tiles.json": "727398872f78d3ebc50abecd1ff45a833e0c20cff3d951070d650a950e00d235",
     "data/reading/province-relief-labels.json": "c8596222a561c71387ebf0fe6a80dcee97aee60cb65574b0053bc77d409cbeea",
-    "src/data/feature-bindings.json": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7",
+    "src/data/feature-bindings.json": "febf969bd93a8d09ef35c4854c8d26925da54d99fbada005ad79668507560ca2",
     "public/data/rivers.geojson": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324",
     "public/data/lakes.geojson": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a"
   },

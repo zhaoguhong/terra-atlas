@@ -1,0 +1,66 @@
+{
+  "inputs": {
+    "src/explore/population/sample.json": "6ab6f0719d70bc79f461f64438e4e83f4b9b1557e631c4b0b017e89758dd3f0d",
+    "public/data/auxiliary-cities.geojson": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+    "public/data/river-trace/sources.json": "96fa585652c66c522db9200ee40ea03f2ea3c36de5302d55926c614bb546742e",
+    "data/reading/province-relief-tiles.json": "727398872f78d3ebc50abecd1ff45a833e0c20cff3d951070d650a950e00d235",
+    "data/reading/explore/terrain-tiles.json": "677e8ad5ea1d3f78d041a46078fc6da6bcb7b01b158cd31573b4fdcd80e148b2"
+  },
+  "outputs": {
+    "src/explore/sichuan/sample.json": "79546af29b1f5235a72634be6bb0e6d6603ee7876a03a0270e724650589e2b4c",
+    "src/explore/sichuan/relief.webp": "099b2735a60d62ad0b7af55ec1234300ecf502cc0c03314571f24b85dc8976ac",
+    "public/explore-data/sichuan/rivers.json": "816266d9c6d337777fd7a4ca178ae1d1f09ab20887086e5b2065e3d2d2546160"
+  },
+  "sources": [
+    {
+      "title": "Mapzen / Tilezen · 地表高程（USGS 等）",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "各高程来源分别署名",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "processing": "Terrarium 第 7 级高程重投影到等积格网，以 1 千米间距双线性采样。按海拔设色、模拟西北来光。在两种尺度分别计算样点均值和最大高差。"
+    },
+    {
+      "title": "European Commission, Joint Research Centre (JRC) · Schiavina, Freire & MacManus, GHS-POP R2023A · 2020",
+      "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "取自本站胡焕庸线作品。以 30 角秒原始像元中心分配人口，聚合为 12 千米方格，人数逐格取整。大格人口为所含 9 格之和。"
+    },
+    {
+      "title": "Natural Earth · 城市代表点",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "license": "Public domain",
+      "processing": "沿用本站城市辅助图层，仅标注图内 18 处聚落的代表点。"
+    },
+    {
+      "title": "© OpenStreetMap contributors · 长江及周边水系",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "processing": "采用本站 Geofabrik 中国 2026 年 11 月 30 日快照。提取 12 个 waterway 关系中角色为 main_stream 或空、标注为 river 或 stream 的折线。保留共用汇流点与缺口，重投影、裁切后以 350 米容差简化，平面坐标取整到 10 米。"
+    }
+  ],
+  "tiles": {
+    "7/99/51.png": "631363cc3e8fe4a05f20ecba18bf006ee46167734d29eac691b98db1edef4e6a",
+    "7/100/51.png": "3edb221e82c5e03e0dc81d56f6e02c75d03d87008443432ccaba602a3384902f",
+    "7/101/51.png": "77b5a151ad588389c8eef82f1720eed725b0d60dc51f00b620c22bfecb37ea75",
+    "7/102/51.png": "edaeff738f17c3ff95d740222e2a88882791ef32055c0b19a2beb00ba712fc40",
+    "7/103/51.png": "76f0df0acce962b784fa734c247acd0d8cc645f32778e6d7ea38627102916418",
+    "7/99/52.png": "82fc21a3e1183fc07865b4e36cabda39e65ceed109fec911c4f9eca702d799bb",
+    "7/100/52.png": "14619c822fd1ac03c6c5a5ed0e086ddec7605476107ce182c1a81641c22d932a",
+    "7/101/52.png": "e2de3b4557d0190369a2b3b62d4fb8f0521733b6e05fa5dfb9cc1040e42a9d79",
+    "7/102/52.png": "e6e1a547b3e653c5b4463d58537444b5e9630b822029d39cc131ce23a562a720",
+    "7/103/52.png": "b8439672dd8c04d9a0a58602b765665b5de8551dcd19e0ee533482027dc7f3bf",
+    "7/99/53.png": "4a1706177af6ab078feef312af216c8ee646b16364994f1fa0d9f3afde64e199",
+    "7/100/53.png": "3e8e17574418459a358b8bfbec5f065899bf7c2ee676d7570fbe2306371ad181",
+    "7/101/53.png": "eac86c0d74af7bed1d4352d7068dab2056d4b098c0922a812601be80a5e612b2",
+    "7/102/53.png": "77fa5e11480e6c631c047c6b2bf37479344bcc8957a97204cbc8f97010cd43bf",
+    "7/103/53.png": "68d2a207c03dd581555d9fff7b9d74c05927d6cbf5cb4b03db7375048dda62e5"
+  },
+  "osmSha256": "7a064bd45f4ba95367243b13649817c6574a2090c48a6d1df44b3f40daee0a45",
+  "projection": "+proj=aea +lat_1=25 +lat_2=47 +lat_0=35 +lon_0=105 +datum=WGS84 +units=m +no_defs",
+  "west": -432000,
+  "north": -156000,
+  "cells": "人口、平均高程、最大高差、格心经度和纬度的百分之一度整数。",
+  "wide": "36 千米格的平均高程和最大高差。高程统计取整到米。"
+}

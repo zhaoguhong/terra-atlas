@@ -1,6 +1,6 @@
 import type {TopicArticle} from '../types'
 import {knowledge} from './catalog'
-import {mediaById} from './reading'
+import {mediaById} from './reading-figures'
 
 // These passages repeat destinations with dedicated explanations elsewhere
 // in the same article. Keep the links beside those explanations. Repetitions

@@ -1,0 +1,395 @@
+{
+  "map-population": {
+    "map-population-module-module-2": [
+      "胡焕庸线",
+      "黑河腾冲线",
+      "黑河—腾冲",
+      "胡线",
+      "人口分界线",
+      "中国人口",
+      "人口疏密",
+      "四川盆地",
+      "川西高原"
+    ],
+    "people-migration-section-1": [
+      "净迁移",
+      "迁入",
+      "迁出",
+      "自然增减",
+      "挪威",
+      "人口变化"
+    ]
+  },
+  "china-provinces": {
+    "province-gansu": [
+      "河西走廊",
+      "武威",
+      "敦煌",
+      "张掖",
+      "酒泉",
+      "祁连山",
+      "黑河灌区",
+      "兰州",
+      "莫高窟",
+      "zhangye"
+    ]
+  },
+  "china-terrain": {
+    "china-mountain-ranges-module-inland": [
+      "张掖",
+      "河西走廊",
+      "绿洲",
+      "祁连山",
+      "山地来水"
+    ],
+    "china-mountain-ranges-section-4": [
+      "秦岭",
+      "翻过秦岭",
+      "地形剖面",
+      "高程剖面",
+      "分水岭",
+      "西安",
+      "汉中",
+      "画路线",
+      "地形图"
+    ]
+  },
+  "china-rivers": {
+    "china-water-journey-section-3": [
+      "河道追踪",
+      "河流追踪",
+      "沿河追踪",
+      "丹江口",
+      "宜昌",
+      "襄阳",
+      "汉江",
+      "汉水",
+      "长江",
+      "上游",
+      "武汉",
+      "两江三镇"
+    ],
+    "china-water-journey-section-4": [
+      "长江口",
+      "长江河口",
+      "长江入海口",
+      "上海",
+      "东海",
+      "崇明岛",
+      "河口三角洲"
+    ],
+    "part-china-water-journey": [
+      "长江",
+      "长江全程",
+      "长江流域",
+      "长江源",
+      "长江上游",
+      "长江下游",
+      "长江中游",
+      "扬子江",
+      "yangtze"
+    ],
+    "china-water-journey-section-1": [
+      "沱沱河",
+      "通天河",
+      "金沙江",
+      "当曲",
+      "宜宾",
+      "长江源头"
+    ],
+    "china-lakes-section-3": [
+      "倒灌",
+      "江水倒灌",
+      "鄱阳湖",
+      "长江倒灌"
+    ],
+    "china-rivers-module-qinling-waters": [
+      "秦岭",
+      "渭河",
+      "汉水",
+      "汉中",
+      "分水岭",
+      "地形剖面"
+    ]
+  },
+  "china-regions": {
+    "part-china-north-south": [
+      "分水岭",
+      "秦岭淮河",
+      "秦岭淮河一线",
+      "南北分界线",
+      "南北分界",
+      "南方北方",
+      "南北方",
+      "汉中"
+    ],
+    "china-north-south-section-2": [
+      "农时",
+      "中国农业",
+      "农作物",
+      "水稻",
+      "冬小麦",
+      "粮食",
+      "积温"
+    ],
+    "china-north-south-module-south": [
+      "四川盆地",
+      "成都平原",
+      "成都",
+      "川西高原",
+      "人口密度"
+    ],
+    "china-regions-section-1": [
+      "同纬度",
+      "成都",
+      "拉萨",
+      "武汉",
+      "北纬30°",
+      "北纬30度"
+    ]
+  },
+  "map-climate": {
+    "climate-causes-section-4": [
+      "同纬度",
+      "双城对比",
+      "气候图",
+      "雨季",
+      "气温年较差",
+      "气候比较",
+      "洋流"
+    ],
+    "world-latitude-height-section-2": [
+      "同纬度降水",
+      "同纬度",
+      "年降水量"
+    ],
+    "map-climate-module-module-1": [
+      "柯本气候分类",
+      "柯本",
+      "Köppen",
+      "Koppen-Geiger",
+      "A到E",
+      "气候判据",
+      "气候类型",
+      "干旱界限",
+      "哈尔滨"
+    ],
+    "map-climate-section-4": [
+      "乌鲁木齐气候",
+      "BSk",
+      "Dfb",
+      "格网平均",
+      "气候众数"
+    ],
+    "climate-causes-module-case-gulf-stream": [
+      "湾流",
+      "墨西哥湾流",
+      "北大西洋暖流",
+      "冰岛冬天",
+      "西风带"
+    ],
+    "climate-causes-module-case-atacama-desert": [
+      "阿塔卡马沙漠",
+      "阿塔卡马",
+      "秘鲁寒流",
+      "逆温",
+      "沿海雾"
+    ],
+    "climate-causes-module-case-deccan-plateau": [
+      "西高止山",
+      "德干高原",
+      "孟买",
+      "雨影效应"
+    ],
+    "world-latitude-height-section-3": [
+      "肯尼亚山",
+      "雪线",
+      "赤道冰川"
+    ]
+  },
+  "transport-trade": {
+    "world-sea-connections-section-3": [
+      "海运绕行",
+      "绕行",
+      "苏伊士运河",
+      "船只绕行",
+      "货轮",
+      "海运通道",
+      "好望角"
+    ],
+    "china-transport-section-2": [
+      "交通网",
+      "高铁",
+      "铁路",
+      "地形剖面",
+      "隧道"
+    ]
+  },
+  "earth-map-reading": {
+    "earth-map-reading-section-2": [
+      "地图投影",
+      "地图比例尺",
+      "比例尺换算",
+      "地图量距",
+      "比例尺",
+      "格陵兰",
+      "面积比较"
+    ]
+  },
+  "earth-seasons": {
+    "module-seasons": [
+      "日照",
+      "昼长",
+      "白昼",
+      "极昼",
+      "极夜",
+      "太阳高度"
+    ]
+  },
+  "world-polar-comparison": {
+    "section-4": [
+      "积雪",
+      "雪线",
+      "积雪变化",
+      "卫星影像",
+      "逐月积雪"
+    ]
+  },
+  "world-rivers": {
+    "world-river-contrast-module-module-2": [
+      "河曲",
+      "牛轭湖",
+      "卫星影像",
+      "马莫雷河",
+      "亚马逊河"
+    ],
+    "world-lakes-section-2": [
+      "外流湖",
+      "内流湖",
+      "水量平衡",
+      "湖水盐度",
+      "咸水湖",
+      "盐量"
+    ]
+  },
+  "drylands": {
+    "china-dry-water-module-basin-river": [
+      "塔里木盆地",
+      "塔克拉玛干沙漠",
+      "雪山融水",
+      "塔里木河",
+      "绿洲"
+    ]
+  },
+  "landform-landscapes": {
+    "karst": [
+      "桂林",
+      "岩溶",
+      "溶洞",
+      "喀斯特地貌",
+      "峰林",
+      "漓江"
+    ]
+  },
+  "map-language": {
+    "module-module-1": [
+      "语系",
+      "语言家族",
+      "方言",
+      "语言地图"
+    ]
+  },
+  "china-near-seas": {
+    "yangtze-zhoushan": [
+      "长江口",
+      "舟山",
+      "杭州湾",
+      "洋山港",
+      "象山港",
+      "海岸线长度",
+      "海岸线悖论",
+      "尺长"
+    ]
+  },
+  "water-cycle": {
+    "section-2": [
+      "雨强",
+      "下渗",
+      "土壤蓄水",
+      "径流量"
+    ],
+    "section-3": [
+      "基流",
+      "含水层",
+      "退水曲线",
+      "地下水位"
+    ],
+    "module-case-tarim-river": [
+      "台特玛湖",
+      "生态输水",
+      "胡杨林"
+    ]
+  },
+  "world-oceans": {
+    "pacific": [
+      "ENSO",
+      "ONI",
+      "Niño 3.4",
+      "厄尔尼诺",
+      "厄尔尼诺现象",
+      "南方涛动",
+      "拉尼娜",
+      "赤道太平洋",
+      "海温距平"
+    ],
+    "peru-upwelling": [
+      "秘鲁渔场",
+      "上升流",
+      "秘鲁鳀鱼"
+    ],
+    "arctic": [
+      "弗拉姆海峡",
+      "巴伦支海"
+    ]
+  },
+  "beijing-water": {
+    "mountains": [
+      "北京水源",
+      "官厅水库",
+      "北京供水",
+      "永定河",
+      "京密引水渠"
+    ],
+    "canal": [
+      "南水北调中线",
+      "反向输水",
+      "丹江口水库",
+      "团城湖",
+      "陶岔渠首",
+      "跨流域调水",
+      "北京的水从哪里来"
+    ],
+    "reservoirs": [
+      "密云水库",
+      "水库蓄水量",
+      "入库水量",
+      "防洪库容",
+      "可利用来水量"
+    ],
+    "allocation": [
+      "北京用水",
+      "再生水",
+      "中水",
+      "河湖补水",
+      "供水量",
+      "污水处理",
+      "水资源配置"
+    ],
+    "aquifer": [
+      "地下水埋深",
+      "河道入渗",
+      "水位回升",
+      "含水层"
+    ]
+  }
+}

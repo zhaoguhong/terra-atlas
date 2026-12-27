@@ -1,0 +1,232 @@
+[
+  {
+    "id": "alto-patache-fog",
+    "path": "media/reading/alto-patache-fog.webp",
+    "kind": "photo",
+    "title": "阿尔托帕塔切海岸山坡上的集雾网",
+    "alt": "两面接雾的网竖在干燥的山坡上，远处是太平洋。",
+    "caption": "智利北部的阿尔托帕塔切。雾滴随风撞上网丝，积成较大的水滴，向下流进收集槽。研究人员由此能量出一面网在一段时间里收集了多少水。",
+    "author": "Francisco Albornoz、Camilo del Río、Virginia Carter、Rodrigo Escobar、Lucas Vásquez（2023），图 1",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/2071-1050/15/22/15720",
+    "originalUrl": "https://mdpi-res.com/sustainability/sustainability-15-15720/article_deploy/html/images/sustainability-15-15720-g001.png?1699422328=",
+    "originalSha256": "1cedb983174b3dcebf27b95e78e708c80326fcbc3e3af1ef47e472d8defd3235",
+    "width": 1280,
+    "height": 658,
+    "placeIds": [
+      "alto-patache"
+    ],
+    "processing": "保留原图完整构图，等比缩小并转为 WebP。"
+  },
+  {
+    "id": "nile-confluence",
+    "path": "media/reading/nile-confluence.webp",
+    "kind": "photo",
+    "title": "喀土穆的两条尼罗河",
+    "alt": "白尼罗河在图的左下方，青尼罗河从右下方蜿蜒而来，交汇后向图上方流去。河边可见绿色田块。",
+    "caption": "2013 年 4 月 26 日，喀土穆的旱季临近尾声。左下方宽阔的白尼罗河水色偏浅，从右下方汇入的青尼罗河又窄又深色。等到埃塞俄比亚高地下起大雨，两条河来水的多少就会换个次序。",
+    "author": "NASA Earth Observatory / Jesse Allen、Robert Simmon，NASA EO-1 团队 ALI 数据",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/two-niles-meet-81186/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/81000/81186/khartoum_ali_2013116_lrg.jpg",
+    "originalSha256": "4aec8e18792dbd651fd7cc23947f9cbfa3fab56f4cdad8e639d4103438bc78f3",
+    "width": 1054,
+    "height": 1440,
+    "placeIds": [
+      "khartoum"
+    ],
+    "observedAt": "2013-04-26",
+    "processing": "自然色影像，保留完整画面，等比缩小并转为 WebP。"
+  },
+  {
+    "id": "san-francisco-gauge-photo",
+    "path": "media/reading/san-francisco-gauge-photo.jpg",
+    "kind": "photo",
+    "title": "金门大桥附近的旧金山验潮站",
+    "alt": "从沙滩伸出的栈桥尽头有一间白色小屋，后方是金门大桥。",
+    "caption": "旧金山验潮站设在栈桥尽头。潮水涨落，水面相对栈桥的高度不断变化。要比较相隔多年的水位，还得反复核查仪器和岸上水准点的高差。",
+    "author": "NOAA National Ocean Service",
+    "license": "Public domain",
+    "licenseUrl": "https://oceanservice.noaa.gov/about/faq.html",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/tide-gauge.html",
+    "originalUrl": "https://oceanservice.noaa.gov/facts/tides.jpg",
+    "originalSha256": "c9dec2d124cfaffc3bbee1861b9a0f4b14512628a32375589489e05ded861dd0",
+    "width": 960,
+    "height": 376,
+    "placeIds": [
+      "san-francisco-gauge"
+    ],
+    "processing": "使用 NOAA National Ocean Service 发布的原图，未裁切或重编码。"
+  },
+  {
+    "id": "songhua-winter",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/agricultural-fields-under-snow-china-80004/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/80000/80004/ISS033-E-022759_lrg.jpg",
+    "originalSha256": "aee50fee0609957ec6b41f9ba5d01ab4aceca68a02932e2773697356817fb551",
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "processing": "按 NASA 发布图的原始构图等比缩小，转为 WebP。",
+    "path": "media/reading/songhua-winter.webp",
+    "title": "积雪覆盖的松花江下游",
+    "alt": "白雪覆盖着松花江两岸长方形的田块，深色的河道时而分开，时而汇合。",
+    "caption": "2012 年 11 月 18 日，国际空间站的宇航员拍下松花江下游的农田。积雪盖住了大部分地面，仍能看见一道道平直的田埂。沿河再往下游约 40 千米，松花江汇入黑龙江。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 33 乘组，ISS033-E-22759",
+    "width": 1320,
+    "height": 880,
+    "placeIds": [
+      "northeast-china-plain"
+    ],
+    "observedAt": "2012-11-18"
+  },
+  {
+    "id": "hainan-clouds",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/cloud-building-over-hainan-146761/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/146000/146761/hainancloud_amo_2020132_lrg.jpg",
+    "originalSha256": "186ef8a83e7b9b2755ef91e919aae8edd7f981c9c54822d97317aa95e54de456",
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "processing": "按 NASA 发布图的原始构图等比缩小，转为 WebP。",
+    "path": "media/reading/hainan-clouds.webp",
+    "title": "海南岛午后的积雨云",
+    "alt": "海南岛中部山地上空有一团明亮的白云，岛的北面隔着琼州海峡就是雷州半岛。",
+    "caption": "2020 年 5 月 11 日下午两点，Aqua 卫星拍下海南岛。岛上山地上空，积雨云的云顶在阳光下格外亮。这样的一团云记录了一次午后的天气，岛上各地的雨季要用多年的记录来比较。",
+    "author": "NASA Earth Observatory / Lauren Dauphin，Aqua MODIS 数据由 NASA EOSDIS/LANCE 和 GIBS/Worldview 提供",
+    "width": 1360,
+    "height": 887,
+    "placeIds": [
+      "hainan-island"
+    ],
+    "observedAt": "2020-05-11"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/87000/87798/iss046e048626_lrg.jpg",
+    "originalSha256": "17f920c03fce9c5346a7d67a5a5913470a6ee48b8d663711d3c284cb8a71cc65",
+    "id": "sahara-dunes-iss",
+    "path": "media/reading/sahara-dunes-iss.webp",
+    "title": "撒哈拉沙漠里的沙丘链",
+    "alt": "几条起伏的沙丘链大致平行，丘间的平地颜色偏浅。阳光斜照，沙脊一侧留下长长的阴影。",
+    "caption": "阿尔及利亚东部大沙海。沙丘聚在一起，排成长链，链与链之间是较平坦的地面。即使到了大沙海，也很难找到一片从头到尾都长得一样的沙丘。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 46 乘组，ISS046-E-48626",
+    "width": 1320,
+    "height": 879,
+    "observedAt": "2016-02-26",
+    "placeIds": [
+      "sahara"
+    ],
+    "processing": "按 NASA 发布图的原始构图等比缩小，转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/dunes-of-the-grand-erg-oriental-87798/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/5000/5254/ISS009-E-15488_color_lrg.jpg",
+    "originalSha256": "664d220c6167174305b18ed9b27953b209673c4ce6878a7bd5d7fef6f5425f98",
+    "id": "manaus-clouds-iss",
+    "path": "media/reading/manaus-clouds-iss.webp",
+    "title": "马瑙斯附近的两条河与林地上空的云",
+    "alt": "深色的内格罗河与黄褐色的索利蒙伊斯河汇合，两岸的林地和城市上空散布着白云。",
+    "caption": "2004 年 7 月 7 日，国际空间站飞过巴西亚马孙河流域。马瑙斯的街区靠着深色的内格罗河。城外林地上方，一朵朵白云在地面投下了阴影。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 9 乘组，ISS009-E-15488",
+    "width": 1000,
+    "height": 581,
+    "observedAt": "2004-07-07",
+    "placeIds": [
+      "manaus",
+      "amazon-river"
+    ],
+    "processing": "保留 NASA 发布图的完整构图与原始尺寸，转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/148000/148290/iss064e044615_lrg.jpg",
+    "originalSha256": "60e8b048e93b93ca5f1f4bc7bd957feeb0d64bad27929c966b22201a7f627e12",
+    "id": "southern-alps-iss",
+    "path": "media/reading/southern-alps-iss.webp",
+    "title": "南阿尔卑斯山两侧的海岸和湖谷",
+    "alt": "画面左侧是塔斯曼海，海岸与山脚之间是一条绿色的窄带。越过白色的山脊，右侧的山谷呈褐色，散布着几个蓝色的湖泊。",
+    "caption": "2021 年 3 月 18 日，国际空间站飞过新西兰南岛。西海岸的森林从海边一直长到山坡上。越过山脊，东侧的山谷开阔得多，湖泊沿着冰川曾经流过的谷地伸展。",
+    "author": "NASA 约翰逊航天中心 / 国际空间站远征 64 乘组，ISS064-E-44615",
+    "width": 720,
+    "height": 1080,
+    "observedAt": "2021-03-18",
+    "placeIds": [
+      "aoraki"
+    ],
+    "processing": "保留 NASA 发布图的完整构图与原始尺寸，转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/south-island-alps-148290/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/89000/89616/eyrewell_oli_2015290_lrg.jpg",
+    "originalSha256": "400d480a4b9aca0bea27b5c52d7b6e53da982b7af796477132a301830e39d617",
+    "id": "canterbury-fields-oli",
+    "path": "media/reading/canterbury-fields-oli.webp",
+    "title": "怀马卡里里河与坎特伯雷平原",
+    "alt": "一条宽而浅色的河床穿过成片的绿色农田，通向右侧的大海。右下方是克赖斯特彻奇的市区。",
+    "caption": "2015 年 10 月 17 日，陆地卫星 8 号拍下的坎特伯雷平原。怀马卡里里河流出山地后，河水在砾石滩间分成几股，又重新汇合。浅色的河床比当时有水的河道宽得多。",
+    "author": "NASA 地球观测站 / Joshua Stevens，使用美国地质调查局 Landsat 8 OLI 数据",
+    "width": 1200,
+    "height": 800,
+    "observedAt": "2015-10-17",
+    "placeIds": [
+      "christchurch"
+    ],
+    "processing": "保留完整画面，等比缩小并转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/new-zealand-where-river-and-winds-weave-89616/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/80000/80558/yarlungtsangpo_lrg.jpg",
+    "originalSha256": "1645ca151b491ea62d3e05385712c6afe9c432acf2ebd171af6f6e256a63c09c",
+    "id": "yarlung-bend",
+    "path": "media/reading/yarlung-bend.webp",
+    "title": "雪山之间的雅鲁藏布江大拐弯",
+    "alt": "积雪的山峰之间，一道深色河流沿狭窄的红色谷地转弯。",
+    "caption": "雅鲁藏布江在喜马拉雅山东端绕出大弯。NASA 把 2004 年 2 月 25 日获取的假彩色影像铺在立体地形上，图中的红色代表植被，白色和浅蓝色多为冰雪，深色细带是江水。",
+    "author": "NASA / GSFC / METI / ERSDAC / JAROS / 美日 ASTER 科学团队",
+    "width": 1170,
+    "height": 780,
+    "observedAt": "2004-02-25",
+    "placeIds": [
+      "brahmaputra"
+    ],
+    "processing": "保留 NASA 发布的假彩色立体合成图，等比缩小并转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/yarlung-tsangpo-the-everest-of-rivers-80558/"
+  },
+  {
+    "kind": "photo",
+    "license": "NASA 影像使用说明",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/40000/40334/lhasa_ast_2005328_lrg.jpg",
+    "originalSha256": "7ec6e736536c6d5d447ef3708b0a2bb96d1e4454b7feed421e04ddf5240fae61",
+    "id": "lhasa-valley",
+    "path": "media/reading/lhasa-valley.webp",
+    "title": "拉萨河谷中的平地与城区",
+    "alt": "深色的拉萨河在谷地里分汊，银灰色城区和红色植被沿两侧平地铺展，四周是褐色山地。",
+    "caption": "2005 年 11 月 24 日的拉萨河谷。ASTER 假彩色立体图把植被显示成红色，建筑密集的地方呈银灰色。城区沿河谷中的平地延伸，到了山脚，成片的街区就中断了。",
+    "author": "NASA / Jesse Allen，数据来自 NASA / GSFC / METI / ERSDAC / JAROS / 美日 ASTER 科学团队",
+    "width": 1200,
+    "height": 800,
+    "observedAt": "2005-11-24",
+    "placeIds": [
+      "lhasa"
+    ],
+    "processing": "保留 NASA 发布的假彩色立体图，等比缩小并转为 WebP。",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/lhasa-tibet-40334/"
+  }
+]

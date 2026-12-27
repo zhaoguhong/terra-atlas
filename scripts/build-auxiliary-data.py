@@ -107,7 +107,7 @@ for index,f in enumerate(plate_data['features']):
 # official BasinATLAS archive; old HydroBASINS caches are never inputs.
 subprocess.run([sys.executable,str(Path(__file__).with_name('build-basin-atlas.py'))],check=True)
 basin_source=next(source for source in json.loads(MANIFEST.read_text())['sources'] if source['id']=='basinatlas-l3')
-manifest={'reviewedAt':'2026-10-20','versionPolicy':'固定原始输入快照及SHA-256；复用缓存时严格核对，不把当前网页或服务数据当作持续更新。','sources':[
+manifest={'reviewedAt':'2026-12-26','versionPolicy':'固定原始输入快照及SHA-256；复用缓存时严格核对，不把当前网页或服务数据当作持续更新。','sources':[
  {'id':'natural-earth-cities','version':'Natural Earth 5.1.2; repository '+commit,'license':'Public domain','documentationUrl':'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/','processing':city_processing,'nameReviews':reviews,'reviewedAt':'2026-12-12','inputs':[city_input],'outputs':[city_output]},
  {'id':'usgs-plates','version':'USGS公开板块边界服务快照 2026-10-11；来源Bird (2003) PB2002','license':'USGS公开地理资料，保留原服务归属：Bird, P. (2003), An updated digital model of plate boundaries, DOI 10.1029/2001GC000252；USGS reuse policy https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits','documentationUrl':'https://earthquake.usgs.gov/arcgis/rest/services/eq/map_plateboundaries/MapServer','processing':'以WGS84按完整ID目录分批读取，核对全部ID，保留输入边界类别；只舍入坐标，不连接案例点或生成虚构边界。汇聚类别不进一步擅自划分俯冲/碰撞。','inputs':plate_inputs,'outputs':[output('auxiliary-plates.geojson',plates)]},
  basin_source

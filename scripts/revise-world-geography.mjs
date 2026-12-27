@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+import {beringArticleSource} from '../data/reading/bering-strait.mjs'
 
 export const worldGeographyInput='data/reading/world-geography-articles.json'
 export const worldGeographyGuideInput='data/reading/world-geography-map-guides.json'
@@ -17,6 +18,7 @@ const revisionSourceUrls=new Set([
 // this later structural revision belong to its new articles and final cards.
 // Read the original card-source baseline without mutating the final cards.
 export function worldGeographyBaselineSources(card){
+  if(card.id==='bering-strait')return [beringArticleSource]
   return revisedOceanIds.has(card.id)?card.sources.filter(source=>!revisionSourceUrls.has(source.url)):card.sources
 }
 

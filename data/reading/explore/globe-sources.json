@@ -1,0 +1,33 @@
+{
+  "title": "Natural Earth I · 全球等经纬地形底图",
+  "license": "Public domain",
+  "sources": [
+    {
+      "title": "Natural Earth I · 50m shaded relief",
+      "url": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/",
+      "download": "https://naciscdn.org/naturalearth/50m/raster/NE1_50M_SR.zip",
+      "sha256": "ae930744c0cf3d10e73c292726b74c81a40490a75829f8299dec9069e5d0e934"
+    },
+    {
+      "title": "Natural Earth · 陆地轮廓",
+      "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+      "path": "public/data/land.geojson",
+      "sha256": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524"
+    }
+  ],
+  "processing": "直接从 1∶5000 万地形晕渲的 EPSG:4326 原始栅格双线性采样，保留极区。以本站 Natural Earth 陆地多边形区分海陆，按 3 倍分辨率取样海岸边缘，海面设为深蓝色。颜色同时反映地表覆盖与阴影，不表示精确高程。",
+  "size": [
+    2048,
+    1024
+  ],
+  "extent": [
+    -180,
+    -90,
+    180,
+    90
+  ],
+  "script": "scripts/build-globe-texture.py",
+  "outputs": {
+    "public/explore-data/terrain/globe.webp": "7f1a09fea517a1a78aaea7a837f942403610432d5e8f917950f888394faa545d"
+  }
+}

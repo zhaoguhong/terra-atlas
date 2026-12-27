@@ -11,6 +11,23 @@ export function createSearchIndex<T>(values: readonly T[], namesFor: (value: T) 
   })
 }
 
+/** Keep source order for ties without sorting thousands of substring hits. */
+export function routeSuggestions<T>(index:SearchIndex<T>,query:string,limit=6):T[]{
+  const text=normalize(query)
+  if(!text||limit<=0)return []
+  const exact:T[]=[],alias:T[]=[],prefix:T[]=[],part:T[]=[]
+  for(const {name,terms,value} of index){
+    if(name===text){
+      exact.push(value)
+      if(exact.length===limit)break
+    }else if(exact.length+alias.length>=limit)continue
+    else if(terms.includes(text))alias.push(value)
+    else if(prefix.length<limit&&terms.some(term=>term.startsWith(text)))prefix.push(value)
+    else if(prefix.length+part.length<limit&&terms.some(term=>term.includes(text)))part.push(value)
+  }
+  return [...exact,...alias,...prefix,...part].slice(0,limit)
+}
+
 export function createFeatureCardIndex<T extends {id: string}>(cards: readonly T[], bindings: Record<string, readonly string[]>): Map<string, T> {
   const index = new Map<string, T>()
   for (const card of cards) for (const id of bindings[card.id] || []) {
@@ -21,9 +38,9 @@ export function createFeatureCardIndex<T extends {id: string}>(cards: readonly T
 }
 
 /** Exact place names precede substring matches; curated entries win equal matches. */
-export function searchCatalog<C extends {name: string}, G>(query: string, curated: SearchIndex<C>, references: SearchIndex<C>, features: SearchIndex<G>, limit = 10): (C | G)[] {
+export function searchCatalogGroups<C extends {name: string}, G>(query: string, curated: SearchIndex<C>, references: SearchIndex<C>, features: SearchIndex<G>, limit = 10) {
   const q = normalize(query.trim())
-  if (!q || limit <= 0) return []
+  if (!q || limit <= 0) return {named:[],partial:[]}
   const exact:(C|G)[]=[],aliases:(C|G)[]=[],partial:(C|G)[]=[]
   const curatedNames=new Set<string>()
   // Scan a large city or transit index only once. Within each match class
@@ -44,7 +61,13 @@ export function searchCatalog<C extends {name: string}, G>(query: string, curate
     if(exact.length>=limit)break
     if(!curatedNames.has(entry.value.name))append(entry)
   }
-  return [...exact,...aliases,...partial].slice(0,limit)
+  const named=[...exact,...aliases].slice(0,limit)
+  return {named,partial:partial.slice(0,limit-named.length)}
+}
+
+export function searchCatalog<C extends {name: string}, G>(query: string, curated: SearchIndex<C>, references: SearchIndex<C>, features: SearchIndex<G>, limit = 10): (C | G)[] {
+  const {named,partial}=searchCatalogGroups(query,curated,references,features,limit)
+  return [...named,...partial]
 }
 
 // A late index may push the chosen item below the result limit. Keep that

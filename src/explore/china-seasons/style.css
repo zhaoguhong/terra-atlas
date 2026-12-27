@@ -1,0 +1,200 @@
+.cs-story{
+  --cs-water:#e4eef2;--cs-land:#e4e5db;--cs-grid:#21494687;--cs-coast:#28635881;
+  max-width:1130px;margin:0 auto;padding:16px max(18px,env(safe-area-inset-left)) 36px max(18px,env(safe-area-inset-right));
+  font-size:15px;font-variant-numeric:tabular-nums;line-height:1.6
+}
+:root[data-theme=dark] .cs-story{--cs-water:#1d3440;--cs-land:#445047;--cs-grid:#395f6280;--cs-coast:#b8cab480}
+.cs-story button,.cs-switch,.cs-controls,.cs-months,.cs-fast,.cs-step,.cs-values,.cs-readout,.cs-location,.cs-windows a,.cs-summary a,.cs-legend{
+  display:flex;align-items:center
+}
+.cs-story button{min-width:0;justify-content:center;gap:6px;border-radius:9px;min-height:42px;padding:5px 10px;font-weight:600;touch-action:manipulation}
+.cs-story :is(button,select,a,summary):focus-visible{outline:3px solid var(--accent);outline-offset:1px;position:relative;z-index:2}
+.cs-story button:disabled{opacity:.35}
+.cs-story h2{margin:0;font:700 21px/1.5 var(--font-title)}
+.cs-controls{gap:14px;margin-bottom:12px}
+.cs-switch,.cs-months,.cs-play{background:var(--surface);padding:3px;border-radius:12px;border:1px solid var(--line)}
+.cs-switch button{min-width:76px}
+.cs-months,.cs-fast,.cs-fast button{flex:1;min-width:0}
+.cs-months button{gap:1px;padding:4px}
+.cs-months>button{width:34px}
+.cs-controls .cs-play{min-height:50px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cs-fast span{font-size:12px;font-weight:400}
+.cs-months .cs-choice,.cs-story .cs-tabs{display:none}
+.cs-switch [aria-pressed=true],.cs-months [aria-pressed=true]{color:var(--on-accent);background:var(--accent)}
+.cs-stage{
+  display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);grid-template-areas:"map read" "map guide" "map year" "map note";
+  gap:12px 24px;min-width:0;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:18px;
+  padding:14px 22px 14px 14px;box-shadow:0 4px 22px #11291d08
+}
+.cs-readout{grid-area:read;gap:12px;justify-content:space-between}
+.cs-choice{display:flex;align-items:center;position:relative}
+.cs-choice svg{position:absolute;right:7px;pointer-events:none}
+.cs-choice select{appearance:none;-webkit-appearance:none;background:var(--surface-raised);color:var(--ink);border:1px solid var(--line);border-radius:9px;font-size:16px;font-weight:600;padding:6px 26px 6px 9px;height:44px}
+.cs-readout select{min-width:100px}
+.cs-values{gap:clamp(12px,2vw,24px);justify-content:flex-end;line-height:1.3}
+.cs-values b{font-size:17px;white-space:nowrap}
+.cs-values span{font-size:13px;color:var(--muted);display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;justify-content:center}
+.cs-values strong{font-size:17px;font-weight:600;color:var(--ink)}
+.cs-values .cs-value strong{color:var(--green);font-size:22px}
+.cs-map{grid-area:map;align-self:center;position:relative}
+.cs-atlas{border-radius:12px;background:var(--cs-water);position:relative;cursor:crosshair;outline-offset:2px}
+.cs-atlas svg{width:100%;height:auto;display:block;border-radius:inherit}
+.cs-atlas text{font:650 29px "PingFang SC","Microsoft YaHei",sans-serif;fill:#112722;stroke:#fffef4;stroke-width:7px;paint-order:stroke;stroke-linejoin:round}
+.cs-atlas .cs-lat{font:500 21px system-ui;stroke-width:6px;fill:#324d4f;opacity:.9}
+@media(pointer:fine){.cs-mark{cursor:pointer}}
+.cs-pin{stroke:white;stroke-width:4;fill:#1b3531}
+.cs-mark.current text{fill:#fff;stroke:#142d28;stroke-width:10px}
+.cs-mark.current .cs-pin{fill:#ffef87}
+.cs-cursor{fill:none;stroke:#142620;stroke-width:6}
+.cs-compass{position:absolute;right:12px;bottom:8px;color:var(--ink);padding:1px 6px;border-radius:6px;background:var(--surface);font-size:12px;font-weight:600;pointer-events:none}
+.cs-step{justify-content:center;gap:5px;margin-top:7px}
+.cs-step small{color:var(--muted);margin-right:6px;font-size:13px}
+.cs-step button{width:44px;background:var(--surface-raised)}
+.cs-notice{position:absolute;background:var(--surface);box-shadow:var(--shadow);border-radius:8px;font-size:13px;bottom:68px;left:10px;right:10px;padding:7px 10px;pointer-events:none}
+.cs-legend{grid-area:guide;gap:16px;font-size:13px;font-weight:500;color:var(--muted);line-height:1.45}
+.cs-ramp{display:flex;margin-bottom:17px;flex:1}
+.cs-ramp i{height:11px;flex:1;position:relative;box-shadow:inset 0 0 0 .5px #37423432}
+.cs-ramp i:first-child{border-radius:5px 0 0 5px}
+.cs-ramp i:last-child{border-radius:0 5px 5px 0}
+.cs-ramp b{font:500 12px/1.2 system-ui;position:absolute;left:0;transform:translateX(-50%);top:calc(100% + 3px)}
+.cs-grid{grid-area:year}
+.cs-grid h2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px;margin-bottom:3px}
+.cs-grid h2 small{font:400 13px system-ui;color:var(--muted)}
+.cs-calendar{width:100%;border-spacing:2px;table-layout:fixed;border-collapse:separate;text-align:center}
+.cs-calendar th{font-size:13px;font-weight:500;white-space:nowrap;color:var(--ink-muted)}
+.cs-calendar th:first-child{width:48px;text-align:left}
+.cs-calendar thead th[aria-current=true],.cs-calendar .cs-focus th{color:var(--accent);font-weight:750}
+.cs-calendar td{padding:0;position:relative}
+.cs-calendar tbody tr:nth-child(11)>*{border-top:4px solid var(--surface)}
+.cs-calendar .cs-current:after{content:"";display:block;position:absolute;inset:0;border-inline:2px solid #1028215e;pointer-events:none;border-radius:4px}
+.cs-calendar .cs-focus td:after{content:"";display:block;position:absolute;inset:0;border-block:2px solid #10282152;pointer-events:none;border-radius:4px}
+.cs-calendar button{border-radius:4px;position:relative;width:100%;min-height:clamp(26px,2.3vw,30px);padding:1px;gap:5px}
+.cs-calendar button[aria-pressed=true]{z-index:1;box-shadow:inset 0 0 0 2.5px #162c25,inset 0 0 0 4px #fffef5}
+.cs-calendar button:focus-visible{outline-color:var(--ink)}
+.cs-wet,.cs-hot{display:inline-block;height:11px;width:11px;vertical-align:middle}
+.cs-hot{background:#fca54d;border-radius:50%;box-shadow:0 0 0 1.5px #41291e,0 0 0 2.5px #fffefa}
+.cs-wet{background:#278bc0;transform:rotate(45deg) scale(.8);box-shadow:0 0 0 1.5px #072d50,0 0 0 3px #fffefa}
+.cs-summary{grid-area:note}
+.cs-peaks{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.cs-peaks button{display:grid;grid-template-columns:auto auto;gap:0 6px;justify-content:space-between;align-items:baseline;background:var(--surface-raised);padding:6px 12px;text-align:left}
+.cs-peaks button span{font-weight:500;font-size:13px}
+.cs-peaks button i{margin:0 7px 2px 1px}
+.cs-peaks button span:last-child{grid-column:1/-1;text-align:right;color:var(--ink-muted)}
+.cs-peaks b{font-size:18px;font-weight:650;text-align:right}
+.cs-peaks p{margin:0;padding-left:6px;color:var(--accent);font-size:15px;font-weight:600}
+.cs-location{justify-content:space-between;gap:6px;color:var(--ink-muted);font-size:13px;flex-wrap:wrap;margin-top:6px}
+.cs-summary a,.cs-windows a{gap:4px;min-height:34px;font-weight:600}
+.cs-help{font-size:14px;color:var(--ink-muted);margin:14px 0}
+.cs-help>p{margin:0}
+.cs-help summary{padding:11px 0;cursor:pointer;font-weight:600;color:var(--green)}
+.cs-help details>p,.cs-help ul,.cs-help table{width:min(100%,760px);margin:12px auto}
+.cs-help details{line-height:1.85}
+.cs-help table{border-collapse:collapse;color:var(--ink);text-align:right}
+.cs-help th,.cs-help td{padding:6px 10px;border-bottom:1px solid var(--line)}
+.cs-help tr[aria-current=true]{background:var(--surface-alt)}
+.cs-help ul{padding-left:20px}
+.cs-help li{padding:4px 0}
+.cs-loading{font-size:14px;margin-bottom:8px}
+.cs-loading button{color:var(--green);background:var(--surface-alt)}
+.cs-windows{border-top:1px solid var(--line);padding:22px 0 0}
+.cs-windows>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:10px 0 18px}
+.cs-windows button{font-size:17px;color:var(--green);padding-left:0;justify-content:flex-start;text-align:left}
+.cs-windows p{margin:0;line-height:1.8}
+@media (hover:hover){
+  .cs-story button:not([aria-pressed=true]):not(:disabled):hover,.cs-play:hover{background:var(--surface-alt)}
+  .cs-calendar button:hover{filter:brightness(.89);box-shadow:inset 0 0 0 2px #122a32}
+  .cs-mark:hover text{stroke-width:10}
+}
+@media(max-width:1030px){
+  .cs-story{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .cs-controls{gap:8px}
+  .cs-stage{padding:12px;gap:10px 16px}
+  .cs-values{gap:11px}
+  .cs-peaks button{padding:5px 8px}
+  .cs-peaks p{padding:0;font-size:14px}
+}
+@media(max-width:920px){
+  .cs-readout{gap:7px}
+  .cs-peaks button{display:flex;flex-direction:column;gap:1px;align-items:center}
+  .cs-values span{flex-direction:column;gap:1px;align-items:center}
+  .cs-values .cs-value strong{font-size:18px}
+  .cs-calendar{border-spacing:1px 2px}
+  .cs-calendar button{min-height:27px}
+  .cs-controls .cs-play{padding:4px 12px}
+  .cs-play span,.cs-fast span{display:none}
+  .cs-story .cs-switch button{min-width:65px;padding:4px 8px}
+}
+@media(max-width:799px){
+  .cs-story{max-width:620px;padding-top:10px}
+  .cs-story .cs-tabs{display:flex;grid-area:tabs;justify-content:center;gap:4px;background:var(--surface-raised);border:none}
+  .cs-story .cs-tabs button{flex:1;min-height:38px}
+  .cs-story .cs-tabs [aria-pressed=true]{background:var(--surface);box-shadow:0 1px 4px #22341618;color:var(--accent)}
+  .cs-stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"read" "tabs" "guide" "map" "note";gap:10px;padding:11px}
+  .cs-stage.cs-year{grid-template-areas:"read" "tabs" "guide" "year" "note"}
+  .cs-year .cs-map,.cs-stage:not(.cs-year) .cs-grid{display:none}
+  .cs-map{width:100%;max-width:420px;justify-self:center}
+  .cs-atlas text{font-size:32px}
+  .cs-months .cs-choice{display:flex}
+  .cs-months select{background:none;border:none;text-align:center;min-width:0}
+  .cs-months{justify-content:space-between;gap:0}
+  .cs-months>button{width:44px}
+  .cs-fast{display:none}
+  .cs-controls{margin-bottom:8px}
+  .cs-values{gap:clamp(12px,4vw,20px)}
+  .cs-values b{font-size:16px}
+  .cs-calendar button{min-height:30px}
+  .cs-location{justify-content:space-between}
+  .cs-readout select{min-width:0}
+  .cs-grid h2{font-size:16px}
+  .cs-peaks button{display:grid;grid-template-columns:auto auto;gap:0 3px}
+  .cs-windows>div{grid-template-columns:auto;gap:18px}
+  .cs-help summary{padding:10px 0}
+}
+@media(max-width:490px){
+  .cs-story{padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right))}
+  .cs-stage{border-radius:12px;padding:9px;gap:8px}
+  .cs-legend{gap:10px;font-size:12px}
+  .cs-ramp b{font-size:11px}
+  .cs-step{margin-top:4px}
+  .cs-readout select{max-width:100px}
+  .cs-values{gap:11px}
+  .cs-values strong,.cs-values .cs-value strong{font-size:16px;white-space:nowrap}
+  .cs-values span{font-size:12px}
+  .cs-peaks{grid-template-columns:1fr 1fr;gap:6px 8px}
+  .cs-peaks button{align-items:center;padding:5px 10px}
+  .cs-peaks b{font-size:16px}
+  .cs-peaks p{grid-column:1/-1;text-align:center;font-size:15px}
+  .cs-location{font-size:12px}
+  .cs-calendar th:first-child{width:42px}
+  .cs-calendar button{flex-direction:column;gap:4px;min-height:32px}
+  .cs-calendar .cs-hot,.cs-calendar .cs-wet{width:8px;height:8px}
+  .cs-help th,.cs-help td{padding:5px 4px;font-size:13px}
+  .cs-windows p{font-size:15px}
+}
+@media(max-width:390px){
+  .cs-controls{gap:5px}
+  .cs-controls .cs-switch button{flex-direction:column;min-width:46px;line-height:1.3;padding:4px 5px;gap:1px;font-size:13px}
+  .cs-controls .cs-play{padding:3px 11px;min-height:52px}
+  .cs-controls .cs-months>button{width:38px}
+  .cs-controls .cs-months select{padding-left:3px}
+  .cs-readout select{width:86px;padding-left:7px}
+  .cs-values{gap:6px}
+  .cs-values b{font-size:14px}
+  .cs-values strong,.cs-values .cs-value strong{font-size:14px}
+  .cs-story .cs-tabs button{font-size:14px}
+  .cs-peaks button{padding:5px;gap:0 2px}
+  .cs-peaks button span{font-size:12px}
+  .cs-location{font-size:12px;justify-content:center;gap:0 12px}
+  .cs-location a{min-height:38px}
+  .cs-atlas text{font-size:35px}
+  .cs-atlas .cs-lat{font-size:26px}
+}
+@media(max-height:520px) and (min-width:800px){
+  .cs-stage{grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+  .cs-story{max-width:940px}
+  .cs-calendar button{min-height:24px}
+}
+@media(forced-colors:active){
+  .cs-calendar button[aria-pressed=true],.cs-story .cs-switch button[aria-pressed=true],.cs-months button[aria-pressed=true]{outline:2px solid Highlight}
+  .cs-hot,.cs-wet{border:2px solid ButtonText}
+}

@@ -1,0 +1,119 @@
+{
+  "input": "https://download.geofabrik.de/asia/china/china-261130.osm.pbf",
+  "snapshot": "2026-11-30",
+  "md5": "e918c08b3f5520499b395dc8612cdd06",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "copyrightUrl": "https://www.openstreetmap.org/copyright",
+  "title": "从沱沱河与汉中到长江口的河道观察线",
+  "observations": {
+    "main": {
+      "relations": [
+        9392347,
+        9392346,
+        9075912,
+        9392345
+      ],
+      "connections": {
+        "1362560156": "canal",
+        "1362561332": "canal"
+      },
+      "stops": [
+        [
+          "tuotuo",
+          560169256
+        ],
+        [
+          "tongtian",
+          560169790
+        ],
+        [
+          "jinsha",
+          471345414
+        ],
+        [
+          "shigu",
+          288679857
+        ],
+        [
+          "panzhihua",
+          312455061
+        ],
+        [
+          "yibin",
+          347508839
+        ],
+        [
+          "chongqing",
+          347527722
+        ],
+        [
+          "wuxia",
+          347498394
+        ],
+        [
+          "yichang",
+          385121930
+        ],
+        [
+          "wuhan",
+          385053908
+        ],
+        [
+          "hukou",
+          299721439
+        ],
+        [
+          "nanjing",
+          1719570779
+        ],
+        [
+          "wusong",
+          299723882
+        ],
+        [
+          "estuary",
+          7054802548
+        ]
+      ]
+    },
+    "han": {
+      "relations": [
+        403702
+      ],
+      "connections": {
+        "965307424": "river",
+        "965307336": "river",
+        "965307335": "river",
+        "962487922": "river"
+      },
+      "stops": [
+        [
+          "hanzhong",
+          632561358
+        ],
+        [
+          "ankang",
+          8929907348
+        ],
+        [
+          "danjiangkou",
+          11332271737
+        ],
+        [
+          "xiangyang",
+          566903076
+        ],
+        [
+          "wuhan",
+          385053908
+        ]
+      ]
+    }
+  },
+  "processing": "按河道关系中的 main_stream 和空角色成员顺流追踪。大坝附近以快照中同节点相接的 2 段 canal 和 4 段 river 连通。沿线距离按简化前节点间球面弧长求和，分段以 0.0007 度容差简化，坐标保留五位小数。每个汇合点共用同一节点。河口取一条出海水道。",
+  "output": "reaches.geojson",
+  "sha256": "c7c38b665d4dc8180e06198ed834ffd281f6cfe1072c8452905bf3443ce47976",
+  "script": "scripts/build-yangtze-story.py"
+}

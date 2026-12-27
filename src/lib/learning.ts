@@ -1,35 +1,7 @@
-import {packedPath,unpackJson} from './packed-json.ts'
-import { useEffect, useState } from 'react'
 import bindings from '../data/feature-bindings.json' with {type:'json'}
 import type { ClimatePlace, ClimateSeries, Knowledge } from '../types'
 
-const cache = new Map<string, Promise<unknown>>()
-export function readLocalJson<T>(path: string): Promise<T> {
-  if(cache.has(path)){const recent=cache.get(path)!;cache.delete(path);cache.set(path,recent)}
-  if(!cache.has(path)){
-    const request:Promise<unknown>=fetch(`${import.meta.env.BASE_URL}${packedPath(path)}`).then(async response=>{
-      if(!response.ok)throw new Error('这份资料暂时未能加载，请重试。')
-      return packedPath(path).endsWith('.gz')?unpackJson(response):response.json()
-    }).catch(error=>{if(cache.get(path)===request)cache.delete(path);throw error})
-    cache.set(path,request)
-  }
-  const result=cache.get(path) as Promise<T>
-  while(cache.size>24)cache.delete(cache.keys().next().value!)
-  return result
-}
-export function useLocalJson<T>(path: string|null,initial?:T){
-  const [data,setData]=useState<T|null>(initial??null)
-  const [error,setError]=useState('')
-  const [attempt,setAttempt]=useState(0)
-  useEffect(()=>{
-    let active=true
-    if(initial){setData(initial);return}
-    setData(null);setError('')
-    if(path)readLocalJson<T>(path).then(v=>{if(active)setData(v)}).catch(e=>{if(active)setError(e.message)})
-    return()=>{active=false}
-  },[path,attempt,initial])
-  return {data,error,retry:()=>{if(path)cache.delete(path);setAttempt(v=>v+1)}}
-}
+export {readLocalJson,useLocalJson} from './local-json.ts'
 export interface Grid { width:number; height:number; west:number; north:number; resolutionDegrees:number; nodata?:number; data:number[] }
 export function gridIndex(grid:Pick<Grid,'width'|'height'|'west'|'north'|'resolutionDegrees'>,coordinates:[number,number]):number|null {
   const [lng,lat]=coordinates
@@ -53,7 +25,18 @@ export function nearestClimate(series:ClimateSeries|null,coordinates:[number,num
   }
   return nearest
 }
-export function climateForCard(series:ClimateSeries|null,card:Pick<Knowledge,'id'|'coordinates'>):ClimatePlace|null {
+export function monthlyUnavailable(series:ClimateSeries|null,card:Pick<Knowledge,'id'|'cityId'>){
+  return series?.unavailablePointIds?.includes(card.cityId??card.id)??false
+}
+export function climateForCard(series:ClimateSeries|null,card:Pick<Knowledge,'id'|'coordinates'|'cityId'>):ClimatePlace|null {
+  if(monthlyUnavailable(series,card))return null
+  // One climate point may be located a few streets from the city's map
+  // label. Only the reviewed source ID establishes that it is the same city.
+  const city=card.cityId??(card.id.startsWith('city-ne-')?card.id:undefined)
+  if(city){
+    const match=series?.places.find(p=>p.sourceCityId===city)
+    if(match)return match
+  }
   const direct=series?.places.find(place=>(place.referenceCardId===card.id||place.id===card.id)&&place.coordinates.every((coordinate,index)=>coordinate===card.coordinates[index]))
   return direct||nearestClimate(series,card.coordinates)
 }

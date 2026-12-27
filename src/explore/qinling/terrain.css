@@ -1,0 +1,73 @@
+.mountain-figure{width:100%}
+.model-tools{margin:0 0 12px}
+.mountain-art{position:relative;margin-inline:0;background:linear-gradient(180deg,var(--ql-wash),var(--ql-tint));border-radius:15px;isolation:isolate}
+.mountain-plane{position:relative;width:100%;aspect-ratio:2/1;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:pan-y;overflow:hidden}
+.mountain-plane canvas,.mountain-lines{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.mountain-plane canvas{filter:drop-shadow(0 5px 8px #132f1e2d)}
+:root[data-theme=dark] .mountain-plane canvas{filter:saturate(.81) brightness(.91)}
+.mountain-lines path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mountain-caption{position:absolute;bottom:9px;left:13px;right:13px;display:flex;justify-content:space-between;align-items:center;color:var(--ink-muted);font-size:12px;pointer-events:none}
+.mountain-north{display:inline-flex;gap:3px;align-items:center;padding:1px 4px;background:var(--ql-tint);border-radius:5px}
+.mountain-caption>span:last-child{background:var(--ql-tint);border-radius:5px;padding:2px 6px}
+.mountain-label,.mountain-pin{position:absolute;pointer-events:none;white-space:nowrap;line-height:1.35;transform:translate(-50%, -50%);font-size:15px}
+.mountain-label{font-weight:600;background:#fffbeb;color:#20382b;box-shadow:0 2px 8px #1e281e38;border-radius:5px;padding:2px 6px;transform:translate(-50%,calc(-100% - 10px))}
+.mountain-label:before{content:"";position:absolute;left:50%;top:calc(100% + 10px);background:#224636;border:2px solid #fff9ea;border-radius:50%;width:8px;height:8px;transform:translate(-50%,-50%)}
+.mountain-label.ridge{background:#f8ffae;font-size:13px;transform:translate(-50%,calc(-100% - 15px))}
+.mountain-label.ridge:before{display:none}
+.mountain-pin{background:#b4441f;border:2px solid #fff9e3;box-shadow:0 0 0 6px #f76d3540,0 1px 5px #411d08a9;border-radius:50%;width:14px;height:14px}
+.relief-wait{position:absolute;inset:0;display:grid;place-content:center;font-size:14px;color:var(--ink-muted)}
+.profile-stage{margin:16px 0 0}
+.profile-caption{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;color:var(--ink-muted);font-size:14px}
+.profile-caption span:first-child{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:570}
+.profile-caption b{color:var(--ink);font-size:16px}
+.profile-drawing{position:relative;margin-top:29px;margin-bottom:31px;height:clamp(75px,11vh,132px);font-size:12px;color:var(--ink-muted)}
+.profile-grid{position:absolute;left:0;right:0;border-bottom:1px dashed var(--ql-rail)}
+.profile-grid span{position:absolute;right:calc(100% + 6px);white-space:nowrap;transform:translateY(-50%)}
+.profile-drawing svg{width:100%;height:100%;position:absolute;inset:0;stroke-linejoin:round;pointer-events:none}
+.profile-x,.profile-y{position:absolute;top:calc(100% + 4px);white-space:nowrap;transform:translateX(-50%)}
+.profile-y{top:auto;right:calc(100% + 1px);bottom:calc(100% + 7px);transform:none}
+.profile-point,.profile-ridge{position:absolute;inset-block:0;border-left:1.5px solid var(--ql-ochre);pointer-events:none}
+.profile-ridge{border-left:1.5px dashed var(--green)}
+.profile-ridge b{position:absolute;bottom:calc(100% + 4px);left:0;transform:translateX(-50%);color:var(--green);white-space:nowrap}
+.profile-point i{position:absolute;left:-1px;width:11px;height:11px;background:var(--ql-ochre);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--ql-ochre);transform:translate(-50%,50%);border-radius:50%}
+.profile-drawing:focus-within{outline:2px solid var(--green);outline-offset:5px}
+.qinling-story .profile-drawing input[type=range]{position:absolute;left:-12px;top:0;opacity:0;cursor:ew-resize;width:calc(100% + 24px);height:100%;appearance:none;-webkit-appearance:none;touch-action:pan-y}
+.profile-drawing input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:30px}
+.profile-drawing input::-moz-range-thumb{width:24px;height:30px;border:0}
+.profile-places,.guess-result{display:flex;justify-content:center;align-items:center;gap:5px 10px;flex-wrap:wrap;margin-top:10px;min-height:39px}
+.profile-places button{font-size:13px;min-height:36px;padding:7px 15px;border:1px solid var(--line);background:var(--surface)}
+.profile-places button[aria-pressed=true]{color:var(--on-accent);border-color:var(--accent);background:var(--accent)}
+.guess-result{background:var(--ql-wash);padding:9px 10px;color:var(--ink-muted);font-size:13px;border-radius:8px}
+.guess-result span{display:flex;align-items:center;gap:5px}
+.guess-result i{width:8px;height:8px;border-radius:50%;background:var(--ql-ochre)}
+.guess-result span:nth-child(2) i{background:#dfe681;border:1px solid #4f614a}
+.guess-result strong{color:var(--ink)}
+@media(min-width:940px) and (min-height:630px) and (max-height:745px){
+  .profile-stage{margin-top:14px}
+  .profile-drawing{height:66px;margin-top:25px;margin-bottom:24px}
+  .profile-places,.guess-result{margin-top:5px}
+  .model-tools{margin-bottom:8px}
+}
+@media(max-width:560px),(max-height:529px){
+  .mountain-label{font-size:12px;padding:2px 5px}
+  .mountain-label.ridge{font-size:11px}
+  .mountain-caption{font-size:10px;left:5px;right:4px;bottom:4px}
+  .mountain-caption>span:last-child{padding:1px 4px}
+  .mountain-lines path{stroke-width:1.7}
+  .mountain-lines path:nth-last-of-type(2){stroke-width:3.5}
+  .mountain-label:before{width:6px;height:6px}
+  .mountain-pin{width:11px;height:11px;box-shadow:0 0 0 3px #f76d3540,0 1px 4px #411d08a9}
+  .profile-caption{font-size:12px}
+  .profile-caption b{font-size:14px}
+  .profile-drawing{font-size:11px}
+  .profile-places,.guess-result{justify-content:space-evenly;gap:5px}
+  .profile-places button{min-height:39px;font-size:12px;padding:7px 11px}
+  .guess-result{font-size:12px}
+}
+@media(max-width:355px){
+  .profile-places button{padding-inline:8px}
+  .profile-caption{font-size:11px}
+  .profile-caption b{font-size:12px}
+  .profile-caption span:first-child{gap:3px}
+  .profile-drawing{font-size:10px}
+}

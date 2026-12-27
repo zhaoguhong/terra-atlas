@@ -1,0 +1,241 @@
+{
+  "title": "哪些月份，尼亚美的降水比马瑙斯多？",
+  "lead": "点选月份或拖动滑块，比较三地的雨量、上空的水汽和空气的升降。",
+  "sources": [
+    {
+      "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+      "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+      "inputVersion": "V3，2026 年 1 月修订，文件 61012816，1991_2020/ensemble_mean_0p5.nc",
+      "license": "CC BY 4.0",
+      "processing": "按城市定位点选取所在的半度格，读取各月降水量和气温集合均值。十二个月降水相加得年降水量，月平均气温等权平均。",
+      "accessedAt": "2026-12-26",
+      "licenseUrl": "https://www.gloh2o.org/koppen/",
+      "credit": "Beck, H. E. et al. (2023). High-resolution (1 km) Köppen-Geiger maps for 1901–2099 based on constrained CMIP6 projections. Scientific Data 10, 724.",
+      "doi": "https://doi.org/10.1038/s41597-023-02549-6",
+      "inputUrl": "https://ndownloader.figshare.com/files/61012816"
+    },
+    {
+      "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+      "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+      "inputVersion": "NCEP/NCAR Reanalysis 1，1991—2020 年逐月气候平均值，2.5° 格点",
+      "license": "NOAA PSL 公开数据，依资料页注明数据提供方。",
+      "licenseUrl": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+      "credit": "NCEP Reanalysis data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at https://psl.noaa.gov",
+      "inputUrls": [
+        "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface/pr_wtr.eatm.mon.ltm.1991-2020.nc",
+        "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/pressure/omega.mon.ltm.1991-2020.nc"
+      ],
+      "accessedAt": "2026-12-26",
+      "processing": "按经纬度取最靠近城市定位点的格点。pr_wtr 为整层可降水量，千克每平方米数值等于毫米水深。omega 取 500 百帕等压面，保留原符号和帕每秒单位。"
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万聚落定位点",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "inputVersion": "Natural Earth 5.1.2，Populated Places 1:10m",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "accessedAt": "2026-12-26",
+      "processing": "按要素 ID 核对三座城市的定位点，以同一个点分别选取两套资料的对应格点。"
+    }
+  ],
+  "method": [
+    "色标上的数字是每档的下限。例如降水图中的 10+ 表示至少 10 毫米、不到 50 毫米。每个城市右边列出所选月份的数值，降水和水汽量都保留到小数点后一位。",
+    "三地都取 1991—2020 年的多年平均值。一个月的雨量是整月累积的水深。水汽量则把地面到大气上层的水汽全部凝成水，再看它能铺多深。这里取这份存量的月平均。风和蒸发能不断补充水汽，所以一个月下的雨可以超过上空常有的水汽量。",
+    "箭头表示 500 百帕高度上空气的月平均运动方向。跟着空气走，向上时气压通常减小，记作负值，向下时气压通常增大，记作正值。单位是帕每秒。这里用的是再分析资料，研究人员把观测和天气模型结合起来，重建过去的大气状况。",
+    "降水用城市所在的 0.5° 格，水汽和升降用附近的 2.5° 再分析格点。尼亚美的大气格点偏南约 120 千米，尤其要留意两套资料的空间差别。格点值反映周围区域的气候，无法还原某次雷雨。"
+  ],
+  "processing": "按 Natural Earth 城市定位点选取 Beck V3 1991—2020 年半度格月降水量、气温和同期 NCEP/NCAR 2.5° 再分析格点月平均整层水汽量、500 百帕垂直速度。保留两套取样位置，不做空间插值。月降水先相加再取整，水汽和垂直速度以原单位保留四位和六位小数。",
+  "inputs": {
+    "public/data/auxiliary-cities.geojson": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+    "data/raw/learning/climate_data_0p5.zip": "40e957d5085bb21ffdb3cbcda1f0fca4c75e2981a6a98ae48ea9fefc72e31c71",
+    "data/raw/sahara-amazon/pr_wtr.eatm.mon.ltm.1991-2020.nc": "f4d444d3bda8f4c0ff2a841540eed4699a1ec8c83a6fc38a674234777b8ab36b",
+    "data/raw/sahara-amazon/omega.mon.ltm.1991-2020.nc": "589529516315f107b98852f465b693701c4481cc125a09309aa1aa746a01a595",
+    "scripts/build-sahara-amazon.py": "688b994aea83fcedffe7ccb083e13715fb3cc9ba14b4d58c86a76bfaf6b459ad"
+  },
+  "sites": [
+    {
+      "id": "in-salah",
+      "cityId": "city-ne-1159149031",
+      "name": "因萨拉赫",
+      "center": [
+        2.46661,
+        27.21664
+      ],
+      "climatePoint": [
+        2.25,
+        27.25
+      ],
+      "airPoint": [
+        2.5,
+        27.5
+      ],
+      "annualTemperature": 26.28,
+      "annualRain": 16.1,
+      "rain": [
+        2.9375,
+        2.6875,
+        1.625,
+        2.0,
+        0.6875,
+        0.125,
+        0.0625,
+        0.4375,
+        0.6875,
+        1.5625,
+        1.1875,
+        2.125
+      ],
+      "water": [
+        8.1529,
+        8.6239,
+        9.4856,
+        11.1138,
+        13.1762,
+        14.4632,
+        14.3195,
+        16.5829,
+        17.511,
+        15.5573,
+        11.6886,
+        9.5349
+      ],
+      "omega": [
+        0.047576,
+        0.049189,
+        0.034885,
+        0.019589,
+        0.008794,
+        0.017403,
+        0.041124,
+        0.03973,
+        0.02969,
+        0.01794,
+        0.017303,
+        0.039562
+      ]
+    },
+    {
+      "id": "niamey",
+      "cityId": "city-ne-1159150605",
+      "name": "尼亚美",
+      "center": [
+        2.11471,
+        13.51865
+      ],
+      "climatePoint": [
+        2.25,
+        13.75
+      ],
+      "airPoint": [
+        2.5,
+        12.5
+      ],
+      "annualTemperature": 29.55,
+      "annualRain": 435.6,
+      "rain": [
+        0.0,
+        0.0,
+        0.75,
+        4.0625,
+        21.25,
+        61.625,
+        114.125,
+        157.5625,
+        67.1875,
+        9.0,
+        0.0,
+        0.0
+      ],
+      "water": [
+        13.8481,
+        14.6772,
+        18.9369,
+        29.8791,
+        36.9557,
+        39.1639,
+        43.7059,
+        46.301,
+        42.0297,
+        34.8251,
+        23.2945,
+        15.9617
+      ],
+      "omega": [
+        0.021082,
+        0.023088,
+        0.0183,
+        0.015486,
+        0.01723,
+        0.011968,
+        -0.016947,
+        -0.051674,
+        -0.03816,
+        -0.008389,
+        0.021367,
+        0.023492
+      ]
+    },
+    {
+      "id": "manaus",
+      "cityId": "city-ne-1159151005",
+      "name": "马瑙斯",
+      "center": [
+        -60.00196,
+        -3.09809
+      ],
+      "climatePoint": [
+        -60.25,
+        -3.25
+      ],
+      "airPoint": [
+        -60,
+        -2.5
+      ],
+      "annualTemperature": 27.15,
+      "annualRain": 2338.9,
+      "rain": [
+        292.625,
+        290.625,
+        321.5625,
+        303.5625,
+        240.5,
+        125.875,
+        85.375,
+        66.625,
+        87.25,
+        130.8125,
+        159.3125,
+        234.75
+      ],
+      "water": [
+        51.0434,
+        51.7426,
+        51.9688,
+        52.7398,
+        52.1066,
+        47.461,
+        44.0116,
+        42.3254,
+        42.9245,
+        45.5123,
+        48.9501,
+        50.5948
+      ],
+      "omega": [
+        -0.056981,
+        -0.065124,
+        -0.064224,
+        -0.068083,
+        -0.06944,
+        -0.053472,
+        -0.035351,
+        -0.03278,
+        -0.042759,
+        -0.051336,
+        -0.059075,
+        -0.062399
+      ]
+    }
+  ],
+  "profilesSha256": "3281ba1edbd81ece5468beb60c3831fd1de73b1a1d7c57e46c429950f820f0f1"
+}

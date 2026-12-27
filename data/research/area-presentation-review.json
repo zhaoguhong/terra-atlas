@@ -1,7 +1,7 @@
 {
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-20",
   "policy": "按对象的地理含义优先显示已核验区域，河流显示河道线，山峰和地点案例显示点；缺少范围一致的数据时保留点，不使用父区域或行政区替代。",
-  "changedCards": 62,
+  "changedCards": 107,
   "decisions": [
     {
       "cardId": "himalayas",
@@ -829,10 +829,12 @@
     {
       "cardId": "bering-strait",
       "name": "白令海峡：连接两洋与两洲",
-      "decision": "point",
-      "featureIds": [],
-      "changed": false,
-      "reason": "本卡使用海域或通道内的定位点；没有绘制未经核对的海洋分界、海峡范围或运河线，点位也不代表完整航线。"
+      "decision": "area",
+      "featureIds": [
+        "region-marine-seavox-24122"
+      ],
+      "changed": true,
+      "reason": "英国海洋数据中心 SeaVoX v19 的白令海峡分区包括两端较宽的水域。海岸经过概化，色面仅供辨认位置，不表示国界或航道。"
     },
     {
       "cardId": "suez-canal",
@@ -2333,6 +2335,370 @@
       ],
       "changed": true,
       "reason": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。"
+    },
+    {
+      "cardId": "han-river",
+      "name": "汉江",
+      "decision": "line",
+      "featureIds": [
+        "river-han-270"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化河线从汉中盆地西部延至武汉，分为四段。高亮只表示中国汉江的河道走向。"
+    },
+    {
+      "cardId": "wei-river",
+      "name": "渭河",
+      "decision": "line",
+      "featureIds": [
+        "river-wei"
+      ],
+      "changed": true,
+      "reason": "Natural Earth 概化河线表示甘肃至陕西潼关附近的渭河干流。入黄口两条河线之间有小间隙，不能据此确定汇流点的精确位置。"
+    },
+    {
+      "cardId": "miyun-reservoir",
+      "name": "密云水库",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "GeoNames 2035741 水库定位点。本站的 Natural Earth 湖泊数据未提供对应库区水面。"
+    },
+    {
+      "cardId": "guanting-reservoir",
+      "name": "官厅水库",
+      "featureIds": [
+        "lake-1159125653"
+      ],
+      "decision": "area",
+      "changed": true,
+      "reason": "Natural Earth 概化水库水面，库岸随水位变化。"
+    },
+    {
+      "cardId": "danjiangkou-reservoir",
+      "name": "丹江口水库",
+      "featureIds": [
+        "lake-1159125505"
+      ],
+      "decision": "area",
+      "changed": true,
+      "reason": "Natural Earth 概化水库水面。图中没有画引水线路。"
+    },
+    {
+      "cardId": "port-aux-basques",
+      "name": "巴斯克港",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "lorient",
+      "name": "洛里昂",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "japan-trench",
+      "name": "日本海沟",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "只标出 NOAA ETOPO 2022 的一个沟底格网中心。取岩手山所在的纬度带，在东经 142° 至 146° 间选最低格。点位不代表海沟范围或完整轴线。"
+    },
+    {
+      "cardId": "iwate-volcano",
+      "name": "岩手山",
+      "featureIds": [
+        "peak-1159105549"
+      ],
+      "decision": "point",
+      "changed": true,
+      "reason": "地图沿用 Natural Earth 山峰点 peak-1159105549。文中测距采用日本气象厅的火山代表点，两点相距约 1.3 千米。峰点不表示山体范围。"
+    },
+    {
+      "cardId": "tohoku-2011",
+      "name": "2011 年日本东北地震震中",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "日本气象厅给出的震中坐标为北纬 38°06.21′、东经 142°51.66′，转为十进制度。点位表示初始破裂处的地表投影，不表示断层破裂范围。"
+    },
+    {
+      "cardId": "sydney",
+      "name": "悉尼",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "darwin",
+      "name": "达尔文",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "perth",
+      "name": "珀斯",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "melbourne",
+      "name": "墨尔本",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "juba",
+      "name": "朱巴",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "khartoum",
+      "name": "喀土穆",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "atbara",
+      "name": "阿特巴拉",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "aswan",
+      "name": "阿斯旺",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "iquique",
+      "name": "伊基克",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "alto-patache",
+      "name": "阿尔托帕塔切高地",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取 Albornoz 等（2023）第 2.1 节的研究地参考点，南纬 20°49′、西经 70°09′。只标高地概位，不代表具体网架位置或雾绿洲边界。"
+    },
+    {
+      "cardId": "antofagasta",
+      "name": "安托法加斯塔",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "calama",
+      "name": "卡拉马",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "san-francisco-gauge",
+      "name": "旧金山验潮站",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "采用 NOAA CO-OPS 9414290 站的官方定位点，仅标验潮站位置。"
+    },
+    {
+      "cardId": "boston-gauge",
+      "name": "波士顿验潮站",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "采用 NOAA CO-OPS 8443970 站的官方定位点，仅标验潮站位置。"
+    },
+    {
+      "cardId": "juneau-gauge",
+      "name": "朱诺验潮站",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "采用 NOAA CO-OPS 9452210 站的官方定位点，仅标验潮站位置。"
+    },
+    {
+      "cardId": "grand-isle-gauge",
+      "name": "格兰德岛验潮站",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "采用 NOAA CO-OPS 8761724 站的官方定位点，仅标验潮站位置。"
+    },
+    {
+      "cardId": "mohe",
+      "name": "漠河",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取 NOAA NCEI 站点名录中漠河站的参考坐标。只作气候取样定位，不描绘行政范围或站址变化。"
+    },
+    {
+      "cardId": "harbin",
+      "name": "哈尔滨",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "wuhan",
+      "name": "武汉",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "guangzhou",
+      "name": "广州",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "sanya",
+      "name": "三亚",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "in-salah",
+      "name": "因萨拉赫",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "niamey",
+      "name": "尼亚美",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "manaus",
+      "name": "马瑙斯",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "hokitika",
+      "name": "霍基蒂卡",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "christchurch",
+      "name": "克赖斯特彻奇",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "aoraki",
+      "name": "库克山",
+      "featureIds": [
+        "peak-1159107729"
+      ],
+      "decision": "point",
+      "changed": true,
+      "reason": "标示 Natural Earth 峰点 peak-1159107729。峰高取奥塔哥大学验证的新值。库克山气象站另在山谷里。"
+    },
+    {
+      "cardId": "tekapo-ews",
+      "name": "特卡波湖气象站",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取新西兰地球科学研究院工作簿中 24945 号测站坐标，南纬 44.00173°、东经 170.44319°。定位点表示测站，未绑定特卡波湖水面。"
+    },
+    {
+      "cardId": "chengdu",
+      "name": "成都",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
+    },
+    {
+      "cardId": "kangding",
+      "name": "康定",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取本站川藏示例中的康定参考点。只标示地形取样位置，不绘制城镇边界。"
+    },
+    {
+      "cardId": "litang",
+      "name": "理塘",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取本站川藏示例中的理塘参考点。只标示地形取样位置，不绘制城镇边界。"
+    },
+    {
+      "cardId": "zhubalong",
+      "name": "竹巴龙",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取本站川藏示例中的竹巴龙参考点。坐标据金沙江上段调查的第 12 号站位换算，标示河漫滩江段附近。"
+    },
+    {
+      "cardId": "bomi",
+      "name": "波密",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "取本站川藏示例中的波密参考点。只标示地形取样位置，不绘制城镇边界。"
+    },
+    {
+      "cardId": "lhasa",
+      "name": "拉萨",
+      "featureIds": [],
+      "decision": "point",
+      "changed": true,
+      "reason": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。"
     }
   ],
   "rejectedCandidates": [

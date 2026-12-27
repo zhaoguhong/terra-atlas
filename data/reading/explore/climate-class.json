@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "title": "Beck 等（2023）· 分类判据、集合众数和格网汇总方法",
+      "url": "https://www.nature.com/articles/s41597-023-02549-6",
+      "license": "CC BY 4.0",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "V3 季节判据与分类实现",
+      "url": "https://github.com/hylken/Koppen-Geiger_maps/blob/V3/tools.py",
+      "inputVersion": "V3",
+      "processing": "核对季节比例、等号和干季重叠时的取舍，按判据独立编写。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "1991–2020 年格网资料 · CC BY 4.0",
+      "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "inputVersion": "V3, January 2026 correction; file 61012816",
+      "accessedAt": "2026-12-26"
+    }
+  ],
+  "processing": "按 Beck 等（2023）V3 比较本站 0.5° 地图类别与集合月均值的独立试算。原始分类来自官方格网，月均值见 data/learning-climate.json。允许等量平移逐月温度、按固定比例调整各月降水以演示阈值。情景不修改原图，不推断气候演变。"
+}

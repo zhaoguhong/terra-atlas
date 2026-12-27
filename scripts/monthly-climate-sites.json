@@ -84,6 +84,20 @@
     "Dfd": "city-ne-1159132375",
     "EF": "city-ne-1159146107"
   },
+  "fieldCities": {
+    "port-aux-basques": "city-ne-1159143969",
+    "lorient": "city-ne-1159141935",
+    "juba": "city-ne-1159149449",
+    "atbara": "city-ne-1159147975",
+    "aswan": "city-ne-1159149859",
+    "iquique": "city-ne-1159150927",
+    "antofagasta": "city-ne-1159150929",
+    "calama": "city-ne-1159148551",
+    "sanya": "city-ne-1159146975",
+    "in-salah": "city-ne-1159149031",
+    "manaus": "city-ne-1159151005"
+  },
+  "incompleteCardIds": ["darwin", "grand-isle-gauge"],
   "referenceCardIds": [
     "himalayas",
     "tian-shan",
@@ -230,6 +244,15 @@
     "victoria",
     "tanganyika",
     "caspian",
-    "dead-sea"
+    "dead-sea",
+    "mohe",
+    "iwate-volcano",
+    "alto-patache",
+    "miyun-reservoir",
+    "guanting-reservoir",
+    "danjiangkou-reservoir",
+    "san-francisco-gauge",
+    "boston-gauge",
+    "juneau-gauge"
   ]
 }

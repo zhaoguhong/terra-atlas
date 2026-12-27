@@ -28,6 +28,7 @@ export default function AtlasInfo({article,modal,onReadClimate,onLegend,onNote}:
       <p>每个主题都有简要地图介绍和独立图文阅读。照片注明拍摄地点与许可，原创示意图用于讲解过程，不表示实测地形。阅读位置、专题收藏可随探索记录导出。</p>
       <h3>自然地理与气候</h3>
       <ul><li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>：公共领域。国家与陆地1:5000 万，自然区域、河湖和山峰1:1000 万；自然区域多为制图标注范围。省级范围采用1:1000 万参考数据。</li>
+        <li>白令海峡水域分区取自英国海洋数据中心（2023）<a href="https://doi.org/10.14284/590" target="_blank" rel="noopener noreferrer">SeaVoX v19</a>。本站提取了该海峡并简化海岸。<a href={import.meta.env.BASE_URL+'data/strait-reference-sources.json'} target="_blank" rel="noopener noreferrer">来源与修改说明</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
         <li>十四座8000米主峰名录参考UIAA，定位采用有版本记录的Wikidata坐标（CC0）。山峰点不代表山体范围，地图高程采样不用于峰顶排名。</li>
         <li>全球地形底图为土地覆盖配色与阴影，原生瓦片到4级；珠峰与富士山区域另提供Mapzen/Tilezen局部高程阴影，主要来自USGS SRTM/GMTED及NOAA ETOPO1。高程点查按真实像元读取，不代表山峰正式海拔或全球高精度地形。</li>
         <li><a href="https://www.gloh2o.org/koppen/" target="_blank" rel="noopener noreferrer">Beck V3</a>：CC BY 4.0。分类和月资料使用1991–2020、0.5°，赤道附近约55公里；月表为长期格网估计，不是站点实测或实时天气。</li></ul><h3>辅助图层资料</h3>

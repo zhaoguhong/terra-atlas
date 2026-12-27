@@ -1,6 +1,6 @@
 # 第三方声明 · Terra Atlas
 
-本记录按本项目已安装版本的原始许可文件核对，核对日期：2026-10-09。下面保留运行时直接依赖及其安装依赖树的完整许可／版权声明；其中部分辅助包可能不进入浏览器产物。本文档随静态站点以 `third-party-notices.txt` 提供。
+运行时依赖及其安装依赖树的许可和版权声明按本项目安装版本核对，核对日期为 2026-10-09。部分辅助包可能不进入浏览器产物。地理数据与影像的补充说明更新于 2026-12-26。本文档随静态站点以 `third-party-notices.txt` 提供。
 
 ## 地图数据
 
@@ -23,6 +23,12 @@
 陆地和国家轮廓采用 1:5000 万矢量，其他自然地理图层采用 1:1000 万矢量。自然区域通常是制图标注的概化参考范围，山脉多边形不是精确的地貌边界。源文件固定版本、下载地址、SHA-256 与中文译名／概化处理见 `public/data/sources.json`。里海湖面从 Natural Earth 50m 原始陆地的真实内环提取。
 
 地形来自 [Natural Earth I 50m shaded relief](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/)，处理为 EPSG:3857、原生 0–4 级共 341 张本地 JPG 瓦片。它采用土地覆盖配色与地形阴影，不是精确高程色标。来源及原始 TIF 校验值见 `public/terrain/source.json`。
+
+《中国近海》的量岸线实验从 Natural Earth Land 5.1.1 的 1∶1000 万陆地面截取四段大陆海岸，用 PROJ 的测地线计算比较步长。
+
+### 白令海峡
+
+白令海峡水域参考面来自英国海洋数据中心（British Oceanographic Data Centre，2023）的 [SeaVoX v19](https://doi.org/10.14284/590)，由 Marine Regions 分发，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本站提取 MRGID 24122，简化海岸并将坐标保留至五位小数。定位点取华盛顿大学 RUSALCA 2010 航次报告中的 A2-09 站。原始记录和修改说明见 `data/strait-reference-sources.json`。
 
 ### NASA MODIS 逐月积雪
 
@@ -58,9 +64,9 @@ HydroATLAS 是汇编数据库，新增的环境属性各有其原许可（CC BY 
 
 ### 新增学习资料
 
-人口来自欧盟委员会联合研究中心 **GHS-POP R2023A、2020、30角秒**，引用 Schiavina, M., Freire, S., MacManus, K. (2023), GHS-POP R2023A, JRC，DOI [10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE](https://doi.org/10.2905/2ff68a52-5b5b-4a22-8f40-c41da8332cfe)。许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，按真实人口求和聚合至0.5°；密度除以完整格网面积，透明处是缺失或零值。处理及输入输出哈希见 `data/learning-data-sources.json` 和 `population/source.json`。
+人口来自欧盟委员会联合研究中心 **GHS-POP R2023A、2020、30角秒**，引用 Schiavina, M., Freire, S., MacManus, K. (2023), GHS-POP R2023A, JRC，DOI [10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE](https://doi.org/10.2905/2ff68a52-5b5b-4a22-8f40-c41da8332cfe)。许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，人口图层把人口估计值求和聚合至 0.5°。密度按完整格网面积计算，透明处为缺失或零值。处理及输入输出哈希见 `data/learning-data-sources.json` 和 `population/source.json`。
 
-语言参考点来自 **Glottolog 5.3**：Hammarström, Harald & Forkel, Robert & Haspelmath, Martin & Bank, Sebastian. [Glottolog](https://glottolog.org/meta/downloads)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。仅选 language 层级，包含濒危及已消亡语言；中文标签为有限译名，其余保留原名；点位不代表语言人数或连续使用范围。
+语言参考点来自 **Glottolog 5.3**：Hammarström, Harald & Forkel, Robert & Haspelmath, Martin & Bank, Sebastian. [Glottolog](https://glottolog.org/meta/downloads)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。仅选 language 层级，包含濒危及已消亡语言；中文标签为有限译名，其余保留原名；点位不代表语言人数或连续使用范围。 点数据文件为 `data/learning-languages.geojson.gz`。
 
 月气温与降水来自上述 **Beck等（2023）V3、1991–2020、0.5°** 归档，采用2026年1月修正版本。图表按城市坐标所在网格取样，沿海缺失位置采用明确注明的邻近陆地网格；是格网长期估计，不是气象站实测。引用和许可同上述气候数据。
 
@@ -68,7 +74,7 @@ HydroATLAS 是汇编数据库，新增的环境属性各有其原许可（CC BY 
 
 ### 局部数字高程
 
-珠峰与富士山区域使用 [Mapzen/Tilezen terrain tiles](https://github.com/tilezen/joerd) 的真实Terrarium高程瓦片，源数据包括 **USGS SRTM、GMTED2010与NOAA ETOPO1**（政府公共领域资料）。参考 [Mapzen terrain tiles归属要求](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。没有加入合成地形。主来源SRTM约2000年、名义约90米；瓦片像元间距约62–68米，不等于源数据精度。站点只提供两个局部范围，不覆盖全球；像元采样不是正式山峰海拔或现场测量。原始对象版本、源图像头部、ETag、下载地址与逐文件SHA-256见 `elevation/source.json`。
+珠峰与富士山区域使用 [Mapzen/Tilezen terrain tiles](https://github.com/tilezen/joerd) 的真实Terrarium高程瓦片，源数据包括 **USGS SRTM、GMTED2010与NOAA ETOPO1**（政府公共领域资料）。参考 [Mapzen terrain tiles归属要求](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。没有加入合成地形。主来源SRTM约2000年、名义约90米；瓦片像元间距约62–68米，不等于源数据精度。这两处的本地高程点查仅覆盖局部范围。读数为像元采样值。原始对象版本、源图像头部、ETag、下载地址与逐文件SHA-256见 `elevation/source.json`。
 
 「走路线」的自选地形剖面直接读取 [Mapzen / Tilezen Terrarium 高程瓦片](https://registry.opendata.aws/terrain-tiles/)并从近邻像元取样。瓦片汇集多种来源，各区域的资料和许可见[来源清单](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。
 
@@ -1362,7 +1368,7 @@ THIS SOFTWARE.
 
 ## Glottography language areas
 
-Language-area geometries are derived from Glottography v2.0, archived at https://doi.org/10.5281/zenodo.18613195, commit 20102238acf12a2b82bd4d752356687ee2acfd6d. Licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Original source: Asher, R. E. & Christopher J. Moseley (eds.) (2007), Atlas of the World’s Languages, 2nd edn., Routledge. Digital dataset: The Glottography Consortium (2026). Only contemporary, language-level areas are used. Terra Atlas simplifies geometry for regional viewing and connects language names/families to Glottolog 5.3. Processing, input hashes and verification records are documented in /data/language-area-sources.json.
+Language-area geometries are derived from Glottography v2.0, archived at https://doi.org/10.5281/zenodo.18613195, commit 20102238acf12a2b82bd4d752356687ee2acfd6d. Licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Original source: Asher, R. E. & Christopher J. Moseley (eds.) (2007), Atlas of the World’s Languages, 2nd edn., Routledge. Digital dataset: The Glottography Consortium (2026). Only contemporary, language-level areas are used. Terra Atlas simplifies geometry for regional viewing and connects language names/families to Glottolog 5.3. Processing, input hashes and verification records are documented in /data/language-area-sources.json. The downloadable geometry file is `data/language-areas.geojson.gz`.
 
 ## Unicode CLDR and language classification
 
@@ -1384,11 +1390,60 @@ IANA Language Subtag Registry (File-Date: 2026-09-17) supplies factual language 
 
 ## Topic reading photographs and original diagrams
 
-NASA Earth Observatory satellite imagery is credited to the individual teams in the figure captions and `licenses/reading-images.txt`. Observation dates, original downloads, hashes and processing are recorded in `data/reading/earth-observations.json`. [NASA imagery guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) apply.
+NASA satellite imagery and International Space Station photography are credited to the individual teams in the figure captions and `licenses/reading-images.txt`. Observation dates, original downloads, hashes and processing are recorded in `data/reading/earth-observations.json` and `data/reading/field-studies/photographs.json`. [NASA imagery guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) apply. The ASTER views of the Yarlung Tsangpo and Lhasa credit NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team. The Lhasa image was created by Jesse Allen.
 
-The nine JPEG photographs in `public/media/reading/` are attributed individually in `src/data/reading-media.json`, `public/data/reading-sources.json`, and the bundled `licenses/reading-images.txt`. They retain their respective CC0, CC BY, CC BY-SA, or Free Art License terms. Their source authors and licence links appear beside the reading figures. Wikimedia Commons thumbnails or original files are bundled without alteration of the pictured scene. These photographs are not relicensed under the project’s original-content licence.
+The nine Wikimedia Commons photographs in `public/media/reading/` are attributed individually in `src/data/reading-media.json`, `public/data/reading-sources.json`, and the bundled `licenses/reading-images.txt`. They retain their respective CC0, CC BY, CC BY-SA, or Free Art License terms. Their source authors and licence links appear beside the reading figures. Wikimedia Commons thumbnails or original files are bundled without alteration of the pictured scene. These photographs are not relicensed under the project’s original-content licence.
 
-The 44 SVG teaching diagrams are original Terra Atlas content under CC BY 4.0. They are labelled conceptual illustrations and do not supply measured geographic extents. Reference pages support the explanations; their text and diagrams have not been copied into these assets.
+The [San Francisco tide gauge photograph](https://oceanservice.noaa.gov/facts/tide-gauge.html) by NOAA National Ocean Service is included unchanged under its [public-domain terms](https://oceanservice.noaa.gov/about/faq.html).
+
+The Alto Patache fog collectors are shown in [Figure 1 of Albornoz, del Río, Carter, Escobar & Vásquez (2023)](https://doi.org/10.3390/su152215720), *Fog Water Collection for Local Greenhouse Vegetable Production in the Atacama Desert*, Sustainability 15, 15720. Terra Atlas resized the full image and converted it to WebP under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Original teaching illustrations and explanatory SVG artwork by Terra Atlas are licensed under CC BY 4.0. The geographic data used in maps retain the source terms listed here. Figure-specific sources and processing are recorded in `data/reading-sources.json`.
+
+## 互动地理与专题目录
+
+互动作品和文中实验的原始数据、处理记录与校验值见 `data/explore-sources.json`。目录中七大洲和五大洋使用原始专题图，其余专题封面和部分窄屏插图从原配图等比例缩小并转成 WebP。互动目录缩略图沿用相应作品的数据和影像署名。逐图作者、原作和许可见 `licenses/reading-images.txt` 及 `data/reading-sources.json`。
+
+- 长江与汉江观察线来自 Geofabrik 分发的 OpenStreetMap 中国快照，© [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。本站选取首尾相连的水道，按原始节点计算分段距离后简化线形。派生数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供，可从 `explore-data/yangtze/reaches.geojson` 下载。版本与修改记录见同目录的 `sources.json`。
+- 秦岭剖面、长江地形、海峡局部图及省区样线采用 [Mapzen / Tilezen Terrarium](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) 数据，按需采样、设色和晕渲。地球纹理、陆地与水系取自公有领域的 Natural Earth。港间距离引用苏伊士运河管理局公布的海里数，示意航线由本站另行绘制。
+- 秦岭以 BasinATLAS v1.0 第 3 级流域核对水系，气候对照取 Beck 等（2023）V3 的 1991–2020 年格网。胡焕庸线互动把 GHS-POP R2023A 的 2020 年人口按像元中心汇入等积格网。各数据沿用上文所列作者、版本与 CC BY 4.0 许可。
+- 横穿中国剖面使用上述高程、气候、人口、长江与汉江观察线和 Natural Earth 轮廓。高铁网在同一人口格网上估算与线路的距离。河西走廊使用上述高程、气候及 [ESA WorldCover 2021 v200](https://doi.org/10.5281/zenodo.7254221) 的第 40 类耕地和第 30 类草地，按半度格统计分类像元并合成透明图层。Zanaga 等，© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- 河西三条河道与高铁线路及相应互动目录地图使用 OpenStreetMap 数据，© [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。选取并简化的河道和重投影后的高铁线形、邻近格网索引按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。派生数据可从站点 `explore-data/hexi/rivers.geojson` 和 `explore-data/rail/tracks.json.gz` 下载。
+- 四川盆地与四城对照的河道来自 Geofabrik 中国 2026-11-30 快照，© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。本站裁切并简化河道，保留汇流点。四川盆地选取 12 个水道关系，简化容差 350 米，四城选取指定河道，容差 80 米。两份派生数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供，可从站点 `/explore-data/sichuan/rivers.json` 和 `/explore-data/city-shape/rivers.json` 下载。
+- 中国粮仓引用国家统计局 2020 至 2026 年粮食产量公告表 1 和表 2 的统计数字。本站保留原单位及各年公告精度，按地区制图并计算全国占比。逐年原表链接见互动来源清单和作品页。
+- 卫星影像对照采用 NASA 影像。马莫雷河与咸海由 NASA Earth Observatory 的 Jesse Allen 制作，分别使用 USGS Landsat 与 LAADS 数据。塔里木盆地由 NASA Goddard Space Flight Center 的 MODIS Rapid Response Team 制作。拉斯维加斯由 NASA 的 Jesse Allen 与 Robert Simmon 使用 USGS 提供的 Landsat 5 数据制作。[NASA 影像使用说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)适用。
+
+## 专题实验与区域数据
+
+本节的 ETOPO、ComCat、海冰、海温、探空、再分析和历史风暴数据均于 2026-12-26 访问。各产品使用的子集及转换方式如下。
+
+### 地形、人口与建成区
+
+- 四川盆地按 1 千米间距取样 [Mapzen / Tilezen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) 高程，用 12 千米和 36 千米等积方格对照起伏和人口。等高线与中国地势三级阶梯也取自 Mapzen / Tilezen。高程处理归属 Mapzen / Tilezen，SRTM、GMTED2010 来自 USGS，ETOPO1 来自 NOAA。四川和澳大利亚的人口均由上列 JRC **GHS-POP R2023A**（2020 年，CC BY 4.0）按像元中心汇总，澳大利亚另按距概化海岸和城市点的距离分组。
+- 广州、韶关、成都、兰州的建筑覆盖率由 2020 年 100 米建筑面积聚合至 250 米格。Pesaresi, M. & Politis, P. (2023), **GHS-BUILT-S R2023A**, European Commission, Joint Research Centre (JRC)，[数据集 DOI](https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- 四城的分格平均高程和川藏剖面的采样、晕渲取自 [Copernicus DEM GLO-90 地表模型（2021 年版）](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)。两处加工数据保留以下声明。
+
+> produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+
+- NOAA National Centers for Environmental Information (2022), [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74)，[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。本站使用 v1 的 60 角秒表面高程，截取海底剖面、日本列岛、智利、南阿尔卑斯山及尼罗河等区域，取样、设色或晕渲。
+- U.S. Geological Survey (2017), [ANSS Comprehensive Catalog (ComCat)](https://doi.org/10.5066/F7MS3QZH)。本站选取 2025 年南纬 21°–24°、西经 72°–66°、震级至少 4.0 的 258 条已复核地震记录绘制震源剖面。定位和震级来源均为 USGS，适用[美国公有领域说明](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)。日本东北的活火山与 2011 年地震位置据日本气象厅资料重绘，遵循[公共数据利用规约第 1.0 版](https://www.jma.go.jp/jma/kishou/info/coment.html)。
+
+### 海洋、冰雪与天气
+
+- Huang, B., C. Liu, V. Banzon, E. Freeman, G. Graham, B. Hankins, T. M. Smith & H.-M. Zhang (2020), [NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1](https://doi.org/10.25921/RE9P-PT57), NOAA NCEI。海温图取 [NOAA PSL 的 1991–2020 年全球逐月常年值](https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html)，重排经纬度并量化至 0.1°C。Data provided by the NOAA PSL, Boulder, Colorado, USA.
+- Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025), [Sea Ice Index, G02135, Version 4](https://doi.org/10.7265/a98x-0f50), National Snow and Ice Data Center, Boulder, Colorado, USA。取 1979–2025 年南北半球月均海冰范围，换算面积单位并保留缺测。[NSIDC 引用政策](https://nsidc.org/about/data-use-and-copyright)。
+- [NOAA CO-OPS](https://api.tidesandcurrents.noaa.gov/api/prod/) 旧金山站（9414290）与波士顿站（8443970）的 2022 年已核验逐时水位和天文潮预报，采用各站平均高高潮面（MHHW）作为基准。本站平移实测序列后统计超过参考线的整点数。[NOAA National Ocean Service 使用说明](https://oceanservice.noaa.gov/about/faq.html)。
+- [NOAA 国家飓风中心（NHC）大西洋 HURDAT2](https://www.nhc.noaa.gov/data/) 的伊莎贝尔（AL132003）轨迹经单位换算后制图。引用 Landsea, C. W. & J. L. Franklin (2013), *Monthly Weather Review* 141, 3576–3592。[NOAA/NWS/NCEP Climate Prediction Center](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt) 的 ERSSTv6 月距平与海洋尼诺指数用于重绘 1950–2025 年历史变化。以上美国国家气象局资料遵循[公有领域与使用说明](https://www.weather.gov/disclaimer)。
+- 月气温、降水和气候分类沿用上列 Beck 等（2023）V3、1991–2020 年 0.5° 数据（CC BY 4.0）。中国四季的漠河定位点取自 [NOAA NCEI ISD](https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database) 站号 501360-99999。撒哈拉与亚马孙另取 [NCEP/NCAR Reanalysis 1](https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html) 的同期整层水汽量和 500 百帕垂直速度。NCEP Reanalysis data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at https://psl.noaa.gov.
+- 北大西洋冬季对照取 NASA Earth Science Division 资助的 NASA Langley Research Center [POWER 项目](https://power.larc.nasa.gov/docs/referencing/) MERRA-2 资料，按北纬 50° 九个格点的 1991–2020 年 10 米风分量计算风向。[CC BY 4.0](https://registry.opendata.aws/nasa-power/)。
+- 新西兰南阿尔卑斯山两侧的站点月雨量和降水日数取自 [Earth Sciences New Zealand (NIWA), Climate data and activities](https://niwa.co.nz/climate-and-weather/climate-data-and-activities)，按 1991–2020 年常年值求季节合计与比值，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- 智利三座机场的站点与气候常年值来自 [Dirección Meteorológica de Chile](https://climatologia.meteochile.gob.cl/)。安托法加斯塔的探空资料引自 Durre, I., X. Yin, R. S. Vose, S. Applequist, J. Arnfield, B. Korzeniewski & B. Hundermark (2016), [Integrated Global Radiosonde Archive (IGRA), Version 2](https://doi.org/10.7289/V5X63K0Q), NOAA NCEI。本站选用 2.2 版 CIM00085442 站 1998–2020 年 12 UTC 资料，比较 925 与 850 百帕的温度。
+
+### 河流、用水与人口迁移
+
+- 尼罗河逐月流量由 C. J. Vörösmarty、B. M. Fekete 和 B. A. Tucker 汇编。本站从 [PANGAEA 的 RivDIS 1.1 汇编](https://doi.pangaea.de/10.1594/PANGAEA.859439) 摘录四份 2004 年发布的站表，分别来自[喀土穆](https://doi.pangaea.de/10.1594/PANGAEA.219385)、[杰贝勒奥利亚坝](https://doi.pangaea.de/10.1594/PANGAEA.218698)、[栋古拉](https://doi.pangaea.de/10.1594/PANGAEA.218558)和[阿斯旺坝](https://doi.pangaea.de/10.1594/PANGAEA.218345)。本站选取 1973–1982 年及两座干流站的 1954–1963 年记录，按历月算十年均值，保留 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 署名。
+- 北京供用水和水库对照取北京市水务局 2021–2025 年水资源公报及[《2025 年北京市水务统计年鉴》表 1](https://swj.beijing.gov.cn/zwgk/swtjnj/202608/P020260812621092343468.pdf) 的数值，换算单位并计算占比。密云水库定位点来自 [GeoNames 2035741](https://www.geonames.org/2035741/miyun-shuiku.html)，经纬度调整为经度在前，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- 挪威统计局（Statistics Norway，SSB）[Statbank 表 06913](https://www.ssb.no/en/statbank/table/06913/) 采用 [CC BY 4.0](https://www.ssb.no/en/api)。本站摘取三个市镇的 2024 年人口变动，翻译字段并计算迁移总量。手动修改的情景只供演示。
 
 ## 省级行政区地形图
 

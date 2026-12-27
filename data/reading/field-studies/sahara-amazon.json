@@ -1,0 +1,673 @@
+{
+  "article": {
+    "id": "sahara-amazon",
+    "title": "为什么撒哈拉是沙漠，亚马孙却是雨林？",
+    "presentation": "essay",
+    "updatedAt": "2026-12-26",
+    "introduction": "巴西马瑙斯最少雨的一个月，下的雨仍有撒哈拉绿洲因萨拉赫全年的四倍。两地都热，雨水为什么差这么多？",
+    "sections": [
+      {
+        "id": "rain-gap",
+        "title": "棕榈林的水从沙地下流来",
+        "caseIds": [
+          "in-salah",
+          "manaus",
+          "niamey"
+        ],
+        "paragraphs": [
+          "在阿尔及利亚的撒哈拉沙漠里，因萨拉赫有成片的棕榈树。当地人曾在高原边缘挖地下水渠，接住含水层里的水，引到绿洲里灌溉。光靠从天而降的雨，很难养活这片棕榈林。",
+          "隔着大西洋，巴西的马瑙斯在赤道以南约 3°。这里的森林在 8 月也会遇上全年最少雨的时候，可这一个月就有约 67 毫米降水。假如把这么多水均匀倒在一平方米的地面上，得倒上 67 升。",
+          "两地的年均气温相差不到 1℃，马瑙斯一年的降水量却约是因萨拉赫的 145 倍。再加上撒哈拉以南、尼日尔河畔的尼亚美，三地中气温最高的恰恰排在雨量的中间。光知道地面有多热，还猜不出哪片土地能长出雨林。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "从北纬 27° 的绿洲到赤道以南的森林",
+            "columns": [
+              "城市附近",
+              "年均气温",
+              "年降水量",
+              "最少雨的月份"
+            ],
+            "rows": [
+              [
+                "因萨拉赫",
+                "26.3℃",
+                "16 毫米",
+                "7 月，约 0.1 毫米"
+              ],
+              [
+                "尼亚美",
+                "29.6℃",
+                "436 毫米",
+                "11 月至次年 2 月，约 0 毫米"
+              ],
+              [
+                "马瑙斯",
+                "27.2℃",
+                "2,339 毫米",
+                "8 月，约 67 毫米"
+              ]
+            ],
+            "note": "取 Beck 等的 1991—2020 年气候资料，各选城市定位点所在的 0.5° 格。年均气温取 12 个月均温的平均，年雨量累加后取整。格点上的零值不能排除个别年份下过雨。"
+          }
+        ]
+      },
+      {
+        "id": "circulation",
+        "title": "沙面晒得滚烫，热空气也能升起来",
+        "caseIds": [
+          "sahara",
+          "in-salah",
+          "amazon-rainforest"
+        ],
+        "paragraphs": [
+          "国际空间站飞过阿尔及利亚东部大沙海，拍到了长长的沙脊和丘间平地。夏天，这样的地表能把紧贴地面的空气晒热。热空气变轻，向上翻腾，撒哈拉上空靠近地面的一层甚至会形成大片热低压。",
+          "为什么很少见到厚厚的雨云？空气向上升，周围的气压越来越低，它会膨胀、降温。要是出发时就很潮湿，降温不久，水汽便能达到饱和，凝成一群小水滴。要是空气很干，就得爬得更高、冷得更多，才有机会成云。",
+          "赤道附近的海面温暖，蒸发旺盛。南北半球的信风在赤道附近相遇，形成热带辐合带。低层空气不断聚来，暖湿空气容易升高。水汽凝结时又会放出热量，让上升的空气保持浮力。云向高处发展，里面的水滴和冰晶逐渐长大，就能落下雨来。",
+          "空气升到高处，已经在沿途失去了不少水分。它向南北散开，其中一部分在离赤道约三十个纬度的副热带下沉。下沉时空气受到压缩，温度升高。如果水汽没有得到补充，相对湿度就会降低。低处升上来的空气一旦碰上这层暖空气，也更容易失去浮力。撒哈拉靠近这片下沉区，沙面上方的热气可以翻滚，中层却常常不利于雨云长高。",
+          "把许多经度、许多天的空气运动平均起来，就能看出一圈大的环流。空气在热带上升，往副热带流去并下沉，再随低层信风向赤道返回。人们把它叫作哈德莱环流。真正的雷雨会聚成一条时断时续的雨带，雨带还会随季节南北移动。"
+        ],
+        "mediaIds": [
+          "sahara-dunes-iss"
+        ],
+        "mediaAfterParagraph": {
+          "sahara-dunes-iss": 0
+        }
+      },
+      {
+        "id": "seasons",
+        "title": "沿着同一条经线，雨季能走多远？",
+        "caseIds": [
+          "niamey",
+          "in-salah",
+          "manaus",
+          "niger-river"
+        ],
+        "paragraphs": [
+          "因萨拉赫和尼亚美的气候格中心都在东经 2.25°。从前者往南走约 1,500 千米，就从撒哈拉腹地到了沙漠南缘的半干旱地带，萨赫勒。1 月，来自撒哈拉的干燥东北风常能一直吹到这里。",
+          "到了北半球夏季，西非陆地强烈受热。湿润的西南季风从大西洋几内亚湾一带吹进内陆，雨带往北移。尼亚美从 6 月到 9 月平均能接到约 401 毫米降水，约占全年的 92%。再往北，雨带很少能深入到因萨拉赫这一带。",
+          "这几个月正赶上马瑙斯的少雨季。把两地的雨量逐月排开，尼亚美有两个月能超过马瑙斯。空气里的水汽和上升气流，也恰好在同一个月赶上马瑙斯吗？",
+          "越往高处，气压越低。气象学家常选气压降到 500 百帕的高度来观察大气中层。下面的升降箭头就表示这个高度上的空气在当月平均偏向上升还是下沉。降水和大气资料都取 1991—2020 年，后者的格点隔得更远，适合看一片地区的季节变化。"
+        ],
+        "activity": "sahara-amazon"
+      },
+      {
+        "id": "inflow",
+        "title": "头顶只有 52 毫米水汽，3 月怎么下了 322 毫米雨？",
+        "caseIds": [
+          "manaus",
+          "amazon-river",
+          "atlantic-ocean",
+          "andes"
+        ],
+        "paragraphs": [
+          "马瑙斯旁边，深色的内格罗河和黄褐色的索利蒙伊斯河汇合，河水一路向东流入大西洋。照片里还能看见城外林地上方的一朵朵白云。给这些云送来水汽的风，常常迎着河水流去的方向吹。",
+          "大西洋热带海面不断蒸发。偏东风把潮湿空气送上南美洲，穿过亚马孙低地。南半球夏季，一部分气流从热带北大西洋斜向西南，到安第斯山前受阻，转而沿山地东侧往南。水汽可以在沿途凝成雨，也可以继续被风带往流域之外。",
+          "假如能把马瑙斯附近从地面到大气上层的水汽一次凝成水，3 月平均能铺约 52 毫米深。这是整层空气里平时有多少水。雨量筒记录的却是一个月里一场接一场雨的总和，3 月约有 322 毫米。",
+          "雨停后，风还在把水汽送进来，湿润的地表也在向上蒸发。一场雨用掉的水汽可以多次得到补充。反过来，因萨拉赫上空 9 月的水汽量达到全年最多，约 18 毫米，中层空气却偏下沉，地面当月只收到约 0.7 毫米降水。"
+        ],
+        "mediaIds": [
+          "manaus-clouds-iss"
+        ],
+        "mediaAfterParagraph": {
+          "manaus-clouds-iss": 0
+        }
+      },
+      {
+        "id": "recycling",
+        "title": "一场雨落进森林，还能在别处再下一次",
+        "caseIds": [
+          "amazon-rainforest",
+          "amazon-basin",
+          "manaus",
+          "in-salah"
+        ],
+        "paragraphs": [
+          "落在树冠上的水，一部分顺着枝叶滴到林下，一部分又蒸发了。渗到土里的水也有去路。树根吸水，水沿树干送到叶片，再从叶片上的小孔散到空气中。这个过程叫蒸腾，和湿土、水面、枝叶上的蒸发合在一起，叫蒸散。",
+          "风把这些水汽送到下风处，遇到合适的上升气流，就有机会凝结，再落到另一片森林里。越往内陆，空气中越有可能混进沿途森林送上来的水。树木能靠雨生长，长成的森林又在给下一场雨提供水汽。",
+          "怎么认出水汽来自树叶还是海面？水里的氢有一种较重的同位素，叫氘。海水蒸发时，含普通氢的轻水分子更容易离开海面。树木从土壤吸水，再经叶片蒸腾，送出的水汽通常保留了更多土壤水的同位素特征。",
+          "研究人员把卫星测到的水汽含量和氘的比例放在一起看。在亚马孙南部，旱季将尽、连片的强降雨还没到来时，低空就已经湿了起来。水汽的同位素变化显示，森林蒸腾在这段时间里提供了重要的水分，给后来的旺盛对流创造了条件。",
+          "要算整个流域有多少雨水走过这段回头路，另一组研究人员在大气模型里给流域内蒸散出来的水做了标记。他们用 2003—2013 年间的模拟估计，亚马孙流域全年降水中，接近三成来自流域内的蒸散。这个比例把森林、河湖和土壤都算了进去，单场雨里有多少来自树叶，还得另算。",
+          "回到因萨拉赫。地下水渠能把水送到棕榈树根旁，树叶也会向空气里散出水汽。可绿洲之外，广阔的沙地缺少持续的水分供应。到了亚马孙，大西洋来的湿风能一路吹进内陆，沿途又有大片林地向空中补水。即使是马瑙斯最少雨的 8 月，这条水路也还通着。"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "两地都热，为什么撒哈拉很少下雨，亚马孙却常有阵雨？",
+        "answer": "撒哈拉腹地空气干燥，中层常有下沉增温，地表的热气很难发展成深厚雨云。亚马孙的偏东风能从热带大西洋带来水汽，森林蒸腾又沿途补水。潮湿空气一旦上升冷却，就容易凝成云、落下雨。"
+      },
+      {
+        "question": "尼亚美哪几个月的降水超过马瑙斯？",
+        "answer": "7 月和 8 月。西非季风把湿空气送进萨赫勒，马瑙斯却恰在少雨季。9 月两地中层空气都仍偏上升，降水较多的又成了马瑙斯。"
+      },
+      {
+        "question": "尼亚美 6 月的箭头向下，为什么还有约 62 毫米雨？",
+        "answer": "箭头代表附近格点中层空气整个月的平均运动，局地一次强烈上升就可能带来雷雨。降水资料的格子更小，中心位置也不同，不能拿这支箭头推算地面一个月要下多少雨。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+        "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      },
+      {
+        "title": "英国气象局 · 哈德莱环流和信风",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns"
+      },
+      {
+        "title": "NASA 地球观测站 · 热带辐合带的季节移动",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-intertropical-convergence-zone-703/"
+      },
+      {
+        "title": "美国国家气象局 · 空气升降时的气温和湿度变化",
+        "url": "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds"
+      },
+      {
+        "title": "阿尔及利亚国家旅游局 · 因萨拉赫绿洲",
+        "url": "https://ont.dz/en/destination/in-salah-wilaya/"
+      },
+      {
+        "title": "Remini 和 Achour · 因萨拉赫的地下引水渠",
+        "url": "https://asjp.cerist.dz/en/article/54966"
+      },
+      {
+        "title": "Schepanski 等 · 撒哈拉夏季热低压和西非季风",
+        "url": "https://acp.copernicus.org/articles/17/10223/2017/"
+      },
+      {
+        "title": "英国气象局哈德莱中心等 · 萨赫勒地区的西非季风",
+        "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/government/sahel-climate-risk-report-final.pdf"
+      },
+      {
+        "title": "联合国教科文组织终身学习研究所 · 尼亚美与尼日尔河",
+        "url": "https://www.uil.unesco.org/en/learning-cities/arrondissement-communal-niamey-1"
+      },
+      {
+        "title": "美国国家气象局 · 整层可降水量",
+        "url": "https://forecast.weather.gov/glossary.php?word=precipitable+water"
+      },
+      {
+        "title": "美国国家气象局 · 气压坐标里的垂直速度",
+        "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/Miscellaneous/omega/omega.html"
+      },
+      {
+        "title": "美国地质调查局 · 植物蒸腾和水循环",
+        "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle"
+      },
+      {
+        "title": "Dominguez 等 · 追踪亚马孙流域蒸发的水去了哪里",
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JD035259"
+      },
+      {
+        "title": "Wright 等 · 亚马孙南部雨季来临前的森林蒸腾",
+        "url": "https://doi.org/10.1073/pnas.1621516114"
+      },
+      {
+        "title": "NASA 地球观测站 · 用氢的同位素区分水汽来源",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-amazon-makes-its-own-wet-season-91161/"
+      },
+      {
+        "title": "NASA 地球观测站 · 阿尔及利亚东部大沙海",
+        "url": "https://science.nasa.gov/earth/earth-observatory/dunes-of-the-grand-erg-oriental-87798/"
+      },
+      {
+        "title": "NASA 地球观测站 · 马瑙斯附近的河流与云",
+        "url": "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/"
+      }
+    ]
+  },
+  "guide": {
+    "summary": "撒哈拉上空常有下沉增温的空气。隔着大西洋，亚马孙森林却能给下风处的雨云送去水汽。",
+    "sections": [
+      {
+        "sectionId": "circulation",
+        "title": "热气升起，云却难长高",
+        "body": "沙面受热，热气也会往上升。可撒哈拉腹地空气很干，要升得很高才容易凝成云。这里又靠近副热带下沉区，空气一边下沉一边变暖，低处升起的热气就更难穿过去。"
+      },
+      {
+        "sectionId": "seasons",
+        "title": "雨带北上的几个月",
+        "body": "西非的夏季风从几内亚湾一带带来水汽。到了 8 月，撒哈拉以南的尼亚美月降水约 158 毫米，比亚马孙的马瑙斯还多。沿着几乎同一条经线往北到因萨拉赫，雨带很少能移到那么远，当月雨量连 1 毫米都不到。"
+      },
+      {
+        "sectionId": "recycling",
+        "title": "森林送往下风处的水",
+        "body": "在赤道附近，潮湿空气聚在一起，上升冷却，容易成云致雨。偏东风把大西洋水汽送进亚马孙低地。雨水渗进土里，树根吸水，叶片再向空中散出水汽，给下风处的林地带去下一场雨的水分。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "in-salah",
+        "prompt": "这片绿洲靠近哪条纬线？棕榈树根旁的水从哪里来？"
+      },
+      {
+        "id": "niamey",
+        "prompt": "从因萨拉赫沿经线向南，到了尼日尔河畔，夏季雨量有多大变化？"
+      },
+      {
+        "id": "manaus",
+        "prompt": "河水从马瑙斯往东流，给雨林送来水汽的风常从哪边吹？"
+      }
+    ]
+  },
+  "group": "climate",
+  "region": "world",
+  "keywords": [
+    "撒哈拉沙漠",
+    "亚马孙雨林",
+    "亚马逊雨林",
+    "哈德莱环流",
+    "赤道低压",
+    "副热带下沉",
+    "热带辐合带",
+    "水汽再循环",
+    "森林蒸腾",
+    "西非季风",
+    "萨赫勒"
+  ],
+  "aliases": {
+    "rain-gap": [
+      "撒哈拉绿洲",
+      "因萨拉赫",
+      "马瑙斯",
+      "热带雨林与热带沙漠"
+    ],
+    "circulation": [
+      "哈德莱环流",
+      "副热带高压",
+      "撒哈拉热低压",
+      "热带辐合带",
+      "赤道上升气流"
+    ],
+    "seasons": [
+      "萨赫勒",
+      "尼亚美",
+      "西非季风",
+      "旱季和雨季",
+      "雨带北移",
+      "500 百帕垂直速度"
+    ],
+    "inflow": [
+      "整层可降水量",
+      "大西洋水汽",
+      "信风",
+      "内格罗河",
+      "索利蒙伊斯河"
+    ],
+    "recycling": [
+      "水汽再循环",
+      "水汽再循环率",
+      "森林蒸腾",
+      "亚马逊森林",
+      "氘",
+      "水的同位素"
+    ]
+  },
+  "coverId": "sahara-dunes-iss",
+  "relatedTopicIds": [
+    "map-climate",
+    "water-cycle",
+    "world-ecosystems",
+    "atacama-coast"
+  ],
+  "layers": [
+    "terrain",
+    "borders",
+    "rivers",
+    "grid"
+  ],
+  "geometryNote": "三座城市取 Natural Earth 聚落定位点。降水取所在的 0.5° 气候格，水汽与升降取附近 2.5° 再分析格点。地图标出城市和地理参照，不画雨带边界。",
+  "places": [
+    {
+      "id": "in-salah",
+      "name": "因萨拉赫",
+      "englishName": "In Salah",
+      "aliases": [
+        "因萨拉赫绿洲",
+        "阿尔及利亚因萨拉赫"
+      ],
+      "category": "human",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "北非阿尔及利亚中部，撒哈拉沙漠腹地。",
+      "summary": "因萨拉赫是撒哈拉里的绿洲。棕榈林的灌溉水曾沿地下引水渠流来，而这里一年下的雨还不到马瑙斯最少雨那个月的四分之一。",
+      "formation": "沙漠上空的空气很干，副热带又常有下沉气流。下沉的空气受到压缩，温度升高，水汽更难凝结成云。",
+      "sections": [
+        [
+          "水从沙地下流来",
+          "当地人沿高原边缘开挖引水渠，把含水层里的水引进绿洲。棕榈树根旁的水可以沿着水渠从地下流来。看到绿洲里棕榈树茂盛，很难猜出周围沙地有多缺雨。"
+        ],
+        [
+          "上空最湿的一个月",
+          "附近再分析格点 9 月的整层水汽量全年最高，相当于约 18 毫米深的水。这个月的降水只有约 0.7 毫米，中层空气仍然偏向下沉。"
+        ]
+      ],
+      "facts": [
+        [
+          "纬度",
+          "约北纬 27.2°"
+        ],
+        [
+          "附近年降水量",
+          "约 16 毫米（1991—2020 年半度格）"
+        ]
+      ],
+      "relatedIds": [
+        "sahara",
+        "niamey",
+        "manaus"
+      ],
+      "tags": [
+        "阿尔及利亚",
+        "绿洲",
+        "地下水",
+        "撒哈拉"
+      ],
+      "questions": [
+        "为什么棕榈树能长在周围一片干旱的地方？",
+        "9 月上空的水汽量最大，这个月也是降水最多的时候吗？"
+      ],
+      "sources": [
+        {
+          "title": "阿尔及利亚国家旅游局 · 因萨拉赫绿洲",
+          "url": "https://ont.dz/en/destination/in-salah-wilaya/"
+        },
+        {
+          "title": "Remini 和 Achour · 因萨拉赫的地下引水渠",
+          "url": "https://asjp.cerist.dz/en/article/54966"
+        },
+        {
+          "title": "英国气象局 · 哈德莱环流和信风",
+          "url": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns"
+        },
+        {
+          "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        },
+        {
+          "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+          "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html"
+        }
+      ],
+      "cityId": "city-ne-1159149031",
+      "cityCountry": "Algeria"
+    },
+    {
+      "id": "niamey",
+      "name": "尼亚美",
+      "englishName": "Niamey",
+      "aliases": [
+        "尼日尔首都",
+        "尼日尔尼亚美"
+      ],
+      "category": "human",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "西非尼日尔西南部，尼日尔河畔的萨赫勒地带。",
+      "summary": "尼亚美是尼日尔的首都。雨季里，来自几内亚湾方向的湿空气能一路深入内陆。到了 8 月，尼亚美的平均降水量甚至超过亚马孙河畔的马瑙斯。",
+      "formation": "北半球夏季，雨带随西非季风向北推进。到了旱季，来自撒哈拉方向的干燥东北风更常影响这里。",
+      "sections": [
+        [
+          "一年里最湿的四个月",
+          "从 6 月到 9 月，尼亚美所在气候格平均收到约 401 毫米雨，占全年的 92% 左右。单是 8 月就有约 158 毫米，比 10 月到次年 5 月这八个月加起来还多。"
+        ],
+        [
+          "同一条经线的北边",
+          "尼亚美和因萨拉赫所在的半度格都以东经 2.25° 为中心。往北约 1,500 千米，盛夏季风很难到达，因萨拉赫的 8 月雨量还不到 1 毫米。"
+        ]
+      ],
+      "facts": [
+        [
+          "所在河流",
+          "尼日尔河"
+        ],
+        [
+          "附近年降水量",
+          "约 436 毫米（1991—2020 年半度格）"
+        ]
+      ],
+      "relatedIds": [
+        "niger-river",
+        "in-salah",
+        "manaus"
+      ],
+      "tags": [
+        "尼日尔",
+        "萨赫勒",
+        "西非季风",
+        "雨季"
+      ],
+      "questions": [
+        "哪个季节从大西洋来的湿空气最容易到达这里？",
+        "8 月的雨量超过马瑙斯，为什么全年却少得多？"
+      ],
+      "sources": [
+        {
+          "title": "联合国教科文组织终身学习研究所 · 尼亚美与尼日尔河",
+          "url": "https://www.uil.unesco.org/en/learning-cities/arrondissement-communal-niamey-1"
+        },
+        {
+          "title": "英国气象局哈德莱中心等 · 萨赫勒地区的西非季风",
+          "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/government/sahel-climate-risk-report-final.pdf"
+        },
+        {
+          "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ],
+      "cityId": "city-ne-1159150605",
+      "cityCountry": "Niger"
+    },
+    {
+      "id": "manaus",
+      "name": "马瑙斯",
+      "englishName": "Manaus",
+      "aliases": [
+        "马瑙斯市",
+        "巴西马瑙斯"
+      ],
+      "category": "human",
+      "featureIds": [],
+      "mapZoom": 6,
+      "location": "巴西北部，内格罗河与索利蒙伊斯河交汇处附近。",
+      "summary": "从太空看，马瑙斯在深色的内格罗河岸边。河水流向东边的大西洋，热带大西洋上空的水汽又随偏东风进入亚马孙低地。",
+      "formation": "偏东风给内陆送来海上蒸发的水，森林也通过叶片向上空补充水汽。潮湿空气在低层聚集、上升冷却，就容易凝成云。",
+      "sections": [
+        [
+          "汇合处的云影",
+          "马瑙斯附近，一深一浅两股河水汇到一起。2004 年 7 月 7 日，国际空间站上的航天员还拍到了林地上空的白云和投在地面上的云影。"
+        ],
+        [
+          "从多雨的 3 月到少雨的 8 月",
+          "马瑙斯所在半度格 3 月平均约有 322 毫米降水，8 月降到约 67 毫米。往北越过赤道，到了流域北部的一些地方，6 月至 8 月反而赶上了雨季高峰。"
+        ]
+      ],
+      "facts": [
+        [
+          "纬度",
+          "约南纬 3.1°"
+        ],
+        [
+          "附近年降水量",
+          "约 2,339 毫米（1991—2020 年半度格）"
+        ]
+      ],
+      "relatedIds": [
+        "amazon-rainforest",
+        "amazon-river",
+        "amazon-basin",
+        "niamey"
+      ],
+      "tags": [
+        "巴西",
+        "亚马孙雨林",
+        "大西洋",
+        "水汽"
+      ],
+      "questions": [
+        "站在马瑙斯河边，哪一边是大西洋？",
+        "整层水汽只有约 52 毫米时，为什么一个月能下 300 多毫米雨？"
+      ],
+      "sources": [
+        {
+          "title": "NASA 地球观测站 · 马瑙斯附近的河流与云",
+          "url": "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/"
+        },
+        {
+          "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水与气温格网",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        },
+        {
+          "title": "Dominguez 等 · 追踪亚马孙流域蒸发的水去了哪里",
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JD035259"
+        },
+        {
+          "title": "NOAA 物理科学实验室 · NCEP/NCAR 第一次再分析",
+          "url": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html"
+        }
+      ],
+      "cityId": "city-ne-1159151005",
+      "cityCountry": "Brazil"
+    }
+  ],
+  "references": [
+    {
+      "title": "英国气象局 · 哈德莱环流和信风",
+      "url": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Global circulation patterns，英国气象局气象教学网页",
+      "processing": "核对赤道附近信风、上升气流与副热带下沉区。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "NASA 地球观测站 · 热带辐合带的季节移动",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-intertropical-convergence-zone-703/",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "The Intertropical Convergence Zone，NASA Earth Observatory 图文 703",
+      "processing": "核对热带辐合带的位置、形成及其季节变化对降水的影响。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "美国国家气象局 · 空气升降时的气温和湿度变化",
+      "url": "https://www.weather.gov/bgm/WeatherInActionDownSlopeWinds",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Weather in Action: Down Slope Winds，NWS Binghamton 网页",
+      "processing": "核对空气上升膨胀和下沉压缩时的温度变化，与饱和、凝结的关系。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "阿尔及利亚国家旅游局 · 因萨拉赫绿洲",
+      "url": "https://ont.dz/en/destination/in-salah-wilaya/",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "In Salah，National Tourism Office 地点介绍",
+      "processing": "核对绿洲位于阿尔及利亚撒哈拉，传统引水渠灌溉棕榈林。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "Remini 和 Achour · 因萨拉赫的地下引水渠",
+      "url": "https://asjp.cerist.dz/en/article/54966",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "2013 年，The Foggaras of In Salah (Algeria): The Forgotten Heritage",
+      "processing": "依据实地调查论文摘要，核对传统引水渠从含水层取水，不推断现存渠道数和供水量。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "Schepanski 等 · 撒哈拉夏季热低压和西非季风",
+      "url": "https://acp.copernicus.org/articles/17/10223/2017/",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Atmospheric Chemistry and Physics 17，10223–10243，2017 年，DOI 10.5194/acp-17-10223-2017",
+      "processing": "核对撒哈拉夏季地表强烈受热、近地面空气上升和热低压的关系。",
+      "license": "CC BY 3.0，仅据文字核对现象。"
+    },
+    {
+      "title": "英国气象局哈德莱中心等 · 萨赫勒地区的西非季风",
+      "url": "https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/government/sahel-climate-risk-report-final.pdf",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Holmes 等，Climate risk report for the Sahel region，2022 年，第 3 章和专栏 3",
+      "processing": "核对几内亚湾方向的湿润西南气流、夏季雨带北移以及旱季干燥的哈麦丹风。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "联合国教科文组织终身学习研究所 · 尼亚美与尼日尔河",
+      "url": "https://www.uil.unesco.org/en/learning-cities/arrondissement-communal-niamey-1",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Arrondissement Communal Niamey 1，UNESCO 学习型城市网络",
+      "processing": "核对尼亚美是尼日尔首都及其河岸位置。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "美国国家气象局 · 整层可降水量",
+      "url": "https://forecast.weather.gov/glossary.php?word=precipitable+water",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "NWS Glossary，Precipitable Water 词条",
+      "processing": "核对大气柱内水汽凝成液水后的等效水深定义。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "美国国家气象局 · 气压坐标里的垂直速度",
+      "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/Miscellaneous/omega/omega.html",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "NWS Omega 教学页",
+      "processing": "核对气压垂直速度的单位、上下运动与正负号。图表按再分析文件 dp/dt 的原符号解读。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "美国地质调查局 · 植物蒸腾和水循环",
+      "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Water Science School，Evapotranspiration and the Water Cycle",
+      "processing": "核对植物吸水、叶片气孔、蒸腾和地表蒸发的联系。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "Dominguez 等 · 追踪亚马孙流域蒸发的水去了哪里",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JD035259",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "Journal of Geophysical Research: Atmospheres，2022 年，DOI 10.1029/2021JD035259",
+      "processing": "核对水汽输送路径、雨季的地区差别，以及流域内蒸散对流域降水的模拟贡献。保留模拟区间和方法。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "Wright 等 · 亚马孙南部雨季来临前的森林蒸腾",
+      "url": "https://doi.org/10.1073/pnas.1621516114",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "PNAS，2017 年，Rainforest-initiated wet season onset over the southern Amazon",
+      "processing": "核对亚马孙南部旱季到雨季过渡期的水汽来源、浅对流与深对流。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "NASA 地球观测站 · 用氢的同位素区分水汽来源",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-amazon-makes-its-own-wet-season-91161/",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "The Amazon Makes its Own Wet Season，2017 年 10 月 31 日",
+      "processing": "核对 Aura 卫星 TES 大气水汽资料和氘在水体蒸发及植物蒸腾中的差异。",
+      "license": "仅核对事实和研究结论，原文与图片权利归各发布者。"
+    },
+    {
+      "title": "NASA 地球观测站 · 阿尔及利亚东部大沙海",
+      "url": "https://science.nasa.gov/earth/earth-observatory/dunes-of-the-grand-erg-oriental-87798/",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "2016 年 2 月 26 日，国际空间站影像 ISS046-E-48626",
+      "processing": "核对沙丘链、丘间平地和拍摄地点。图像处理和署名另见配图资料。",
+      "license": "NASA 影像使用说明"
+    },
+    {
+      "title": "NASA 地球观测站 · 马瑙斯附近的河流与云",
+      "url": "https://science.nasa.gov/earth/earth-observatory/solimaes-negro-river-confluence-at-manaus-amazonia-5254/",
+      "accessedAt": "2026-12-26",
+      "inputVersion": "2004 年 7 月 7 日，国际空间站影像 ISS009-E-15488",
+      "processing": "核对马瑙斯与河流交汇处、林地上方的云和云影。图像处理和署名另见配图资料。",
+      "license": "NASA 影像使用说明"
+    }
+  ]
+}

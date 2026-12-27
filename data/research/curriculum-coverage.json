@@ -28,10 +28,10 @@
     }
   },
   "purpose": "参考中国与世界地理公开课标主题检查知识缺口，继续服务个人自由探索，不强制教材章节或固定学习顺序；逐页主题对照基于已读取的2022官方PDF，2025日常修订另记录版本证据与待核限制。",
-  "scopeNote": "248张精选卡片、30种气候笔记与29个自由主题；只记录实际实现的精选内容，不声称全部教材或课标已覆盖。",
-  "contentCount": 248,
+  "scopeNote": "292张精选卡片、30种气候笔记与40个自由主题；只记录实际实现的精选内容，不声称全部教材或课标已覆盖。",
+  "contentCount": 292,
   "climateNoteCount": 30,
-  "topicCount": 29,
+  "topicCount": 40,
   "statusDefinitions": {
     "selected": "该主题有精选内容，仍不表示标准全部要求覆盖",
     "partial": "已有内容只覆盖主题的一部分，明确列出待补项",
@@ -140,7 +140,11 @@
         "taiwan-region",
         "pearl-delta",
         "qiongzhou-strait",
-        "hainan-island"
+        "hainan-island",
+        "japan",
+        "japan-trench",
+        "tohoku-2011",
+        "iwate-volcano"
       ],
       "topicIds": [
         "world-terrain",
@@ -148,7 +152,8 @@
         "world-continents",
         "world-tectonics",
         "world-oceans",
-        "china-near-seas"
+        "china-near-seas",
+        "japan-arc"
       ],
       "implemented": [
         "七大洲与五大洋分别提供完整介绍及同口径面积图；解释传统四大洋划分、IHO 2023年南大洋决议与国家保留意见。碰撞、俯冲、离散、转换和热点案例区分地震火山机制与实时灾害预报。",
@@ -254,14 +259,45 @@
         "lena",
         "aral-sea",
         "appalachians",
-        "great-dividing-range"
+        "great-dividing-range",
+        "aswan",
+        "juba",
+        "khartoum",
+        "atbara",
+        "mediterranean",
+        "san-francisco-gauge",
+        "pacific-ocean",
+        "juneau-gauge",
+        "grand-isle-gauge",
+        "antarctica",
+        "boston-gauge",
+        "atlantic-ocean",
+        "rotterdam-port",
+        "hokitika",
+        "christchurch",
+        "aoraki",
+        "tekapo-ews",
+        "chengdu",
+        "kangding",
+        "sichuan",
+        "litang",
+        "zhubalong",
+        "salween",
+        "bomi",
+        "brahmaputra",
+        "lhasa",
+        "xizang"
       ],
       "topicIds": [
         "china-rivers",
         "drylands",
         "world-rivers",
         "china-terrain",
-        "world-terrain"
+        "world-terrain",
+        "nile-desert",
+        "sea-level",
+        "mountain-rain",
+        "sichuan-tibet"
       ],
       "implemented": [
         "中国四大高原、三大平原、四大盆地、主要山系与丘陵，以及世界山系、高原平原、沙漠、河湖和十四座8000米主峰；主题与成员分别说明位置、成因和联系。"
@@ -308,7 +344,42 @@
         "pampas",
         "okavango-delta",
         "sundarbans-mangroves",
-        "namib-sand-sea"
+        "namib-sand-sea",
+        "port-aux-basques",
+        "lorient",
+        "atlantic-ocean",
+        "rockies",
+        "rotterdam-port",
+        "germany",
+        "western-europe",
+        "iquique",
+        "alto-patache",
+        "pacific-ocean",
+        "antofagasta",
+        "calama",
+        "andes",
+        "mohe",
+        "greater-khingan",
+        "songhua-river",
+        "sanya",
+        "beijing",
+        "guangzhou",
+        "harbin",
+        "wuhan",
+        "yangtze-middle-lower-plain",
+        "hainan-island",
+        "south-china-sea",
+        "in-salah",
+        "manaus",
+        "niamey",
+        "sahara",
+        "niger-river",
+        "amazon-river",
+        "amazon-basin",
+        "hokitika",
+        "christchurch",
+        "aoraki",
+        "tekapo-ews"
       ],
       "topicIds": [
         "map-climate",
@@ -316,7 +387,12 @@
         "world-ecosystems",
         "weather-systems",
         "climate-change",
-        "world-oceans"
+        "world-oceans",
+        "atlantic-winter",
+        "atacama-coast",
+        "china-seasons",
+        "sahara-amazon",
+        "mountain-rain"
       ],
       "implemented": [
         "5大组与30细分笔记统一Beck V3；分类格网及1991—2020月温月雨资料支持比较。",
@@ -341,11 +417,19 @@
         "beijing",
         "shanghai",
         "hong-kong",
-        "macao"
+        "macao",
+        "australia",
+        "sydney",
+        "melbourne",
+        "perth",
+        "darwin",
+        "great-dividing-range",
+        "murray-river"
       ],
       "topicIds": [
         "map-population",
-        "china-city-environment"
+        "china-city-environment",
+        "australia-coast"
       ],
       "implemented": [
         "总数/密度/城镇比例与行政城区区别；UN 2024、2020普查、GHS2020模型与WDI2024资料分别解释。"
@@ -472,14 +556,61 @@
         "arctic-region",
         "arctic-ocean",
         "southern-ocean",
-        "canadian-boreal-forest"
+        "canadian-boreal-forest",
+        "port-aux-basques",
+        "lorient",
+        "atlantic-ocean",
+        "rockies",
+        "gulf-stream",
+        "rotterdam-port",
+        "japan-trench",
+        "tohoku-2011",
+        "iwate-volcano",
+        "fujisan",
+        "sydney",
+        "melbourne",
+        "perth",
+        "darwin",
+        "great-dividing-range",
+        "murray-river",
+        "aswan",
+        "sahara",
+        "victoria",
+        "juba",
+        "khartoum",
+        "ethiopian-highlands",
+        "atbara",
+        "mediterranean",
+        "iquique",
+        "alto-patache",
+        "pacific-ocean",
+        "atacama-desert",
+        "antofagasta",
+        "calama",
+        "andes",
+        "in-salah",
+        "manaus",
+        "niamey",
+        "amazon-rainforest",
+        "niger-river",
+        "hokitika",
+        "christchurch",
+        "aoraki",
+        "tekapo-ews"
       ],
       "topicIds": [
         "map-climate",
         "world-rivers",
         "world-continents",
         "world-polar-comparison",
-        "world-regional-comparison"
+        "world-regional-comparison",
+        "atlantic-winter",
+        "japan-arc",
+        "australia-coast",
+        "nile-desert",
+        "atacama-coast",
+        "sahara-amazon",
+        "mountain-rain"
       ],
       "implemented": [
         "七大洲逐洲介绍，独立的世界区域比较涵盖四个地区与四个国家，并解释区域内部差异；极地篇比较南北极海陆格局、冰冻圈与居民活动。"
@@ -605,14 +736,37 @@
         "taihang",
         "nanling",
         "wuyi-mountains",
-        "altai"
+        "altai",
+        "han-river",
+        "wei-river",
+        "beijing",
+        "miyun-reservoir",
+        "guanting-reservoir",
+        "danjiangkou-reservoir",
+        "mohe",
+        "sanya",
+        "guangzhou",
+        "harbin",
+        "wuhan",
+        "hainan-island",
+        "south-china-sea",
+        "chengdu",
+        "kangding",
+        "litang",
+        "zhubalong",
+        "bomi",
+        "lhasa",
+        "xizang"
       ],
       "topicIds": [
         "china-rivers",
         "drylands",
         "china-regions",
         "china-terrain",
-        "energy-industry"
+        "energy-industry",
+        "beijing-water",
+        "china-seasons",
+        "sichuan-tibet"
       ],
       "implemented": [
         "四大地理区、地势阶梯、丘陵与主要河湖，结合季风、干旱区水源、水资源联系解释；新增能源与矿产具体案例。"
@@ -652,14 +806,20 @@
         "qinghai-tibet-railway",
         "chongqing",
         "ningbo-zhoushan-port",
-        "tianjin"
+        "tianjin",
+        "beijing",
+        "miyun-reservoir",
+        "guanting-reservoir",
+        "han-river",
+        "danjiangkou-reservoir"
       ],
       "topicIds": [
         "china-regions",
         "energy-industry",
         "transport-trade",
         "drylands",
-        "china-rivers"
+        "china-rivers",
+        "beijing-water"
       ],
       "implemented": [
         "粮食与稻作之外补入东北黑土、灌溉农业和草原牧业；煤气、盐湖、风光水电案例，以及港口、铁路与交通枢纽。"
@@ -777,14 +937,27 @@
         "persian-gulf-energy",
         "atacama-copper",
         "north-sea-energy",
-        "rotterdam-port"
+        "rotterdam-port",
+        "japan",
+        "japan-trench",
+        "tohoku-2011",
+        "iwate-volcano",
+        "san-francisco-gauge",
+        "pacific-ocean",
+        "juneau-gauge",
+        "grand-isle-gauge",
+        "antarctica",
+        "boston-gauge",
+        "atlantic-ocean"
       ],
       "topicIds": [
         "china-rivers",
         "drylands",
         "world-tectonics",
         "world-ecosystems",
-        "energy-industry"
+        "energy-industry",
+        "japan-arc",
+        "sea-level"
       ],
       "implemented": [
         "水土保持、生态来水、产业转型与资源利用；新增板块地震火山机制、湿地与森林生态、矿区用水与能源生产的环境联系。"
@@ -895,7 +1068,7 @@
     "method": "根据本轮实际精选卡片与主题逐条更新实现范围；此记录描述实现范围，不构成对课标全文逐项达标的认证。"
   },
   "readingExpansion": {
-    "version": "reading-2026-12-12",
+    "version": "reading-2026-12-26",
     "topicIds": [
       "world-continents",
       "world-oceans",
@@ -906,8 +1079,19 @@
       "earth-hazards",
       "weather-systems",
       "climate-change",
-      "china-near-seas"
+      "china-near-seas",
+      "beijing-water",
+      "atlantic-winter",
+      "japan-arc",
+      "australia-coast",
+      "nile-desert",
+      "atacama-coast",
+      "sea-level",
+      "china-seasons",
+      "sahara-amazon",
+      "mountain-rain",
+      "sichuan-tibet"
     ],
-    "scope": "59个原专题经整合、补充天气与气候变化、重写地貌两篇并拆分七大洲、五大洋与世界区域比较后，农业及洋流季风案例归入相关专题，并新增中国近海。当前为29个主题；旧章节与案例保留明确去向，提供章节直达与地图案例。仍为精选学习资料，不声称百科或教材全覆盖。"
+    "scope": "59个原专题经整合、补充天气与气候变化、重写地貌两篇并拆分七大洲、五大洋与世界区域比较后，农业及洋流季风案例归入相关专题，并新增中国近海与各地案例专题。当前为40个主题；旧章节与案例保留明确去向，提供章节直达与地图案例。仍为精选学习资料，不声称百科或教材全覆盖。"
   }
 }

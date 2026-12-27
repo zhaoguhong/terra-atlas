@@ -96,6 +96,7 @@ select:focus-visible,textarea:focus-visible{outline:2px solid #608474;outline-of
 @media(max-width:1000px) and (max-height:480px){.explorer.topic-active{min-height:170px;height:55%;bottom:calc(65px + var(--map-attribution-height,11px))}.explorer.topic-active.sheet-peek{height:175px;min-height:175px;max-height:none}.explorer.topic-active.sheet-full{top:7px}}
 
 .explorer>.map-status{position:static;transform:none;width:auto;max-width:none;margin:0;flex-shrink:0;border-radius:0;box-shadow:none}
+.app[data-map-status="loading"] .map-stage>.map-status{pointer-events:none;z-index:19}
 
 /* Theme library, module overview and persistent reading navigation. */
 .topic-search{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line,#d6decc);border-radius:7px;background:var(--surface,#fffef8);color:var(--ink-muted,#819276);margin-bottom:13px}
@@ -169,8 +170,19 @@ select:focus-visible,textarea:focus-visible{outline:2px solid #608474;outline-of
 .study-navigation a,.topic-card-actions a {display:inline-flex;align-items:center;justify-content:center;gap:6px;}
 .resume-reading {display:flex;align-items:center;gap:10px;padding:13px 12px;margin:0 0 16px;border:1px solid var(--line);border-radius:9px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.6;}
 .resume-reading span {flex:1;}
-.static-navigation {display:flex;gap:24px;padding:20px;}
+.static-navigation {display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px;}
+.static-navigation [data-reload]{padding:9px 12px;background:var(--surface-raised,#e3ebd7);border-radius:6px}
 .static-reader {margin:0;padding:0;border:0;min-inline-size:0;}
+.static-study {height:var(--viewport-height,100vh);display:flex;flex-direction:column}
+.static-study .static-navigation{padding:8px 16px;min-height:60px}
+.static-study .static-reader{position:relative;flex:1;min-height:0}
+.static-study .static-reader .topic-reading-page{inset:0}
+.static-study .static-chapters{display:flex;flex-direction:column;gap:4px}
+.static-study .static-chapters a{padding:8px;color:var(--ink);font-size:14px}
+@media(max-width:759px),(max-width:1000px) and (max-height:540px){
+  .static-study .static-chapters{flex-direction:row;align-items:center;overflow:auto;white-space:nowrap}
+  .static-study .static-chapters a{display:block;flex-shrink:0;padding:7px 8px}
+}
 .static-reader :is(button:not(.reading-image-button),select):disabled {opacity:.55;cursor:default;}
 .static-reader .reading-image-button:disabled>span {display:none;}
 .static-directory {max-width:900px;margin:auto;padding:24px;}

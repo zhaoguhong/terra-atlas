@@ -1,0 +1,67 @@
+{
+  "title": "风速这么高，飓风也走得这么快吗？",
+  "lead": "2003 年 9 月 11 日，伊莎贝尔的最大持续风速达到每小时 269 千米。在这之前的六小时里，飓风中心移动了多远？",
+  "growth": "从 9 月 6 日 0 时到 9 日 0 时，伊莎贝尔的中心气压从 1,009 百帕降到 948 百帕，最大持续风速从每小时 56 千米升到 213 千米。每隔六小时算一次，中心移速始终不到每小时 30 千米。",
+  "inland": "从 9 月 18 日 17 时登陆到 19 日 6 时，中心气压由 957 百帕升到 988 百帕。最大持续风速从每小时 167 千米降到 93 千米，伊莎贝尔已经减弱为热带风暴。",
+  "compare": "伊莎贝尔最强时，中心在此前六小时只移动了约 84 千米。到了北卡罗来纳州海岸，最大持续风速已降到每小时 167 千米，中心却在此前五小时移动了约 162 千米。",
+  "explain": "气流绕着低压中心旋转，眼墙一带的风尤其强。整个风暴往哪儿走、走多快，还受周围大范围气流的引导。伊莎贝尔在海上先向西走，接近美国东岸时转向西北，登陆后又加速向北移动。",
+  "photo": "NASA 的 Aqua 卫星在 9 月 10 日拍下本节的伊莎贝尔。图表底色标出这一天，四条记录的最大持续风速从每小时 204 千米升到 222 千米。照片说明只给出日期，无法把画面精确对应到其中某一时刻。",
+  "ending": "9 月 19 日，伊莎贝尔在宾夕法尼亚州西部转为温带气旋。维持风暴的能量这时主要来自冷暖气团之间的温差。风暴中心继续向北进入加拿大，9 月 20 日早些时候并入一个更大的天气系统。",
+  "method": "最大持续风速指同一时刻整个系统内、开阔地表上方 10 米处最大的一分钟平均风速。1 节等于每小时 1.852 千米。图中的一至五级只用于飓风阶段，按美国国家飓风中心采用的萨菲尔–辛普森飓风风力等级划分。中心最低海平面气压另用百帕表示。",
+  "motion": "中心移速取相邻两次定位之间的球面最短距离，除以两次记录的时间间隔，地球平均半径取 6,371 千米。位置只精确到 0.1°，短时间内的移速受舍入影响较大。连线表示记录顺序，不能据此确定两个时刻之间的精确位置。",
+  "processing": "从美国国家飓风中心大西洋 HURDAT2 资料中提取伊莎贝尔（AL132003）全部 58 个记录点。时间统一用协调世界时（UTC），通常每六小时一次，9 月 18 日 17 时另有一条登陆记录。登陆时间以资料中的 L 标识为准。底图裁自本站 Natural Earth 海陆和湖泊数据，简化了海岸线和小岛。这些数据来自风暴过后的综合分析，不提供实时预报。",
+  "sources": [
+    {
+      "title": "NOAA 国家飓风中心 · 大西洋 HURDAT2 历史轨迹原表",
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+      "version": "1851–2025，2026-09-23 修订",
+      "license": "NOAA 国家飓风中心的 HURDAT2 记录属于公有领域，不受美国版权保护。本站选取伊莎贝尔的记录，换算单位并绘制图表。",
+      "licenseUrl": "https://www.nhc.noaa.gov/mobile/disclaimer.html",
+      "credit": "NOAA / National Hurricane Center, Atlantic HURDAT2, AL132003. Landsea, C. W. and J. L. Franklin (2013), Monthly Weather Review 141, 3576–3592. Accessed 2026-12-26."
+    },
+    {
+      "title": "国家飓风中心 · 伊莎贝尔事后报告",
+      "url": "https://www.nhc.noaa.gov/data/tcr/AL132003_Isabel.pdf"
+    },
+    {
+      "title": "国家飓风中心 · HURDAT2 数据字段和登陆标记",
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf"
+    },
+    {
+      "title": "国家飓风中心 · 热带气旋术语",
+      "url": "https://www.nhc.noaa.gov/aboutgloss.shtml"
+    },
+    {
+      "title": "国家飓风中心 · 萨菲尔–辛普森飓风风力等级",
+      "url": "https://www.nhc.noaa.gov/aboutsshws.php"
+    },
+    {
+      "title": "NOAA 国家海洋局 · 海里与节",
+      "url": "https://oceanservice.noaa.gov/facts/nautical-mile-knot.html"
+    },
+    {
+      "title": "NASA 地球观测站 · 9 月 10 日的伊莎贝尔",
+      "url": "https://science.nasa.gov/earth/earth-observatory/hurricane-isabel-12120/"
+    },
+    {
+      "title": "Natural Earth · 海陆和湖泊底图",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain"
+    },
+    {
+      "title": "美国国家飓风中心 · 影响热带气旋路径的气流",
+      "url": "https://www.nhc.noaa.gov/marinersguide.pdf#page=35"
+    }
+  ],
+  "inputs": {
+    "data/raw/cyclone-history/hurdat2-1851-2025-092326.txt": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4",
+    "data/raw/cyclone-history/hurdat2-format-atl-1851-2021.pdf": "918d1b332c4b4a5a27544141cead95d375cede55b19f72503a35f3123541475e",
+    "data/raw/cyclone-history/AL132003_Isabel.pdf": "39ad641a4691b018c0d48f40d843896c84ffe8859e072a4f6dca4167669d32c1",
+    "public/data/land.geojson": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524",
+    "public/data/lakes.geojson": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
+    "public/media/reading/isabel-eye.webp": "7218cb2454f50746b351a78a7bb275784a466f0694e56e462627cfd73c1aae9c"
+  },
+  "outputs": {
+    "src/components/reading-labs/CycloneHistoryData.json": "f832fabf64073bc51c005715846c863bab93efc7f40deb732dac93c58ba6acf5"
+  }
+}

@@ -1,8 +1,13 @@
-import {useId,useMemo} from 'react'
-import {formatRouteKm as number,type RouteSample} from '../lib/route-profile'
+import {useId,useLayoutEffect,useMemo,useRef,type PointerEvent} from 'react'
+import {formatRouteKm as number,nearestRouteSample,routeInterval,type routeStops,type RouteSample} from '../lib/route-profile'
 
-type Props = {reference?:RouteSample[]; samples:RouteSample[]; index:number; selectedIndex:number; peakIndices:number[]; onInspect:(index:number)=>void; onPreview:(index:number|null)=>void}
-const elevationText=(sample:RouteSample)=>sample.elevation===null?'高程缺失':`${Math.round(sample.elevation).toLocaleString('zh-CN')} 米`
+type Props = {
+  reading:boolean; reference?:RouteSample[]; samples:RouteSample[]; index:number; selectedIndex:number; peakIndices:number[]
+  stops:ReturnType<typeof routeStops>; pinned:number[]; onPin:()=>void; onClear:()=>void
+  example?:{label:string;note:string;indices:number[]}; onCompare:(indices:number[])=>void
+  onInspect:(index:number)=>void; onPreview:(index:number|null)=>void
+}
+const elevationText=(sample:RouteSample,reading=false)=>sample.elevation===null?(reading?'高程读取中':'高程缺失'):`${Math.round(sample.elevation).toLocaleString('zh-CN')} 米`
 
 function continuousRuns(samples:RouteSample[]){
   const runs:RouteSample[][]=[]
@@ -44,8 +49,22 @@ function profileDrawing(samples:RouteSample[],reference:RouteSample[]|undefined,
   return {length,x,y,background}
 }
 
-export default function RoutePlannerProfile({reference,samples,index,selectedIndex,peakIndices,onInspect,onPreview}:Props){
+export default function RoutePlannerProfile({reading,reference,samples,index,selectedIndex,peakIndices,stops,pinned,example,onCompare,onPin,onClear,onInspect,onPreview}:Props){
   const gradient=useId()
+  const help=useId()
+  const comparison=useRef<HTMLDivElement>(null)
+  const slider=useRef<HTMLInputElement>(null)
+  // Restored pins arrive asynchronously with the first terrain tile. Scrolling
+  // then can move the controls between pointerdown and pointerup.
+  const revealComparison=useRef(false)
+  useLayoutEffect(()=>{
+    if(revealComparison.current&&pinned.length)comparison.current?.scrollIntoView({block:'nearest'})
+    revealComparison.current=false
+  },[pinned])
+  function pin(){
+    revealComparison.current=true
+    onPin()
+  }
   const current=samples[index], selected=samples[selectedIndex]
   const currentLength=samples.at(-1)!.km
   // Cursor changes keep both the axes and the potentially 1,600-point drawing.
@@ -54,33 +73,98 @@ export default function RoutePlannerProfile({reference,samples,index,selectedInd
     [samples,reference,gradient],
   )
   const retained=reference&&current.km<=reference.at(-1)!.km
-    ?reference.reduce((closest,sample)=>Math.abs(sample.km-current.km)<Math.abs(closest.km-current.km)?sample:closest)
+    ?reference[nearestRouteSample(reference,current.km)]
     :undefined
+  const [first,second]=pinned
+  const next=stops.findIndex(stop=>stop.sampleIndex>index)
+  const legEnd=next<0?stops.length-1:next
+  const interval=useMemo(()=>second===undefined?null:routeInterval(samples,first,second),[samples,first,second])
+  const relief=interval?.relief
+  function inspectExtremum(i:number){
+    onInspect(i)
+    slider.current?.focus()
+  }
+  const canPin=pinned.length<2&&first!==selectedIndex
+  function pointAt(event:PointerEvent<HTMLInputElement>){
+    const rect=event.currentTarget.getBoundingClientRect()
+    return nearestRouteSample(samples,(event.clientX-rect.left)/rect.width*currentLength)
+  }
   return <figure className="planner-profile">
-    <figcaption><strong>沿线地形剖面</strong><span>距起点 {number(current.km)} 公里 · {elevationText(current)}{retained&&' · 对照邻近样点 '+elevationText(retained)}</span></figcaption>
+    <figcaption><strong>沿线地形剖面</strong><span>距起点 {number(current.km)} 公里 · {elevationText(current,reading)}{retained&&' · 对照邻近样点 '+elevationText(retained)}</span></figcaption>
+    {stops.length>2&&<div className="planner-leg" role="group" aria-label="当前路段">
+      {stops.slice(legEnd-1,legEnd+1).map(({point,sampleIndex},n)=>
+        <button key={n} onClick={()=>onInspect(sampleIndex)} aria-current={index===sampleIndex?'location':undefined}
+          title={point.name}>{point.name||'选点 '+(legEnd+n)}</button>)}
+    </div>}
     <div className="planner-profile-axis">
       <div className="planner-chart" onPointerLeave={()=>onPreview(null)}>
         {background}
+        {interval&&<div className="planner-chart-span" style={{left:x(Math.min(samples[first].km,samples[second].km))/10+'%',width:x(interval.km)/10+'%'}}/>}
         {peakIndices.map(i=><i key={i} aria-hidden="true" className="planner-chart-extreme" style={{left:x(samples[i].km)/10+'%',top:y(samples[i].elevation!)+'%'}}/>)}
+        {pinned.map((i,n)=><span aria-hidden="true" className="planner-chart-pin" key={i} style={{left:x(samples[i].km)/10+'%'}}><b>{n?'乙':'甲'}</b></span>)}
         <i className="planner-chart-cursor" style={{left:x(current.km)/10+'%'}}>
           {current.elevation!==null&&<i style={{top:y(current.elevation)+'%'}}/>}
         </i>
-        <input type="range" min={0} style={{width:x(currentLength)/10+'%'}} max={1000} value={Math.round(selected.km/currentLength*1000)} aria-label="沿地形剖面移动" aria-valuetext={`距起点 ${number(selected.km)} 公里，${elevationText(selected)}`}
-          onPointerDown={()=>onPreview(null)} onChange={event=>{
-            const target=Number(event.currentTarget.value)/1000*currentLength
-            const nearest=samples.findIndex(sample=>sample.km>=target)
-            const closest=nearest>0&&samples[nearest].km-target>target-samples[nearest-1].km?nearest-1:Math.max(0,nearest)
-            // Native keyboard changes can land between samples.
-            onInspect(closest===selectedIndex?Math.max(0,Math.min(samples.length-1,selectedIndex+Math.sign(target-selected.km))):closest)
-          }} onPointerMove={event=>{
-            if(event.pointerType!=='mouse'||event.buttons)return
-            const rect=event.currentTarget.getBoundingClientRect()
-            const target=(event.clientX-rect.left)/rect.width*currentLength
-            const nearest=samples.findIndex(sample=>sample.km>=target)
-            onPreview(nearest===-1?samples.length-1:nearest)
+        <input type="range" min={0} style={{width:x(currentLength)/10+'%'}} max={1000} value={Math.round(selected.km/currentLength*1000)} aria-label="沿地形剖面移动" aria-valuetext={`距起点 ${number(selected.km)} 公里，${elevationText(selected,reading)}`}
+          ref={slider} aria-describedby={help}
+          onKeyDown={event=>{
+            const last=samples.length-1
+            const destinations:Record<string,number>={
+              ArrowLeft:selectedIndex-1,ArrowDown:selectedIndex-1,ArrowRight:selectedIndex+1,ArrowUp:selectedIndex+1,
+              Home:0,End:last,PageUp:selectedIndex+10,PageDown:selectedIndex-10,
+            }
+            if(event.key==='Enter'&&canPin){event.preventDefault();pin()}
+            if(Object.prototype.hasOwnProperty.call(destinations,event.key)){
+              event.preventDefault()
+              onInspect(Math.max(0,Math.min(last,destinations[event.key])))
+            }
+          }}
+          onChange={event=>onInspect(nearestRouteSample(samples,Number(event.currentTarget.value)/1000*currentLength))}
+          onPointerDown={event=>{
+            if(!event.isPrimary||event.button!==0)return
+            event.preventDefault()
+            event.currentTarget.focus({preventScroll:true})
+            event.currentTarget.setPointerCapture(event.pointerId)
+            onInspect(pointAt(event))
+          }}
+          onPointerMove={event=>{
+            if(event.currentTarget.hasPointerCapture(event.pointerId))onInspect(pointAt(event))
+            else if(event.pointerType==='mouse'&&!event.buttons)onPreview(pointAt(event))
           }}/>
       </div>
       <div className="planner-chart-distance"><span>0</span><span>{number(length)} 公里</span></div>
     </div>
+    <div className="planner-comparison" ref={comparison}>
+      <div className="planner-interval">
+        {!interval&&<button className="planner-add" disabled={!canPin} onClick={()=>{
+          pin()
+          slider.current?.focus({preventScroll:true})
+        }}>{pinned.length?'固定乙点':'固定甲点'}</button>}
+        <span id={help} className={interval||example&&!pinned.length?'planner-sr':undefined}>{interval?'按 Esc 清除选点':pinned.length?'移动游标，再固定乙点':'点按剖面或用方向键选点，回车固定'}</span>
+        {example&&!pinned.length&&<button className="planner-add" onClick={()=>{
+          revealComparison.current=true
+          onCompare(example.indices)
+          slider.current?.focus({preventScroll:true})
+        }}>对照{example.label}</button>}
+        {interval&&<p role="status"><span>甲 → 乙</span>　<span>沿线 {number(interval.km)} 公里</span>
+          <i aria-hidden="true"> · </i><span>{interval.change===null?(reading?'高差待定':'高差未知'):
+          '高差 '+(Math.round(interval.change)>0?'+':'')+Math.round(interval.change).toLocaleString('zh-CN')+' 米'}</span>
+          {!reading&&interval.missing>0&&<small>含 {interval.missing} 个缺测样点</small>}</p>}
+        {pinned.length>0&&<button className="planner-add" onClick={onClear}>清除选点</button>}
+      </div>
+      {pinned.map((i,n)=><button key={i} onClick={()=>onInspect(i)}><b>{n?'乙':'甲'}</b> <span>{number(samples[i].km)} 公里</span><i> · </i><span>{elevationText(samples[i],reading)}</span></button>)}
+      {example?.indices.every((index,n)=>index===pinned[n])&&<small className="planner-example-note">{example.note}</small>}
+    </div>
+    {relief&&<details className="planner-relief" onToggle={event=>{
+      if(event.currentTarget.open)event.currentTarget.scrollIntoView({block:'nearest'})
+    }}>
+      <summary>区间起伏 · {Math.abs(second-first)+1} 个样点</summary>
+      <div>从甲到乙，累计上升约 {number(Math.round(relief.gain))} 米，下降约 {number(Math.round(relief.loss))} 米。</div>
+      <div className="planner-relief-points">
+        <button onClick={()=>inspectExtremum(relief.highest)}>区间最高样点<strong>{elevationText(samples[relief.highest])}</strong></button>
+        <button onClick={()=>inspectExtremum(relief.lowest)}>区间最低样点<strong>{elevationText(samples[relief.lowest])}</strong></button>
+      </div>
+      <small>高差只比较两端。累计升降把相邻样点之间的上坡、下坡分开相加，受采样间隔和栅格精度影响。</small>
+    </details>}
   </figure>
 }

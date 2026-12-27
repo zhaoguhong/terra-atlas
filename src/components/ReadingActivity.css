@@ -7,6 +7,7 @@
   border-radius: 10px;
 }
 .reading-time-pair {margin:0 0 6px}
+.reading-lab-start {width:100%;text-align:left;color:var(--accent);font-size:1rem}
 .reading-time-pair h3,.reading-experiment h3 {margin:0;font-size:1.13rem;line-height:1.5}
 .reading-article :is(.reading-time-pair,.reading-experiment) p {margin:8px 0 14px;font-size:.93rem;line-height:1.7}
 .reading-choice {display:flex;gap:6px;flex-wrap:wrap}
@@ -27,6 +28,12 @@
 .reading-generation-result span {font-size:.88rem}
 .reading-lab-disclosure summary {cursor:pointer;font-weight:600}
 .reading-lab-disclosure .earth-lab {margin:12px 0 0}
+.activity-anchor:focus-visible {outline:none}
+.activity-anchor:focus-visible>:first-child {outline:2px solid var(--green);outline-offset:3px}
+.reading-lab-share {display:flex;justify-content:flex-end;margin:0 0 20px}
+.activity-anchor>:first-child:has(+.reading-lab-share) {margin-bottom:6px}
+.reading-lab-share>button {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border-radius:7px;color:var(--green);font-size:.84rem;background:transparent}
+.reading-lab-share>button:hover {background:var(--surface-raised)}
 
 .reading-power-plot {margin:4px 0 16px;color:var(--ink-muted,#52694f);font-size:.76rem}
 .reading-power-area {height:68px;display:flex;align-items:flex-end;background:var(--paper);border:1px solid var(--border);margin:4px 0}

@@ -1,0 +1,84 @@
+.qinling-climate-frame,.qinling-plain{
+  padding:clamp(16px,2.2vw,31px);
+  background:var(--surface);
+  border:1px solid var(--ql-rail);
+  border-radius:14px;
+  box-shadow:0 6px 28px #33452308;
+}
+.climate-toolbar>span,.plain-head{font-size:13px;color:var(--ink-muted)}
+.climate-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:27px 0 10px}
+.climate-values>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.climate-values>div i{display:inline-block;width:10px;height:10px;background:currentColor;border-radius:100%;margin-right:7px}
+.climate-values span{font-size:14px;font-weight:560}
+.climate-values span:last-child{font-size:12px;color:var(--ink-muted);font-weight:400}
+.climate-values strong{font-size:clamp(26px,2.6vw,41px);font-weight:590;line-height:1.3}
+.climate-values small{font-size:16px;font-weight:450;margin-left:4px}
+.climate-chart-wrap{padding:26px 0 28px 35px}
+.qinling-climate-chart{position:relative;height:clamp(160px,24vh,280px)}
+.qinling-climate-chart .climate-grid{position:absolute;left:0;right:0;border-top:1px dashed var(--ql-rail)}
+.qinling-climate-chart .climate-grid span{position:absolute;right:calc(100% + 10px);top:0;transform:translateY(-50%);font-size:12px;color:var(--ink-muted)}
+.month-band{position:absolute;inset-block:0;width:8.333%;transform:translateX(-50%);background:var(--ql-tint)}
+.qinling-climate-chart svg,.climate-months,.qinling-climate-chart .chart-scrubber{position:absolute;inset:0;width:100%;height:100%}
+.climate-months{display:grid;grid-template-columns:repeat(12,1fr);top:calc(100% + 6px);text-align:center;font-size:12px;color:var(--ink-muted);height:24px}
+.climate-months span[data-on=true]{color:var(--accent);font-weight:700}
+.temperature-spot{position:absolute;width:11px;height:11px;border:2px solid var(--surface);border-radius:50%;transform:translate(-50%,-50%)}
+.qinling-story .chart-scrubber[type=range]{height:100%;width:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+.qinling-story .chart-scrubber[type=range]::-webkit-slider-thumb{width:8.333%;height:44px;appearance:none}
+.qinling-story .chart-scrubber[type=range]::-moz-range-thumb{width:8.333%;height:44px;appearance:none}
+.qinling-climate-chart:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.plain-head{margin:0 0 12px}
+.plain-head span:first-child{font-size:17px;color:var(--ink);font-family:var(--font-title);font-weight:650}
+.qinling-plain>.view-tabs{width:100%}
+.qinling-plain>.view-tabs button{flex:1}
+.plain-cells{border-collapse:collapse;font-size:14px;width:100%;margin:13px 0;color:var(--ink-muted);text-align:right}
+.plain-cells th,.plain-cells td{position:relative;font-weight:450;height:clamp(31px,4.1vh,42px);padding:0 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.plain-cells thead th{font-size:13px;font-weight:550}
+.plain-cells th:first-child{text-align:left}
+.plain-cells tbody th{padding-left:26px}
+.plain-cells th svg{position:absolute;left:5px;color:var(--ql-ochre);top:50%;transform:translateY(-50%)}
+.plain-cells td{width:37%}
+.plain-cells tr[data-on=true]{background:var(--ql-tint);color:var(--ink)}
+.plain-cells tr[data-on=true] td,.plain-cells tr[data-on=true] th{font-weight:630}
+.plain-cells tr.plain-boundary>*{border-bottom:2px dashed var(--green)}
+.plain-cells tr[data-pick=true] th{color:var(--ql-ochre);font-weight:650}
+.plain-bar{display:block;position:absolute;height:12px;left:10px;right:66px;top:calc(50% - 6px);background:var(--ql-wash)}
+.plain-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ql-blue);opacity:.75}
+.plain-bar:after{content:"";position:absolute;left:25%;top:-2px;bottom:-2px;border-right:1px solid var(--ink-muted)}
+.plain-bar.moisture{right:82px}
+.plain-bar.moisture:after{left:57.14286%}
+.plain-result{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:space-between;font-size:13px;min-height:26px}
+.plain-result span:first-child{color:var(--ql-ochre);display:inline-flex;align-items:center;gap:4px}
+@media(max-width:600px),(max-height:735px){
+  .qinling-climate-frame,.qinling-plain{padding:14px}
+  .climate-values{gap:4px;margin-top:19px}
+  .climate-values strong{font-size:22px}
+  .climate-values small{font-size:12px;margin-left:2px}
+  .climate-values>div i{width:8px;height:8px;margin-right:4px}
+  .climate-values span{font-size:12.5px}
+  .climate-values span:last-child{font-size:10px}
+  .climate-toolbar>span,.plain-head,.plain-cells thead th{font-size:12px}
+  .climate-chart-wrap{padding:22px 0 24px 25px}
+  .qinling-climate-chart .climate-grid span{right:calc(100% + 5px);font-size:11px}
+  .plain-cells{font-size:12px}
+  .plain-cells th,.plain-cells td{padding:0 3px;height:29px}
+  .plain-cells tbody th{padding-left:18px}
+  .plain-cells th svg{left:0}
+  .plain-bar{height:10px;left:4px;right:48px;top:calc(50% - 5px)}
+  .plain-bar.moisture{right:64px}
+  .plain-result{font-size:12px}
+}
+@media(min-width:940px) and (min-height:630px) and (max-height:705px){
+  .qinling-plain{padding:9px 17px}
+  .plain-cells th,.plain-cells td{height:26px}
+  .plain-head{margin-bottom:6px}
+  .plain-cells{margin:7px 0}
+  .plain-result{min-height:20px}
+}
+@media(max-width:370px){
+  .qinling-climate-frame,.qinling-plain{padding:11px}
+  .climate-values strong{font-size:18px}
+  .climate-values span:last-child{max-width:85px}
+  .plain-bar{display:none}
+  .plain-cells td{width:auto}
+  .plain-cells th:first-child{padding-left:19px}
+}

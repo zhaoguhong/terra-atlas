@@ -4,6 +4,9 @@ import test from 'node:test'
 import {cardSearchNames} from '../src/lib/card-search.ts'
 import {cityNames,cityPlaces} from '../src/lib/city-search.ts'
 import {namedRiver} from '../src/lib/river-names.ts'
+import {withPlaceFacts} from '../src/lib/place-facts.ts'
+import {loadPlaceGroup} from '../src/lib/place-groups.ts'
+import {withPlaceNotes} from '../src/lib/place-notes.ts'
 import {createFeatureCardIndex,createSearchIndex,keepSearchChoice,normalize,searchCatalog} from '../src/lib/search.ts'
 
 const read=path=>JSON.parse(readFileSync(path,'utf8'))
@@ -17,9 +20,31 @@ const climate=createSearchIndex(read('public/data/learning-climate.json').places
 const cities=createSearchIndex(cityPlaces(read('public/data/auxiliary-cities.geojson')),cityNames)
 const withCities=[...raw,...cities]
 
+test('the map index, comparison and complete cards keep every authored field and source',async()=>{
+  const originals=read('src/data/knowledge.json')
+  assert.equal(knowledge.length,originals.length)
+  for(const [i,card] of knowledge.entries()){
+    const source=originals[i]
+    assert.equal(card.id,source.id)
+    for(const key of ['formation','facts','location','sources','connections','questions','sections','mapObservations'])
+      assert.equal(Object.hasOwn(card,key),false,card.id+' loaded '+key+' in the search index')
+    const comparison=withPlaceFacts(card)
+    assert.deepEqual(comparison,{...card,formation:source.formation,facts:source.facts})
+    const pending=loadPlaceGroup(card)
+    assert.equal(loadPlaceGroup(comparison),pending)
+    const group=await pending
+    assert.deepEqual(withPlaceNotes(card,group),source)
+    assert.deepEqual(withPlaceNotes(comparison,group),source)
+  }
+  const feature={...originals[0],id:'feature-only',sources:[],facts:[]}
+  assert.equal(loadPlaceGroup(feature),undefined)
+  assert.equal(withPlaceNotes(feature),feature)
+  assert.equal(withPlaceFacts(feature),feature)
+})
+
 test('every explicitly bound feature retains its searchable names on the owning card',()=>{
   const deployed=new Map(catalogue.map(p=>[p.id,p]))
-  for(const layer of ['learning-provinces','china-reference-regions','landform-reference-regions','marine-reference-regions','theme-peaks']){
+  for(const layer of ['learning-provinces','china-reference-regions','landform-reference-regions','marine-reference-regions','strait-reference-regions','theme-peaks']){
     for(const {properties} of read('public/data/'+layer+'.geojson').features)deployed.set(properties.id,properties)
   }
   const byCard=new Map(curated.map(entry=>[entry.value.id,entry.terms]))

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import gzip
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -135,6 +136,24 @@ def simplified_geometry(original):
     return mapping(simplified), simplified, tolerance, None, difference
 
 
+def pack_geography(staging: Path, output: Path) -> None:
+    raw = staging.read_bytes()
+    temporary = staging.with_suffix('.geojson.gz')
+    with temporary.open('wb') as file, gzip.GzipFile(filename='', mode='wb', fileobj=file, compresslevel=9, mtime=0) as packed:
+        packed.write(raw)
+    assert gzip.decompress(temporary.read_bytes()) == raw
+    temporary.replace(output)
+
+
+def learning_manifest(artifacts) -> None:
+    path = RESEARCH / 'learning-data-sources.json'
+    manifest = json.loads(path.read_text())
+    source, = (s for s in manifest['sources'] if s['id'] == SOURCE_ID)
+    source['outputs'] = [dict(path='public' + a['path'], bytes=a['size'], sha256=a['sha256']) for a in artifacts]
+    for target in [path, PUBLIC / path.name]:
+        target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+
+
 def main():
     RAW.mkdir(parents=True, exist_ok=True)
     input_files = {
@@ -148,7 +167,7 @@ def main():
     inputs = {name: acquire(name, path) for name, path in input_files.items()}
     rows = {r['ID']: r for r in csv.DictReader(inputs['languages.csv'].open())}
     contributions = {r['ID']: r for r in csv.DictReader(inputs['contributions.csv'].open())}
-    local_points = json.loads((PUBLIC / 'learning-languages.geojson').read_text())
+    local_points = json.loads(gzip.decompress((PUBLIC / 'learning-languages.geojson.gz').read_bytes()))
     local = {f['properties']['glottocode']: f for f in local_points['features']}
     families = {f['id']: f for f in json.loads((PUBLIC / 'learning-language-families.json').read_text())['families']}
     source = json.loads(inputs['languages.geojson'].read_text())
@@ -220,17 +239,19 @@ def main():
         })
     assert len({f['properties']['glottocode'] for f in features}) == len(features)
     assert input_polygons == output_polygons and input_holes == output_holes
-    output = PUBLIC / 'language-areas.geojson'
+    output = PUBLIC / 'language-areas.geojson.gz'
     staging = RAW / 'language-areas-staging.geojson'
     write(staging, {'type': 'FeatureCollection', 'features': features})
     assert staging.stat().st_size < 6_000_000, staging.stat().st_size
-    staging.replace(output)
+    pack_geography(staging, output)
     family_counts = collections.Counter(f['properties']['familyId'] for f in features)
     area_families = [dict(families[fid], count=count, areaLanguageCount=count) for fid, count in family_counts.most_common()]
     meta = {
         'sourceId': SOURCE_ID, 'version': VERSION, 'commit': COMMIT,
         'period': '2007', 'periodLabel': '2007年图集使用区参考',
-        'filename': '/data/language-areas.geojson', 'sha256': sha(output), 'bytes': output.stat().st_size,
+        # This record identifies the decoded GeoJSON. The source manifest
+        # below separately identifies the transport file and compressed bytes.
+        'filename': '/data/language-areas.geojson', 'sha256': sha(staging), 'bytes': staging.stat().st_size,
         'languageCount': len(features), 'referencePointCount': len(local),
         'familyCount': len(area_families),
         'languageLevelOnly': True, 'fromReferencePoints': False,
@@ -248,6 +269,7 @@ def main():
     write(meta_path, meta)
     now = datetime.now(timezone.utc).isoformat()
     artifacts = [{'path': '/data/' + p.name, 'sha256': sha(p), 'size': p.stat().st_size} for p in (output, meta_path)]
+    artifacts[0].update(encoding='gzip', decodedSha256=meta['sha256'], decodedBytes=meta['bytes'])
     sources = {
         'reviewedAt': now,
         'sources': [{
@@ -270,12 +292,14 @@ def main():
         'coverage': {'languages': len(features), 'families': len(area_families), 'referencePointsWithoutArea': len(local) - len(features)},
     }
     write(RESEARCH / 'language-area-sources.json', sources)
+    write(PUBLIC / 'language-area-sources.json', sources)
+    learning_manifest(artifacts)
     validation = {
         'generatedAt': now, 'valid': True, 'sourceId': SOURCE_ID,
         'sourceVersion': VERSION, 'sourceCommit': COMMIT,
         'shapelyVersion': shapely.__version__,
         'inputSha256': {name: sha(path) for name, path in inputs.items()},
-        'localJoinInputs': {name: sha(PUBLIC / name) for name in ('learning-languages.geojson', 'learning-language-families.json')},
+        'localJoinInputs': {name: sha(PUBLIC / name) for name in ('learning-languages.geojson.gz', 'learning-language-families.json')},
         'inputLanguageCount': len(source['features']), 'outputLanguageCount': len(features),
         'uniqueIds': len(features), 'exactGlottocodeJoins': len(features),
         'languageOnly': True, 'noPointBuffers': True, 'noCountryInferredAreas': True,

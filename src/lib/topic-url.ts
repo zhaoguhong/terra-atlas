@@ -1,3 +1,4 @@
+import {pageHistory} from './page-history'
 import type {MouseEvent} from 'react'
 import {topics} from './topics'
 import {resolveTopicReference} from './topic-redirects'
@@ -16,7 +17,7 @@ export function normalizeLegacyReadingUrl(){
   if(!home&&(topicRoute(location.pathname)||resolveTopicReference(id).topicId===id))return
 
   let oldChapter=home?params.get('chapter')||undefined:location.hash.slice(1)||undefined
-  const state={...history.state}
+  const state={...pageHistory.state}
   const saved=state.terraAtlasNavigation
   if(!home&&state.terraAtlasUrl===location.href&&saved?.readerTopicId===id){
     const resumed=loadReadingResume(state.terraAtlasEntryId,id)
@@ -32,7 +33,7 @@ export function normalizeLegacyReadingUrl(){
   const hasMapSettings=Array.from(params.keys()).some(key=>key!=='topic')
   if(home)state.terraAtlasReadingMap=hasMapSettings?{topicId:topic.id,hash:'#'+params.toString()}:undefined
   if(state.terraAtlasUrl===location.href)state.terraAtlasUrl=new URL(url,location.href).href
-  history.replaceState(state,'',url)
+  pageHistory.replace(state,url)
   return {topic,chapter}
 }
 export function topicRoute(pathname:string){

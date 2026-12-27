@@ -2,12 +2,18 @@ import type {Map} from 'maplibre-gl'
 import {greatCircleRoute} from './measure'
 import {maxRouteLatitude,type RoutePoint} from './route-profile'
 
-export function fitPlannerRoute(map:Map,points:RoutePoint[],panel?:HTMLElement|null){
+export function fitPlannerRoute(map:Map,points:RoutePoint[],panel?:HTMLElement|null,immediate=false){
   if(!points.length)return
   const canvas=map.getCanvas().getBoundingClientRect()
   const margin=Math.min(55,canvas.width/8,canvas.height/10)
   const padding={top:margin,right:margin,bottom:margin,left:margin}
-  if(panel){
+  if(!panel){
+    // Leave room for the start/end labels, scale, credits and zoom controls
+    // in the standalone map, especially on short landscape screens.
+    padding.top=Math.max(margin,Math.min(46,canvas.height*.18))
+    padding.bottom=Math.max(margin,Math.min(74,canvas.height*.27))
+    padding.right=Math.max(margin,Math.min(56,canvas.width*.18))
+  }else{
     const stage=panel.closest('.map-stage')
     const tools=stage?.querySelector('.map-tools')?.getBoundingClientRect()
     const legend=stage?.querySelector('.map-legend')?.getBoundingClientRect()
@@ -29,5 +35,5 @@ export function fitPlannerRoute(map:Map,points:RoutePoint[],panel?:HTMLElement|n
     south=Math.min(south,lat);north=Math.max(north,lat)
   }
   const camera=map.cameraForBounds([[west,south],[east,north]],{padding,maxZoom:points.length===1?Math.max(4,map.getZoom()):11,bearing:map.getBearing()})
-  if(camera)map.easeTo({...camera,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:400})
+  if(camera)map.easeTo({...camera,duration:immediate||matchMedia('(prefers-reduced-motion: reduce)').matches?0:400})
 }

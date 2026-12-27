@@ -1,4 +1,5 @@
 import type { Appearance, Camera, LayerState, MapDisplay, SavedView, ThematicState, View, ReadingProgress } from '../types'
+import {parseSavedRoute,type SavedRoute} from './route-data.ts'
 import {parseReadingProgress,readingId} from './reading.ts'
 import {resolveTopicReference,migrateReadingProgress} from './topic-redirects.ts'
 import {legacyTopic,singleOverlay,topicOverlays,validTopicReference} from './theme-state.ts'
@@ -8,8 +9,8 @@ export const defaultDisplay: MapDisplay = { basemap: 'natural', terrain3d: false
 export const initialCamera: Camera = {center: [104, 35], zoom: typeof window !== 'undefined' && window.matchMedia('(max-width: 759px), (max-width: 1000px) and (max-height: 540px)').matches ? 2 : 3.3}
 export interface ObservationBook { id:string; name:string; views:string[] }
 export interface Collection { id: string; name: string; places: string[] }
-export interface Preferences { books:ObservationBook[]; appearance: Appearance; favorites: string[]; placeNames: Record<string,string>; savedViews: SavedView[]; layers: LayerState; camera: Camera; view: View; opacity: number; thematic: ThematicState; display: MapDisplay; notes: Record<string,string>; collections: Collection[]; topicId:string|null; savedTopics:string[]; readingProgress:Record<string,ReadingProgress> }
-const defaults: Preferences = { books:[], appearance: 'system', favorites: [], placeNames: {}, savedViews: [], layers: defaultLayers, camera: initialCamera, view: 'china', opacity: 0.48, thematic: defaultThematic, display: defaultDisplay, notes: {}, collections: [],topicId:null,savedTopics:[],readingProgress:{} }
+export interface Preferences { books:ObservationBook[]; appearance: Appearance; favorites: string[]; placeNames: Record<string,string>; savedViews: SavedView[]; savedRoutes: SavedRoute[]; layers: LayerState; camera: Camera; view: View; opacity: number; thematic: ThematicState; display: MapDisplay; notes: Record<string,string>; collections: Collection[]; topicId:string|null; savedTopics:string[]; readingProgress:Record<string,ReadingProgress> }
+const defaults: Preferences = { books:[], appearance: 'system', favorites: [], placeNames: {}, savedViews: [], savedRoutes: [], layers: defaultLayers, camera: initialCamera, view: 'china', opacity: 0.48, thematic: defaultThematic, display: defaultDisplay, notes: {}, collections: [],topicId:null,savedTopics:[],readingProgress:{} }
 export const recordLimit=40
 export function addSavedView(views:SavedView[],books:ObservationBook[],view:SavedView){
   if(views.length<recordLimit)return [view,...views]
@@ -64,6 +65,17 @@ function parseSavedViews(views:unknown):SavedView[] {
   return result
 }
 
+function parseSavedRoutes(value:unknown,limit=recordLimit):SavedRoute[]{
+  if(!Array.isArray(value))return []
+  const routes=new Map<string,SavedRoute>()
+  for(const item of value){
+    const route=parseSavedRoute(item)
+    if(route&&!routes.has(route.id))routes.set(route.id,route)
+    if(routes.size===limit)break
+  }
+  return [...routes.values()]
+}
+
 export function parsePreferences(value: unknown): Preferences {
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('记录格式不正确')
   const p=value as Partial<Preferences>
@@ -82,7 +94,7 @@ export function parsePreferences(value: unknown): Preferences {
     appearance:p.appearance==='light'||p.appearance==='dark'?p.appearance:'system',
     favorites:[...new Set(strings(p.favorites))],
     placeNames:Object.fromEntries(Object.entries(p.placeNames||{}).filter(([id,name])=>id.length<200&&typeof name==='string').slice(0,1000).map(([id,name])=>[id,name.slice(0,120)])),
-    savedViews:parseSavedViews(p.savedViews),
+    savedViews:parseSavedViews(p.savedViews),savedRoutes:parseSavedRoutes(p.savedRoutes),
     layers,topicId:validTopicReference(p.topicId,layers)??(p.topicId===null?null:legacyTopic(layers)),camera:validCamera(p.camera)?storedCamera(p.camera,display):initialCamera,view:p.view==='world'?'world':'china',display,
     opacity:typeof p.opacity==='number'&&p.opacity>=0.15&&p.opacity<=0.85?p.opacity:0.48,
     thematic:validThematic(p.thematic),
@@ -92,9 +104,13 @@ export function parsePreferences(value: unknown): Preferences {
 
 export const preferencesKey = 'terra-atlas-v1'
 const pendingPrefix = 'terra-atlas-pending-v1/'
-const sharedFields = ['favorites','savedTopics','savedViews','books','collections','placeNames','notes','readingProgress'] as const
+const checkpointKey = 'terra-atlas-checkpoint-v1'
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('')
+// Count mutations in this tab so read-only lock holders needn't write a marker.
+let recordWrites=0
+const sharedFields = ['favorites','savedTopics','savedViews','savedRoutes','books','collections','placeNames','notes','readingProgress'] as const
 type SharedField = typeof sharedFields[number]
-export type SavedField = Exclude<SharedField,'readingProgress'>
+export type SavedField = Exclude<SharedField,'readingProgress'|'savedRoutes'>
 type Update<K extends SavedField> = Preferences[K]|((current:Preferences[K])=>Preferences[K])
 type ItemChange = {field:SharedField; id:string; value:unknown; index?:number}
 type Changes = {items:ItemChange[]; settings:Partial<Omit<Preferences,SharedField>>}
@@ -184,7 +200,14 @@ function readStore(){
   // writer keeps new edits exportable in memory while the original stays intact.
   let current=parsePreferences(JSON.parse(raw??'{}'))
   for(const {batch} of pending)current=applyChanges(current,batch.changes)
-  return {current:pending.length?parsePreferences(current):current,pending,raw}
+  if(pending.length){
+    // A delayed cross-tab notification can expose two appends to the last
+    // slot. Keep every validated route until the reader can resolve this.
+    const merged=current.savedRoutes
+    current=parsePreferences(current)
+    if(merged.length>recordLimit)current.savedRoutes=parseSavedRoutes(merged,merged.length)
+  }
+  return {current,pending,raw}
 }
 
 export function loadPreferences():Preferences {
@@ -195,34 +218,92 @@ function compact(){
   // Only the lock holder replaces the compatible snapshot. Entries appended
   // during this section have distinct keys and stay queued for the next writer.
   const {current,pending,raw}=readStore()
+  if(current.savedRoutes.length>recordLimit)return
   // A first visit can migrate a legacy snapshot without producing a user action.
   const serialized=JSON.stringify(current)
-  if(serialized!==raw)localStorage.setItem(preferencesKey,serialized)
-  for(const {key} of pending)localStorage.removeItem(key)
+  if(serialized!==raw){localStorage.setItem(preferencesKey,serialized);recordWrites++}
+  for(const {key} of pending){localStorage.removeItem(key);recordWrites++}
 }
 
 let lockDatabase:Promise<IDBDatabase>|undefined
-function indexedLock(action:()=>void):Promise<void>{
+async function indexedLock(action:()=>void):Promise<void>{
   // IndexedDB queues readwrite transactions on one store even on ordinary HTTP.
   if(!lockDatabase)lockDatabase=new Promise<IDBDatabase>((resolve,reject)=>{
     const request=indexedDB.open('terra-atlas-write-lock',1)
     request.onupgradeneeded=()=>request.result.createObjectStore('writers')
-    request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();lockDatabase=undefined};resolve(db)}
+    request.onsuccess=()=>{
+      const db=request.result
+      db.onversionchange=db.onclose=()=>{db.close();lockDatabase=undefined}
+      resolve(db)
+    }
     request.onerror=()=>{lockDatabase=undefined;reject(request.error)}
   })
-  return lockDatabase.then(db=>new Promise<void>((resolve,reject)=>{
-    const transaction=db.transaction('writers','readwrite')
-    transaction.objectStore('writers').get('snapshot').onsuccess=()=>{try{action()}catch{transaction.abort()}}
-    transaction.oncomplete=()=>resolve()
-    transaction.onabort=()=>reject(transaction.error)
-  }))
+  const db=await lockDatabase
+  let waitingFor:string|undefined,deadline=0,delay=4
+  for(;;){
+    const finished=await new Promise<boolean>((resolve,reject)=>{
+      const transaction=db.transaction('writers','readwrite')
+      const store=transaction.objectStore('writers'),request=store.get('snapshot')
+      let ran=false
+      request.onsuccess=()=>{
+        try{
+          // A queued transaction can start before another renderer sees the
+          // previous snapshot and removals. The final write marks their arrival.
+          const expected=request.result as string|undefined
+          const stale=expected&&localStorage.getItem(checkpointKey)!==expected
+          if(stale){
+            // A clear of just localStorage or an interrupted checkpoint can
+            // leave an orphan. Only recover if the *same* token stays unmatched.
+            if(expected!==waitingFor){
+              waitingFor=expected
+              deadline=performance.now()+500
+              delay=4
+            }
+            if(performance.now()<deadline)return
+          }
+          const before=recordWrites
+          action()
+          ran=true
+          if(recordWrites!==before||stale){
+            const id=randomId()
+            localStorage.setItem(checkpointKey,id)
+            store.put(id,'snapshot')
+          }
+        }catch{transaction.abort()}
+      }
+      transaction.oncomplete=()=>resolve(ran)
+      transaction.onabort=()=>reject(transaction.error)
+    })
+    if(finished)return
+    // Release the transaction while the browser delivers storage events.
+    await new Promise(resolve=>setTimeout(resolve,delay))
+    delay=Math.min(256,delay*2)
+  }
 }
 
-function withWriteLock(action:()=>void):Promise<void>|void {
-  // Some restricted contexts expose only synchronous Web Storage.
-  const fallback=()=>typeof indexedDB==='undefined'?action():indexedLock(action).catch(action)
-  if(globalThis.navigator?.locks)return navigator.locks.request(preferencesKey,action).catch(fallback)
-  return fallback()
+async function withWriteLock<T>(action:()=>T):Promise<T> {
+  // Only a failure to acquire the lock should try the next mechanism.
+  // Never replay an edit (including a rejected one) after it ran.
+  function run(){
+    try{return {ok:true as const,value:action()}}
+    catch(error){return {ok:false as const,error}}
+  }
+  let outcome:ReturnType<typeof run>|undefined
+  const once=()=>{outcome??=run()}
+  function transaction(){
+    // WebKit can grant the next Web Lock while the previous tab's storage
+    // update is still in transit. Queue the read through the shared store
+    // even on HTTPS. No user records are copied to IndexedDB.
+    try{if(typeof indexedDB!=='undefined')return indexedLock(once).catch(once)}
+    catch{/* Some restricted contexts expose only synchronous Web Storage. */}
+    once()
+  }
+  try{if(globalThis.navigator?.locks)await navigator.locks.request(preferencesKey,transaction)}
+  catch{/* Try the HTTP-compatible transaction directly. */}
+  if(!outcome)await transaction()
+  const result=outcome??run()
+  if(!result.ok)throw result.error
+  return result.value
 }
 
 export function mergeReadingProgress(current:Preferences['readingProgress'],incoming:Preferences['readingProgress']){
@@ -252,6 +333,11 @@ function mergeImport(current:Preferences,incoming:Preferences):Preferences {
   })
   const favorites=[...new Set([...current.favorites,...incoming.favorites])]
   if(favorites.length>1000)throw new Error('合并后收藏超过 1000 个，请先整理后再导入。')
+  // Saved routes are snapshots. An identical ID with different stops cannot
+  // be resolved by silently picking one file's copy.
+  const localRoutes=new Map(current.savedRoutes.map(route=>[route.id,route]))
+  if(incoming.savedRoutes.some(route=>localRoutes.has(route.id)&&!same(localRoutes.get(route.id),route)))
+    throw new Error('备份中有路线与本机同一条记录的内容不同，未导入任何记录。')
   const savedTopics=[...new Set([...current.savedTopics,...incoming.savedTopics])]
   const readingProgress=mergeReadingProgress(current.readingProgress,incoming.readingProgress)
   const placeNames={...incoming.placeNames,...current.placeNames}
@@ -259,15 +345,16 @@ function mergeImport(current:Preferences,incoming:Preferences):Preferences {
   if(Object.keys(placeNames).length>1000)throw new Error('合并后地点名称超过 1000 个，未导入任何记录。')
   if(Object.keys(readingProgress).length>200)throw new Error('合并后阅读进度超过 200 条，未导入任何记录。')
   return {...current,favorites,savedTopics,readingProgress,placeNames,notes:{...incoming.notes,...current.notes},
-    books,savedViews,collections:combine(current.collections,incoming.collections,'主题集合')}
+    books,savedViews,savedRoutes:combine(current.savedRoutes,incoming.savedRoutes,'保存的路线'),collections:combine(current.collections,incoming.collections,'主题集合')}
 }
 
+export type PreferenceWriter=ReturnType<typeof createPreferenceWriter>
 export function createPreferenceWriter(initial:Preferences){
   let previous=initial,shared=initial,lastStored=initial,first=true,scheduled=false,retrySnapshot=false
   let unsaved:Changes=emptyChanges()
   const subscribers=new Set<()=>void>()
   function publish(next:Preferences){
-    if(sharedFields.some(key=>!same(shared[key],next[key]))){
+    if(shared.appearance!==next.appearance||sharedFields.some(key=>!same(shared[key],next[key]))){
       shared=next
       for(const notify of subscribers)notify()
     }
@@ -275,14 +362,14 @@ export function createPreferenceWriter(initial:Preferences){
   function scheduleCompact(){
     if(scheduled)return
     scheduled=true
-    try{
-      const job=withWriteLock(()=>{scheduled=false;try{compact();retrySnapshot=false}catch{retrySnapshot=true}})
-      job?.catch(()=>{scheduled=false;retrySnapshot=true}) // Durable pending entries are replayed on the next visit.
-    }catch{scheduled=false;retrySnapshot=true}
+    void withWriteLock(()=>{scheduled=false;try{compact();retrySnapshot=false}catch{retrySnapshot=true}})
   }
   function current(){
     try{lastStored=readStore().current}catch{/* A disabled store may still have in-memory edits. */}
     return applyChanges(lastStored,unsaved)
+  }
+  function restorePage(event:PageTransitionEvent){
+    if(event.persisted)publish(current())
   }
   function refresh(event:StorageEvent){
     if(event.storageArea!==localStorage||(event.key&&event.key!==preferencesKey&&!event.key.startsWith(pendingPrefix)))return
@@ -294,10 +381,13 @@ export function createPreferenceWriter(initial:Preferences){
     try{
       const state=readStore()
       if(hasChanges(unsaved)){
-        const order=Math.max(Date.now(),(state.pending.at(-1)?.batch.order??0)+1)
-        const id=Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('')
-        localStorage.setItem(pendingPrefix+id,JSON.stringify({order,changes:unsaved}))
         const next=applyChanges(state.current,unsaved)
+        // Storage can become writable after a different tab took the last
+        // slot. Keep both sets available for review instead of truncating.
+        if(next.savedRoutes.length>recordLimit){publish(next);return false}
+        const order=Math.max(Date.now(),(state.pending.at(-1)?.batch.order??0)+1)
+        localStorage.setItem(pendingPrefix+randomId(),JSON.stringify({order,changes:unsaved}))
+        recordWrites++
         lastStored=parsePreferences(next)
         unsaved=emptyChanges()
         publish(lastStored)
@@ -309,9 +399,21 @@ export function createPreferenceWriter(initial:Preferences){
   return {
     snapshot:()=>shared,
     subscribe(notify:()=>void){
-      if(!subscribers.size)window.addEventListener('storage',refresh)
+      if(!subscribers.size){
+        window.addEventListener('storage',refresh)
+        window.addEventListener('pageshow',restorePage)
+      }
       subscribers.add(notify)
-      return ()=>{subscribers.delete(notify);if(!subscribers.size)window.removeEventListener('storage',refresh)}
+      return ()=>{
+        subscribers.delete(notify)
+        if(!subscribers.size){
+          window.removeEventListener('storage',refresh)
+          window.removeEventListener('pageshow',restorePage)
+        }
+      }
+    },
+    setAppearance(appearance:Appearance){
+      return write({items:[],settings:{appearance}})
     },
     update<K extends SavedField>(field:K,action:Update<K>):boolean{
       const latest=current(),value=typeof action==='function'?action(latest[field]):action
@@ -319,10 +421,23 @@ export function createPreferenceWriter(initial:Preferences){
       diffField(field,latest,{...latest,[field]:value},changes)
       return write(changes)
     },
-    importRecords(incoming:Preferences):boolean{
-      const latest=current(),next=mergeImport(latest,incoming),changes=emptyChanges()
-      for(const field of sharedFields)diffField(field,latest,next,changes)
-      return write(changes)
+    // Read, validate and append under the same lock. If two tabs see the
+    // last free slot, the second must not evict an unrelated older route.
+    updateRoutes(action:(routes:SavedRoute[])=>SavedRoute[]){
+      return withWriteLock(()=>{
+        const latest=current(),savedRoutes=action(latest.savedRoutes),changes=emptyChanges()
+        if(savedRoutes.length>recordLimit&&savedRoutes.length>=latest.savedRoutes.length)
+          throw new Error('最多保存 '+recordLimit+' 条路线，请先整理后再保存。')
+        diffField('savedRoutes',latest,{...latest,savedRoutes},changes)
+        return write(changes)
+      })
+    },
+    importRecords(incoming:Preferences){
+      return withWriteLock(()=>{
+        const latest=current(),next=mergeImport(latest,incoming),changes=emptyChanges()
+        for(const field of sharedFields)diffField(field,latest,next,changes)
+        return write(changes)
+      })
     },
     current,
     save(next:Preferences):boolean{

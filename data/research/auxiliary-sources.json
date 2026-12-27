@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-10-20",
+  "reviewedAt": "2026-12-26",
   "versionPolicy": "固定原始输入快照及SHA-256；复用缓存时严格核对，不把当前网页或服务数据当作持续更新。",
   "sources": [
     {
@@ -277,10 +277,13 @@
       ],
       "outputs": [
         {
-          "path": "/data/auxiliary-basins.geojson",
-          "sha256": "64d47ace211851ff095cbcabd8698c2e81d10c01ab9166cc6569640938b15e80",
-          "bytes": 7139704,
-          "features": 292
+          "path": "/data/auxiliary-basins.geojson.gz",
+          "sha256": "fb6f97d9a8052a60c387297b7fb0580f36c94eb26530b92478d944b538a471c2",
+          "bytes": 2156159,
+          "features": 292,
+          "encoding": "gzip",
+          "decodedBytes": 7139704,
+          "decodedSha256": "64d47ace211851ff095cbcabd8698c2e81d10c01ab9166cc6569640938b15e80"
         }
       ]
     }

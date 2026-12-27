@@ -1,0 +1,62 @@
+{
+  "polar-worlds-illustration": {
+    "path": "media/previews/polar-worlds-illustration.webp",
+    "width": 560,
+    "original": "e694f43e0d7dde2b7a98de292a8c995d5958014ecc1e10424b2a723ce0d250c9",
+    "sha256": "b8878c33cab086fd1f266e2cbee3c1e4567bb347b21483fe5f1e0e209591145b"
+  },
+  "watershed-landscape-illustration": {
+    "path": "media/previews/watershed-landscape-illustration.webp",
+    "width": 560,
+    "original": "86152726a0b28e76afc14ed0489ab8a8aaf6dda0af15402c94b3f0de16aee0d7",
+    "sha256": "0223649bc26397a7b82e82729b10a4067bf7c3a82fc195e0de18bd5bbc40d4db"
+  },
+  "karst-landscape-illustration": {
+    "path": "media/previews/karst-landscape-illustration.webp",
+    "width": 560,
+    "original": "e4c1ae96747f5c7c83a33c86b06c82bcd61e7e23856fd16cc0b3f7a8cc1c7df1",
+    "sha256": "3fcb797cb13da4a9cc14293a1292cf0e7c4d0212d408779aa2d956876dc5f314"
+  },
+  "river-landscape-illustration": {
+    "path": "media/previews/river-landscape-illustration.webp",
+    "width": 560,
+    "original": "e60961eb9064ecf57776f1a28454169324356d555d02eec979cebe1a8dc791cb",
+    "sha256": "09db9fea7bfdb8843e6bbe094916269d0aaf103cda9f85104eddb71a7b1856e1"
+  },
+  "ecosystem-landscapes-illustration": {
+    "path": "media/previews/ecosystem-landscapes-illustration.webp",
+    "width": 560,
+    "original": "af8927ceb65a87d99bd36e809e75d3a147b47026e9ea574dee897b1a66851aa1",
+    "sha256": "01e26931fc5d1f2c75e0e3e6d726b8733331c2bb4afc38eb41c31f07f8d46464"
+  },
+  "city-water-landscape-illustration": {
+    "path": "media/previews/city-water-landscape-illustration.webp",
+    "width": 560,
+    "original": "5eaa9fc554f42a44ad53ee0b130c60fe5701ff7fcf595a557b2fe957d71b831f",
+    "sha256": "d0953c0660e5ed29d7a0600722dd53bb5149b4add7acf456ef178864d099f21f"
+  },
+  "glacier-valley-illustration": {
+    "path": "media/previews/glacier-valley-illustration.webp",
+    "width": 560,
+    "original": "ef3039eb778d5988e392558301fbc9fb45066fef8bbc2b26b58f45b4eb509037",
+    "sha256": "d2160adfd7c1c6ac61a1e02ad12185f2aadd4727c102215dfec8ef36601e81ec"
+  },
+  "coast-landforms-illustration": {
+    "path": "media/previews/coast-landforms-illustration.webp",
+    "width": 560,
+    "original": "7960fec3661e93070bf7231e3436c022691a0c3a77a8bbfb2580a87e735ee49b",
+    "sha256": "3a751a8fceba69bdbb7f6f7349fc2590b234967289cf0a14f62d41879df6b046"
+  },
+  "agriculture-landscapes-illustration": {
+    "path": "media/previews/agriculture-landscapes-illustration.webp",
+    "width": 560,
+    "original": "3ac7ecd44d401c9eae3bdc063dbb4b16529ff4eebe7e452fa4ee1e9014e2a9c7",
+    "sha256": "4ad41943cebdc492a2ee9056a733cdac340d56ea95d6953600c8e6f60b3418c9"
+  },
+  "rain-shadow-landscape-illustration": {
+    "path": "media/previews/rain-shadow-landscape-illustration.webp",
+    "width": 560,
+    "original": "36a55302ffbcac47519d09d1acf91f2ccb2f71eb3e11a13f6551a9dfe6ab8ebc",
+    "sha256": "1d65573f09d280ecfcc4e3534fd978dc42879e7bcf248581f1c55c497e082da3"
+  }
+}

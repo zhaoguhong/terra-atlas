@@ -1,0 +1,13 @@
+[
+  {"story":"ocean","topic":"atlantic-winter","chapter":"seasonal-store","hash":"pair=atlantic&month=1","label":"北大西洋两岸的全年海温"},
+  {"story":"ocean","topic":"atacama-coast","chapter":"transect","hash":"pair=chile&month=8","label":"智利近海的冷水"},
+  {"story":"ocean","topic":"china-near-seas","chapter":"yellow-sea-flats","hash":"pair=yellow&month=1","label":"从黄海到日本以东的海面"},
+  {"story":"ocean","topic":"world-oceans","chapter":"indian","hash":"pair=indian&month=8","label":"季风中的阿拉伯海与孟加拉湾"},
+  {"story":"ocean","topic":"world-oceans","chapter":"peru-upwelling","hash":"pair=chile&month=8","label":"南美洲西岸的冷水"},
+  {"story":"ocean","topic":"world-oceans","chapter":"atlantic","hash":"pair=atlantic&month=1","label":"北大西洋的冬温"},
+  {"story":"sichuan","topic":"sichuan-tibet","chapter":"basin-rim","hash":"at=chengdu&view=people","label":"成都平原的人口与地形"},
+  {"story":"transect","topic":"sichuan-tibet","chapter":"parallel-valleys","hash":"scene=2","label":"沿北纬 31° 看大渡河谷"},
+  {"story":"yangtze","topic":"china-near-seas","chapter":"yangtze-zhoushan","hash":"stop=estuary","label":"回到长江入海口"},
+  {"story":"latitude","topic":"nile-desert","chapter":"last-tributary","hash":"a=wuhan&b=cairo","label":"开罗与武汉的雨量"},
+  {"story":"latitude","topic":"beijing-water","chapter":"mountains","hash":"a=beijing&b=new-york&month=1&metric=temp","label":"同纬度的北京与纽约"}
+]

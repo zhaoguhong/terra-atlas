@@ -1,0 +1,80 @@
+{
+  "title": "把尺子伸向谷地两侧",
+  "lead": "先固定竹巴龙，再把两侧各 5 千米改成各 20 千米。谷地没有动，哪一侧的高差增加得更多？",
+  "overview": "左边是西，右边是东。彩色地形图上的白线穿过六个参考点，下面的曲线显示沿线的地表高程。横轴按沿线距离展开，纵向放大。",
+  "methods": [
+    "取成都、康定、理塘、竹巴龙、波密和拉萨六个参考点，按顺序沿球面最短弧相连。选点借用了川藏公路沿线的地名，连线直接穿越山地。它不表示公路里程、通行海拔或实际爬升。",
+    "从基点向西、向东分别沿线查找所选距离内的最高样点，算出它们与基点的高差。两侧都从相邻样点算起，不含基点，到剖面端点为止。如果基点正好在山顶，两侧的最高样点都可能比它低。",
+    "大渡河、雅砻江、金沙江、澜沧江和怒江的位置参照 Natural Earth 的概化河道。每个河道与样线交点的前后各 2 千米内，取最低样点作为河谷参考。河道有弯曲和宽度，样点可能落在岸坡上。大拐弯附近的低点和高点，取波密至拉萨一段的最低和最高样点。",
+    "高程取自 Copernicus 2021 版 GLO-90 地表模型，以 EGM2008 大地水准面为高程基准。格点间隔 3 角秒，在这一带南北约 93 米，东西约 80 米。模型会受到树冠、房屋等影响，米位是显示精度。颜色和阴影来自同一份高程数据，数字只读原始格点。",
+    "本站画路线工具的川藏示例从康定开始。它用另一套在线地形瓦片，采样间距也不同。两条曲线上的尖峰高度和谷底读数会有差别。"
+  ],
+  "processing": "以 Natural Earth 成都定位点和站内川藏示例的五点相连，球半径 6,371,008.8 米。把各段长度除以 100 米，四舍五入成等分数。共计 12,632 个样点，取 Copernicus DEM 2021 GLO-90 最近格点，按米取整后再求高差。全景按距离分组保留组内最高和最低点，局部图显示选段中的全部样点。地图裁取北纬 29°—31°、东经 91°—105°，8×8 格取平均后分层设色，坡度放大 1.6 倍，以西北光照晕渲，等距圆柱投影标准纬线为北纬 30°。河谷参考点在 Natural Earth 1∶1000 万河流与剖面的交点前后各 2 千米取最低样点，不确定河槽位置。输入文件、28 个高程分幅和派生图表均以 SHA-256 核验。",
+  "sources": [
+    {
+      "title": "Copernicus DEM · GLO-90 地表高程",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "license": "Copernicus GLO-90",
+      "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    },
+    {
+      "title": "AWS 开放数据目录 · Copernicus DEM 2021 年版",
+      "url": "https://registry.opendata.aws/copernicus-dem/"
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万聚落定位点",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+    },
+    {
+      "title": "Natural Earth · 1∶1000 万河流与湖泊中心线",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"
+    },
+    {
+      "title": "《湖泊科学》· 金沙江上段调查，附表一第 12 号竹巴龙乡站位",
+      "url": "https://jlakes.alljournals.cn/hpkx/article/pdf/20240420#page=13"
+    },
+    {
+      "title": "西藏自治区交通运输厅 · 川藏公路南北两线的主要沿途地点",
+      "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/jggk/jtgk/201611/t20161130_233602.html"
+    }
+  ],
+  "inputs": {
+    "src/data/route-examples.json": "7999c0077792a8e57de0b3c8344fa521a613b1feec26850f7a41f6571f404e81",
+    "public/data/auxiliary-cities.geojson": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+    "public/data/rivers.geojson": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324"
+  },
+  "tiles": {
+    "Copernicus_DSM_COG_30_N29_00_E091_00_DEM": "4e6cb994c4c6678235065ccd8ea1216d68c13a24dbaf0d8b82aff498a877d00f",
+    "Copernicus_DSM_COG_30_N29_00_E092_00_DEM": "4bd7df3cd11afcb57a6394744c688b8456979fb38b57374d65f318a6a8afe24c",
+    "Copernicus_DSM_COG_30_N29_00_E093_00_DEM": "dc9c2e50b2c1303a5c67ce81ddfea4250ecac5c7a4034a794316fcdac06856f9",
+    "Copernicus_DSM_COG_30_N29_00_E094_00_DEM": "c2768dbfe1cbe3d503fd902c6a14d53f9912990ede313dc97baf6b77a9a73bee",
+    "Copernicus_DSM_COG_30_N29_00_E095_00_DEM": "11122486b316a9f6f6b8ff3dde64a7364a38a651fd2622018deb0501b2781bb6",
+    "Copernicus_DSM_COG_30_N29_00_E096_00_DEM": "591ae3015ce7edcf8217920fcfd9bd0677f4c8564fa611729b3e26c15feca8c9",
+    "Copernicus_DSM_COG_30_N29_00_E097_00_DEM": "4757f3facc6aabdcf82c89c76496b341664d121cd808c3f1e74fd7047ab326ea",
+    "Copernicus_DSM_COG_30_N29_00_E098_00_DEM": "67c8b527cd57dd451b9fa08b597e88c55c5503b48b144280b0ecc6eeba6db8c6",
+    "Copernicus_DSM_COG_30_N29_00_E099_00_DEM": "08ce59a269a304a0ae1e7f9acb565478b7b3d94278acaa7b888d1e6db035f100",
+    "Copernicus_DSM_COG_30_N29_00_E100_00_DEM": "a61ca9aff75001c7f26f0f7142c25a7204023f785fc7035f15b7dae1438b4b1f",
+    "Copernicus_DSM_COG_30_N29_00_E101_00_DEM": "e4a4af0bb3d199e873147722ac1d2af9bfdc7102415f9e8d04a2a141eae08c8b",
+    "Copernicus_DSM_COG_30_N29_00_E102_00_DEM": "1d2750744119503a32ecf47d1a8b240df44f07f889839227cb7b0d4fc238d9e5",
+    "Copernicus_DSM_COG_30_N29_00_E103_00_DEM": "6f9462ee9aeed3bff953820fc621dc0dac3a44381570e3471515e8dd3a313a6a",
+    "Copernicus_DSM_COG_30_N29_00_E104_00_DEM": "0e73f38b637f0b81e2db34aa619b9e3d04a2c445de89697026d47b51238adc94",
+    "Copernicus_DSM_COG_30_N30_00_E091_00_DEM": "f9d5ad1a143bede2aab1903408b0661778e095e3aa17abdd795feeb79646b297",
+    "Copernicus_DSM_COG_30_N30_00_E092_00_DEM": "81e63efa28981cf0f3914a4077ab201228d922587e19839fce401d1e952e1004",
+    "Copernicus_DSM_COG_30_N30_00_E093_00_DEM": "a02babe783b75e2dce3518dd4d6812aae9009fa301743d761824c8edaf073e43",
+    "Copernicus_DSM_COG_30_N30_00_E094_00_DEM": "eb68b23319fc3f648fdd6fb8bcc7031e4683023569deca7992df9dbc1084f201",
+    "Copernicus_DSM_COG_30_N30_00_E095_00_DEM": "5e24416f92c72573de43ddda5e1eb17dd0b73a1c7f431247d86b43297d240ba2",
+    "Copernicus_DSM_COG_30_N30_00_E096_00_DEM": "f4e325fb2ec355898c48fe9d3c76c622fe98a9d58996e710b8610932b70210b0",
+    "Copernicus_DSM_COG_30_N30_00_E097_00_DEM": "47f3c07217a1c7c59fecaac99e0a905194b8021e4c7351b9f9eeb0ad3d64fbe5",
+    "Copernicus_DSM_COG_30_N30_00_E098_00_DEM": "fb2dbddffe4587621d8c1521ff6f6fb41bd1d5e3969b6cda7b9569504423e445",
+    "Copernicus_DSM_COG_30_N30_00_E099_00_DEM": "16e7e6e31c5c3a7b2b84883ca99f584686d4d4fe7f6d1428fe6133b2ff08466f",
+    "Copernicus_DSM_COG_30_N30_00_E100_00_DEM": "064b76e5e7a01a701a4f70baaf8e9f631a3f078b03c40ed6e1d927593f804d0c",
+    "Copernicus_DSM_COG_30_N30_00_E101_00_DEM": "6455279f86a0edfea1bc91dc8b07e0ffacb5cbe6399c5a6f055ce962dd13eab9",
+    "Copernicus_DSM_COG_30_N30_00_E102_00_DEM": "4c82f297117504cbe69366f63f047854b0eeadf515b50a7ace8394dc9fd3ae7f",
+    "Copernicus_DSM_COG_30_N30_00_E103_00_DEM": "2009766e446d6a33537e013dc0fa1944ce51857b0574182583e2d35eca2a8ab8",
+    "Copernicus_DSM_COG_30_N30_00_E104_00_DEM": "a6807a37ba7939efe09cef96917eb615d3d2981003b7fa1ea4bd315ec3b885af"
+  },
+  "outputs": {
+    "src/components/reading-labs/SichuanTibetData.json": "cba527e9bbdadcdad0c39d121e10e590f9f5c18a8b6ea7f8eb94501485d83732",
+    "src/components/reading-labs/SichuanTibetRelief.webp": "b5dc58913f723559324b99d21a1768b55b1b64b9f23025573b1d3cc0abf91353"
+  }
+}

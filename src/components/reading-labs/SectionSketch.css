@@ -1,0 +1,49 @@
+.sec{
+  --sec-rock:#485840;--sec-cold:#165781;--sec-heat:#b7391c;--sec-wind:#934729;
+  --sec-mantle:#f3dec4;--sec-melt:#e79d66;--sec-ocean:#add6e5;--sec-lower:#98bbbd;
+  --sec-upper:#c4d5ad;--sec-basin:#977144;--sec-cloud:#b3c8ce;--sec-sky:#e6f0f2;
+  --sec-air:#bdd9ec;--sec-warm:#f6e4cf;
+  background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere;
+}
+[data-theme=dark] .sec{
+  --sec-rock:#d4e4c3;--sec-cold:#86cdfc;--sec-heat:#ff9169;--sec-wind:#ffb890;
+  --sec-mantle:#554035;--sec-melt:#ac5d33;--sec-ocean:#31596b;--sec-lower:#315758;
+  --sec-upper:#495c44;--sec-basin:#ca9f68;--sec-cloud:#657988;--sec-sky:#22393a;
+  --sec-air:#365673;--sec-warm:#513d34;
+}
+.reading-article .sec h3{font:700 21px/1.5 var(--font-title);margin:0}
+.reading-article .sec p{color:var(--ink);font-size:15px;line-height:1.85;margin:8px 0}
+.sec-buttons{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0}
+.sec-buttons button,.sec-sources summary,.sec-sources a{
+  font-size:14px;min-height:42px;padding:6px 10px;line-height:1.6;border-radius:8px;color:var(--accent);cursor:pointer
+}
+.sec-buttons button{flex:1;background:var(--surface);border:1px solid var(--line);min-width:max-content}
+.sec-buttons button:hover{background:var(--surface-alt)}
+.sec-buttons button[aria-pressed=true]{font-weight:600;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sec-buttons button:focus-visible,.sec-sources summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sec-picture{display:block;width:100%;height:auto;margin:0 auto;border-radius:0 0 8px 8px;background:var(--sec-sky)}
+.sec-view{background:var(--surface);padding:9px 14px;border-radius:8px 8px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;color:var(--ink-muted);line-height:1.5;font-size:13px}
+.sec-view b{color:var(--ink)}
+.sec-picture text{font:600 16px system-ui;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.sec-picture .sec-litho{fill:var(--sec-lower);stroke:var(--sec-rock);stroke-width:1.5}
+.sec-picture .sec-upper{fill:var(--sec-upper);stroke:var(--sec-rock);stroke-width:1.5}
+.sec-picture .sec-crust{fill:var(--sec-basin)}
+.sec-picture .sec-ridge{stroke:var(--sec-basin);stroke-width:4;fill:none}
+.sec-sea{fill:var(--sec-ocean)}
+.reading-article .sec .sec-note{padding:12px 14px;border-radius:8px;background:var(--surface)}
+.reading-article .sec .sec-note p:first-child{margin-top:0}
+.reading-article .sec .sec-note p:last-child{margin-bottom:0}
+.sec small{display:block;color:var(--ink-muted);font-size:13px;line-height:1.75}
+.sec-sources{margin-top:8px;border-top:1px solid var(--line)}
+.sec-sources summary{font-weight:550;padding:10px 0}
+.sec-sources a{display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+  .sec-buttons button{padding-inline:7px}
+  .sec-picture text{font-size:20px;stroke-width:4px}
+  .sec-view{padding-inline:10px}
+}
+@media(max-width:420px){
+  .sec .sec-buttons button{font-size:13px;min-width:40%;padding-inline:4px}
+  .sec .sec-buttons.sec-three button{min-width:0}
+  .sec-picture text{font-size:21px}
+}

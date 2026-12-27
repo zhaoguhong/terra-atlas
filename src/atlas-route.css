@@ -11,13 +11,13 @@
 .atlas-route-heading{padding:11px 14px;justify-content:space-between;border-bottom:1px solid var(--route-line);flex:none}
 .atlas-route-heading>div>svg{color:var(--route-green)}
 .atlas-route-heading button{border-radius:7px;font-size:12px;padding:7px 8px;background:var(--route-tint)}
-.atlas-route-panel .planner-main{overflow:auto;overscroll-behavior:contain;width:100%;padding:0}
+.atlas-route-panel .planner-main{overflow:auto;overscroll-behavior:contain;width:100%;min-height:0;margin:0;padding:0}
 .atlas-route-panel .planner-layout{display:flex;flex-direction:column;align-items:stretch;gap:0}
 .atlas-route-panel :is(.planner-controls,.planner-map-panel,.planner-result){border:0;border-radius:0;box-shadow:none;position:relative;top:auto;min-height:0}
 .atlas-route-panel .planner-controls{padding:9px 13px 6px}
 .atlas-route-panel .planner-panel-title h2{font-size:15px}
 .atlas-route-panel .planner-result{padding:8px 14px 2px}
-.atlas-route-panel .planner-stats{margin:-8px -14px 12px;border-radius:0}
+.atlas-route-panel .planner-stats{margin:-8px -14px 0;border-radius:0}
 .atlas-route-panel .planner-map-panel{background:var(--route-card)}
 .atlas-route-panel .planner-map-wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:6px 12px;border-top:1px solid var(--route-line)}
 .atlas-route-panel .planner-map-wrap :is(.planner-map-center,.planner-map-fit,.planner-map-hint,.planner-map-pick,.planner-map-status){position:static;transform:none;border:0;background:transparent;box-shadow:none;padding:3px 0;max-width:100%;border-radius:0}
@@ -26,11 +26,10 @@
 .atlas-route-panel .planner-map-pick{gap:3px}
 .atlas-route-panel .planner-map-center{text-decoration:underline;text-underline-offset:3px}
 .atlas-route-panel .planner-map-footer{min-height:37px}
-.atlas-route-panel .planner-map-footer:not(:has(button)){display:none}
 .atlas-route-panel .planner-chart{height:86px}
-.atlas-route-panel .planner-results{position:relative;inset:auto;grid-column:1/-1}
-.atlas-route-panel .planner-point:has(.planner-results){display:grid;grid-template-columns:1fr auto;align-items:start}
-.atlas-route-panel .planner-point:has(button[aria-label^="删除"]):has(.planner-results){grid-template-columns:1fr auto auto}
+.atlas-route-panel .planner-point{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.atlas-route-panel .planner-waypoint-row .planner-point{grid-template-columns:minmax(0,1fr) auto auto}
+.atlas-route-panel .planner-results{position:relative;inset:auto;grid-column:1/-1;min-width:0}
 .atlas-route-tabs{display:none}
 .atlas-route-panel dialog{max-width:min(390px,90vw);border:1px solid var(--route-line);border-radius:12px;background:var(--route-card);color:var(--route-ink)}
 .atlas-route-panel dialog article>div{display:flex;justify-content:space-between;align-items:center}
@@ -72,6 +71,10 @@
 }
 @media(min-width:560px) and (max-width:1000px) and (max-height:540px) and (orientation:landscape){
   .atlas-route-panel .planner-chart{height:57px}
+  .atlas-route-panel .planner-comparison{column-gap:6px}
+  .atlas-route-panel .planner-comparison>button{flex:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px}
+  .atlas-route-panel .planner-comparison>button b{grid-row:span 2}
+  .atlas-route-panel .planner-comparison>button i{display:none}
   .atlas-route-panel .planner-map-footer{min-height:29px}
 }
 @media(min-width:1001px) and (max-height:685px),(min-width:760px) and (max-width:1000px) and (min-height:541px) and (max-height:685px){
@@ -86,4 +89,12 @@
   .atlas-route-panel[data-section=profile] .planner-map-hint,.atlas-route-panel[data-section=profile] .planner-map-footer span{display:none}
   .atlas-route-panel[data-section=profile] .planner-map-footer{background:none;padding:0}
   .atlas-route-panel[data-section=profile] .planner-map-footer button{background:var(--route-green);color:var(--route-card)}
+}
+@media(max-width:759px),(max-width:1000px) and (max-height:540px),(min-width:760px) and (max-height:685px){
+  .atlas-route-panel .planner-panel-title .planner-library-trigger{display:none}
+  .atlas-route-panel .planner-panel-title>div{justify-content:space-between}
+  .atlas-route-panel .atlas-route-tabs button{min-width:0;white-space:nowrap;padding-inline:3px;gap:4px;font-size:12px}
+}
+@media(max-width:369px),(max-height:540px) and (orientation:landscape){
+  .atlas-route-panel .atlas-route-tabs svg{display:none}
 }

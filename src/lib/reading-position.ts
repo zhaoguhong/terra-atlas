@@ -54,7 +54,9 @@ export function useReadingPosition(scrollRef:RefObject<HTMLDivElement|null>,iden
       const rect=block.getBoundingClientRect()
       if(rect.height)anchor={element:block,offset:rect.top-box.top-edge,height:rect.height}
     }
-    const observer=new ResizeObserver(()=>{
+    let layoutFrame:number|undefined
+    const measure=()=>{
+      layoutFrame=undefined
       const nextWidth=panel.clientWidth
       if(!available()){
         if(nextWidth!==width)widthChangedWhileUnavailable=true
@@ -80,12 +82,24 @@ export function useReadingPosition(scrollRef:RefObject<HTMLDivElement|null>,iden
         }
       }
       capture()
+    }
+    // A sidebar can go from hidden through its loading height to a full
+    // article in one delivery. Read and reposition only the settled panel.
+    const observer=new ResizeObserver(()=>{
+      if(layoutFrame===undefined)layoutFrame=requestAnimationFrame(measure)
     })
     capture()
     panel.addEventListener('scroll',capture,{passive:true})
-    observer.observe(panel)
+    // The hidden inline map may receive a final zero-size notification
+    // during this handoff. Wait for the first layout of the new sheet before
+    // adding a second observer to that delivery.
+    let observeFrame=requestAnimationFrame(()=>{
+      observeFrame=requestAnimationFrame(()=>observer.observe(panel))
+    })
     return()=>{
+      cancelAnimationFrame(observeFrame)
       observer.disconnect()
+      if(layoutFrame!==undefined)cancelAnimationFrame(layoutFrame)
       panel.removeEventListener('scroll',capture)
     }
     // A stable content identity discards the previous article's resize anchor.

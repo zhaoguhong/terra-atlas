@@ -3,6 +3,7 @@ import type {Appearance,ResolvedAppearance} from '../types'
 
 export function useAppearance(initial:Appearance){
   const [appearance,setAppearance]=useState(initial)
+  useLayoutEffect(()=>setAppearance(initial),[initial])
   const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches)
   useLayoutEffect(()=>{
     const media=matchMedia('(prefers-color-scheme: dark)')

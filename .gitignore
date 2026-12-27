@@ -28,6 +28,7 @@ id_rsa*
 id_ed25519*
 
 # Test output, logs and editor/OS files
+/.codex-attachments/
 test-results/
 playwright-report/
 *.log

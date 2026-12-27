@@ -1,4 +1,5 @@
-import {useMemo, useState} from 'react'
+import {useLabState} from '../lib/lab-state'
+import {useMemo} from 'react'
 import {Globe, Users} from 'lucide-react'
 import {useLocalJson, type CountryIndicators} from '../lib/learning'
 import './ChinaRegionsActivities.css'
@@ -30,11 +31,14 @@ function explain(a: Populated,b: Populated) {
 
 export function PopulationCountryCompare(){
   const file = useLocalJson<CountryIndicators>('data/learning-country-indicators.json')
-  const [idA, setIdA] = useState<string>(POP_PRESETS[0].a)
-  const [idB, setIdB] = useState<string>(POP_PRESETS[0].b)
+  const validCountry=(v:string)=>typeof v==='string'&&/^country-[a-z]{3}$/.test(v)
+  const [storedA,setIdA]=useLabState<string>('country-a',POP_PRESETS[0].a,validCountry)
+  const [storedB,setIdB]=useLabState<string>('country-b',POP_PRESETS[0].b,validCountry)
 
   const list = useMemo(() => (file.data?.countries || []).filter((c): c is Populated => c.population!==null && Number.isFinite(c.population) && c.population > 0).sort((a, b) => b.population - a.population), [file.data])
   const byId = useMemo(() => new Map(list.map(c => [c.countryId, c])), [list])
+  const idA=byId.has(storedA)?storedA:POP_PRESETS[0].a
+  const idB=byId.has(storedB)?storedB:POP_PRESETS[0].b
   const cA = byId.get(idA), cB = byId.get(idB)
   const preset = POP_PRESETS.find(p => p.a === idA && p.b === idB)
 
@@ -123,7 +127,7 @@ const FAMILY_NOTES: Record<string, string> = {
 
 export function LanguageFamilyExplorer(){
   const file = useLocalJson<LangFamilyFile>('data/learning-language-families.json')
-  const [picked, setPicked] = useState<string>('atla1278')
+  const [picked, setPicked] = useLabState<string>('language-family','atla1278',id=>typeof id==='string'&&/^[a-z]{4}[0-9]{4}$/.test(id))
 
   const top = useMemo(() => (file.data?.families || []).slice(0, 8), [file.data])
   const total = useMemo(() => (file.data?.families || []).reduce((n, f) => n + f.count, 0), [file.data])

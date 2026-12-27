@@ -60,8 +60,8 @@
       "sha256": "09373a29de9cbd8fa4fabb01ac9efc73eb886bfa8abd72db5fe11b52815e9a6a"
     },
     {
-      "path": "public/data/learning-languages.geojson",
-      "sha256": "f6aa41589aeb30660dd19cd630a503cd73278ed6d68f14b675f1cfe928744083"
+      "path": "public/data/learning-languages.geojson.gz",
+      "sha256": "f1f1da817633418d2976f9562e2f399694f8da2a817bab9da835429120f9426a"
     },
     {
       "path": "public/data/language-areas-meta.json",

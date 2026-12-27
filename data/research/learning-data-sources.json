@@ -18,7 +18,6 @@
         "features": 8070,
         "families": 246
       },
-      "retrievedAt": "2026-10-09T02:54:16.243615+00:00",
       "inputs": [
         {
           "path": "data/raw/learning/languages_and_dialects_geo.csv",
@@ -31,11 +30,15 @@
           "sha256": "47fcc04c18f3f6bff43198b5be14f1f6954600c90573373df9ecf6fc12622bfb"
         }
       ],
+      "retrievedAt": "2026-10-09T02:54:16.243615+00:00",
       "outputs": [
         {
-          "path": "public/data/learning-languages.geojson",
-          "bytes": 3467420,
-          "sha256": "f6aa41589aeb30660dd19cd630a503cd73278ed6d68f14b675f1cfe928744083"
+          "path": "public/data/learning-languages.geojson.gz",
+          "bytes": 377786,
+          "sha256": "f1f1da817633418d2976f9562e2f399694f8da2a817bab9da835429120f9426a",
+          "encoding": "gzip",
+          "decodedSha256": "f6aa41589aeb30660dd19cd630a503cd73278ed6d68f14b675f1cfe928744083",
+          "decodedBytes": 3467420
         },
         {
           "path": "public/data/learning-language-families.json",
@@ -57,21 +60,21 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Beck et al. (2023), Scientific Data 10, 724; January 2026 correction. doi:10.1038/s41597-023-02549-6",
-      "processing": "1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。新增地点仅采用定位点所在的有效格网。原有利马、开普敦和澳门样点沿用附近有完整数据的陆地格网，注明格心及距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。",
+      "processing": "1991–2020长期月平均气温与月降水；集合均值及集合标准差，非实时天气或站点观测。0.5°网格约56km（赤道），山地和海岸局地差异可能明显。新增地点仅采用定位点所在的有效格网。对已核实缺测的沿海和岛屿定位点，不以其他地区的数据代替。原有利马、开普敦和澳门样点沿用附近有完整数据的陆地格网，注明格心及距离。地貌取样仅描述一个格网，不计算整个区域的面积平均。未重新推导或更改Köppen–Geiger分类。",
       "siteSelection": {
         "path": "scripts/monthly-climate-sites.json",
-        "sha256": "15bd5e7f3e64840e5c41b78c69000bd065e406e73cb57f5fe83931678c47fb61",
+        "sha256": "e46853a4dfa86358d715f8f00fc2f01b750bb96cb17dd2895257fe61e8c38c9e",
         "pointSources": [
           "natural-earth-cities",
           "src/data/knowledge.json"
         ],
-        "method": "保留原有城市参考点坐标及 ID。按 Natural Earth 城市点 ID 取样，增选有完整月值的首都标记点和气候示例。精选卡片仅按清单中指定 ID 的定位点取样。"
+        "method": "保留原有城市参考点坐标及 ID。按 Natural Earth 城市点 ID 取样，增选有完整月值的首都标记点、气候示例和专题中的城市。精选卡片仅按清单中指定 ID 的定位点取样。"
       },
       "coverage": {
-        "places": 367,
+        "places": 387,
         "months": 12,
-        "citySites": 221,
-        "cardSites": 146,
+        "citySites": 232,
+        "cardSites": 155,
         "capitalSites": 169,
         "climateTypes": 28
       },
@@ -96,8 +99,8 @@
       "outputs": [
         {
           "path": "public/data/learning-climate.json",
-          "bytes": 262094,
-          "sha256": "a06154bc5dd929acc484ce6858be767dedd7703fca2e7d98856d507ce3337124"
+          "bytes": 277156,
+          "sha256": "e860d3515c96347648c0a77c2d30981f033ea45e863fa337f3530f9d7c27a097"
         }
       ]
     },
@@ -682,9 +685,9 @@
       ],
       "outputs": [
         {
-          "path": "public/data/language-areas.geojson",
-          "bytes": 5028594,
-          "sha256": "45a17e32b60a7d30504e040d4591f27b975e87e10b7cba68d02b384d57a6ef61"
+          "path": "public/data/language-areas.geojson.gz",
+          "bytes": 1341438,
+          "sha256": "330486a4fdf826f2287789e18f5ab1c9fa9f1d8881cb49cd12d46513f70f9e9e"
         },
         {
           "path": "public/data/language-areas-meta.json",
@@ -729,5 +732,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-12T03:36:39.496401+00:00"
+  "generatedAt": "2026-12-26T07:33:57.293451+00:00"
 }

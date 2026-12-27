@@ -1,13 +1,15 @@
 import {useLayoutEffect, useRef, type ReactNode} from 'react'
 import {ArrowRight, BookOpen, ChevronDown, Layers, MapPin} from 'lucide-react'
 import {mobileLayoutQuery} from '../lib/mobile-layout'
-import {mediaById} from '../lib/reading'
+import {mediaById} from '../lib/reading-figures'
 import {cardsById} from '../lib/catalog'
 import type {Topic, TopicGuide} from '../types'
 import guides from '../data/topic-guides.json'
+import {useLocalJson} from '../lib/learning'
 import SeasonSnowMap from './SeasonSnowMap'
 import SichuanComparison from './SichuanComparison'
 import TopicVisuals from './TopicVisuals'
+import {StoryLinks} from './ReadingConnections'
 import ReadingFigure from './ReadingFigure'
 
 type Sheet = 'peek' | 'half' | 'full'
@@ -20,11 +22,22 @@ type Props = {
   children?: ReactNode
 }
 
-export default function TopicGuidePanel({entry, sheet, onSheet, onRead, onPick, children}: Props) {
+export default function TopicGuidePanel(props: Props) {
+  return <Guide key={props.entry.id} {...props}/>
+}
+
+function Guide({entry, sheet, onSheet, onRead, onPick, children}: Props) {
   const membersRef = useRef<HTMLElement>(null)
   const jumpFrame = useRef(0)
   useLayoutEffect(() => () => cancelAnimationFrame(jumpFrame.current), [entry.id])
-  const topic = {...entry, ...(guides as Record<string, TopicGuide>)[entry.id]}
+  const {path,sha256} = guides[entry.id as keyof typeof guides]
+  const guide = useLocalJson<TopicGuide>(path+'?v='+sha256.slice(0,12))
+  if (!guide.data) return <>
+    {guide.error ? <div className="load-recovery" role="alert">地图导读未加载<button onClick={guide.retry}>重试</button></div>
+      : <p role="status">正在打开地图导读…</p>}
+    <button className="topic-reading-cta" onClick={() => onRead(entry)}><BookOpen size={16}/>阅读完整专题<ArrowRight size={16}/></button>
+  </>
+  const topic = {...entry, ...guide.data}
   const modules:NonNullable<Topic['modules']>=topic.modules?.length?topic.modules:[{id:'members',title:topic.kind==='distribution'?'分布中的阅读入口':'认识主题中的地方',description:topic.kind==='distribution'?'结合地图分布，打开具体解读继续观察。':'选择任一地点，阅读介绍并在地图上定位；不必按顺序阅读。',stops:topic.stops}]
   function showModules(){
     const details=membersRef.current?.closest('details')
@@ -57,12 +70,13 @@ export default function TopicGuidePanel({entry, sheet, onSheet, onRead, onPick, 
       </section>}
       {topic.reading&&<details className="topic-map-figure"><summary>查看配图 · {mediaById.get(topic.reading.coverId)?.title}</summary><ReadingFigure id={topic.reading.coverId} compact/></details>}
       <button className="topic-reading-cta" onClick={()=>onRead(entry)}><BookOpen size={16}/>阅读完整专题<ArrowRight size={16}/></button>
+      <StoryLinks topic={entry.id}/>
       {!!topic.visuals?.length&&<details className="topic-preview-members"><summary>查看比较图表</summary><TopicVisuals visuals={topic.visuals} onPick={onPick}/></details>}
       <button className="topic-module-jump" onClick={showModules}><span><Layers size={14}/>{modules.length} 个学习模块 · {topic.stops.length} 个阅读入口</span><span>选择模块<ChevronDown size={13}/></span></button>
       <details className="topic-expanded-intro topic-explanation" key={'intro-'+topic.id} aria-label="主题介绍"><summary>更多背景与解读<ChevronDown size={13}/></summary>{topic.sections.map((section,index)=><section className="reading-section" key={index}><h3>{section.title}</h3><p>{section.body}</p></section>)}<div className="topic-observation"><BookOpen size={15}/><div><strong>看地图时想一想</strong><p>{topic.question}</p></div></div><p className="topic-takeaway">{topic.takeaway}</p></details>
       {children}
       <details className="topic-preview-members" open={undefined}><summary>地点与学习模块 · {topic.stops.length} 个入口</summary><section className="topic-members-section" ref={membersRef} aria-label="学习模块"><div className="section-label"><Layers size={14}/><span>学习模块</span><small>{modules.length} 个模块 · {topic.stops.length} 个入口</small></div><p className="topic-module-hint">打开一个地点，地图会移到对应位置，并显示它的介绍。</p>{modules.map((module,moduleIndex)=><section className="topic-module" key={module.id} aria-label={module.title}>
-        <div className="topic-module-heading">{module.partTitle&&<span className="topic-module-part">{module.partTitle}</span>}<span>{String(moduleIndex+1).padStart(2,'0')}</span><h2>{module.title}</h2><small>{module.stops.length} 个入口</small></div><p className="topic-module-description">{module.description}</p>
+        <div className="topic-module-heading">{module.partTitle&&<span className="topic-module-part">{module.partTitle}</span>}<span>{String(moduleIndex+1).padStart(2,'0')}</span><h2>{module.title}</h2><small>{module.stops.length} 个入口</small></div><p className="topic-module-description">{topic.descriptions[module.id] ?? module.description}</p>
         {topic.explanations[module.id]&&<details className="module-detail" key={topic.id+module.id}><summary>展开说明<ChevronDown size={12}/></summary><p>{topic.explanations[module.id]}</p></details>}
         <div className="topic-members">{module.stops.map(id=>{
           const card=cardsById.get(id)

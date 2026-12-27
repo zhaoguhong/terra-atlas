@@ -1,0 +1,157 @@
+{
+  "latitude": {
+    "path": "media/previews/interactive-latitude.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "public/explore-data/terrain/globe.webp": "7f1a09fea517a1a78aaea7a837f942403610432d5e8f917950f888394faa545d"
+    },
+    "sha256": "d5cc2f247c14359c5b9c647dbf4d9ee5e122bcec6f96b080d73af3e8ec7eb91c"
+  },
+  "seasons": {
+    "path": "media/previews/interactive-seasons.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "public/explore-data/terrain/globe.webp": "7f1a09fea517a1a78aaea7a837f942403610432d5e8f917950f888394faa545d"
+    },
+    "sha256": "bb5cb573b3c84ec16f265d7f962b11a5177e67f386a70b1de88691eed77d2d01"
+  },
+  "population": {
+    "path": "media/previews/interactive-population.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "src/explore/population/sample.json": "6ab6f0719d70bc79f461f64438e4e83f4b9b1557e631c4b0b017e89758dd3f0d",
+      "src/explore/population/relief.webp": "051d756bba3f89f99b62bf16014687e3d6c63c9b1247646a05507254f6eba2a3",
+      "src/explore/population/density.png": "7928ebc83b7c2d0cc7ab553d2396e96d61bfc8d47b00f2d32bcbd43cf6499e9f"
+    },
+    "sha256": "bed63113699a4fc38edc595244a061d55dd343c4c5249e5250fd3d808dc16646"
+  },
+  "grain": {
+    "path": "media/previews/interactive-grain.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "data/reading/explore/grain-stats.json": "255f166c23604b436fe656faf6411abfc2ade4304a3d178ecc823b7414900daa",
+      "public/data/learning-provinces.geojson": "5ad64c1b66842805f34345f0d588530b5b029f57b4ef92a5f860414fdd2a8d20"
+    },
+    "sha256": "202ef2074caef1463cbbb22f50299701c2040d8a83a755e4c8e693345e420091"
+  },
+  "rail": {
+    "path": "media/previews/interactive-rail.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "src/explore/population/relief.webp": "051d756bba3f89f99b62bf16014687e3d6c63c9b1247646a05507254f6eba2a3",
+      "public/explore-data/rail/tracks.json.gz": "45ac827b367ee615e4fdad116032858a859b2a25a1e208e06b28d717fa8bd1f2"
+    },
+    "sha256": "f8eca94260f7bc53012b59079a36690151fb012bbce8dce99c1cc7dc88c42c45"
+  },
+  "sichuan": {
+    "path": "media/previews/interactive-sichuan.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "src/explore/sichuan/relief.webp": "099b2735a60d62ad0b7af55ec1234300ecf502cc0c03314571f24b85dc8976ac",
+      "src/explore/sichuan/sample.json": "79546af29b1f5235a72634be6bb0e6d6603ee7876a03a0270e724650589e2b4c",
+      "public/explore-data/sichuan/rivers.json": "816266d9c6d337777fd7a4ca178ae1d1f09ab20887086e5b2065e3d2d2546160"
+    },
+    "sha256": "c7ff79bc945212d33ee6a4983e8bba2ad896253ad89bb724028e52bc045b7881"
+  },
+  "hexi": {
+    "path": "media/previews/interactive-hexi.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "public/explore-data/hexi/relief.webp": "d76ab3ec78374c24034750aa11f7d4a8a069a3df964a113c739059808c59c573",
+      "public/explore-data/hexi/crops.png": "5a3382c02b0c4dc05098602e3b501571879f5b59acf8e166fea3999fa8d602a1",
+      "public/explore-data/hexi/rivers.geojson": "2aa2f000666b1f89fd40622bb89f2918a00d5845cde219def57a164ff4ef2699"
+    },
+    "sha256": "11289b6363e743ba031942cb0d7912f0e218bf0b4d3238f414e984d0b4081988"
+  },
+  "transect": {
+    "path": "media/previews/interactive-transect.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "public/explore-data/transect/relief.webp": "21deb39e39d91a7e8fc75ec2cdc8a211319b2a119adff41b73e474eb48670c3b"
+    },
+    "sha256": "aafdd653f8fef743f2f871336942c153e7b3346e7f52639c457681997f90ecb3"
+  },
+  "yangtze": {
+    "path": "media/previews/interactive-yangtze.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "public/explore-data/terrain/yangtze.webp": "3c66266978fbb96b863f45e249af7e8ac8cea0711f450aa9b23da4788a0eb011",
+      "public/explore-data/yangtze/reaches.geojson": "c7c38b665d4dc8180e06198ed834ffd281f6cfe1072c8452905bf3443ce47976"
+    },
+    "sha256": "7f7b31ea77952221fb3bb946e69a10dfd6a4c52f070ad1e44471cda44d4fa9bf"
+  },
+  "passage": {
+    "path": "media/previews/interactive-passage.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "public/explore-data/passage/seas.webp": "74136e5d7643ac998fecb02555e6f6bc56b6e5e8d7683252e27e07d1bc6b83b2",
+      "data/reading/explore/passage-routes.json": "a100aa43dc8474abd35e23f29afd4db73cb0e19b7b189ec1a028a880173022fd"
+    },
+    "sha256": "30f225af902bb6c6af80576dccb0fbd649a02849ea9952b5c000d52382242e6a"
+  },
+  "ocean": {
+    "path": "media/previews/interactive-ocean.webp",
+    "width": 360,
+    "height": 276,
+    "inputs": {
+      "src/explore/ocean/grids/sst-09.bin.gz": "075611add4d1abe63ac811afb58e0e6292b7aad6c921d36922b6e1a7f99e179d",
+      "src/explore/ocean/samples.json": "702b6e6976364bf6ef5a3deea6631a7799933f407ff057d7a87eaaa5271ad2bb"
+    },
+    "sha256": "2e0dc0cd6a60a854f605216921140ccf4a1a6304083d98e4e6bafffb3972ce4c"
+  },
+  "qinling": {
+    "path": "media/previews/interactive-qinling.webp",
+    "width": 660,
+    "height": 353,
+    "inputs": {
+      "public/explore-data/terrain/divide.webp": "ae42928e6de359bb07995ace22142bdfddcabe2068fe1b2a3a9559b0cee624bf"
+    },
+    "sha256": "ad5adab7e2ee3ebb9121c40ba9d222ccf8571d6f9654010479f9938f59539d09"
+  },
+  "route": {
+    "path": "media/previews/interactive-route.webp",
+    "width": 156,
+    "height": 106,
+    "inputs": {
+      "public/media/routes/qinling-relief.webp": "abec16089b88fce721f88cfdff54cb05cef512ff8bb214ab5b6c782a1d814ef0"
+    },
+    "sha256": "6e2ad4734cd958bc116a950d3e2ef429f71d2e9a2a0ec4b2a5381507a0d524e7"
+  },
+  "satellite": {
+    "path": "media/previews/interactive-satellite.webp",
+    "width": 300,
+    "height": 216,
+    "inputs": {
+      "public/media/previews/mamore-1985.webp": "f779f5193b444ab3ce9f14ae12ae5acff25d9859307ea8f67d97788eeebc223c"
+    },
+    "sha256": "6af8896c0ecf72a67b50ec6f086c7aaccd9be0237513d360d254bb96d439c889"
+  },
+  "provinces": {
+    "path": "media/previews/interactive-provinces.webp",
+    "width": 292,
+    "height": 196,
+    "inputs": {
+      "public/media/previews/relief-sichuan.webp": "7d8983c42e0716ddfdf30cef3540fb4a9b646ce308762ec129f711ce0ed1afb8"
+    },
+    "sha256": "7282814f5c67792833e9b3e9f566785510f0d7f9097c4d1ed677f7fe3b1a0e95"
+  },
+  "china-seasons": {
+    "path": "media/previews/interactive-china-seasons.webp",
+    "width": 320,
+    "height": 209,
+    "inputs": {
+      "public/media/previews/hainan-clouds.webp": "2aeee37aca718af72169528a3c3d9ea4f00bb4a7e2c1f430b77f8d75aca4abc4"
+    },
+    "sha256": "e64f3310a25e9f2de223e6a17bc29908c6b137b703827d1989ebfc9a870029bc"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": "landforms-two-articles-2026-11-12",
-  "reviewedAt": "2026-11-12",
+  "reviewedAt": "2026-12-26",
   "processing": "将六篇地貌专题重写为两篇原创科普长文；新增张家界、嶂石岩、黄山与五大连池的文字比较，沿用已核验地图案例，不新增或推测范围。复用现有照片和概念图，沿用各自许可。旧主题与章节地址生成明确转向表。",
   "validation": "章节、案例、图片位置与引用在生成和数据检查时校验；实际测试记录保存在私有验证目录。",
   "sources": [
@@ -57,6 +57,216 @@
       "license": "原网页保留各自权利；仅作事实参考，正文为原创概述，不复制图片或整段文字。",
       "processing": "核对景观材料、形态或作用；不据此生成地图几何。",
       "verification": "已读取官方页面或可核对的搜索摘录。"
+    },
+    {
+      "title": "美国地质调查局 · 黑曜岩和岩浆的快速冷却",
+      "url": "https://volcanoes.usgs.gov/volcanic_ash/glossary/obsidian.html",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 黑曜岩和岩浆的快速冷却",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "詹姆斯麦迪逊大学 · 变质岩中矿物的定向排列",
+      "url": "https://csmgeo.csm.jmu.edu/geollab/fichter/metarx/metatexture.html",
+      "accessedAt": "2026-12-26",
+      "scope": "詹姆斯麦迪逊大学 · 变质岩中矿物的定向排列",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 板块的相对运动和典型地形",
+      "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 板块的相对运动和典型地形",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 谢南多厄河谷的褶皱、岩性和侵蚀",
+      "url": "https://www.nps.gov/articles/000/shenandoah-valley-geology.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 谢南多厄河谷的褶皱、岩性和侵蚀",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 岩石风化和侵蚀",
+      "url": "https://www.nps.gov/articles/000/weathering-erosion.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 岩石风化和侵蚀",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 洪水中泥沙的搬运",
+      "url": "https://www.usgs.gov/media/images/sediment-movement-during-high-flow",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 洪水中泥沙的搬运",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NASA · 两个年份的马莫雷河河道",
+      "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/",
+      "accessedAt": "2026-12-26",
+      "scope": "NASA · 两个年份的马莫雷河河道",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 用切割关系判断地质事件的先后",
+      "url": "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 用切割关系判断地质事件的先后",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 地层叠覆关系和原始水平原理",
+      "url": "https://www.nps.gov/articles/geologic-principles-superposition-and-original-horizontality.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 地层叠覆关系和原始水平原理",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 洞穴滴水和方解石沉积",
+      "url": "https://www.nps.gov/wica/learn/nature/cave-formations-speleothems.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 洞穴滴水和方解石沉积",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "丹霞山风景名胜区 · 近水平红层、流水侵蚀与崩塌",
+      "url": "https://dxs.sg.gov.cn/lyfw/jqjs/dxwh/content/post_2650246.html",
+      "accessedAt": "2026-12-26",
+      "scope": "丹霞山风景名胜区 · 近水平红层、流水侵蚀与崩塌",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "UNESCO · 黄山地质公园的花岗岩和节理",
+      "url": "https://www.unesco.org/en/iggp/huangshan-unesco-global-geopark",
+      "accessedAt": "2026-12-26",
+      "scope": "UNESCO · 黄山地质公园的花岗岩和节理",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 冲积扇上的水流与洪水",
+      "url": "https://pubs.usgs.gov/pp/0732b/report.pdf#page=6",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 冲积扇上的水流与洪水",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 风蚀与风积作用",
+      "url": "https://pubs.usgs.gov/gip/deserts/eolian/",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 风蚀与风积作用",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 白沙地区的沙丘迁移",
+      "url": "https://www.nps.gov/im/chdn/dune-dynamics.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 白沙地区的沙丘迁移",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "西藏自治区自然资源厅 · 敦煌雅丹的河湖沉积与风蚀",
+      "url": "https://zrzyt.xizang.gov.cn/dt/xzzrzygk/201907/t20190731_90672.html",
+      "accessedAt": "2026-12-26",
+      "scope": "西藏自治区自然资源厅 · 敦煌雅丹的河湖沉积与风蚀",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+      "accessedAt": "2026-12-26",
+      "scope": "Nørgaard 和 Dacke · 纳米布拟步甲收集雾水的行为与体表结构",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "国家发展改革委 · 黄土高原地区综合治理规划大纲",
+      "url": "https://www.ndrc.gov.cn/fzggw/jgsj/njs/sjdt/201101/W020240430572756442125.pdf#page=11",
+      "accessedAt": "2026-12-26",
+      "scope": "国家发展改革委 · 黄土高原地区综合治理规划大纲",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NSIDC · 冰川的形成、流动和进退",
+      "url": "https://nsidc.org/learn/parts-cryosphere/glaciers/science-glaciers",
+      "accessedAt": "2026-12-26",
+      "scope": "NSIDC · 冰川的形成、流动和进退",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 冰川侵蚀和冰碛地貌",
+      "url": "https://www.nps.gov/mora/learn/nature/glacier-features.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 冰川侵蚀和冰碛地貌",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 岩浆的黏度和气体释放",
+      "url": "https://pubs.usgs.gov/gip/hawaii/page26.html",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 岩浆的黏度和气体释放",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+      "url": "https://gbank.gsj.jp/volcano/esdb/go.php?volc=Fuji_1707",
+      "accessedAt": "2026-12-26",
+      "scope": "日本地质调查综合中心 · 富士山的喷出物和宝永喷发",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国地质调查局 · 火山口和破火山口的成因",
+      "url": "https://www.usgs.gov/observatories/yvo/news/caldera-or-craterwhats-difference",
+      "accessedAt": "2026-12-26",
+      "scope": "美国地质调查局 · 火山口和破火山口的成因",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "吉林省地震局 · 长白山天池火山地理",
+      "url": "https://dzj.jl.gov.cn/ztzl/cbshsztbd/zbstchsdl/",
+      "accessedAt": "2026-12-26",
+      "scope": "吉林省地震局 · 长白山天池火山地理",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 马扎马火山塌陷和火山口湖的形成",
+      "url": "https://www.nps.gov/crla/learn/nature/crater-lake.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 马扎马火山塌陷和火山口湖的形成",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "文化和旅游部 · 五大连池火山喷发和堰塞湖",
+      "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34841",
+      "accessedAt": "2026-12-26",
+      "scope": "文化和旅游部 · 五大连池火山喷发和堰塞湖",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "维多利亚州公园管理局 · 十二使徒岩的石灰岩海岸及岩柱坍塌",
+      "url": "https://www.parks.vic.gov.au/get-into-nature/conservation-and-science/our-amazing-diversity/virtual-exploration/fly-over-the-twelve-apostles",
+      "accessedAt": "2026-12-26",
+      "scope": "维多利亚州公园管理局 · 十二使徒岩的石灰岩海岸及岩柱坍塌",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "美国国家公园管理局 · 沿岸输沙、沙嘴和沙坝",
+      "url": "https://www.nps.gov/articles/low-relief-depostional-shoreline.htm",
+      "accessedAt": "2026-12-26",
+      "scope": "美国国家公园管理局 · 沿岸输沙、沙嘴和沙坝",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "江苏省人民政府 · 江苏沿海滩地的冲刷与淤积",
+      "url": "https://www.jiangsu.gov.cn/art/2026/7/23/art_59167_11875186.html",
+      "accessedAt": "2026-12-26",
+      "scope": "江苏省人民政府 · 江苏沿海滩地的冲刷与淤积",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
+    },
+    {
+      "title": "NOAA · 红树林的根、泥沙与潮汐",
+      "url": "https://oceanservice.noaa.gov/facts/mangroves.html",
+      "accessedAt": "2026-12-26",
+      "scope": "NOAA · 红树林的根、泥沙与潮汐",
+      "license": "原始资料保留各自权利。正文为原创中文概述，未转载原文。"
     }
   ]
 }

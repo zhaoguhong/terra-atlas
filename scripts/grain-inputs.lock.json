@@ -1,0 +1,30 @@
+{
+  "2020": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900927.html",
+    "sha256": "597708ce817e28c495c999ca8f5cb7196401d0d4210a1f2f32b57b9c11db3304"
+  },
+  "2021": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901294.html",
+    "sha256": "a57fabffebb90e0b0dcee3fbc2bb5c9484a5d46a793b9a051b11004bdb0746fb"
+  },
+  "2022": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901673.html",
+    "sha256": "6fe0cb3e9df8bbb3b406bd53521d524b526772a574aab16dc786810eeec92cac"
+  },
+  "2023": {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202312/t20231211_1945417.html",
+    "sha256": "8bfd118826a9e16e4b0188be7a5f397e15e3db8988c0c0fb8f97d4da7e8af451"
+  },
+  "2024": {
+    "url": "https://www.stats.gov.cn/zwfwck/sjfb/202412/t20241213_1957744.html",
+    "sha256": "6a8d9ba764a4051d09bf04fcf6bf0aefc8b3735e6c9d629d6fc37e68ae921775"
+  },
+  "2025": {
+    "url": "https://www.stats.gov.cn/sj/zxfbhjd/202512/t20251212_1962049.html",
+    "sha256": "e4493c32608a48dc4c4090d03f0a02298fc2dd12cac3205c36501a483a85f968"
+  },
+  "2026": {
+    "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261211_1966059.html",
+    "sha256": "967e98846132428dadb0fa75fe1bf205fca7bb0e04f9de2542d534937d077714"
+  }
+}

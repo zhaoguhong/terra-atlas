@@ -1,0 +1,136 @@
+{
+  "inputs": {
+    "data/reading/explore/terrain-tiles.json": "677e8ad5ea1d3f78d041a46078fc6da6bcb7b01b158cd31573b4fdcd80e148b2",
+    "public/data/land.geojson": "578d334808a642121e3bbf4f4373d00acc266a02a16dd34b2aa853e54f8dd524",
+    "public/data/lakes.geojson": "af77a33fa934f562f73dd96ba69db50a33dfae6a11e50bfb16cff40da3fe533a",
+    "public/data/rivers.geojson": "04d97063110482f0f9f8023509be1e7c8854c90ff841e2e71f6c6031b6018324",
+    "public/explore-data/yangtze/reaches.geojson": "c7c38b665d4dc8180e06198ed834ffd281f6cfe1072c8452905bf3443ce47976",
+    "public/explore-data/yangtze/sources.json": "0de58ff2c63c26150ebd9e204c5b12f85ed106e610abb52852d7122ff233389c",
+    "public/data/learning-provinces.geojson": "5ad64c1b66842805f34345f0d588530b5b029f57b4ef92a5f860414fdd2a8d20",
+    "public/data/auxiliary-cities.geojson": "374009f0ffec6388b4cda21b677d8cd2a1a1756decaafe199b4cd8e2e9136707",
+    "public/data/learning-population.json": "b186c30382efc6a62bfb370a8c0e88dafd595b2355d02509e2f0273f8251a4d0",
+    "public/data/climate-grid.json": "1a15b8d3ac09635e52ddb509dd0ae84fab6081f6f942a164986225039177a7ab"
+  },
+  "tileKeys": [
+    "7/100/50.png",
+    "7/100/51.png",
+    "7/100/52.png",
+    "7/100/53.png",
+    "7/101/50.png",
+    "7/101/51.png",
+    "7/101/52.png",
+    "7/101/53.png",
+    "7/102/50.png",
+    "7/102/51.png",
+    "7/102/52.png",
+    "7/102/53.png",
+    "7/103/50.png",
+    "7/103/51.png",
+    "7/103/52.png",
+    "7/103/53.png",
+    "7/104/50.png",
+    "7/104/51.png",
+    "7/104/52.png",
+    "7/104/53.png",
+    "7/105/50.png",
+    "7/105/51.png",
+    "7/105/52.png",
+    "7/105/53.png",
+    "7/106/50.png",
+    "7/106/51.png",
+    "7/106/52.png",
+    "7/106/53.png",
+    "7/107/50.png",
+    "7/107/51.png",
+    "7/107/52.png",
+    "7/107/53.png",
+    "7/95/50.png",
+    "7/95/51.png",
+    "7/95/52.png",
+    "7/95/53.png",
+    "7/96/50.png",
+    "7/96/51.png",
+    "7/96/52.png",
+    "7/96/53.png",
+    "7/97/50.png",
+    "7/97/51.png",
+    "7/97/52.png",
+    "7/97/53.png",
+    "7/98/50.png",
+    "7/98/51.png",
+    "7/98/52.png",
+    "7/98/53.png",
+    "7/99/50.png",
+    "7/99/51.png",
+    "7/99/52.png",
+    "7/99/53.png"
+  ],
+  "beckArchiveSha256": "40e957d5085bb21ffdb3cbcda1f0fca4c75e2981a6a98ae48ea9fefc72e31c71",
+  "outputs": {
+    "public/explore-data/transect/samples.json": "7be55454319dacbb4c8d444e8a30f50992a9e983cf6e4582377c49be1d6acb97",
+    "public/explore-data/transect/relief.webp": "21deb39e39d91a7e8fc75ec2cdc8a211319b2a119adff41b73e474eb48670c3b"
+  },
+  "sources": [
+    {
+      "title": "Mapzen / Tilezen · Terrarium 高程瓦片",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "各原始高程源分别署名，详见 Tilezen 说明",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "processing": "第 7 级地形。按瓦片像元中心做双线性取样，东西向间隔 0.01°。由同一高程分层设色、模拟西北光照。海、湖和低于零米的样点在剖面中留空。"
+    },
+    {
+      "title": "OpenStreetMap · 长江干流与汉江观察线",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "input": "https://download.geofabrik.de/asia/china/china-261130.osm.pbf",
+      "processing": "按本站长江作品的 OSM 河道观察线裁剪并计算纬线交点。长江口沿其中一条出海水道。源数据与处理见长江作品。"
+    },
+    {
+      "title": "Natural Earth · 其他河流线",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "license": "Public domain",
+      "processing": "1∶1000 万河流按真实 ID 选取并裁剪，保留原有分段，计算概化中心线与各纬线的交点。"
+    },
+    {
+      "title": "Natural Earth · 陆地轮廓",
+      "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+      "license": "Public domain",
+      "processing": "1∶5000 万陆地轮廓区分海陆。"
+    },
+    {
+      "title": "Natural Earth · 湖泊",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/",
+      "license": "Public domain",
+      "processing": "1∶1000 万湖泊轮廓标示湖面。"
+    },
+    {
+      "title": "Natural Earth · 城市",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "license": "Public domain",
+      "processing": "沿用本站审核后的城市名和城市定位点。"
+    },
+    {
+      "title": "Natural Earth · 省级概化范围",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "license": "Public domain",
+      "processing": "沿用本站省级学习范围，给出剖面所经省区参考名称。"
+    },
+    {
+      "title": "Beck 等（2023）· 全球月气候数据 V3",
+      "url": "https://www.nature.com/articles/s41597-023-02549-6",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "processing": "1991–2020 年 0.5° 一月、七月均温、十二个月降水量之和及同版本气候分类。格网边界取南侧、东侧格。"
+    },
+    {
+      "title": "欧盟联合研究中心 · GHS-POP R2023A",
+      "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "European Commission, Joint Research Centre (JRC), GHS-POP R2023A, 2020. Schiavina, Freire & MacManus.",
+      "processing": "从本站 2020 年居住人口估计提取相同的 0.5° 格网人口密度，分母为完整格网面积。"
+    }
+  ]
+}

@@ -227,6 +227,101 @@ const mergedRules:Record<string,PresentationRule>={
   'world-rivers':{note:'蓝线与湖面标示主要水系，配合周边区域对照气候与农耕。'},
   'drylands':{note:'串联沙漠、盆地、高山冰雪水源与绿洲河湖，观察干旱区的水脉。'},
   'world-ecosystems':{note:'按森林、草原、湿地与荒漠分色，对照不同水热条件下的景观带。'},
+  'atacama-coast':{
+    note:'从伊基克和安托法加斯塔的海边向东，在安第斯山西侧找到卡拉马。',
+    caseNote:'城市标记采用聚落定位点，采雾点标示研究地概位。机场气象站与剖面取样位置另见正文。',
+    classes:[
+      {semantic:{...city,label:'海港与内陆城市'},members:['iquique','antofagasta','calama']},
+      {semantic:{id:'fog',label:'海雾研究点',color:'#886127'},members:['alto-patache']},
+    ],
+  },
+  'china-seasons':{
+    note:'沿中国东部从漠河到三亚，比较一年里日照、气温和降水的变化。',
+    caseNote:'漠河用气象站定位，其余四处标明城市位置。正文用网格资料比较各地气候。',
+    classes:[
+      {semantic:{id:'station',label:'气象站位置',color:'#875936',symbol:'●'},members:['mohe']},
+      {semantic:{...city,label:'四季观察城市'},members:['harbin','wuhan','guangzhou','sanya']},
+    ],
+  },
+  'sichuan-tibet':{
+    note:'从成都平原向西，经康定、理塘到金沙江边，再沿山谷到达拉萨。',
+    caseNote:'标记只说明沿途地点的位置。正文按样线读取地形高程，未沿公路测量坡度。',
+    classes:[
+      {semantic:{...city,label:'起点与终点'},members:['chengdu','lhasa']},
+      {semantic:{id:'valley',label:'沿途观察点',color:'#92582c'},members:['kangding','litang','zhubalong','bomi']},
+    ],
+  },
+  'mountain-rain':{
+    note:'从霍基蒂卡向东越过南阿尔卑斯山，比较新西兰南岛山地两侧的年降水量。',
+    caseNote:'城市点用于辨认海岸位置。两座机场和山地雨量站的海拔与降水记录见正文。',
+    classes:[
+      {semantic:{...city,label:'山脉两侧的城市'},members:['hokitika','christchurch']},
+      {semantic:peak,members:['aoraki']},
+      {semantic:{id:'station',label:'气象站位置',color:'#875936'},members:['tekapo-ews']},
+    ],
+  },
+  'sahara-amazon':{
+    note:'从撒哈拉腹地向南，先到尼日尔河边的尼亚美，再横渡大西洋到亚马孙河边的马瑙斯。',
+    caseNote:'城市定位点用来比较气候，沙漠和雨林的概化范围只作地理参考。格网统计口径见正文。',
+    classes:[
+      {semantic:{...city,label:'降水观察城市'},members:['in-salah','niamey','manaus']},
+      {semantic:river,members:['amazon-river','niger-river']},
+      {semantic:ocean,members:['atlantic-ocean']},
+      {semantic:mountain,members:['andes']},
+    ],
+  },
+  'sea-level':{
+    note:'比较太平洋和大西洋两岸的潮位，再到朱诺和格兰德岛看陆地升降的影响。',
+    caseNote:'站点按 NOAA 记录的位置标注。逐时水位的平移实验只适用于所选站点，图中未推算淹没范围。',
+    classes:[
+      {semantic:{id:'tide-hours',label:'逐时潮位对照站',color:'#167794'},members:['san-francisco-gauge','boston-gauge']},
+      {semantic:{id:'land-motion',label:'陆地升降对照站',color:'#99512d'},members:['juneau-gauge','grand-isle-gauge']},
+      {semantic:port,members:['rotterdam-port']},
+    ],
+  },
+  'nile-desert':{
+    note:'沿白尼罗河向北，在喀土穆找到青尼罗河的汇入口，再往下游看阿特巴拉和阿斯旺。',
+    caseNote:'城市点用于辨认沿河位置，水文测站位置见流量实验。概化水面显示今天的湖泊和水库。',
+    classes:[
+      {semantic:{...city,label:'沿河城市'},members:['juba','khartoum','atbara','aswan']},
+    ],
+  },
+  'australia-coast':{
+    note:'沿人口密度色块看四座沿海城市，再向内陆追踪墨累河两岸的聚落。',
+    caseNote:'人口密度取 2020 年格网估算。城市点标示位置，图中没有划定海岸带或都会区边界。',
+    classes:[
+      {semantic:{...city,label:'沿海城市'},members:['sydney','melbourne','perth','darwin']},
+      {semantic:mountain,members:['great-dividing-range']},
+      {semantic:river,members:['murray-river']},
+    ],
+  },
+  'atlantic-winter':{
+    note:'循北纬 48° 附近，从纽芬兰岛的巴斯克港望向法国的洛里昂。',
+    caseNote:'圆点标示城市。海上的观察点标示洋流经过的海域，流路会随时间改变。',
+    classes:[
+      {semantic:{...city,label:'两岸港城'},members:['port-aux-basques','lorient']},
+      {semantic:port,members:['rotterdam-port']},
+      {semantic:{id:'warm-current',label:'湾流观察点',color:'#b45536'},members:['gulf-stream']},
+    ],
+  },
+  'japan-arc':{
+    note:'从太平洋的海沟向西看，地震震中与火山相距多远？',
+    caseNote:'海沟只标一处海底地形格的中心。板块线经过概化，震中表示震源在地表的投影。',
+    classes:[
+      {semantic:{...peak,label:'火山峰顶'},members:['iwate-volcano','fujisan']},
+      {semantic:{id:'trench',label:'海沟采样点',color:'#266c9d'},members:['japan-trench']},
+      {semantic:{id:'epicenter',label:'2011 年地震震中',symbol:'◆',color:'#ae3547'},members:['tohoku-2011']},
+    ],
+  },
+  'beijing-water':{
+    note:'从汉江的丹江口水库向北，对照北京西北与东北的两座水库。',
+    caseNote:'丹江口和官厅为概化水面，密云只标位置。南水北调的定位点不代表输水线路。',
+    classes:[
+      {semantic:{id:'reservoir',label:'水库水面',color:'#2776a1'},members:['danjiangkou-reservoir','guanting-reservoir']},
+      {semantic:{id:'reservoir-point',label:'水库位置',color:'#2776a1'},members:['miyun-reservoir']},
+      {semantic:{id:'diversion',label:'跨流域调水观察点',color:'#99512d'},members:['south-north-water']},
+    ],
+  },
   'china-near-seas':{
     note:'自北向南标出渤海、黄海、东海、南海，以及两道海峡和主要岛屿。',
     caseNote:'海域色面采用 Natural Earth 概化标注参考范围。',

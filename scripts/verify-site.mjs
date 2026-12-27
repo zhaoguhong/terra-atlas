@@ -11,7 +11,8 @@ const home = new URL((await read('index.html')).match(link)[1])
 assert(['https:', 'http:'].includes(home.protocol) && !home.username && !home.password, 'Invalid public origin')
 const urls = [...(await read('sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
 const topics = JSON.parse(await readFile('src/data/topics.json', 'utf8'))
-const paths = ['', 'topics/', 'routes/', 'routes/qinling/', ...topics.filter(t => t.reading).map(t => 'topics/'+t.id.replace(/^map-/,'')+'/')]
+const stories = JSON.parse(await readFile('data/reading/explore/stories.json', 'utf8'))
+const paths = ['', 'topics/', 'routes/', 'routes/qinling/', ...topics.filter(t => t.reading).map(t => 'topics/'+t.id.replace(/^map-/,'')+'/'), 'explore/', ...stories.map(s=>'explore/'+s.id+'/')]
 assert.deepEqual(urls, paths.map(path => new URL(path, home).href))
 assert.equal(new Set(urls).size, paths.length)
 assert((await read('robots.txt')).includes(new URL('sitemap.xml', home).href))

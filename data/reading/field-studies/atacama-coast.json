@@ -1,0 +1,772 @@
+{
+  "article": {
+    "id": "atacama-coast",
+    "title": "为什么南美西海岸有临海的极干旱沙漠？",
+    "presentation": "essay",
+    "updatedAt": "2026-12-26",
+    "introduction": "智利北部的阿塔卡马沙漠紧挨着太平洋。伊基克机场站平均一年接不到一毫米降水，几十千米外的山坡上，一张一平方米的网却能在雾季一天收下好几升水。海水变成了云，为什么很难再变成雨？",
+    "sections": [
+      {
+        "id": "nets",
+        "title": "一张迎风的网，一只朝天的雨量筒",
+        "caseIds": [
+          "iquique",
+          "alto-patache"
+        ],
+        "paragraphs": [
+          "智利北部的伊基克，西边是一望无际的太平洋。沿海岸往南，先经过迭戈·阿拉塞纳机场，再往南就到了阿尔托帕塔切高地。两地都有仪器在收水。",
+          "机场的雨量筒开口朝上，量的是从空中落到地面的降水。1991—2020 年，这座站平均一年只收到 0.9 毫米。摊在一平方米的水平面上，全年落下的水还装不满一个容量一升的瓶子。",
+          "离海岸约 4 千米的高地上，研究人员把网竖了起来。这里平均海拔约 780 米，常有海雾沿着山坡吹来。当地人把这种雾叫作 camanchaca。风穿过网眼，雾滴撞上网丝，渐渐聚成大滴，沿网面流进下面的集水槽。",
+          "照片里的大网用来多收些水。为了比较不同月份，研究人员另用一张宽、高各一米的标准双层网，正对盛行风。2023 年发表的研究汇总了从 2017 年 12 月开始的观测。2 月，这张标准网平均一天收水 0.41 升。到了 7 月，日均集水量增至 6.18 升。",
+          "一平方米的网，一天接到的水，怎么会比海边一平方米的地一年接到的还多？风能把一团又一团雾送过同一张网，雨量筒却接不住大部分横着飘过的雾滴。两处海拔也不同。把网里的水倒进量筒，量出的体积不能算作当地的降雨量。"
+        ],
+        "mediaIds": [
+          "alto-patache-fog"
+        ],
+        "mediaAfterParagraph": {
+          "alto-patache-fog": 3
+        }
+      },
+      {
+        "id": "clouds",
+        "title": "海上铺满低云，云滴为什么难以落下来？",
+        "caseIds": [
+          "pacific-ocean",
+          "alto-patache",
+          "atacama-desert"
+        ],
+        "paragraphs": [
+          "智利和秘鲁外海有大片水温偏低的海域。秘鲁寒流又叫洪堡寒流，从较高纬度带来冷水。智利北部近海常有偏南风沿岸向北吹，在地球自转的影响下，海洋表层的水整体向风向左侧输送，离开南美西岸。下层的冷水上涌，补充被带走的海水。",
+          "水温低，海面向大气输送水汽的能力受到限制。贴着海面的湿空气也被冷却，温度降到露点后，水汽就能凝结成小水滴。这样一来，即使空气里的水汽总量并不多，相对湿度仍可以很高，海上会铺开一层低低的层积云。",
+          "从海上望去，云底离水面还有一段距离。风把云推向陆地，迎海的山坡伸进云里，站在坡上的人便走进了雾。同一片云能让山坡湿润，却让下方的海滩保持干燥。山谷有时能把海雾引入内陆，高过云顶的山脊则会挡住它。",
+          "看得见云，只说明水汽已经凝结。云中细小的水滴下落得很慢，微弱的上升气流就能托住它们。要形成雨，许多云滴还得碰撞、合并，长到足以穿过上升气流，落到地面。沿海低云偶尔也下毛毛雨，却很少长成能带来大雨的厚云。限制它往上长的原因，要到云层上方去找。"
+        ]
+      },
+      {
+        "id": "inversion",
+        "title": "探空气球升高七百米，气温反而升了十度",
+        "caseIds": [
+          "antofagasta",
+          "iquique"
+        ],
+        "paragraphs": [
+          "2008 年 10 月 15 日，安托法加斯塔的探空记录里有两行很特别。气压降到 925 百帕时，气球已经升到约 795 米处，气温从接近地面时的 14.6℃ 降到了 8.2℃。再往上，气压降到 850 百帕，高度约 1,504 米，气温却升到了 18.2℃。等气球升到三千多米，读数又掉了下来。",
+          "通常在低层大气中，越往上越冷。气温随高度上升反而升高的现象叫逆温。东南太平洋副热带高压控制下，大范围空气缓慢下沉，受到的压力增大，空气被压缩，温度升高。它的下方，海面又在冷却贴海的空气。上下两股作用叠加，便容易出现下冷上暖的结构。",
+          "设想一小团空气从较冷的下层向上运动。外界气压降低，它膨胀、降温，周围的空气却越来越暖。相比之下，这团空气更冷、更密，继续上升就困难了。湿空气因此常留在低处。云层可以横着铺得很远，向上发展却受了限制。",
+          "这种情况有多常见？1998—2020 年，这座站在世界时 12 时共有 7,367 份探空记录同时报出了 925 和 850 百帕两层的高度和气温。其中 6,528 份是上层更暖，约占 89%。把每次上层减去下层的温差从小到大排列，居中的一次是 6.4℃。比较这两层，可以看出上暖下冷的情况有多常见。要找出逆温从哪一米开始、在哪一米结束，还得看沿途更多高度的测量。"
+        ],
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "一次探空途中，气温先降、后升、再降",
+            "columns": [
+              "气压",
+              "位势高度",
+              "气温"
+            ],
+            "rows": [
+              [
+                "1,000 百帕",
+                "144 米",
+                "14.6℃"
+              ],
+              [
+                "925 百帕",
+                "795 米",
+                "8.2℃"
+              ],
+              [
+                "850 百帕",
+                "1,504 米",
+                "18.2℃"
+              ],
+              [
+                "700 百帕",
+                "3,149 米",
+                "11.0℃"
+              ]
+            ],
+            "note": "据 NOAA 的 IGRA 2.2 探空档案，2008 年 10 月 15 日世界时 12 时，台站 CIM00085442。位势高度按重力势能折算，在这里可近似看成海拔。"
+          }
+        ]
+      },
+      {
+        "id": "transect",
+        "title": "从海边到安第斯山脚，抬高两千米仍然很干",
+        "caseIds": [
+          "iquique",
+          "alto-patache",
+          "calama",
+          "antofagasta"
+        ],
+        "paragraphs": [
+          "离开海岸，海岸山脉的山脊常高过云顶。越过山脊，山间洼地接不到多少海雾，也很少等到从高空落下的雨。到了安第斯山西麓的卡拉马，埃尔洛阿机场站海拔已有 2,326 米，年降水量却只有 6.8 毫米。",
+          "把三个机场站的读数和它们所在的气候格放在一起，会发现一个难题。同在伊基克一带，站点只量到 0.9 毫米，格网上却能读出约 26 毫米。两边用的都是 1991—2020 年的资料，为什么会差这么多？",
+          "雨量筒接住的是落在那一个位置的水。一个经纬跨度各半度的格子，在这里东西宽约 52 千米，南北长约 56 千米，海岸平地和迎海山坡都可能落在里面。站点稀少的地方，还要借助周边观测和地形来估计降水。这样粗的格网，能显示几百千米间的大变化，却很难还原一座机场究竟下了多少雨。",
+          "沿伊基克机场站所在的纬度带向东，西经 69.25° 附近，山地已经开始爬高。再往东半度，剖面整段都在海拔 3,700 米以上。对照两格的年降水量，变化有多大？到更东边，降水还会一直跟着海拔增多吗？"
+        ],
+        "activity": "atacama-coast",
+        "visuals": [
+          {
+            "kind": "comparison",
+            "title": "三个机场站和它们所在的半度格",
+            "columns": [
+              "机场站",
+              "站高",
+              "站点年降水",
+              "格网年降水"
+            ],
+            "rows": [
+              [
+                "伊基克",
+                "48 米",
+                "0.9 毫米",
+                "约 26 毫米"
+              ],
+              [
+                "安托法加斯塔",
+                "139 米",
+                "4.4 毫米",
+                "约 17 毫米"
+              ],
+              [
+                "卡拉马",
+                "2,326 米",
+                "6.8 毫米",
+                "约 46 毫米"
+              ]
+            ],
+            "note": "智利气象局公布的机场站常年值与 Beck 等的 V3 格网估计，时段均为 1991—2020 年。按台站坐标取格。地图上的城市定位点与机场站位置不同。"
+          }
+        ]
+      },
+      {
+        "id": "rain-shadow",
+        "title": "高原的夏雨，水汽从哪一面来？",
+        "caseIds": [
+          "andes",
+          "calama",
+          "atacama-desert"
+        ],
+        "paragraphs": [
+          "在南纬 20.75° 的剖面上，从西经 69.25° 到 68.75°，格网年降水量从约 50 毫米增至 178 毫米。继续往东两格，地势依然很高，降水量却回落到约 151 毫米。再往东，山地已经开始降低的地方，反倒有降水更多的格子。",
+          "高原上多出来的水，有个鲜明的季节印记。西经 68.75° 这一格，光是 12 月、1 月、2 月就合计约 132 毫米，占全年近四分之三。这个时候正值南半球夏季，智利近海的低云和雾反而常在冬季、初春更活跃。",
+          "夏季，高原白天受太阳加热，贴近地面的空气升温，容易向上运动。碰上高空吹偏东风，南美大陆内部的湿空气可以从东面进入安第斯高原。水汽充足时，上升的空气冷却凝结，积云越长越高，便有机会发展成雷雨云。有些降水还会越过山脊落到西坡。",
+          "这也解释了山地两边的差别。来自大陆内部的湿空气受山地阻挡，一部分已在迎风坡和高原上落下雨雪。越过山地继续向西下沉时，空气增温，相对湿度降低，西侧便容易出现雨影。高原上的夏季雷雨很难一路延续到海边。",
+          "只靠这片雨影，能解释海岸为什么干到这个程度吗？研究人员曾在全球气候模式里一点点降低安第斯山，最低降到原来高度的一成。高原和大陆内部的降水减少了，阿塔卡马却没有因此变湿。模式中的山矮了，东南太平洋上空的下沉气流和低层冷空气仍在。即便来自东边的水汽少了一道阻隔，海边的空气也未必能升得足够高。"
+        ]
+      },
+      {
+        "id": "storm",
+        "title": "2015 年 3 月，沙漠海岸落下大雨",
+        "caseIds": [
+          "antofagasta",
+          "atacama-desert"
+        ],
+        "paragraphs": [
+          "安托法加斯塔的塞罗莫雷诺机场站，1991—2020 年平均每年降水 4.4 毫米。翻开气象局 2015 年的逐月记录，单是 3 月这一栏就有 24.2 毫米，正好是年降水常年值的 5.5 倍。",
+          "那年 3 月 24 至 26 日，智利北部经历了一场罕见的降水过程。东南太平洋上空有一团从西风带中分离出来的低压，低压中心以东出现了大范围上升运动。低压前方的西北风沿着海岸，把赤道附近东太平洋上空的湿空气送到智利北部。湿空气遇到安第斯山西坡，又被地势抬升。",
+          "平日里，水汽和云滴常困在海面上方薄薄的一层空气里。这几天，充沛的水汽和强烈的上升运动恰好同时到来，云层向高处发展，云里的水滴和冰粒得以长大。按机场站当月的读数折算，平均每平方米地面接到了 24.2 升从天而降的水。"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "山坡上雾很浓，山脚的雨量筒为什么可能还是空的？",
+        "answer": "海上的低云被风推上陆地，碰到山坡就成了雾。细小雾滴能随风撞上网丝和枝叶。它们若没长成能落到地面的雨滴，山脚的雨量筒就接不到多少水。"
+      },
+      {
+        "question": "海拔越高，阿塔卡马一带的降水就越多吗？",
+        "answer": "沿南纬 20.75° 向东，进入安第斯高原时降水明显增多。再往东，一些地势较低的格子降水更多。水汽从哪面来、空气能否上升，也会影响降水落在何处。"
+      },
+      {
+        "question": "为什么安托法加斯塔一个月的降水会超过多年平均的年降水？",
+        "answer": "多年平均把少数湿年和许多干年放在一起计算。2015 年 3 月，高空低压带来上升运动，偏西北风又把充沛水汽送到智利北部。当地塞罗莫雷诺机场站当月降水达到 24.2 毫米。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+        "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+      },
+      {
+        "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+        "url": "https://doi.org/10.25921/fd45-gt74"
+      },
+      {
+        "title": "智利气象局 · 伊基克机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/200006"
+      },
+      {
+        "title": "智利气象局 · 伊基克机场站位置",
+        "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/200006"
+      },
+      {
+        "title": "智利气象局 · 卡拉马机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/220002"
+      },
+      {
+        "title": "智利气象局 · 卡拉马机场站位置",
+        "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/220002"
+      },
+      {
+        "title": "智利气象局 · 安托法加斯塔机场站气候常年值",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/230001"
+      },
+      {
+        "title": "智利气象局 · 安托法加斯塔机场站位置",
+        "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/230001"
+      },
+      {
+        "title": "NOAA NCEI · 安托法加斯塔站探空记录",
+        "url": "https://doi.org/10.7289/V5X63K0Q"
+      },
+      {
+        "title": "Natural Earth · 1∶1000 万聚落定位点",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+      },
+      {
+        "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+        "url": "https://www.mdpi.com/2071-1050/15/22/15720"
+      },
+      {
+        "title": "智利天主教大学阿塔卡马沙漠中心 · 阿尔托帕塔切的海雾",
+        "url": "https://cda.uc.cl/wp-content/uploads/2024/02/Guia_AltoPatache_2019_compressed.pdf#page=10"
+      },
+      {
+        "title": "NASA 全球降水观测计划 · 云滴怎样长到足以落下",
+        "url": "https://gpm.nasa.gov/resources/faq/what-causes-precipitation-fall"
+      },
+      {
+        "title": "NOAA 美国国家海洋局 · 沿岸涌升流怎样形成",
+        "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+      },
+      {
+        "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+        "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+      },
+      {
+        "title": "英国气象局 · 大气中的逆温",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/temperature-inversion"
+      },
+      {
+        "title": "Rutllant 等 · 伊基克和帕波索的沿海探空观测",
+        "url": "https://acp.copernicus.org/articles/13/3409/2013/"
+      },
+      {
+        "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+        "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf"
+      },
+      {
+        "title": "智利气象局 · 塞罗莫雷诺机场站历年月降水",
+        "url": "https://climatologia.meteochile.gob.cl/application/historico/aguaCaidaHistoricaMensual/230001"
+      },
+      {
+        "title": "Bozkurt 等 · 2015 年 3 月阿塔卡马强降水的成因",
+        "url": "https://repositorio.uchile.cl/bitstream/handle/2250/145520/Impact-of-Warmer-Eastern.pdf?isAllowed=y&sequence=1"
+      }
+    ]
+  },
+  "guide": {
+    "summary": "海上低云密布，伊基克机场站的年降水量却只有 0.9 毫米。",
+    "sections": [
+      {
+        "title": "海上的云，山坡的雾",
+        "sectionId": "nets",
+        "body": "智利北部紧挨着太平洋。伊基克机场站在 1991—2020 年平均每年只接到 0.9 毫米降水。往南到了迎海的山坡，低云碰到山地便成了雾。风把细小的雾滴吹到网丝上，水滴聚大，沿着网往下淌。"
+      },
+      {
+        "title": "低云上方的暖空气",
+        "sectionId": "inversion",
+        "body": "秘鲁寒流和沿岸涌升的冷水让近海空气降温，水汽容易凝结。高处的空气却在下沉增温。下层空气想往上升，遇到比自己还暖、还轻的空气，很难再升高。云层长不厚，海岸就少有大雨。"
+      },
+      {
+        "title": "高原上的夏雨",
+        "sectionId": "rain-shadow",
+        "body": "从海边往东，越过海岸山脉，海雾的影响减弱。到了安第斯高原，夏季的偏东风能从南美大陆内部带来水汽。白天高原受热，空气上升，容易形成雷雨。这些雨很少能一路落到西边的海岸。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "alto-patache",
+        "prompt": "这片高地离海只有几千米。海上的低云到哪里会变成山坡上的雾？"
+      },
+      {
+        "id": "antofagasta",
+        "prompt": "安托法加斯塔沿哪片海岸分布？探空气球升到一千多米，周围的气温怎样变化？"
+      },
+      {
+        "id": "calama",
+        "prompt": "卡拉马和海岸之间隔着哪片山地？再往东走，哪里开始多下夏雨？"
+      }
+    ]
+  },
+  "group": "climate",
+  "region": "world",
+  "keywords": [
+    "南美洲",
+    "智利",
+    "阿塔卡马沙漠",
+    "沿海沙漠",
+    "秘鲁寒流",
+    "洪堡寒流",
+    "安第斯山脉",
+    "逆温",
+    "沿海低云",
+    "集雾网",
+    "雨影",
+    "高原夏雨",
+    "Atacama"
+  ],
+  "aliases": {
+    "nets": [
+      "海雾取水",
+      "集雾网",
+      "雾绿洲",
+      "阿尔托帕塔切",
+      "camanchaca",
+      "伊基克"
+    ],
+    "clouds": [
+      "洪堡寒流",
+      "秘鲁寒流",
+      "上升流",
+      "涌升流",
+      "沿海低云",
+      "层积云",
+      "南美西岸沙漠"
+    ],
+    "inversion": [
+      "逆温层",
+      "下沉逆温",
+      "气球探空",
+      "副热带高压",
+      "安托法加斯塔"
+    ],
+    "transect": [
+      "沿海沙漠",
+      "卡拉马",
+      "地形剖面",
+      "气候格网",
+      "年降水量"
+    ],
+    "rain-shadow": [
+      "地形雨",
+      "雨影效应",
+      "安第斯高原",
+      "高原夏雨"
+    ],
+    "storm": [
+      "切断低压",
+      "沙漠暴雨",
+      "极端降水",
+      "2015 年智利强降水"
+    ]
+  },
+  "coverId": "alto-patache-fog",
+  "relatedTopicIds": [
+    "map-climate",
+    "weather-systems",
+    "world-oceans",
+    "water-cycle"
+  ],
+  "layers": [
+    "terrain",
+    "borders",
+    "rivers",
+    "grid"
+  ],
+  "geometryNote": "三座城市取 Natural Earth 聚落定位点，阿尔托帕塔切取研究地概位。机场站用智利气象局坐标匹配气候格，剖面沿格网中心纬线取样。",
+  "places": [
+    {
+      "id": "iquique",
+      "name": "伊基克",
+      "englishName": "Iquique",
+      "aliases": [
+        "智利伊基克",
+        "伊基克港"
+      ],
+      "category": "human",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "智利北部太平洋岸，阿塔卡马沙漠西缘。",
+      "summary": "从伊基克沿太平洋岸向南，平地上有一座机场。再往南的高地上，研究人员把网架在风中，接住从海上吹来的雾滴。",
+      "formation": "近岸冷水使贴海空气降温，水汽容易凝结成低云。海岸平地可以很干，伸进云里的山坡却常有雾。",
+      "sections": [
+        [
+          "机场的雨量筒",
+          "迭戈·阿拉塞纳机场在伊基克以南，气象站海拔 48 米。1991—2020 年，这座站的年降水量只有 0.9 毫米。"
+        ],
+        [
+          "半度格网里还有山坡",
+          "机场站所在的气候格东西横跨约 52 千米，年降水估计约 26 毫米。格子容得下海岸和山坡，用这一个数代表海边的机场会高估当地雨量。"
+        ]
+      ],
+      "facts": [
+        [
+          "沿岸大洋",
+          "太平洋"
+        ],
+        [
+          "机场站年降水",
+          "0.9 毫米（1991—2020 年）"
+        ]
+      ],
+      "relatedIds": [
+        "alto-patache",
+        "atacama-desert",
+        "antofagasta"
+      ],
+      "tags": [
+        "智利",
+        "海雾",
+        "沿海沙漠"
+      ],
+      "questions": [
+        "为什么海边低云很多，雨量筒接到的水却很少？",
+        "机场站和气候格的年降水量为什么会差很多？"
+      ],
+      "sources": [
+        {
+          "title": "智利气象局 · 伊基克机场站气候常年值",
+          "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/200006"
+        },
+        {
+          "title": "智利气象局 · 伊基克机场站位置",
+          "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/200006"
+        },
+        {
+          "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+          "url": "https://www.mdpi.com/2071-1050/15/22/15720"
+        },
+        {
+          "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+          "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+        },
+        {
+          "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        }
+      ],
+      "cityId": "city-ne-1159150927",
+      "cityCountry": "Chile"
+    },
+    {
+      "id": "alto-patache",
+      "name": "阿尔托帕塔切高地",
+      "englishName": "Alto Patache",
+      "aliases": [
+        "阿尔托帕塔切",
+        "帕塔切雾绿洲",
+        "Alto Patache fog oasis"
+      ],
+      "category": "terrain",
+      "featureIds": [],
+      "mapZoom": 8,
+      "location": "智利北部伊基克以南，太平洋岸的迎海高地。",
+      "summary": "雾从海上吹来，穿过竖起的集雾网。网丝上攒起的水滴沿网面往下淌，流进下面的集水槽。",
+      "formation": "沿岸低云碰到抬高的山坡便成了山间的雾。山坡朝着盛行风，风把细小的雾滴带到网丝和植物表面。",
+      "sections": [
+        [
+          "海岸上方的雾",
+          "这片研究地离海岸约 4 千米，平均海拔约 780 米。山坡经常伸进低云里，形成荒漠里一小片靠雾补水的绿洲。"
+        ],
+        [
+          "同一张网，两个季节",
+          "2023 年发表的一项研究中，一平方米的标准集雾网在 2 月平均每天收到 0.41 升水，7 月达到 6.18 升。网面竖直迎风，接水方式与开口朝上的雨量筒不同。"
+        ]
+      ],
+      "facts": [
+        [
+          "距海岸",
+          "约 4 千米"
+        ],
+        [
+          "研究地平均海拔",
+          "约 780 米"
+        ]
+      ],
+      "relatedIds": [
+        "iquique",
+        "pacific-ocean",
+        "atacama-desert"
+      ],
+      "tags": [
+        "智利",
+        "集雾网",
+        "雾绿洲",
+        "camanchaca"
+      ],
+      "questions": [
+        "为什么集雾网要竖起来迎着风？",
+        "离海只有几千米的山坡，为什么比海滩更常进入云层？"
+      ],
+      "sources": [
+        {
+          "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+          "url": "https://www.mdpi.com/2071-1050/15/22/15720"
+        },
+        {
+          "title": "智利天主教大学阿塔卡马沙漠中心 · 阿尔托帕塔切的海雾",
+          "url": "https://cda.uc.cl/wp-content/uploads/2024/02/Guia_AltoPatache_2019_compressed.pdf#page=10"
+        },
+        {
+          "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+          "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+        }
+      ],
+      "coordinates": [
+        -70.15,
+        -20.8166667
+      ],
+      "geometryNote": "取 Albornoz 等（2023）第 2.1 节的研究地参考点，南纬 20°49′、西经 70°09′。只标高地概位，不代表具体网架位置或雾绿洲边界。"
+    },
+    {
+      "id": "antofagasta",
+      "name": "安托法加斯塔",
+      "englishName": "Antofagasta",
+      "aliases": [
+        "安托法加斯塔港",
+        "安托法加斯塔市"
+      ],
+      "category": "human",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "智利北部太平洋岸，伊基克以南。",
+      "summary": "从安托法加斯塔海边往高处走，空气有时反倒更暖。探空气球能把这种上下温度的倒转记录下来。",
+      "formation": "海面附近的空气受冷水影响，高处的空气下沉增温。上下之间的逆温限制空气抬升，沿海常有低云而少有大雨。",
+      "sections": [
+        [
+          "气球升高，气温也升高",
+          "2008 年 10 月 15 日，安托法加斯塔站一次探空测得，约 795 米处只有 8.2℃。再升约 700 米，气温反而达到 18.2℃。"
+        ],
+        [
+          "雨集中在少数日子里",
+          "市区以北的塞罗莫雷诺机场站，1991—2020 年年降水常年值为 4.4 毫米。2015 年 3 月，高空低压和海上来的湿空气带来了罕见的降水过程，该站整月降水达 24.2 毫米。"
+        ]
+      ],
+      "facts": [
+        [
+          "机场站年降水",
+          "4.4 毫米（1991—2020 年）"
+        ],
+        [
+          "2015 年 3 月降水",
+          "24.2 毫米（同一站）"
+        ]
+      ],
+      "relatedIds": [
+        "iquique",
+        "calama",
+        "atacama-desert"
+      ],
+      "tags": [
+        "智利",
+        "探空",
+        "逆温",
+        "海岸"
+      ],
+      "questions": [
+        "为什么上暖下冷时，低层空气很难升到高处？",
+        "2015 年 3 月的降水量为什么会超过年降水常年值？"
+      ],
+      "sources": [
+        {
+          "title": "智利气象局 · 安托法加斯塔机场站气候常年值",
+          "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/230001"
+        },
+        {
+          "title": "智利气象局 · 安托法加斯塔机场站位置",
+          "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/230001"
+        },
+        {
+          "title": "NOAA NCEI · 安托法加斯塔站探空记录",
+          "url": "https://doi.org/10.7289/V5X63K0Q"
+        },
+        {
+          "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+          "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf"
+        },
+        {
+          "title": "智利气象局 · 塞罗莫雷诺机场站历年月降水",
+          "url": "https://climatologia.meteochile.gob.cl/application/historico/aguaCaidaHistoricaMensual/230001"
+        },
+        {
+          "title": "Bozkurt 等 · 2015 年 3 月阿塔卡马强降水的成因",
+          "url": "https://repositorio.uchile.cl/bitstream/handle/2250/145520/Impact-of-Warmer-Eastern.pdf?isAllowed=y&sequence=1"
+        }
+      ],
+      "cityId": "city-ne-1159150929",
+      "cityCountry": "Chile"
+    },
+    {
+      "id": "calama",
+      "name": "卡拉马",
+      "englishName": "Calama",
+      "aliases": [
+        "智利卡拉马",
+        "卡拉馬"
+      ],
+      "category": "human",
+      "featureIds": [],
+      "mapZoom": 7,
+      "location": "智利北部内陆，安第斯山西麓，安托法加斯塔东北方。",
+      "summary": "卡拉马附近的机场站海拔超过两千米，一年平均降水仍不到十毫米。往东到了安第斯高原，夏天才常有从南美内陆送来的水汽。",
+      "formation": "卡拉马隔着海岸山脉，太平洋上的低云难以深入。夏季高原上的降水又很少能延伸到这么靠西的地方。",
+      "sections": [
+        [
+          "干旱的山麓",
+          "埃尔洛阿机场站海拔 2,326 米。1991—2020 年，站里的年降水量只有 6.8 毫米。"
+        ],
+        [
+          "夏季的水汽从东边来",
+          "沿机场站所在的纬度带向东，进入安第斯高地后，降水明显增多。夏天偏东风把湿空气从大陆内部送上高原，白天强烈的日照又有利于空气上升。"
+        ]
+      ],
+      "facts": [
+        [
+          "机场站海拔",
+          "2,326 米"
+        ],
+        [
+          "机场站年降水",
+          "6.8 毫米（1991—2020 年）"
+        ]
+      ],
+      "relatedIds": [
+        "antofagasta",
+        "andes",
+        "atacama-desert"
+      ],
+      "tags": [
+        "智利",
+        "安第斯山麓",
+        "高原夏雨"
+      ],
+      "questions": [
+        "卡拉马和太平洋之间隔着什么地形？",
+        "安第斯高原的夏雨主要从哪一面获得水汽？"
+      ],
+      "sources": [
+        {
+          "title": "智利气象局 · 卡拉马机场站气候常年值",
+          "url": "https://climatologia.meteochile.gob.cl/application/historico/datosNormales/220002"
+        },
+        {
+          "title": "智利气象局 · 卡拉马机场站位置",
+          "url": "https://climatologia.meteochile.gob.cl/application/informacion/fichaDeEstacion/220002"
+        },
+        {
+          "title": "Beck 等（2023）· 1991—2020 年 0.5° 月降水格网",
+          "url": "https://figshare.com/articles/dataset/High-resolution_1_km_K_ppen-Geiger_maps_for_1901_2099_based_on_constrained_CMIP6_projections/21789074"
+        },
+        {
+          "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+          "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf"
+        },
+        {
+          "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+          "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/"
+        }
+      ],
+      "cityId": "city-ne-1159148551",
+      "cityCountry": "Chile"
+    }
+  ],
+  "references": [
+    {
+      "title": "Natural Earth · 1∶1000 万聚落定位点",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "inputVersion": "Natural Earth 5.1.2，Populated Places",
+      "processing": "从站内聚落图层核验伊基克、安托法加斯塔和卡拉马的定位点编号与国别。",
+      "license": "Public domain",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "Albornoz 等 · 阿尔托帕塔切的采雾试验",
+      "url": "https://www.mdpi.com/2071-1050/15/22/15720",
+      "inputVersion": "Sustainability 15, 15720 (2023)，第 2.1、2.2、3.1 节及图 1、4",
+      "processing": "核对研究地经纬度、海拔、离岸距离、标准集雾网规格与 2 月和 7 月日均集水量。位置由度、分换算为十进制度。",
+      "license": "CC BY 4.0",
+      "accessedAt": "2026-12-26",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Francisco Albornoz, Camilo del Río, Virginia Carter, Rodrigo Escobar and Lucas Vásquez. Fog Water Collection for Local Greenhouse Vegetable Production in the Atacama Desert.",
+      "inputUrl": "https://mdpi-res.com/sustainability/sustainability-15-15720/article_deploy/sustainability-15-15720.pdf?version=1699422328",
+      "sha256": "945a866da779d71bc3140ec185c4194fa311482b1563307b3ba0426b05282028"
+    },
+    {
+      "title": "智利天主教大学阿塔卡马沙漠中心 · 阿尔托帕塔切的海雾",
+      "url": "https://cda.uc.cl/wp-content/uploads/2024/02/Guia_AltoPatache_2019_compressed.pdf#page=10",
+      "inputVersion": "Guía Alto Patache，2019 年版",
+      "processing": "核对海雾的当地称呼与高地的地理环境。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "NASA 全球降水观测计划 · 云滴怎样长到足以落下",
+      "url": "https://gpm.nasa.gov/resources/faq/what-causes-precipitation-fall",
+      "inputVersion": "GPM 降水原理问答",
+      "processing": "辨析云滴在空中悬浮、变大和落到地面的条件。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "NOAA 美国国家海洋局 · 沿岸涌升流怎样形成",
+      "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+      "inputVersion": "Ocean Facts，What is upwelling?",
+      "processing": "核对沿岸风、离岸输送和深层冷水上涌的关系。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "NASA 地球观测站 · 东南太平洋沿岸的低云和山谷雾",
+      "url": "https://science.nasa.gov/earth/earth-observatory/foggy-peruvian-valleys-89312/",
+      "inputVersion": "Foggy Peruvian Valleys，2016 年",
+      "processing": "核对智利和秘鲁近岸层积云的季节变化及其受地形和逆温的限制。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "英国气象局 · 大气中的逆温",
+      "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/temperature/temperature-inversion",
+      "inputVersion": "What is a temperature inversion?",
+      "processing": "解释逆温与空气上下混合受限的关系。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "Rutllant 等 · 伊基克和帕波索的沿海探空观测",
+      "url": "https://acp.copernicus.org/articles/13/3409/2013/",
+      "inputVersion": "Atmospheric Chemistry and Physics 13, 3409–3422 (2013)",
+      "processing": "核对智利北部海风、下沉逆温、近海云层与日变化。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "Garreaud 等 · 安第斯山抬升、海洋降温和阿塔卡马的极端干旱",
+      "url": "https://dgf.uchile.cl/rene/PUBS/atacama_plasim_final.pdf",
+      "inputVersion": "Earth and Planetary Science Letters 292, 39–50 (2010)，DOI 10.1016/j.epsl.2010.01.017",
+      "processing": "核对高原夏雨、沿岸低层冷空气和副热带下沉气流。降低地形高度的结果明确限于该文的气候模式试验。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    },
+    {
+      "title": "智利气象局 · 塞罗莫雷诺机场站历年月降水",
+      "url": "https://climatologia.meteochile.gob.cl/application/historico/aguaCaidaHistoricaMensual/230001",
+      "inputVersion": "SACLIM，台站 230001，2015 年 3 月",
+      "processing": "读取 2015 年 3 月的整月降水总量，与本站 1991—2020 年年降水常年值对照。",
+      "license": "智利气象局公开使用，按要求署名。",
+      "accessedAt": "2026-12-26",
+      "licenseUrl": "https://climatologia.meteochile.gob.cl/",
+      "credit": "Dirección Meteorológica de Chile"
+    },
+    {
+      "title": "Bozkurt 等 · 2015 年 3 月阿塔卡马强降水的成因",
+      "url": "https://repositorio.uchile.cl/bitstream/handle/2250/145520/Impact-of-Warmer-Eastern.pdf?isAllowed=y&sequence=1",
+      "inputVersion": "Monthly Weather Review，2016 年，DOI 10.1175/MWR-D-16-0041.1",
+      "processing": "核对 3 月 24 至 26 日高空低压、来自热带东太平洋的水汽及迎坡抬升。",
+      "license": "原文权利归作者或机构。仅据研究结论和公开事实撰写中文介绍。",
+      "accessedAt": "2026-12-26"
+    }
+  ]
+}

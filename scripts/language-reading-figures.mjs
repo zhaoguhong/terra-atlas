@@ -1,4 +1,6 @@
 import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import {mapPath} from './svg-map-path.mjs'
 
 const read=path=>JSON.parse(fs.readFileSync(path,'utf8'))
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -10,7 +12,7 @@ const wrap=(id,title,description,height,body)=>`<svg xmlns="http://www.w3.org/20
 // Direct equirectangular projection of the supplied coordinates. No country
 // polygons, point buffers or invented geographic extents fill language gaps.
 const xy=([lon,lat])=>[+(30+(lon+180)*940/360).toFixed(2),+(105+(85-lat)*2.6).toFixed(2)]
-const ringPath=ring=>ring.map((p,i)=>(i?'L':'M')+xy(p).join(',')).join('')+'Z'
+const ringPath=ring=>mapPath(ring,xy,{stroke:false})
 const geometryPath=geometry=>{
   const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[]
   return polygons.map(polygon=>polygon.map(ringPath).join('')).join('')
@@ -22,8 +24,9 @@ function baseMap(land){
 
 export function languageReadingFigures(){
   const land=read('public/data/land.geojson')
-  const areas=read('public/data/language-areas.geojson')
-  const points=read('public/data/learning-languages.geojson')
+  const layer=name=>JSON.parse(gunzipSync(fs.readFileSync('public/data/'+name+'.geojson.gz')))
+  const areas=layer('language-areas')
+  const points=layer('learning-languages')
   const overview=read('public/data/language-overview.json')
   const common={author:'山河图',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1000}
   const make=(id,kind,title,caption,height,body,sourceUrl,extra={})=>({...common,id,kind,title,caption,alt:caption,height,path:`media/reading/${id}.svg`,sourceUrl,...extra,svg:wrap(id,title,caption,height,body)})
@@ -52,12 +55,12 @@ export function languageReadingFigures(){
     })
 
   const austronesian=points.features.filter(f=>f.properties.familyId==='aust1307')
-  const dots=austronesian.map(f=>{const [x,y]=xy(f.geometry.coordinates);return `<circle cx="${x}" cy="${y}" r="2.5" fill="#258b83" fill-opacity="0.65"/>`}).join('')
+  const dots=austronesian.map(f=>{const [x,y]=xy(f.geometry.coordinates);return `<circle cx="${x}" cy="${y}" r="2.5"/>`}).join('')
   // Place names orient the reader; only the actual Glottolog points carry data.
   const labels=[['马达加斯加',[47,-20],555,440],['台湾',[121,24],800,217],['菲律宾',[123,11],890,270],['印度尼西亚',[118,-5],735,405],['夏威夷',[-155,20],60,220],['新西兰',[174,-41],850,478],['拉帕努伊岛',[-109,-27],155,440]]
   const callouts=labels.map(([name,coord,x,y])=>{const [px,py]=xy(coord);return line(px,py,x,y-8,'#71867e')+text(x,y,name,21,ink)}).join('')
   const ocean=make('language-austronesian-points','map','远隔重洋的南岛语系','每个绿点对应 Glottolog 5.3 收录的一条南岛语系语种记录：从马达加斯加、台湾与东南亚岛屿一路跨过太平洋直抵拉帕努伊岛。',580,
-    text(42,56,'远隔重洋的南岛语系',30)+text(42,88,'从印度洋到太平洋 · 语言参考位置',19,muted)+baseMap(land)+`<g clip-path="url(#map-clip)">${dots}</g>`+callouts+
+    text(42,56,'远隔重洋的南岛语系',30)+text(42,88,'从印度洋到太平洋 · 语言参考位置',19,muted)+baseMap(land)+`<g clip-path="url(#map-clip)" fill="#258b83" fill-opacity=".65">${dots}</g>`+callouts+
     `<circle cx="52" cy="535" r="5" fill="#258b83"/>`+text(68,542,'语言参考点 · Glottolog 5.3',21)+text(600,542,'位置不代表人数或分布边界',19,muted),
     'https://glottolog.org/resource/languoid/id/aust1307',{
       author:'山河图制图；Glottolog 5.3；Natural Earth',

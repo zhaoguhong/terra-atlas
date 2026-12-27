@@ -1,0 +1,60 @@
+{
+  "period": "1991–2020",
+  "units": "°C",
+  "width": 1440,
+  "height": 720,
+  "step": 0.25,
+  "validCells": 691150,
+  "yearsPerCell": 30,
+  "inputs": {
+    "data/raw/sea-temperature/sst.mon.ltm.1991-2020.nc": "5bcb7c974b5e440466d477d209b02fa538a41f173cebe9611ab6e729c130c346",
+    "scripts/build-ocean.py": "d6ece5b0fd54320e8852ee850731a08b13865cfa6cfc66234963b2f4cbb84ef5"
+  },
+  "outputs": {
+    "src/explore/ocean/grids/sst-01.bin.gz": "74c72343112430cbbdcf11b029b0bda68f81bfb1bb3488b0afd25450905c817e",
+    "src/explore/ocean/grids/sst-02.bin.gz": "b8c558ff3fda859c695041e6481bcfe556fa09e5be889be8c728772f9fa5df3c",
+    "src/explore/ocean/grids/sst-03.bin.gz": "48489ff87c05f297a0e9b48c6e02090007beb194fccd7f7daa1d7c79cc49bd48",
+    "src/explore/ocean/grids/sst-04.bin.gz": "ba4ca6fc93b3f3438cdd0777433f09b24762bc1f6a37bac7c130314841fc16d2",
+    "src/explore/ocean/grids/sst-05.bin.gz": "d5edf8f5467c255eeaef0ac8a35ca164c4b718248b3b0eef67df441b0834eb9f",
+    "src/explore/ocean/grids/sst-06.bin.gz": "2a600bb040365a8b72fdec7f83b93bec472845944594577e43ed80b4011bcc62",
+    "src/explore/ocean/grids/sst-07.bin.gz": "fbd642187bdf795ec7f0fe9329e044e68d0a9ab6fd1807cdd2efd93ad4011541",
+    "src/explore/ocean/grids/sst-08.bin.gz": "e6c4b9345b9734a6bbe8b785e5df8b0155498f0bbc253498c091eaeaaaafa468",
+    "src/explore/ocean/grids/sst-09.bin.gz": "075611add4d1abe63ac811afb58e0e6292b7aad6c921d36922b6e1a7f99e179d",
+    "src/explore/ocean/grids/sst-10.bin.gz": "47dbbedf04d3dceb39b7bdcf0a0f83f1eb4da7d5fce2e19f4ecf9cc640c45705",
+    "src/explore/ocean/grids/sst-11.bin.gz": "e0a400b32e1d803479bacee55cd23b12ab8d05546747d0abb904ef7ddafab19a",
+    "src/explore/ocean/grids/sst-12.bin.gz": "e2ad70331acc39f7fbe864e5f90f0227e2133c2f561e3ffc71ac1dad02a869df",
+    "src/explore/ocean/samples.json": "702b6e6976364bf6ef5a3deea6631a7799933f407ff057d7a87eaaa5271ad2bb"
+  },
+  "decodedSha256": [
+    "ac0d72cfbcfd7c7c9f3ac0c4f7985401e7cae119fdcdd99db6207760533377fb",
+    "37550220f7a7dd1a7abd9faff3c01cfb1ff178f0f8f512f37632f00485855120",
+    "197fce8891f28b1ecad8ceb3a0d3efa5b1b2728418348a25760527fafde80650",
+    "f2596371ca9c21cca1a48c0ed0690f7934308848497d9847f8e14e47c6deb715",
+    "cdbb3bcfe6be96bd6c0e400c9f3f017a031da65e65e478f66d3cef904e893412",
+    "40391b06fc5c74350fd83f9bcb50bef4345cc22692b184d3f7a86313becdcc91",
+    "834dbaa7a428ac1dc2e7ef7c63fe2abec30b89bfec9496b89cf7e3f2d3dc1aea",
+    "edbc175e4d4e2af08a580e5684fc916d2cd6ade23dd158020d00fab1b4b6a19d",
+    "8d21651dd29b4f178692677602e78a3513338c81cee6faca5b935b0ed64c7b95",
+    "e70f3a55bf23b6dff73ab588ae673810cc52ba843dbb86d2330261983cf0d514",
+    "eb99555a4a1589d8d08486d9bed093f0c2ad3fba1c87c05a0090c0728f5f8982",
+    "480c21d71bcf892ca98657870cfb11c1f665420d8da1e3bc74a0bf5f9be99a80"
+  ],
+  "sources": [
+    {
+      "title": "NOAA NCEI · OISST v2.1 海面温度分析数据与引用说明",
+      "url": "https://doi.org/10.25921/RE9P-PT57",
+      "attribution": "Huang, B., C. Liu, V. Banzon, E. Freeman, G. Graham, B. Hankins, T. M. Smith and H.-M. Zhang (2020). NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. NOAA National Centers for Environmental Information. Global monthly climatology 1991–2020, accessed 2026-12-26."
+    },
+    {
+      "title": "NOAA PSL · 1991—2020 年全球逐月海面温度",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "downloadUrl": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc",
+      "attribution": "Data provided by the NOAA PSL, Boulder, Colorado, USA."
+    },
+    {
+      "title": "Huang 等 · OISST v2.1 的资料与分析方法",
+      "url": "https://doi.org/10.1175/JCLI-D-20-0166.1"
+    }
+  ],
+  "processing": "按 NOAA PSL 常年平均文件中各月的 sst 变量取值，核对 valid_yr_count。经度从 0°—360° 重排为西经 180° 至东经 180°，纬度从北到南。不改变原始格距和缺测区。以 0.1℃ 为单位四舍五入到最近整数，正好居中时取偶数，按行差分后逐月压缩。配对格点从同一纬度行提取。"
+}

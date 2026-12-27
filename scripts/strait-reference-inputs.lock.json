@@ -1,0 +1,28 @@
+{
+  "id": "bodc-seavox-v19",
+  "version": "SeaVoX v19 (2023)",
+  "title": "Polygon dataset of the extent of water bodies from the SeaVoX Salt and Fresh Water Body Gazetteer (v19)",
+  "creator": "British Oceanographic Data Centre (BODC), United Kingdom",
+  "homepage": "https://doi.org/10.14284/590",
+  "distributor": "https://www.marineregions.org/download_file.php?name=SeaVoX_sea_areas_polygons_v19.zip",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "reviewedAt": "2026-12-20",
+  "featureId": "region-marine-seavox-24122",
+  "cardId": "bering-strait",
+  "name": "白令海峡",
+  "nameEn": "Bering Strait",
+  "subRegionId": "24122",
+  "gazetteer": "https://www.marineregions.org/gazetteer.php?id=24122&p=details",
+  "request": "https://geo.vliz.be/geoserver/MarineRegions/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=seavox_v19&cql_filter=mrgid_sr%3D%2724122%27&outputFormat=application/json",
+  "path": "data/raw/seavox-19/bering-strait-24122.json",
+  "sha256": "0db0079161895b7dded8546293e8f12c96f204ead4c9cb3542ccee4a0e7b3ea5",
+  "station": {
+    "id": "A2-09",
+    "source": "https://psc.apl.washington.edu/HLD/Bstrait/CruiseReportKhromov2010wEL_verOct11.pdf",
+    "table": "RUSALCA 2010 Bering Strait mooring positions and instrumentation, 09 Recoveries",
+    "west": [168, 34.044],
+    "north": [65, 46.870],
+    "depthMeters": 57
+  }
+}

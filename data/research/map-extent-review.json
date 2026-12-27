@@ -1,27 +1,27 @@
 {
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-20",
   "scope": "逐项核对全站精选地点、全部主题成员、显式绑定、实际几何类型和范围说明；不将案例点或概念误计为缺失区域。",
-  "contentCount": 248,
-  "topicCount": 29,
+  "contentCount": 292,
+  "topicCount": 40,
   "summary": {
-    "area": 122,
-    "line": 25,
-    "point": 80,
+    "area": 125,
+    "line": 27,
+    "point": 119,
     "concept": 0,
     "distribution": 21
   },
   "inputs": [
     {
       "path": "src/data/knowledge.json",
-      "sha256": "303d2e417e5781a477803e73a6652f92eaf3e3ea60f602bea65a596d8d1e634c"
+      "sha256": "b7b775e3916347a6ea1869fbee7463e566e579da0bb436ab75e1af658552e1fb"
     },
     {
       "path": "src/data/feature-bindings.json",
-      "sha256": "9cbf0558a7e185701b1ed93bb4adb5e4fa147afe6762504b21107ba04dbba8d7"
+      "sha256": "febf969bd93a8d09ef35c4854c8d26925da54d99fbada005ad79668507560ca2"
     },
     {
       "path": "src/data/topics.json",
-      "sha256": "2174ea5d3a59615af1e5bf3ed037be55ab73f1bd1fcbb3073f13e13b6352d3a9"
+      "sha256": "c8f7cbeeb201df40a3b4f62ec8c0be2df848f703be7ac77c506ac608b509f857"
     }
   ],
   "decisions": [
@@ -44,7 +44,8 @@
         "world-tectonics",
         "landform-processes",
         "landform-landscapes",
-        "earth-hazards"
+        "earth-hazards",
+        "sichuan-tibet"
       ]
     },
     {
@@ -115,7 +116,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
-        "china-terrain"
+        "china-terrain",
+        "china-seasons"
       ]
     },
     {
@@ -150,7 +152,9 @@
       "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "world-terrain",
-        "world-tectonics"
+        "world-tectonics",
+        "atacama-coast",
+        "sahara-amazon"
       ]
     },
     {
@@ -167,7 +171,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
-        "world-terrain"
+        "world-terrain",
+        "atlantic-winter"
       ]
     },
     {
@@ -223,7 +228,8 @@
         "china-rivers",
         "world-terrain",
         "map-climate",
-        "climate-change"
+        "climate-change",
+        "sichuan-tibet"
       ]
     },
     {
@@ -298,7 +304,8 @@
       "topics": [
         "china-terrain",
         "china-regions",
-        "landform-landscapes"
+        "landform-landscapes",
+        "beijing-water"
       ]
     },
     {
@@ -334,7 +341,8 @@
       "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "china-terrain",
-        "china-rivers"
+        "china-rivers",
+        "sichuan-tibet"
       ]
     },
     {
@@ -388,7 +396,9 @@
       "geometryNote": "Natural Earth 1:1000万概化标注参考范围。",
       "topics": [
         "drylands",
-        "landform-landscapes"
+        "landform-landscapes",
+        "nile-desert",
+        "sahara-amazon"
       ]
     },
     {
@@ -406,7 +416,8 @@
       "geometryNote": "Natural Earth 亚马孙盆地概化标注参考范围，定位点用于导航。",
       "topics": [
         "world-terrain",
-        "world-rivers"
+        "world-rivers",
+        "sahara-amazon"
       ]
     },
     {
@@ -458,7 +469,8 @@
         "china-rivers",
         "landform-processes",
         "landform-landscapes",
-        "water-cycle"
+        "water-cycle",
+        "sichuan-tibet"
       ]
     },
     {
@@ -516,7 +528,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
-        "china-rivers"
+        "china-rivers",
+        "sichuan-tibet"
       ]
     },
     {
@@ -569,7 +582,8 @@
       "needsExtent": false,
       "geometryNote": "高亮喀土穆汇流后的尼罗河干流，青、白尼罗河另设独立河段。",
       "topics": [
-        "world-rivers"
+        "world-rivers",
+        "nile-desert"
       ]
     },
     {
@@ -586,7 +600,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
-        "world-rivers"
+        "world-rivers",
+        "sahara-amazon"
       ]
     },
     {
@@ -781,7 +796,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000万概化水系轮廓与代表定位点。",
       "topics": [
-        "world-rivers"
+        "world-rivers",
+        "nile-desert"
       ]
     },
     {
@@ -930,7 +946,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 概化国家参考轮廓。",
       "topics": [
-        "world-regional-comparison"
+        "world-regional-comparison",
+        "japan-arc"
       ]
     },
     {
@@ -1016,7 +1033,8 @@
       "topics": [
         "map-climate",
         "drylands",
-        "world-regional-comparison"
+        "world-regional-comparison",
+        "australia-coast"
       ]
     },
     {
@@ -1033,7 +1051,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
       "topics": [
-        "world-rivers"
+        "world-rivers",
+        "nile-desert"
       ]
     },
     {
@@ -1064,7 +1083,9 @@
       "scope": "有来源的概化区域",
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000 万概化国家参考范围。",
-      "topics": []
+      "topics": [
+        "atlantic-winter"
+      ]
     },
     {
       "cardId": "kenya",
@@ -1106,7 +1127,8 @@
       "needsExtent": true,
       "geometryNote": "区域代表定位参考点。",
       "topics": [
-        "world-regional-comparison"
+        "world-regional-comparison",
+        "atlantic-winter"
       ]
     },
     {
@@ -1151,7 +1173,8 @@
       "topics": [
         "map-climate",
         "world-continents",
-        "world-polar-comparison"
+        "world-polar-comparison",
+        "sea-level"
       ]
     },
     {
@@ -1171,7 +1194,9 @@
         "map-population",
         "china-city-environment",
         "china-provinces",
-        "weather-systems"
+        "weather-systems",
+        "beijing-water",
+        "china-seasons"
       ]
     },
     {
@@ -1229,7 +1254,8 @@
       "topics": [
         "china-regions",
         "china-city-environment",
-        "china-provinces"
+        "china-provinces",
+        "sichuan-tibet"
       ]
     },
     {
@@ -1352,7 +1378,8 @@
       "topics": [
         "world-terrain",
         "world-tectonics",
-        "landform-landscapes"
+        "landform-landscapes",
+        "japan-arc"
       ]
     },
     {
@@ -1371,7 +1398,9 @@
       "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade",
-        "world-oceans"
+        "world-oceans",
+        "atacama-coast",
+        "sea-level"
       ]
     },
     {
@@ -1390,7 +1419,10 @@
       "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
         "transport-trade",
-        "world-oceans"
+        "world-oceans",
+        "atlantic-winter",
+        "sea-level",
+        "sahara-amazon"
       ]
     },
     {
@@ -1467,12 +1499,16 @@
     {
       "cardId": "bering-strait",
       "name": "白令海峡：连接两洋与两洲",
-      "representation": "point",
-      "featureIds": [],
-      "geometryTypes": [],
-      "scope": "区域定位，尚无范围一致的完整区域",
-      "needsExtent": true,
-      "geometryNote": "海峡代表定位参考点。",
+      "representation": "area",
+      "featureIds": [
+        "region-marine-seavox-24122"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "SeaVoX 水域分区",
+      "needsExtent": false,
+      "geometryNote": "英国海洋数据中心 SeaVoX v19 的白令海峡分区包括两端较宽的水域。海岸经过概化，色面仅供辨认位置，不表示国界或航道。",
       "topics": [
         "transport-trade"
       ]
@@ -1517,7 +1553,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 海洋概化标注参考范围。",
       "topics": [
-        "transport-trade"
+        "transport-trade",
+        "nile-desert"
       ]
     },
     {
@@ -1809,7 +1846,8 @@
       "needsExtent": false,
       "geometryNote": "丹江口水库附近代表定位参考点。",
       "topics": [
-        "china-rivers"
+        "china-rivers",
+        "beijing-water"
       ]
     },
     {
@@ -1956,7 +1994,8 @@
       "geometryNote": "沿江平原跨越多个省区。图中只标代表点，未把长江三角洲或沿江省区当作全部平原边界。",
       "topics": [
         "china-terrain",
-        "china-regions"
+        "china-regions",
+        "china-seasons"
       ]
     },
     {
@@ -2616,7 +2655,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 中国省级概化参考范围。",
       "topics": [
-        "china-provinces"
+        "china-provinces",
+        "sichuan-tibet"
       ]
     },
     {
@@ -3010,7 +3050,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
-        "world-terrain"
+        "world-terrain",
+        "nile-desert"
       ]
     },
     {
@@ -3063,7 +3104,8 @@
       "geometryNote": "Natural Earth 1:1000 万概化标注参考范围。",
       "topics": [
         "map-climate",
-        "drylands"
+        "drylands",
+        "atacama-coast"
       ]
     },
     {
@@ -3150,7 +3192,8 @@
       "needsExtent": true,
       "geometryNote": "亚马孙盆地中部雨林定位参考点。",
       "topics": [
-        "world-ecosystems"
+        "world-ecosystems",
+        "sahara-amazon"
       ]
     },
     {
@@ -3217,7 +3260,8 @@
       "needsExtent": false,
       "geometryNote": "北卡罗来纳外海墨西哥湾流观察定位点。",
       "topics": [
-        "map-climate"
+        "map-climate",
+        "atlantic-winter"
       ]
     },
     {
@@ -3337,7 +3381,9 @@
       "geometryNote": "鹿特丹港区附近定位参考点。",
       "topics": [
         "transport-trade",
-        "energy-industry"
+        "energy-industry",
+        "atlantic-winter",
+        "sea-level"
       ]
     },
     {
@@ -3532,7 +3578,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 海域概化标注参考范围，用于辨认海面位置与展布。",
       "topics": [
-        "china-near-seas"
+        "china-near-seas",
+        "china-seasons"
       ]
     },
     {
@@ -3596,7 +3643,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 海南岛主岛概化标注参考范围。",
       "topics": [
-        "china-near-seas"
+        "china-near-seas",
+        "china-seasons"
       ]
     },
     {
@@ -3616,7 +3664,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 概化河线包括马泉河、雅鲁藏布江大拐弯和布拉马普特拉河至孟加拉国的河段。下游只画出部分分汊，未延伸到孟加拉湾。",
       "topics": [
-        "china-rivers"
+        "china-rivers",
+        "sichuan-tibet"
       ]
     },
     {
@@ -3680,7 +3729,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 概化线覆盖嫩江和第二松花江汇合后至同江附近的干流，佳木斯附近分作两段。高亮不含南北两条源流。",
       "topics": [
-        "china-rivers"
+        "china-rivers",
+        "china-seasons"
       ]
     },
     {
@@ -3699,7 +3749,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 的三条概化线首尾相接，覆盖西藏、云南和境外干流至缅甸毛淡棉附近。高亮表示河道走向，不表示三江并流保护地的边界。",
       "topics": [
-        "china-rivers"
+        "china-rivers",
+        "sichuan-tibet"
       ]
     },
     {
@@ -3736,7 +3787,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 尼日尔河概化河线，仅示主要通道，两处三角洲的汊道和季节水面未完整表示。",
       "topics": [
-        "world-rivers"
+        "world-rivers",
+        "sahara-amazon"
       ]
     },
     {
@@ -3774,7 +3826,8 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 墨累河两段概化干流，止于下游湖区附近。达令河、入海口和水闸未并入高亮。",
       "topics": [
-        "world-rivers"
+        "world-rivers",
+        "australia-coast"
       ]
     },
     {
@@ -4014,7 +4067,605 @@
       "needsExtent": false,
       "geometryNote": "Natural Earth 1∶1000 万山地标注参考范围，概括山系的位置和走向，不代表精确地貌界线或流域边界。",
       "topics": [
-        "world-terrain"
+        "world-terrain",
+        "australia-coast"
+      ]
+    },
+    {
+      "cardId": "han-river",
+      "name": "汉江",
+      "representation": "line",
+      "featureIds": [
+        "river-han-270"
+      ],
+      "geometryTypes": [
+        "MultiLineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化河线从汉中盆地西部延至武汉，分为四段。高亮只表示中国汉江的河道走向。",
+      "topics": [
+        "china-rivers",
+        "beijing-water"
+      ]
+    },
+    {
+      "cardId": "wei-river",
+      "name": "渭河",
+      "representation": "line",
+      "featureIds": [
+        "river-wei"
+      ],
+      "geometryTypes": [
+        "LineString"
+      ],
+      "scope": "真实来源线状要素",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化河线表示甘肃至陕西潼关附近的渭河干流。入黄口两条河线之间有小间隙，不能据此确定汇流点的精确位置。",
+      "topics": [
+        "china-rivers"
+      ]
+    },
+    {
+      "cardId": "miyun-reservoir",
+      "name": "密云水库",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "GeoNames 2035741 水库定位点。本站的 Natural Earth 湖泊数据未提供对应库区水面。",
+      "topics": [
+        "beijing-water"
+      ]
+    },
+    {
+      "cardId": "guanting-reservoir",
+      "name": "官厅水库",
+      "representation": "area",
+      "featureIds": [
+        "lake-1159125653"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "有来源的概化区域",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化水库水面，库岸随水位变化。",
+      "topics": [
+        "beijing-water"
+      ]
+    },
+    {
+      "cardId": "danjiangkou-reservoir",
+      "name": "丹江口水库",
+      "representation": "area",
+      "featureIds": [
+        "lake-1159125505"
+      ],
+      "geometryTypes": [
+        "Polygon"
+      ],
+      "scope": "有来源的概化区域",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 概化水库水面。图中没有画引水线路。",
+      "topics": [
+        "beijing-water"
+      ]
+    },
+    {
+      "cardId": "port-aux-basques",
+      "name": "巴斯克港",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "atlantic-winter"
+      ]
+    },
+    {
+      "cardId": "lorient",
+      "name": "洛里昂",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "atlantic-winter"
+      ]
+    },
+    {
+      "cardId": "japan-trench",
+      "name": "日本海沟",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "只标出 NOAA ETOPO 2022 的一个沟底格网中心。取岩手山所在的纬度带，在东经 142° 至 146° 间选最低格。点位不代表海沟范围或完整轴线。",
+      "topics": [
+        "japan-arc"
+      ]
+    },
+    {
+      "cardId": "iwate-volcano",
+      "name": "岩手山",
+      "representation": "point",
+      "featureIds": [
+        "peak-1159105549"
+      ],
+      "geometryTypes": [
+        "Point"
+      ],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "地图沿用 Natural Earth 山峰点 peak-1159105549。文中测距采用日本气象厅的火山代表点，两点相距约 1.3 千米。峰点不表示山体范围。",
+      "topics": [
+        "japan-arc"
+      ]
+    },
+    {
+      "cardId": "tohoku-2011",
+      "name": "2011 年日本东北地震震中",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "日本气象厅给出的震中坐标为北纬 38°06.21′、东经 142°51.66′，转为十进制度。点位表示初始破裂处的地表投影，不表示断层破裂范围。",
+      "topics": [
+        "japan-arc"
+      ]
+    },
+    {
+      "cardId": "sydney",
+      "name": "悉尼",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "australia-coast"
+      ]
+    },
+    {
+      "cardId": "darwin",
+      "name": "达尔文",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "australia-coast"
+      ]
+    },
+    {
+      "cardId": "perth",
+      "name": "珀斯",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "australia-coast"
+      ]
+    },
+    {
+      "cardId": "melbourne",
+      "name": "墨尔本",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "australia-coast"
+      ]
+    },
+    {
+      "cardId": "juba",
+      "name": "朱巴",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "nile-desert"
+      ]
+    },
+    {
+      "cardId": "khartoum",
+      "name": "喀土穆",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "nile-desert"
+      ]
+    },
+    {
+      "cardId": "atbara",
+      "name": "阿特巴拉",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "nile-desert"
+      ]
+    },
+    {
+      "cardId": "aswan",
+      "name": "阿斯旺",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "nile-desert"
+      ]
+    },
+    {
+      "cardId": "iquique",
+      "name": "伊基克",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "atacama-coast"
+      ]
+    },
+    {
+      "cardId": "alto-patache",
+      "name": "阿尔托帕塔切高地",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取 Albornoz 等（2023）第 2.1 节的研究地参考点，南纬 20°49′、西经 70°09′。只标高地概位，不代表具体网架位置或雾绿洲边界。",
+      "topics": [
+        "atacama-coast"
+      ]
+    },
+    {
+      "cardId": "antofagasta",
+      "name": "安托法加斯塔",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "atacama-coast"
+      ]
+    },
+    {
+      "cardId": "calama",
+      "name": "卡拉马",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "atacama-coast"
+      ]
+    },
+    {
+      "cardId": "san-francisco-gauge",
+      "name": "旧金山验潮站",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "采用 NOAA CO-OPS 9414290 站的官方定位点，仅标验潮站位置。",
+      "topics": [
+        "sea-level"
+      ]
+    },
+    {
+      "cardId": "boston-gauge",
+      "name": "波士顿验潮站",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "采用 NOAA CO-OPS 8443970 站的官方定位点，仅标验潮站位置。",
+      "topics": [
+        "sea-level"
+      ]
+    },
+    {
+      "cardId": "juneau-gauge",
+      "name": "朱诺验潮站",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "采用 NOAA CO-OPS 9452210 站的官方定位点，仅标验潮站位置。",
+      "topics": [
+        "sea-level"
+      ]
+    },
+    {
+      "cardId": "grand-isle-gauge",
+      "name": "格兰德岛验潮站",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "采用 NOAA CO-OPS 8761724 站的官方定位点，仅标验潮站位置。",
+      "topics": [
+        "sea-level"
+      ]
+    },
+    {
+      "cardId": "mohe",
+      "name": "漠河",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取 NOAA NCEI 站点名录中漠河站的参考坐标。只作气候取样定位，不描绘行政范围或站址变化。",
+      "topics": [
+        "china-seasons"
+      ]
+    },
+    {
+      "cardId": "harbin",
+      "name": "哈尔滨",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "china-seasons"
+      ]
+    },
+    {
+      "cardId": "wuhan",
+      "name": "武汉",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "china-seasons"
+      ]
+    },
+    {
+      "cardId": "guangzhou",
+      "name": "广州",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "china-seasons"
+      ]
+    },
+    {
+      "cardId": "sanya",
+      "name": "三亚",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "china-seasons"
+      ]
+    },
+    {
+      "cardId": "in-salah",
+      "name": "因萨拉赫",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "sahara-amazon"
+      ]
+    },
+    {
+      "cardId": "niamey",
+      "name": "尼亚美",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "sahara-amazon"
+      ]
+    },
+    {
+      "cardId": "manaus",
+      "name": "马瑙斯",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "sahara-amazon"
+      ]
+    },
+    {
+      "cardId": "hokitika",
+      "name": "霍基蒂卡",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "mountain-rain"
+      ]
+    },
+    {
+      "cardId": "christchurch",
+      "name": "克赖斯特彻奇",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "mountain-rain"
+      ]
+    },
+    {
+      "cardId": "aoraki",
+      "name": "库克山",
+      "representation": "point",
+      "featureIds": [
+        "peak-1159107729"
+      ],
+      "geometryTypes": [
+        "Point"
+      ],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "标示 Natural Earth 峰点 peak-1159107729。峰高取奥塔哥大学验证的新值。库克山气象站另在山谷里。",
+      "topics": [
+        "mountain-rain"
+      ]
+    },
+    {
+      "cardId": "tekapo-ews",
+      "name": "特卡波湖气象站",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取新西兰地球科学研究院工作簿中 24945 号测站坐标，南纬 44.00173°、东经 170.44319°。定位点表示测站，未绑定特卡波湖水面。",
+      "topics": [
+        "mountain-rain"
+      ]
+    },
+    {
+      "cardId": "chengdu",
+      "name": "成都",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "sichuan-tibet"
+      ]
+    },
+    {
+      "cardId": "kangding",
+      "name": "康定",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取本站川藏示例中的康定参考点。只标示地形取样位置，不绘制城镇边界。",
+      "topics": [
+        "sichuan-tibet"
+      ]
+    },
+    {
+      "cardId": "litang",
+      "name": "理塘",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取本站川藏示例中的理塘参考点。只标示地形取样位置，不绘制城镇边界。",
+      "topics": [
+        "sichuan-tibet"
+      ]
+    },
+    {
+      "cardId": "zhubalong",
+      "name": "竹巴龙",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取本站川藏示例中的竹巴龙参考点。坐标据金沙江上段调查的第 12 号站位换算，标示河漫滩江段附近。",
+      "topics": [
+        "sichuan-tibet"
+      ]
+    },
+    {
+      "cardId": "bomi",
+      "name": "波密",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "取本站川藏示例中的波密参考点。只标示地形取样位置，不绘制城镇边界。",
+      "topics": [
+        "sichuan-tibet"
+      ]
+    },
+    {
+      "cardId": "lhasa",
+      "name": "拉萨",
+      "representation": "point",
+      "featureIds": [],
+      "geometryTypes": [],
+      "scope": "地点或观察案例定位",
+      "needsExtent": false,
+      "geometryNote": "Natural Earth 聚落定位点，只标城市位置，未绘制市界或建成区范围。",
+      "topics": [
+        "sichuan-tibet"
       ]
     }
   ],
@@ -4109,7 +4760,9 @@
         "salween",
         "brahmaputra",
         "namtso",
-        "chao-lake"
+        "chao-lake",
+        "wei-river",
+        "han-river"
       ],
       "areas": [
         "qinghai-lake",
@@ -4477,6 +5130,7 @@
         "arctic-ocean",
         "malacca-strait",
         "gibraltar-strait",
+        "bering-strait",
         "mediterranean"
       ],
       "locationOnly": [
@@ -4484,16 +5138,13 @@
         "qinghai-tibet-railway",
         "grand-canal",
         "ningbo-zhoushan-port",
-        "bering-strait",
         "suez-canal",
         "panama-canal",
         "rotterdam-port",
         "singapore-port",
         "gotthard-rail"
       ],
-      "unresolvedExtents": [
-        "bering-strait"
-      ]
+      "unresolvedExtents": []
     },
     {
       "id": "earth-seasons",
@@ -5021,6 +5672,306 @@
         "yangtze-delta",
         "pearl-delta"
       ]
+    },
+    {
+      "id": "beijing-water",
+      "title": "北京的水从哪里来？",
+      "members": [
+        "beijing",
+        "miyun-reservoir",
+        "guanting-reservoir",
+        "han-river",
+        "danjiangkou-reservoir",
+        "south-north-water",
+        "north-china-plain"
+      ],
+      "areas": [
+        "beijing",
+        "guanting-reservoir",
+        "danjiangkou-reservoir",
+        "north-china-plain"
+      ],
+      "locationOnly": [
+        "miyun-reservoir",
+        "south-north-water"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "atlantic-winter",
+      "title": "欧洲西部的冬天为什么相对温和？",
+      "members": [
+        "port-aux-basques",
+        "lorient",
+        "atlantic-ocean",
+        "rockies",
+        "gulf-stream",
+        "rotterdam-port",
+        "germany",
+        "western-europe"
+      ],
+      "areas": [
+        "atlantic-ocean",
+        "rockies",
+        "germany"
+      ],
+      "locationOnly": [
+        "port-aux-basques",
+        "lorient",
+        "gulf-stream",
+        "rotterdam-port",
+        "western-europe"
+      ],
+      "unresolvedExtents": [
+        "western-europe"
+      ]
+    },
+    {
+      "id": "japan-arc",
+      "title": "日本为什么多火山和地震？",
+      "members": [
+        "japan",
+        "japan-trench",
+        "tohoku-2011",
+        "iwate-volcano",
+        "fujisan"
+      ],
+      "areas": [
+        "japan"
+      ],
+      "locationOnly": [
+        "japan-trench",
+        "tohoku-2011",
+        "iwate-volcano",
+        "fujisan"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "australia-coast",
+      "title": "澳大利亚的人口为什么集中在沿海？",
+      "members": [
+        "australia",
+        "sydney",
+        "melbourne",
+        "perth",
+        "darwin",
+        "great-dividing-range",
+        "murray-river"
+      ],
+      "areas": [
+        "australia",
+        "great-dividing-range"
+      ],
+      "locationOnly": [
+        "sydney",
+        "melbourne",
+        "perth",
+        "darwin"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "nile-desert",
+      "title": "尼罗河为什么能穿过撒哈拉？",
+      "members": [
+        "aswan",
+        "nile",
+        "sahara",
+        "victoria",
+        "juba",
+        "khartoum",
+        "ethiopian-highlands",
+        "atbara",
+        "egypt",
+        "mediterranean"
+      ],
+      "areas": [
+        "sahara",
+        "victoria",
+        "ethiopian-highlands",
+        "egypt",
+        "mediterranean"
+      ],
+      "locationOnly": [
+        "aswan",
+        "juba",
+        "khartoum",
+        "atbara"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "atacama-coast",
+      "title": "为什么南美西海岸有临海的极干旱沙漠？",
+      "members": [
+        "iquique",
+        "alto-patache",
+        "pacific-ocean",
+        "atacama-desert",
+        "antofagasta",
+        "calama",
+        "andes"
+      ],
+      "areas": [
+        "pacific-ocean",
+        "atacama-desert",
+        "andes"
+      ],
+      "locationOnly": [
+        "iquique",
+        "alto-patache",
+        "antofagasta",
+        "calama"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "sea-level",
+      "title": "如果海平面升高一米，海岸会怎样？",
+      "members": [
+        "san-francisco-gauge",
+        "pacific-ocean",
+        "juneau-gauge",
+        "grand-isle-gauge",
+        "antarctica",
+        "boston-gauge",
+        "atlantic-ocean",
+        "rotterdam-port"
+      ],
+      "areas": [
+        "pacific-ocean",
+        "antarctica",
+        "atlantic-ocean"
+      ],
+      "locationOnly": [
+        "san-francisco-gauge",
+        "juneau-gauge",
+        "grand-isle-gauge",
+        "boston-gauge",
+        "rotterdam-port"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "china-seasons",
+      "title": "从漠河到海南，中国的四季怎样变化？",
+      "members": [
+        "mohe",
+        "greater-khingan",
+        "songhua-river",
+        "sanya",
+        "beijing",
+        "guangzhou",
+        "harbin",
+        "wuhan",
+        "yangtze-middle-lower-plain",
+        "hainan-island",
+        "south-china-sea"
+      ],
+      "areas": [
+        "greater-khingan",
+        "beijing",
+        "hainan-island",
+        "south-china-sea"
+      ],
+      "locationOnly": [
+        "mohe",
+        "sanya",
+        "guangzhou",
+        "harbin",
+        "wuhan",
+        "yangtze-middle-lower-plain"
+      ],
+      "unresolvedExtents": [
+        "yangtze-middle-lower-plain"
+      ]
+    },
+    {
+      "id": "sahara-amazon",
+      "title": "为什么撒哈拉是沙漠，亚马孙却是雨林？",
+      "members": [
+        "in-salah",
+        "manaus",
+        "niamey",
+        "sahara",
+        "amazon-rainforest",
+        "niger-river",
+        "amazon-river",
+        "atlantic-ocean",
+        "andes",
+        "amazon-basin"
+      ],
+      "areas": [
+        "sahara",
+        "atlantic-ocean",
+        "andes",
+        "amazon-basin"
+      ],
+      "locationOnly": [
+        "in-salah",
+        "manaus",
+        "niamey",
+        "amazon-rainforest"
+      ],
+      "unresolvedExtents": [
+        "amazon-rainforest"
+      ]
+    },
+    {
+      "id": "mountain-rain",
+      "title": "一座山能挡住多少雨水？",
+      "members": [
+        "hokitika",
+        "christchurch",
+        "aoraki",
+        "tekapo-ews"
+      ],
+      "areas": [],
+      "locationOnly": [
+        "hokitika",
+        "christchurch",
+        "aoraki",
+        "tekapo-ews"
+      ],
+      "unresolvedExtents": []
+    },
+    {
+      "id": "sichuan-tibet",
+      "title": "从成都到拉萨，山谷有多深？",
+      "members": [
+        "chengdu",
+        "sichuan-basin",
+        "kangding",
+        "sichuan",
+        "litang",
+        "zhubalong",
+        "yangtze",
+        "mekong",
+        "salween",
+        "bomi",
+        "brahmaputra",
+        "himalayas",
+        "lhasa",
+        "tibetan-plateau",
+        "xizang"
+      ],
+      "areas": [
+        "sichuan-basin",
+        "sichuan",
+        "himalayas",
+        "tibetan-plateau",
+        "xizang"
+      ],
+      "locationOnly": [
+        "chengdu",
+        "kangding",
+        "litang",
+        "zhubalong",
+        "bomi",
+        "lhasa"
+      ],
+      "unresolvedExtents": []
     }
   ]
 }

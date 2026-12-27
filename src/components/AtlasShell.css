@@ -61,6 +61,12 @@
   line-height:36px;
 }
 .nearby-exploration button:disabled { opacity:.5 }
+.nearby-footer { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; column-gap:6px }
+.nearby-footer details[open] { flex:1 1 100%; min-width:0 }
+.nearby-footer a { display:inline-flex; gap:4px; align-items:center; min-height:44px; color:var(--green); text-decoration:none; font-size:.82rem; font-weight:600 }
+.nearby-footer a:hover { text-decoration:underline; text-underline-offset:4px }
+.nearby-footer .nearby-filters summary { line-height:44px }
+.header-actions .explore-launch { text-decoration:none }
 .nearby-filters .category-filter { margin:4px 0 10px }
 .nearby-filters .category-filter button { font-size:12px; min-height:34px }
 .nearby-filters .category-filter button[aria-pressed=true] { background:var(--accent); color:var(--on-accent) }

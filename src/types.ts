@@ -8,16 +8,25 @@ export interface MapObservation {
   feature?:{id:string; label:string; description:string}
   sources:{title:string;url:string}[]
 }
-export interface Knowledge {
-  mapObservations?:MapObservation[]
+interface PlaceOverview {
   id: string; name: string; englishName: string; aliases: string[]; category: Category;
-  coordinates: [number, number]; summary: string; location: string; formation: string;
-  connections: string[]; facts: { label: string; value: string }[];
-  sources: { title: string; url: string }[]; region?: View; relatedIds?: string[]; geometryNote?: string;
-  sections?: { title: string; body: string }[]; questions?: string[]; tags?: string[];
+  coordinates: [number, number]; summary: string;
+  region?: View; relatedIds?: string[]; geometryNote?: string; tags?: string[];
   mapZoom?: number; mapRole?: 'place' | 'concept'; mediaIds?: string[]; readingTopicIds?:string[];
   geometryType?: string;
+  cityId?:string; country?:string; capital?:boolean;
 }
+export interface PlaceFacts {
+  formation: string; facts: { label: string; value: string }[];
+}
+export interface PlaceNotes {
+  location: string; connections: string[]; sources: { title: string; url: string }[];
+  sections?: { title: string; body: string }[]; questions?: string[]; mapObservations?: MapObservation[];
+}
+// Search and the map need only the overview. Generated feature cards already
+// carry their own details, without an entry in the curated place files.
+export type PlaceCard = PlaceOverview & PlaceFacts & PlaceNotes
+export type Knowledge = PlaceOverview | PlaceCard
 export interface LayerState { terrain: boolean; mountains: boolean; rivers: boolean; lakes: boolean; climate: boolean; borders: boolean; population: boolean; religion: boolean; language: boolean; provinces: boolean; grid: boolean; cities: boolean; basins: boolean; plates: boolean; highspeedRail:boolean; conventionalRail:boolean; expressways:boolean }
 export interface MapDisplay { basemap: 'natural' | 'detail'; terrain3d: boolean }
 export interface OnlineMapStatus { detail: 'off' | 'loading' | 'ready' | 'error'; terrain: 'off' | 'loading' | 'ready' | 'error' }
@@ -39,25 +48,60 @@ export interface Topic {
   group: TopicGroup; kind: TopicKind; shared?: boolean; overlay: TopicOverlay | null;
   geometryNote?: string;
   visuals?: TopicVisual[];
-  modules?: {id: string; partTitle?:string; title: string; description: string; stops: string[]}[];
-  reading?: {updatedAt?:string;parts?:ReadingPart[];chapters?:{id:string;title:string}[];coverId:string; keywords:string[]; highlights:string[]; minutes:number; relatedTopicIds:string[]};
+  modules?: {id: string; partTitle?:string; title: string; description?: string; stops: string[]}[];
+  reading?: {updatedAt?:string;activities?:{kind:ReadingActivityKind;sectionId:string}[];parts?:ReadingPart[];chapters?:{id:string;title:string}[];coverId:string; keywords:string[]; highlights?:string[]; minutes:number; relatedTopicIds:string[]};
 }
 export interface TopicGuide {
   takeaway: string
   sections: {title: string; body: string}[]
   sources: {title: string; url: string}[]
   explanations: Record<string, string>
+  descriptions: Record<string, string>
+  geometryNote?: string
   mapGuide?: {summary?:string;sections:{sectionId:string;title:string;body:string}[];cases:{id:string;prompt:string}[]};
 }
-export interface ReadingProgress {sectionId:string; offset:number; updatedAt:number; anchor?:{id:string; offset:number; gap?:number}}
+export interface ReadingProgress {
+  sectionId:string; offset:number; updatedAt:number; sourcesOpen?:boolean
+  anchor?:{id:string; offset:number; gap?:number; viewport?:number}
+}
 export interface ReadingPart {id:string;title:string;sectionId:string;description:string;keywords:string[]}
 export type ReadingActivityKind =
+  | 'continent-globe' | 'ocean-globe'
+  | 'storm-peak' | 'urban-rain'
+  | 'polar-ice' | 'arctic-trend'
+  | 'river-climate'
+  | 'city-shape' | 'quake-depth' | 'cyclone-history'
+  | 'province-size'
+  | 'sichuan-tibet'
+  | 'coast-measure'
+  | 'mountain-rain'
+  | 'sahara-amazon'
+  | 'china-seasons'
+  | 'sea-level'
+  | 'atacama-coast'
+  | 'nile-desert'
+  | 'australia-coast'
+  | 'japan-arc'
+  | 'atlantic-winter'
+  | 'climate-class'
+  | 'city-water' | 'reservoirs'
+  | 'power-loss'
+  | 'migration'
+  | 'noon-shadow' | 'solar-clock'
+  | 'baseflow' | 'lake-salt'
+  | 'map-projection'
+  | 'enso-history'
+  | 'contours'
+  | 'forests-climate-compare' | 'altitude-climate-compare' | 'regional-climate-compare' | 'provinces-climate-compare'
+  | 'basin-climate-compare'
+  | 'shelf-profile' | 'strait-crossing' | 'ridge-trench'
   | 'religion-share' | 'generation' | 'daylight' | 'map-scale'
   | 'china-climate-compare' | 'qinling-divide' | 'china-season-slice' | 'sichuan-relief-compare'
   | 'world-climate-compare' | 'drylands-climate-compare' | 'season-snow-callout' | 'china-steps-profile'
   | 'yangtze-trace-lab' | 'plate-boundary-lab' | 'landform-agent-lab' | 'water-balance-lab'
   | 'weather-front-lab' | 'population-country-compare' | 'language-family-explorer' | 'maritime-chokepoint-lab'
 export interface TopicArticle {
+  sectionSources?:Record<string,number[]>
   id:string; title:string; introduction:string; updatedAt:string; parts?:ReadingPart[]; presentation?:'essay';
   sections:{id:string; title:string; paragraphs:string[]; continuation?:boolean; partId?:string; mediaIds?:string[]; mediaAfterParagraph?:Record<string,number>; mediaPlacement?:'before-text'; activity?:ReadingActivityKind; visuals?:TopicVisual[]; caseIds?:string[]; mapLabels?:Record<string,string>; terms?:{term:string;definition:string}[]}[];
   questions:{question:string;answer:string}[];
@@ -71,7 +115,7 @@ export interface ReadingMedia {
 }
 export interface ClimateNote { code: string; title: string; description: string; seasons: string; landscape: string; examples: string[]; questions: string[]; sources: {title:string;url:string}[]; sections?:{title:string;body:string}[]; mediaIds?:string[]; readingTopicIds?:string[] }
 export interface ClimatePlace { id: string; name: string; coordinates: [number,number]; sampleCoordinates: [number,number]; sampleDistanceKm: number; referenceCardId?:string; sourceCityId?:string; inChina?:boolean; waterReference?:boolean; climateValue?:number; temperature: number[]; precipitation: number[]; [key:string]: unknown }
-export interface ClimateSeries { period: string; resolution?: number; resolutionDegrees?: number; sourceId: string; places: ClimatePlace[]; [key:string]:unknown }
+export interface ClimateSeries { period: string; resolution?: number; resolutionDegrees?: number; sourceId: string; unavailablePointIds?:string[]; places: ClimatePlace[]; [key:string]:unknown }
 export interface MapProbe { coordinates: [number,number] }
 export interface GeoProperties {
   id: string; name: string; nameEn: string; aliases?: string[]; kind?: string; subkind?: string;

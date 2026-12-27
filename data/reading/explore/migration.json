@@ -1,0 +1,21 @@
+{
+  "title":"净迁移为零，还有人搬家吗？",
+  "lead":"2024 年挪威三个市镇，有的迁入多，有的迁出多。选一处，再把迁入和迁出各加 50 人次，看看哪些数字会变。",
+  "period":"人口取 2024 年和 2025 年 1 月 1 日两个时点，出生、死亡和迁移统计 2024 年全年。迁入迁出包括与挪威其他市镇及国外之间的迁居，不含市镇内部搬家。每人每搬迁一次记一次，合计人次可能大于迁居人数。",
+  "balance":"三地的净迁移都按原表的迁入减迁出计算。自然增减等于出生减死亡。三地这两项相加，恰好等于次年初与本年初的人口差。其他地方遇到迟报、撤销或修订，可能还有统计差额。用人口变化减去自然增减推算迁移，会把这部分差额也算进去。",
+  "exercise":"教学假设只改变迁入、迁出，沿用原表的年初人口、出生和死亡人数。两条滑杆都从 0 到 800 人次，竖线标出原数。要让人口持平，可以用净迁入抵消自然减少，或让净迁出抵消自然增加。",
+  "places":[
+    {"id":"4032","name":"菲勒斯达尔","original":"Fyresdal","start":1256,"births":11,"deaths":11,"arrivals":71,"departures":71,"net":0,"growth":0,"end":1256,"reading":"搬进来和搬出去的各有 71 人次，合计 142 人次。再把两边都调成零，看看人口总数能不能区分这两种情况。"},
+    {"id":"4618","name":"于伦斯旺","original":"Ullensvang","start":11017,"births":88,"deaths":132,"arrivals":419,"departures":411,"net":8,"growth":-36,"end":10981,"reading":"死亡比出生多 44 人，净迁入的 8 人只补上一部分。若迁出次数不变，还得多迁入 36 人次，人口才会持平。"},
+    {"id":"1127","name":"兰达贝格","original":"Randaberg","start":11742,"births":132,"deaths":72,"arrivals":708,"departures":715,"net":-7,"growth":53,"end":11795,"reading":"迁出比迁入多 7 人次，出生却比死亡多 60 人。人口一年仍增加了 53 人。"}
+  ],
+  "year":2024,
+  "processing":"挪威统计局（Statistics Norway）Statbank 表 06913，2026-04-15 版。按原表市镇代码提取 2024 年初人数、全年活产、死亡、迁入、迁出和 2025 年初人数。交叉核对原表的自然增减、净迁移和全年人口增减，选取三项关系各异、两期人数之差与两项增减之和相符的三个例子。本站中文译注，迁移总量为两向人次之和。原数据采用 CC BY 4.0 许可，修改迁移次数后的结果仅用于演示。",
+  "input":{"url":"https://data.ssb.no/api/pxwebapi/v2/tables/06913/data?lang=en&valueCodes%5BRegion%5D=4032,4618,1127&valueCodes%5BContentsCode%5D=*&valueCodes%5BTid%5D=2024,2025","sha256":"4cd47a9bb87036d1208e91c19a923cf8d4492c02533a7f6c1dc4cf9a532ffab0"},
+  "sources":[
+    {"title":"挪威统计局 · Statbank 表 06913，年初人口与全年人口变动","url":"https://www.ssb.no/en/statbank/table/06913/"},
+    {"title":"挪威统计局 · 跨市镇及国际迁移的统计口径","url":"https://www.ssb.no/en/befolkning/flytting/statistikk/flyttinger"},
+    {"title":"挪威统计局 · 登记人口与人口增减的核算差异","url":"https://www.ssb.no/en/befolkning/folketall/statistikk/befolkning"},
+    {"title":"挪威统计局 · 开放数据与 CC BY 4.0 许可","url":"https://www.ssb.no/en/api"}
+  ]
+}

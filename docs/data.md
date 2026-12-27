@@ -6,6 +6,12 @@
 
 React + TypeScript + Vite，MapLibre GL JS 渲染地图，Lucide 提供图标，界面使用普通 CSS。`dist/` 是纯静态产物，可由 Nginx 或其他静态服务器托管；无业务后端、数据库或地图 API 密钥。核心地图、分类网格、地名索引和知识内容从本站加载，收藏与偏好存于当前浏览器的 localStorage。可选的详细底图和三维地形由浏览器直接从在线瓦片服务按当前视野请求，不将全球数据包下载进项目或服务器。
 
+### 地点卡片的加载与核对
+
+`scripts/build-view-indexes.mjs` 按用途从完整知识卡生成三部分数据。地图和搜索先读 `src/data/place-index.json`，保留名称、别名、坐标、摘要、标签和关联信息。两地对比从 `src/data/place-facts.json` 补上可比较的数据和解释。打开卡片或进行回顾时，再按类别读取 `src/data/place-notes/` 中的位置说明、正文、问题、地图观察和来源。未精选的地图对象沿用数据概览，不套用其他地点的正文。
+
+更新地点资料时，先修改 `data/reading/` 中的对应输入，再运行 `npm run reading:build`。生成器把三部分按真实卡片编号合回去，与 `src/data/knowledge.json` 逐项比较。运行 `npm run data:check` 可以只校验，不写文件。新增类别时，还要核对类别名称、目录中的分组文件和加载测试。
+
 ### 在线地图与体积预算
 
 - 默认“自然地理”使用现有本地地图，首次打开不请求第三方地图服务。
@@ -21,9 +27,9 @@ React + TypeScript + Vite，MapLibre GL JS 渲染地图，Lucide 提供图标，
 
 “看地图”侧栏的“主题地图”打开地图导读，手机首页也有“主题地图”按钮。“学主题”进入完整图文目录。主题库默认展示全部主题，可在库内选择“全部主题／中国地理／世界地理”，再按地理内容筛选；人口、宗教、语言与长期气候分布在两种范围均可阅读。顶部“定位中国／全球视野”只调整地图视野，保留主题、成员和阅读位置，不改变主题库筛选。返回主题库或切换面板后保留地域、分类和搜索，浏览器后退／前进也恢复这些条件。每次仅一个主题生效，切换同步替换地图展示、图例和介绍。地形、水系、城市与首都、流域分区、板块边界、国家／省区轮廓和经纬网仍可叠加。
 
-主题介绍已逐项重写；经过专题整合及中国近海增补，现有29个主主题、193 个模块：先显示摘要与核心对比，正文和模块细节按需展开；23个主题带条形图、对照表或运动示意，完整正文另有章节比较表。七洲面积使用同一2019研究的2015±2年遥感岸线统计，条形图统一换算为万平方千米，数值与常见教材约数的口径不同。每个数值图保留来源、单位和说明。审查记录见 `data/research/topic-intro-review.json`。旧地点笔记字段继续兼容保留。地图观察册将批注保存在对应视图记录中，按视图 ID 记录页序，一并随探索记录导出。
+现有 40 个专题、256 个模块。地图导读可以单独阅读，完整专题按需打开。23 个主题带有条形图、对照表或运动示意，完整正文另有章节比较表。七洲面积使用同一2019研究的2015±2年遥感岸线统计，条形图统一换算为万平方千米，数值与常见教材约数的口径不同。每个数值图保留来源、单位和说明。审查记录见 `data/research/topic-intro-review.json`。旧地点笔记字段继续兼容保留。地图观察册将批注保存在对应视图记录中，按视图 ID 记录页序，一并随探索记录导出。
 
-29个主题按资料与阅读任务选择色面、线或点：分布资料用色面，河道用线，山峰与交通案例使用可辨识符号；只有范围一致的真实几何才画区域。缺少范围的成员保留参考点，并在介绍与图例明确说明。地图下方始终显示当前颜色和符号；展开后可查看全部项目、资料口径与辅助图层，项目较多时可搜索。人口使用七档分级颜色，气候默认A–E五大类，也可切换详细分类，实际绘制颜色与图例保持一致。
+40 个主题按资料与阅读任务选择色面、线或点：分布资料用色面，河道用线，山峰与交通案例使用可辨识符号；只有范围一致的真实几何才画区域。缺少范围的成员保留参考点，并在介绍与图例明确说明。地图下方始终显示当前颜色和符号；展开后可查看全部项目、资料口径与辅助图层，项目较多时可搜索。人口使用七档分级颜色，气候默认A–E五大类，也可切换详细分类，实际绘制颜色与图例保持一致。
 
 “语言分布”默认按 Unicode CLDR 48 显示国家与地区的主要通用语言，还可切换到地图集语言区域、语系概览或语种参考点。总览用十个主要类别的独立颜色和明确标注的灰色“其他”类别；其他语言或语系可以搜索、筛选后单独查看。地图、图例、保存视图及分享均记录当前展示方式与筛选。
 
@@ -31,13 +37,15 @@ React + TypeScript + Vite，MapLibre GL JS 渲染地图，Lucide 提供图标，
 
 地方集合选中后全览所有成员，点击成员在同一侧栏阅读并定位，保留其他成员的主题高亮。顶部始终提供主题库、主题全览和成员翻页；进入相关地点可返回上一地点。浏览器后退／前进恢复主题、成员、地图视野与分布筛选。分布主题保持当前地图视野。桌面左侧阅读、右侧地图。手机竖屏使用可上下拖动的底部面板，支持标题条、半屏、全屏三个位置；展开后优先滚动正文，正文位于顶部时向下拖动可收起。手机横屏采用左侧地图、右侧全高资料栏；右侧栏可左右拖动，或通过按钮切换资料入口、地图与资料、全文阅读三种布局，正文独立上下滚动。横竖屏切换及资料宽度改变时保留当前阅读段落，当前地点保持；拖动取消会恢复原布局。拖动条也支持点击及键盘方向键、Home／End。全屏阅读覆盖地图区域，收起后图例与地图工具恢复；“看地图”或地点“定位”可收起阅读区并重新定位。保存视图、分享和刷新记住主题；旧浏览器记录中的人文图层迁移为一个分布主题，保留收藏与旧记录兼容性。
 
-现有29个主主题包括天气、气候变化和中国近海。地貌、世界海陆、农业及洋流季风的结构修订提供旧章节、收藏和进度迁移。新目录中的收藏和分享正常记录主主题与章节。地球与地图主题附昼长、经度地方时与比例尺实验，明确理想球面模型、地方时和民用时区、纸图距离和屏幕距离的区别。
+专题包括天气、气候变化、中国近海、北京用水和各地的地理案例。地貌、世界海陆、农业及洋流季风的结构修订提供旧章节、收藏和进度迁移。新目录中的收藏和分享正常记录主主题与章节。地球与地图主题附昼长、经度地方时与比例尺实验，明确理想球面模型、地方时和民用时区、纸图距离和屏幕距离的区别。
 
 中国平原使用常见的“三大平原”概括，位于“中国地形格局”中的“中国主要平原”章节；不增造第四个平原。世界高峰使用UIAA经典十四座8000米主峰口径。没有匹配真实范围的对象使用代表点，不将更大地理区域替代为边界。
 
 ### 汉江与长江水道、逐月积雪
 
 水道追踪复用交通数据的 Geofabrik 中国快照。准备好交通重建环境及 `data/raw/transport/china-261130.osm.pbf` 后，在仓库根目录运行 `python3 scripts/build-river-trace.py`。校验按原始节点顺序提取的六段河道、七个观察点和武汉汇流处的共同端点。[水道来源与输出哈希](../public/data/river-trace/sources.json)
+
+汉江和渭河知识卡分别绑定 Natural Earth 的 `river-han-270` 和 `river-wei`。韩国汉江另有 `river-han-626`。专题追踪图沿 OpenStreetMap 水道的上、下游节点连接，汉江与长江干流从武汉起共用下游河段。地图里的 432 和 434 号分区对应 BasinATLAS v1.0 第 3 级要素 4030007850 和 4030009880。它们标出渭河与汉江代表点所在的汇水分区，不能用来代替两条支流各自的完整流域。
 
 逐月积雪采用 NASA GIBS 提供的 MOD10CM.061 月平均覆盖率显示产品。使用 Python、NumPy、Pillow 与 curl 运行 `python3 scripts/build-season-snow.py` 可重建 2024 年十二张区域学习用图。脚本核对原始响应及色表指纹，本地原始缓存位于 `data/raw/season-snow/`。五档蓝色代表正覆盖率，显示产品中的零值和无观测像元均透出底色。[月图来源、处理说明与校验清单](../public/data/season-snow.json)
 
@@ -81,12 +89,16 @@ npm run data:check
 
 ### 随站内容与数据
 
-- `src/data/knowledge.json`：248 张精选中文知识卡片，包括中国与世界自然区域、代表国家、海洋海峡，以及人口、宗教、语言、农业与交通。每张卡片附原创区域解释、关系、观察问题和可核对来源。
+- `src/data/knowledge.json`：292 张精选中文知识卡片，包括中国与世界自然区域、代表国家、海洋海峡，以及人口、宗教、语言、农业与交通。每张卡片附原创区域解释、关系、观察问题和可核对来源。
   地点卡若有明确的地图观察，可在同一条记录的 `mapObservations` 中填写按钮名称、相机中心与缩放、可选图层、实际要素 ID 和资料来源。长江的宜昌汇水分区和上海河口岸线是现成例子。观察入口移动镜头，读者点击分区资料才改变选中对象。更新后运行 `npm run reading:build` 同步来源与哈希，再运行 `npm run data:check` 核对坐标、ID 和来源清单。
 - `src/data/climate-notes.json`：30种Köppen–Geiger气候的专属季节、景观、生活、区域参考与观察问题。
-- `src/data/topics.json`：29个单选主题、193 个学习模块，按中国／世界范围及七类地理内容组织。中国和世界各有23个入口，其中17个主题共享；集合、分布和地理联系统一入口；覆盖审查与后续缺口见 `data/research/curriculum-coverage.json`。
+- `src/data/topics.json`：40 个单选主题、256 个学习模块，按中国／世界范围及七类地理内容组织。中国和世界分别有 26 和 31 个入口，其中 17 个主题共享；集合、分布和地理联系统一入口；覆盖审查与后续缺口见 `data/research/curriculum-coverage.json`。
 - `public/data/theme-peaks.geojson`：十四座8000米主峰的真实参考点，明确绑定Wikidata实体；版本、精度、许可和输入输出校验见 `data/research/theme-sources.json` 及公开副本。
 - `src/data/feature-bindings.json`：知识卡片到真实地图要素 ID 的明确对应。缺少范围一致的图形时使用定位点，不将更宽区域当作该对象。
+- `scripts/build-view-indexes.mjs` 从 `public/data/regions.geojson` 提取 363 个中文自然区域标注，写入 `src/data/region-labels.json`。已有精选卡片的对象沿用卡片标注。选中地点或展示专题成员时才按真实 ID 取轮廓。Natural Earth 的标注范围只供辨认大致位置。完整检索仍使用地名录。
+- 路线编辑器的 `src/data/route-cities.json` 由同一脚本提取 522 个等级值不大于 3 且有坐标的城市 ID、名称和定位点。完整地名索引还在下载或加载失败时，可以先按中文名选点。全库有 190 组中文同名城市，共 425 个点。候选列表按城市 ID 显示国家或地区，仍以坐标区分同一国家内的同名点。这些提示只用于选点。
+- `src/data/route-river-points.json` 保留汉江汉中段、渭河西安附近两个具体选点的名称、别名和卡片定位坐标。更改索引输入后用 `node scripts/build-view-indexes.mjs` 生成，用 `node scripts/build-view-indexes.mjs --check` 核对。
+- 专题目录只用 `src/data/topic-covers.json` 中的封面编号、文件路径和替代文字。完整配图说明、署名与联动信息由读者打开地图导读或文章时加载。两份索引都由 `scripts/build-view-indexes.mjs` 根据同一套配图清单生成。
 - `public/data/`：可点击、可搜索的地图要素和来源清单。未精选编写的对象展示**数据概览**，不自动补写未经核验的成因。
 - `public/population/`：85张本地0–3级人口密度PNG瓦片；首次开启不下载近十万个网格面。网格点查保留二维格网的零值与缺失值。
 - `data/research/learning-population.geojson.gz`：无损 gzip 保存用于独立核验的人口格网面；解压后的几何与数值不变，压缩文件与解压内容的 SHA-256 均记录在校验清单；不进入`public/`或`dist/`。地图使用人口瓦片，点查使用`public/data/learning-population.json`。研究目录仍计入源码包体积预算。
@@ -106,7 +118,7 @@ Natural Earth 的陆地和国家轮廓采用 1:5000 万数据；自然区域、�
 
 地点卡片按定位坐标读取同一分类格网，并提供对应的详细分类解释。该值仅代表定位点所在格网，不能概括整个山脉、流域或行政区；海洋或缺失格不作推断。月气温与降水图仍只在150公里内有真实参考点时展示，不将分类格网当作月曲线。
 
-月气候表含 367 个参考点，其中 221 个城市与科考站样点覆盖 0.5° 分类格网实际出现的全部 28 类，另有 146 个精选卡定位点。河流和湖泊的气候图展示定位点所在格网的近地面气温和降水，不能据此推算水温、水位或流量。原先的 60 个具名城市沿用原坐标和站内 ID，以 `sourceCityId` 关联对应的 Natural Earth 城市。另有 12 个中国省级行政中心、7 个气候示例及 142 个新增首都标记点按城市表中的坐标取样。首都标记沿用本站城市资料，199 个标记中有 169 个有月表，其余 30 个所在格网缺测，不借用邻岛的气候数据。原有利马、开普敦和澳门样点保留附近陆地格网的真实坐标和距离。所有新增样点均要求所在格网有完整的月均温、月降水与两项集合标准差。
+月气候表含 387 个参考点，其中 232 个城市与科考站样点覆盖 0.5° 分类格网实际出现的全部 28 类，另有 155 个精选卡定位点。河流和湖泊的气候图展示定位点所在格网的近地面气温和降水，不能据此推算水温、水位或流量。原先的 60 个具名城市沿用原坐标和站内 ID，以 `sourceCityId` 关联对应的 Natural Earth 城市。另有 12 个中国省级行政中心、7 个气候示例、11 个专题城市和 142 个新增首都标记点按城市表中的坐标取样。首都标记沿用本站城市资料，199 个标记中有 169 个有月表，其余 30 个所在格网缺测，不借用邻岛的气候数据。原有利马、开普敦和澳门样点保留附近陆地格网的真实坐标和距离。所有新增样点均要求所在格网有完整的月均温、月降水与两项集合标准差。
 
 `scripts/monthly-climate-sites.json` 列出具名城市、补充样点及精选卡 ID。气候生成器另外从 `public/data/auxiliary-cities.geojson` 读取首都标记。新增知识卡不会自动产生月表。为陆地案例补充月表时，先在 `referenceCardIds` 加入卡片 ID，执行 `python scripts/build-learning-data.py --only climate`，再检查定位点、格心、分类与来源清单。生成器按源格网直接取值，遇到缺测会拒绝新增卡片样点。未能取样的首都标记 ID 记录在 `data/research/learning-validation.json`。
 
@@ -166,7 +178,7 @@ node scripts/sync-content-manifests.mjs
 npm run data:check
 ```
 
-脚本先在忽略的`data/raw/language-areas/`校验输入、语言ID、语系、几何、岛屿与洞、概化误差及输出体积，再原子写入`public/data/language-areas.geojson`与元数据。版本、许可、处理和逐文件哈希保留于`data/research/language-area-sources.json`及公开副本；生成验证与独立复核分别保留于`language-area-validation.json`和`language-area-independent-validation.json`。修改输出后需重新核验独立记录并同步`learning-data-sources.json`中的输出哈希；旧独立记录不能代替新输出验收。
+脚本先在忽略的`data/raw/language-areas/`校验输入、语言ID、语系、几何、岛屿与洞、概化误差及输出体积，再原子写入`public/data/language-areas.geojson.gz`与元数据。版本、许可、处理和逐文件哈希保留于`data/research/language-area-sources.json`及公开副本；生成验证与独立复核分别保留于`language-area-validation.json`和`language-area-independent-validation.json`。修改输出后需重新核验独立记录并同步`learning-data-sources.json`中的输出哈希；旧独立记录不能代替新输出验收。
 
 地形瓦片单独再生成：
 
@@ -195,7 +207,7 @@ npm run data:check
 
 ## 许可范围
 
-项目代码和原创讲解分别授权，详见[许可说明](../LICENSE-CONTENT.md)。`public/data/auxiliary-basins.geojson` 从官方 BasinATLAS v1.0 重新生成，采用 CC BY 4.0，并单独保留原作者署名、输入哈希与修改说明；未使用旧 HydroBASINS 独立产品的原始缓存。
+项目代码和原创讲解分别授权，详见[许可说明](../LICENSE-CONTENT.md)。`public/data/auxiliary-basins.geojson.gz` 从官方 BasinATLAS v1.0 重新生成，采用 CC BY 4.0，并单独保留原作者署名、输入哈希与修改说明；未使用旧 HydroBASINS 独立产品的原始缓存。
 
 ### 世界语言概览与方言分类
 
@@ -209,7 +221,7 @@ npm run data:check
 
 河流中文名按明确的 Natural Earth 要素 ID 及原文名称匹配。57 条校订记录包含 1 条标为 Yi、原名与线路走向待核的河段。对与现代主河道不符的辽河旧道，单独提示历史走向。`public/data/river-names.json` 同时记录译名和核对来源，地图、搜索与路线编辑器共用。
 
-搜索和主题共用明确的要素绑定。区域对象优先显示已核验色面，河流沿真实河道显示，峰顶、城市或工程观察案例使用定位点；名称近似不作为绑定依据。搜索列表说明“区域范围／线状要素／定位点／概念解读”，精确地名优先于相关名称的模糊匹配。248 张卡片的逐项决定与面绑定依据见 `data/research/area-presentation-review.json`。
+搜索和主题共用明确的要素绑定。区域对象优先显示已核验色面，河流沿真实河道显示，峰顶、城市或工程观察案例使用定位点；名称近似不作为绑定依据。搜索列表说明“区域范围／线状要素／定位点／概念解读”，精确地名优先于相关名称的模糊匹配。292 张卡片的逐项决定与面绑定依据见 `data/research/area-presentation-review.json`。
 
 四大地理区采用Jiang等（2023，CC BY 4.0）图2中的北方／南方／西北／青藏分区，逐线数字化并以经纬网配准；外轮廓沿用本站既有国家数据，共同分界共用，保持四区不重叠、覆盖原有陆地掩膜。是论文图示的全国尺度参考分区，不是原作者GIS矢量文件、行政边界或精确气候界线。原始PDF留在忽略的 `data/raw/area-review/`，可复现的线迹与控制点位于 `scripts/china-region-digitization.json`，来源、许可、处理、哈希和验证在研究／公开 `china-reference-region-sources.json` 中。
 
@@ -238,11 +250,17 @@ node scripts/sync-content-manifests.mjs
 
 已绑定知识卡的地图要素在搜索列表里合并为该卡片。`scripts/build-view-indexes.mjs` 按要素 ID 提取卡片尚未覆盖的地名，应用 `public/data/river-names.json` 中的河名校核和排除项，生成 `src/data/bound-place-names.json`。变更地名、拼音或绑定后运行 `node scripts/build-view-indexes.mjs`。用 `npm run data:check` 检查生成物，再用 `npm test` 核对各要素的可检索名称和跨河段命中。
 
-完整正文按专题保存在 `public/reading/topics/`，进入阅读时按需加载。`data/reading/` 保存原创正文与图像元数据，`scripts/reading-diagrams.mjs` 生成概念示意；`npm run reading:build` 重建正文、紧凑地图摘要元数据及配套来源清单。共有 29 篇主主题文章、248 张有专题入口的精选卡片、193 个模块与 30 类扩展气候笔记。
+完整正文按专题保存在 `public/reading/topics/`，进入阅读时按需加载。`data/reading/` 保存原创正文与图像元数据，`scripts/reading-diagrams.mjs` 生成概念示意；`npm run reading:build` 重建正文、紧凑地图摘要元数据及配套来源清单。共有 40 篇主主题文章、292 张有专题入口的精选卡片、256 个模块与 30 类扩展气候笔记。
 
 桂林、石林、武隆、丹霞山和崀山在 `data/reading/new-places.mjs` 记录 UNESCO 组成地编号和东经、北纬的度分秒。桂林漓江段 1248bis-009 为北纬 25°00′08″、东经 110°25′16″，阳朔照片以该组成地作案例定位。`feature-bindings.json` 明确保留空数组；没有用地点推测景区、洞穴或地貌的完整范围。照片按原许可署名，所有图像在本站提供，无需读者请求 Wikimedia。东北平原、华北平原、长江中下游平原和桂林漓江段等精选卡的月表按定位点读取 Beck 月平均格网，记录格心及距离。新增地点须在所在格取得十二个月的完整数据。地点专属样点只随对应卡片或明确选择的月表展示；其余卡片和任意位置点查可匹配 150 千米内的城市参考点。区域气候平均值需要另行按相应范围统计。
 
 `reading-sources.json` 记录每篇来源、每幅图片的许可与哈希以及编写自查范围，不把程序校验称为外部专家审定。
+
+北京供水的正文和地图导读见 `data/reading/beijing-water.mjs`。另十篇区域与过程专题由 `data/reading/field-studies/index.json` 列出，正文、地图导读和案例保存在同目录下的同名文件中。`scripts/field-studies.mjs` 核对地点与实际要素的对应关系。更新配图、取样格网或海温数据后，在备有原始输入的环境中分别用 `node scripts/build-field-photos.mjs --check`、`python scripts/build-field-grids.py --check`、`python scripts/build-ocean.py --check` 复核。
+
+“本节参考”按 `data/reading/supplemental-sources.json` 中的章节 ID 关联资料。文末已列出的来源标记为 `existing: true`，继续沿用原编号。构建时写入每篇文章的 `sectionSources`，同一章的续段在阅读时合并展示，仍可分享指向文末具体条目的链接。
+
+互动作品、阅读系列、文中互动名称和正文入口分别维护在 `data/reading/explore/` 的 `stories.json`、`series.json`、`activities.json` 和 `reading-links.json`。修改后运行 `npm run reading:build`，再运行 `npm run data:check`。`scripts/build-exploration.mjs` 校验入口与随站文件，将数据版本、处理说明、许可和文件哈希同步到 `data/research/explore-sources.json` 和 `public/data/explore-sources.json`。日常构建只读取已备好的本地文件。
 
 “中国地形格局”的位置配图使用 AI 辅助示意插图，输入元数据与生成提示保存在 `data/reading/ai-illustrations.json`，图像存放在 `public/media/reading/`。它们的媒体类型为 `illustration`，与真实数据地图 `map`、实景照片 `photo` 和概念 SVG `diagram` 分开记录；图注标明制作方式、参考资料和概化限制。普通 `reading:build` 只读取已保存的图片，不调用生成服务。新增或替换时同步元数据、正文引用和来源清单，核对名称与位置关系；插图不作为地图几何输入，也不表示测绘边界。
 
@@ -250,7 +268,7 @@ node scripts/sync-content-manifests.mjs
 
 2026-11-12 的全主题修订逐篇通读32篇正文及地图简版，补足对象介绍与概念前提，调整案例顺序和图文关系。新增10张两极、水循环、河流、岩溶、冰川、海岸、植被、农业、城市雨水与地形降水概念插图，生成提示及逐图参考资料同样保存在 `ai-illustrations.json`；概念画面不对应真实地点，`placeIds` 明确保留空数组。压缩为1536×1024 JPEG，普通构建不请求图片生成服务。
 
-`scripts/editorial-reading-maps.mjs` 另生成七大洲、五大洋、五组主要山系、中国四大地理区、长江中游三省与两湖、中国近海六张真实数据地图，直接复用本站已核验几何，逐图记录输入哈希、版本、许可和要素ID。山系色面仍是 Natural Earth 概化标注参考范围，四区保留原数字化分区的过渡带说明。全站阅读媒体共 126 张（9 张实景照片、10 幅卫星影像、51 张机制图、42 张数据地图、14 张 AI 辅助插图），随正文按需加载。
+`scripts/editorial-reading-maps.mjs` 另生成七大洲、五大洋、五组主要山系、中国四大地理区、长江中游三省与两湖、中国近海六张真实数据地图，直接复用本站已核验几何，逐图记录输入哈希、版本、许可和要素ID。山系色面仍是 Natural Earth 概化标注参考范围，四区保留原数字化分区的过渡带说明。全站阅读媒体共 142 幅（30 幅照片与卫星影像、51 张机制图、47 张数据地图、14 张 AI 辅助插图），随正文按需加载。
 
 《中国34个省级行政区》在六个地区组内逐省区成章。34 幅分层设色地形图从 Mapzen Terrarium 高程制作，采用本站省级陆地范围取景，河湖取自 Natural Earth。上海、香港与澳门采用 ESA WorldCover 2021 v200 的水体类别显示海岸。大小省区使用同一海拔色带和各自的比例尺。修改地形图时，在项目地理数据 Python 环境从根目录运行 `python scripts/build-province-relief.py`，再运行 `npm run reading:build`。输入瓦片、海岸栅格缓存于忽略的 `data/raw/province-relief/`，输入哈希及逐图记录见 `data/reading/province-relief-{tiles,build}.json`。日常正文构建直接校验随站图件。
 
@@ -282,11 +300,15 @@ node scripts/sync-content-manifests.mjs
 
 ### 全站范围说明与海域参考
 
-`data/research/map-extent-review.json` 与公开副本逐项记录 248 张卡片、29个主题的实际几何、范围口径和仍缺少范围一致资料的区域。点位不一律视为缺陷：山峰、港口、工程和观察案例使用点；宽泛区域、生态或农业案例的定位点不冒充完整分布。地点介绍在折叠正文之前显示范围说明，展开主题图例可以查看仅定位对象。已有色面的山系、高原与平原说明同步改为相应参考范围。
+`data/research/map-extent-review.json` 与公开副本逐项记录 292 张卡片、40 个主题的实际几何、范围口径和仍缺少范围一致资料的区域。点位不一律视为缺陷：山峰、港口、工程和观察案例使用点；宽泛区域、生态或农业案例的定位点不冒充完整分布。地点介绍在折叠正文之前显示范围说明，展开主题图例可以查看仅定位对象。已有色面的山系、高原与平原说明同步改为相应参考范围。
 
 五大洋、地中海、马六甲与直布罗陀海峡，以及中国近海四个海区、台湾海峡和琼州海峡采用Natural Earth v5.1.2、1:1000万海洋地理标注参考面，固定原始NE_ID与名称双重核对，保留南北分片。输入锁为`scripts/marine-reference-inputs.lock.json`，重建入口为`python scripts/build-marine-references.py`，来源与输出哈希见研究／公开`marine-reference-sources.json`。这些图形用于学习位置与展布，不是完整海洋水面、法定海界、领海或航线；南大洋正文的南纬60°约定与Natural Earth标注范围分别说明。
 
-除上述 16 个海域参考面，地图还提供 115 个按 ID 核对的海域数据概览。新增海域使用可见地名响应点击，色面按选择加载，不抢占相邻河口、海峡和其他卡片的点击区域。地名索引见 `src/data/marine-labels.json`。山地、河道、湖泊和岛屿分别使用各自的校名规则，同名对象不共享跨类型译名。
+除上述 16 个 Natural Earth 海域参考面，地图还提供 115 个按 ID 核对的海域数据概览。新增海域使用可见地名响应点击，色面按选择加载，不抢占相邻河口、海峡和其他卡片的点击区域。地名索引见 `src/data/marine-labels.json`。山地、河道、湖泊和岛屿分别使用各自的校名规则，同名对象不共享跨类型译名。
+
+白令海峡单独采用英国海洋数据中心的 [SeaVoX v19](https://doi.org/10.14284/590)（2023，CC BY 4.0）。按 [MRGID 24122](https://www.marineregions.org/gazetteer.php?id=24122&p=details) 和英文名核对唯一记录，绑定 `region-marine-seavox-24122`。选中时才加载 `public/data/strait-reference-regions.geojson`。这一分区包括海峡两端较宽的水域。两套海岸线的概化程度不同，沿岸局部会有错位。保留原分区和 34 个内环，不用底图裁边。图形仅供辨认位置，不能用于界线或航道判定。
+
+定位点来自[华盛顿大学航次报告](https://psc.apl.washington.edu/HLD/Bstrait/CruiseReportKhromov2010wEL_verOct11.pdf)回收站位表中的 A2-09（北纬 65°46.870′、西经 168°34.044′）。57 米是该站水深。卡片输入为 `data/reading/bering-strait.mjs`。初次运行 `python scripts/build-strait-reference.py --fetch` 时，脚本按 `scripts/strait-reference-inputs.lock.json` 核对单条记录的哈希后写入本地缓存。此后用 `python scripts/build-strait-reference.py --check` 离线复核几何、站位及研究和公开目录中的 `strait-reference-sources.json`，不会改写文件。
 
 明确 ID 的地名校订保存在`scripts/geographic-name-corrections.json`，通过`geographic_names.py`接入原始数据生成。巴西中央高原与巴西高原分别对应原始PLANALTO CENTRAL和BRAZILIAN HIGHLANDS；熊岛补充东西伯利亚海限定，删除误指印度尼西亚岛群的英文别名；南高止山脉不再使用整个西高止山脉的英文别名。几何未因译名而改变。
 

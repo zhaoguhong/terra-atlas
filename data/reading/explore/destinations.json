@@ -1,0 +1,115 @@
+{
+  "qinling": [
+    {"label":"翻越秦岭","terms":["秦岭","秦岭山脉"],"places":["qinling","shaanxi"]},
+    {"label":"西安出发","hash":"step=2","terms":["西安","关中平原"]},
+    {"label":"分水岭两侧","hash":"step=4","terms":["渭河","分水岭"],"places":["wei-river"]},
+    {"label":"秦岭与淮河","hash":"step=6","terms":["淮河","秦岭淮河","秦岭淮河一线"],"places":["huai-river","northern-china","southern-china"]}
+  ],
+  "yangtze": [
+    {"label":"源头到河口","terms":["长江","扬子江"],"places":["yangtze"]},
+    {"label":"汉江","hash":"route=han&stop=hanzhong","terms":["汉江","汉水"],"places":["han-river"]},
+    {"label":"石鼓","hash":"stop=shigu","terms":["长江第一湾"]},
+    {"label":"巫峡","hash":"stop=wuxia","terms":["三峡","巫峡","长江三峡"],"places":["three-gorges-project"]},
+    {"label":"两江交汇","hash":"stop=wuhan","terms":["江汉平原"],"places":["hubei","yangtze-middle-lower-plain"]},
+    {"label":"鄱阳湖与长江","hash":"stop=hukou","terms":["鄱阳湖"],"places":["poyang-lake"]},
+    {"label":"吴淞口","hash":"stop=wusong","terms":["上海","黄浦江"],"places":["shanghai"]},
+    {"label":"长江口","hash":"stop=estuary","terms":["长三角","长江三角洲","入海口"],"places":["yangtze-delta"]},
+    {"label":"丹江口水库","hash":"route=han&stop=danjiangkou","terms":["丹江口水库","南水北调"],"places":["south-north-water","danjiangkou-reservoir"]}
+  ],
+  "hexi": [
+    {"label":"武威与石羊河","hash":"stop=wuwei","terms":["武威","石羊河"]},
+    {"label":"张掖与黑河","hash":"stop=zhangye","terms":["张掖","黑河","张掖绿洲"],"places":["gansu","hexi-renewables","northwestern-china"]},
+    {"label":"祁连山北麓","hash":"stop=zhangye&move=b","terms":["祁连山"],"places":["qilian"]},
+    {"label":"嘉峪关","hash":"stop=jiayuguan","terms":["嘉峪关","讨赖河"]},
+    {"label":"酒泉","hash":"stop=jiayuguan&move=b","terms":["酒泉"]},
+    {"label":"玉门与疏勒河","hash":"stop=yumen","terms":["玉门","疏勒河"]},
+    {"label":"瓜州","hash":"stop=yumen&move=b","terms":["瓜州"]},
+    {"label":"敦煌与党河","hash":"stop=dunhuang","terms":["敦煌","党河","敦煌绿洲"]}
+  ],
+  "rail": [
+    {"label":"郑州与张掖","hash":"a=94091&b=76382","terms":["郑州","张掖","兰新高铁"],"places":["henan"]},
+    {"label":"郑州与成都","hash":"a=94091&b=113535","terms":["成都"]},
+    {"label":"贵阳与兴义","hash":"a=131645&b=138294&layer=1","terms":["贵阳","兴义"],"places":["guizhou"]}
+  ],
+  "transect": [
+    {"label":"青藏高原","hash":"scene=1","terms":["青藏高原","世界屋脊"],"places":["tibetan-plateau","qinghai-tibet-region","xizang"]},
+    {"label":"大渡河谷","hash":"scene=2","terms":["横断山","横断山区","大渡河","大渡河谷"]},
+    {"label":"龙门山","hash":"scene=3","terms":["龙门山"]},
+    {"label":"四川盆地","hash":"scene=4","terms":["四川盆地","成都平原"],"places":["sichuan","sichuan-basin"]},
+    {"label":"长江三峡","hash":"scene=5","terms":["三峡","长江三峡"]},
+    {"label":"大别山","hash":"scene=6","terms":["大别山"]},
+    {"label":"上海与东海","hash":"scene=7","terms":["上海","东海沿岸"]},
+    {"label":"太湖","hash":"scene=7&lat=31&lon=120.25&zoom=6","terms":["太湖"],"places":["taihu"]},
+    {"label":"东海","hash":"scene=7&lat=31&lon=122.2&zoom=6","terms":["东海"],"places":["east-china-sea"]}
+  ],
+  "grain": [
+    {"label":"黑龙江和新疆","terms":["中国粮食","粮食产量","东北平原","黑龙江省","新疆"],"places":["china-grain","heilongjiang","xinjiang","northeast-china-plain","northeast-blacksoil"]},
+    {"label":"一年种几茬","hash":"a=heilongjiang&b=henan&metric=area","terms":["河南","华北平原","复种","播种面积"],"places":["north-china-plain","henan"]},
+    {"label":"上海与江苏","hash":"a=shanghai&b=jiangsu","terms":["江苏"],"places":["jiangsu"]},
+    {"label":"盆地与平原","hash":"a=sichuan&b=henan","terms":["四川农业"]}
+  ],
+  "sichuan": [
+    {"label":"四川盆地","terms":["四川盆地","四川","四川省"],"places":["sichuan-basin","sichuan"]},
+    {"label":"成都平原","hash":"at=chengdu&view=people","terms":["成都","成都市","成都平原","岷江"]},
+    {"label":"重庆山城","hash":"at=chongqing&view=compare","terms":["重庆","重庆市","山城","重庆山城"],"places":["chongqing"]},
+    {"label":"丹巴河谷","hash":"at=danba&view=terrain","terms":["丹巴","川西高原","大渡河"]},
+    {"label":"宜宾三江口","hash":"at=yibin&view=compare","terms":["宜宾","三江口"]}
+  ],
+  "population": [
+    {"label":"胡焕庸线","terms":["中国人口","胡焕庸线"],"places":["china-population"]},
+    {"label":"四川盆地","hash":"step=3&region=sichuan","terms":["四川盆地"],"places":["sichuan-basin"]},
+    {"label":"河西走廊","hash":"step=3&region=hexi","terms":["河西走廊"]},
+    {"label":"江浙一带","hash":"step=3&region=east","terms":["江浙","长三角"],"places":["yangtze-delta"]}
+  ],
+  "satellite": [
+    {"label":"马莫雷河","hash":"site=mamore","terms":["马莫雷河"]},
+    {"label":"塔里木盆地","hash":"site=tarim","terms":["塔里木盆地","塔里木河"],"places":["tarim-basin","tarim-river"]},
+    {"label":"咸海","hash":"site=aral","terms":["咸海"],"places":["aral-sea"]},
+    {"label":"拉斯维加斯","hash":"site=vegas","terms":["拉斯维加斯"]}
+  ],
+  "passage": [
+    {"label":"苏伊士与好望角","terms":["苏伊士运河","好望角","鹿特丹"],"places":["suez-canal","gibraltar-strait","rotterdam-port"]},
+    {"label":"新加坡出发","hash":"port=singapore","terms":["新加坡","新加坡港","马六甲海峡"],"places":["singapore-port","malacca-strait"]},
+    {"label":"东京出发","hash":"port=tokyo","terms":["东京"]},
+    {"label":"吉达出发","hash":"port=jeddah","terms":["吉达","红海"]}
+  ],
+  "latitude": [
+    {"label":"西安和洛杉矶","hash":"a=xian&b=los-angeles","terms":["西安","洛杉矶"]},
+    {"label":"武汉和开罗","hash":"a=wuhan&b=cairo","terms":["武汉","开罗"]},
+    {"label":"北京和纽约","hash":"a=beijing&b=new-york&month=1&metric=temp","terms":["北京","纽约"],"places":["beijing"]},
+    {"label":"新加坡和内罗毕","hash":"a=singapore&b=nairobi","terms":["新加坡","内罗毕"],"places":["kenya"]},
+    {"label":"悉尼和开普敦","hash":"a=sydney&b=cape-town&month=1","terms":["悉尼","开普敦"]}
+  ],
+  "seasons": [
+    {"label":"地轴倾角为零","hash":"place=arctic&date=06-21&tilt=0","terms":["地轴没有倾斜","没有倾角","地轴倾角为零"]},
+    {"label":"春分","hash":"date=03-20","terms":["春分"]},
+    {"label":"夏至","hash":"date=06-21","terms":["夏至"]},
+    {"label":"秋分","hash":"date=09-22","terms":["秋分"]},
+    {"label":"冬至","hash":"date=12-21","terms":["冬至"]},
+    {"label":"赤道","hash":"place=equator&date=03-20","terms":["赤道"]},
+    {"label":"北回归线","hash":"place=cancer&date=06-21","terms":["北回归线"]},
+    {"label":"南回归线","hash":"place=capricorn&date=12-21","terms":["南回归线"]},
+    {"label":"北极圈","hash":"place=arctic&date=06-21","terms":["北极圈","极昼"],"places":["arctic-region"]},
+    {"label":"南极圈","hash":"place=antarctic&date=06-21","terms":["南极圈","极夜"],"places":["antarctica"]}
+  ],
+  "ocean": [
+    {"label":"赤道太平洋","hash":"pair=pacific&month=9","terms":["太平洋","西太平洋暖池","赤道冷舌","厄尔尼诺"],"places":["pacific-ocean"]},
+    {"label":"北大西洋的冬季","hash":"pair=atlantic&month=1","terms":["大西洋","纽芬兰","爱尔兰","北大西洋","墨西哥湾流","拉布拉多寒流"],"places":["atlantic-ocean","gulf-stream"]},
+    {"label":"日本与北美西岸","hash":"pair=japan&month=8","terms":["黑潮","日本暖流","加州","加利福尼亚寒流","日本"],"places":["japan"]},
+    {"label":"黄海与北太平洋","hash":"pair=yellow&month=1","terms":["黄海","黄海冷水团"],"places":["yellow-sea"]},
+    {"label":"阿拉伯海与孟加拉湾","hash":"pair=indian&month=8","terms":["印度洋","印度季风","阿拉伯海","孟加拉湾","西南季风"],"places":["indian-ocean","indian-monsoon"]},
+    {"label":"智利沿岸的冷水","hash":"pair=chile&month=8","terms":["南太平洋","秘鲁寒流","洪堡寒流","智利","阿塔卡马"],"places":["peru-upwelling","atacama-desert"]}
+  ],
+  "china-seasons": [
+    {"label":"漠河的冬天","hash":"city=mohe&month=1&mode=temp","terms":["漠河","大兴安岭"],"places":["mohe","greater-khingan"]},
+    {"label":"松花江开江前后","hash":"city=harbin&month=4&mode=temp","terms":["哈尔滨","松花江","开江"],"places":["songhua-river"]},
+    {"label":"盛夏的沈阳","hash":"city=shenyang&month=7&mode=rain","terms":["沈阳"]},
+    {"label":"北京的雨季","hash":"city=beijing&month=7&mode=rain","terms":["北京","北京降水"],"places":["beijing"]},
+    {"label":"郑州的七月","hash":"city=zhengzhou&month=7&mode=temp","terms":["郑州"]},
+    {"label":"武汉的梅雨","hash":"city=wuhan&month=6&mode=rain","terms":["武汉","梅雨","梅雨季","江汉平原雨季"],"places":["yangtze-middle-lower-plain"]},
+    {"label":"长沙的春雨","hash":"city=changsha&month=5&mode=rain","terms":["长沙","春雨"]},
+    {"label":"广州的前汛期","hash":"city=guangzhou&month=6&mode=rain","terms":["广州","前汛期","华南前汛期"],"places":["pearl-delta"]},
+    {"label":"海口的夏雨","hash":"city=haikou&month=8&mode=rain","terms":["海口"]},
+    {"label":"三亚的九月","hash":"city=sanya&month=9&mode=rain","terms":["三亚","海南岛","海南"],"places":["hainan-island"]}
+  ]
+}

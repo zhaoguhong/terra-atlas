@@ -1,0 +1,302 @@
+{
+  "title": "本州东北的火山离日本海沟有多远？",
+  "intro": "点一座火山，沿纬线向东量到沟底。岩木山和八甲田山几乎在同一条纬线上，哪一座更靠近海沟？",
+  "method": [
+    "图中标出日本气象厅东北地方名录中的 18 处活火山，另加 2011 年地震的震中。每座火山取名录中第一个代表点。十和田取御仓山，安达太良山取铁山。站内大地图的岩手山峰点另用 Natural Earth 的概化位置。",
+    "在 NOAA 的 ETOPO 2022 地形格网中，找出测点所在的 1 角分宽的纬度带，在东经 142° 至 146° 之间取海底最低的一格，作为日本海沟的沟底样点。沿这行格子的中心纬线，从测点的经度量到最深格的中心。距离按 WGS 84 椭球上的纬圈弧长计算。",
+    "地图上北下南，按北纬 39.1° 缩放东西方向。每 2 × 2 格取平均高程着色，量距仍用原格网。海沟有宽度，也有弯曲，所得为向东的近似距离。沿别的方向量，可能更短。水深按格网高程估算，不能用来判断震源深度。"
+  ],
+  "sources": [
+    {
+      "title": "日本气象厅 · 东北地方的活火山及代表点坐标",
+      "url": "https://ds.data.jma.go.jp/svd/vois/data/sendai/volcanosn.html",
+      "accessedAt": "2026-12-26",
+      "version": "日本活火山总览第四版及后续观测成果，东北地方 18 处活火山",
+      "license": "日本公共数据利用规约 1.0",
+      "licenseUrl": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+      "processing": "山河图选取各行第一对世界测地系经纬度，转成十进制度，翻译名称后标点。",
+      "sha256": "360a3323b5a383911df9bdffdc4a012cecf54381101a44fcb337dcc137ea4b5e"
+    },
+    {
+      "title": "日本气象厅 · 2011 年东北地方太平洋近海地震的震源与破裂过程",
+      "url": "https://www.jma.go.jp/jma/en/Activities/jishintsunami/jishintsunami_low.pdf#page=4",
+      "accessedAt": "2026-12-26",
+      "version": "2011 年 3 月 11 日 14 时 46 分主震",
+      "license": "日本公共数据利用规约 1.0",
+      "licenseUrl": "https://www.jma.go.jp/jma/kishou/info/coment.html",
+      "processing": "将震中经纬度由度、分转成十进制度，仅作位置对照。",
+      "sha256": "9c210905265e1f3b9a3efe43264d1d1f199c7e63a94866f5262afb078d97fe74"
+    },
+    {
+      "title": "NOAA NCEI · ETOPO 2022 全球地形与海底高程模型",
+      "url": "https://doi.org/10.25921/fd45-gt74",
+      "version": "ETOPO 2022 v1，60 角秒表面高程，EPSG:9518",
+      "accessedAt": "2026-12-26",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputUrl": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+      "credit": "NOAA National Centers for Environmental Information. 2022. ETOPO 2022 15 Arc-Second Global Relief Model. 60 arc-second surface elevation subset."
+    }
+  ],
+  "processing": "山河图依据日本气象厅代表点和震中坐标重新制图，距离与水深均由本站独立计算。xy 为经度、纬度。trench 依次为同一行东经 142° 至 146° 之间最低格的中心经纬度、取整水深（米）和沿该纬线向东的距离（千米）。格网高程以 EGM2008 大地水准面为基准。图层为同一地形数据分组着色的内嵌 PNG，未使用手绘海沟或火山带边界。",
+  "inputs": {
+    "data/raw/etopo/ETOPO_2022_v1_60s_N90W180_surface.tif": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e",
+    "scripts/build-japan-arc.py": "34580e51ea6c229dbf94ad609d4bbd353a9d8cf6eec8b5c7f085d3e0375d76b2"
+  },
+  "sites": [
+    {
+      "name": "恐山",
+      "xy": [
+        141.12,
+        41.2786111
+      ],
+      "trench": [
+        145.2083333,
+        41.275,
+        7184,
+        343
+      ]
+    },
+    {
+      "name": "岩木山",
+      "xy": [
+        140.3030556,
+        40.6558333
+      ],
+      "trench": [
+        144.575,
+        40.6583333,
+        7480,
+        361
+      ]
+    },
+    {
+      "name": "八甲田山",
+      "xy": [
+        140.8772222,
+        40.6588889
+      ],
+      "trench": [
+        144.575,
+        40.6583333,
+        7480,
+        313
+      ]
+    },
+    {
+      "name": "十和田",
+      "xy": [
+        140.91,
+        40.4594444
+      ],
+      "trench": [
+        144.4583333,
+        40.4583333,
+        7593,
+        301
+      ]
+    },
+    {
+      "name": "秋田烧山",
+      "xy": [
+        140.7569444,
+        39.9638889
+      ],
+      "trench": [
+        144.2916667,
+        39.9583333,
+        7504,
+        302
+      ]
+    },
+    {
+      "name": "八幡平",
+      "xy": [
+        140.8541667,
+        39.9577778
+      ],
+      "trench": [
+        144.2916667,
+        39.9583333,
+        7504,
+        294
+      ]
+    },
+    {
+      "name": "岩手山",
+      "xy": [
+        141.0011111,
+        39.8525
+      ],
+      "trench": [
+        144.3083333,
+        39.8583333,
+        7384,
+        283
+      ]
+    },
+    {
+      "name": "秋田驹岳",
+      "xy": [
+        140.7994444,
+        39.7611111
+      ],
+      "trench": [
+        144.275,
+        39.7583333,
+        7465,
+        298
+      ]
+    },
+    {
+      "name": "鸟海山",
+      "xy": [
+        140.0488889,
+        39.0994444
+      ],
+      "trench": [
+        144.225,
+        39.0916667,
+        7431,
+        361
+      ]
+    },
+    {
+      "name": "栗驹山",
+      "xy": [
+        140.7883333,
+        38.9608333
+      ],
+      "trench": [
+        144.175,
+        38.9583333,
+        7495,
+        294
+      ]
+    },
+    {
+      "name": "鸣子",
+      "xy": [
+        140.7344444,
+        38.7288889
+      ],
+      "trench": [
+        144.125,
+        38.725,
+        7597,
+        295
+      ]
+    },
+    {
+      "name": "肘折",
+      "xy": [
+        140.1616667,
+        38.5991667
+      ],
+      "trench": [
+        144.0916667,
+        38.5916667,
+        7631,
+        342
+      ]
+    },
+    {
+      "name": "藏王山",
+      "xy": [
+        140.4397222,
+        38.1438889
+      ],
+      "trench": [
+        144.0083333,
+        38.1416667,
+        7512,
+        313
+      ]
+    },
+    {
+      "name": "吾妻山",
+      "xy": [
+        140.2444444,
+        37.7352778
+      ],
+      "trench": [
+        143.8916667,
+        37.7416667,
+        7512,
+        321
+      ]
+    },
+    {
+      "name": "安达太良山",
+      "xy": [
+        140.2830556,
+        37.6330556
+      ],
+      "trench": [
+        143.8583333,
+        37.625,
+        7519,
+        316
+      ]
+    },
+    {
+      "name": "磐梯山",
+      "xy": [
+        140.0722222,
+        37.6011111
+      ],
+      "trench": [
+        143.8416667,
+        37.6083333,
+        7519,
+        333
+      ]
+    },
+    {
+      "name": "沼泽",
+      "xy": [
+        139.5661111,
+        37.4444444
+      ],
+      "trench": [
+        143.7416667,
+        37.4416667,
+        7807,
+        370
+      ]
+    },
+    {
+      "name": "燧岳",
+      "xy": [
+        139.2852778,
+        36.955
+      ],
+      "trench": [
+        143.4583333,
+        36.9583333,
+        7714,
+        372
+      ]
+    },
+    {
+      "name": "2011 年震中",
+      "xy": [
+        142.861,
+        38.1035
+      ],
+      "trench": [
+        143.9916667,
+        38.1083333,
+        7563,
+        99
+      ]
+    }
+  ],
+  "bounds": [
+    137.8,
+    36.4,
+    146.2,
+    41.8
+  ],
+  "relief": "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"
+}

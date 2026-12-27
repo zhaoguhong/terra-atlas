@@ -11,6 +11,6 @@ export default function ReadingMapLinks({ids,labels,onPick,title='本节地图',
   if(!places.length)return null
   return <div className="reading-place-links" role="group" aria-label={title}>
     <span className="reading-place-label"><MapPin size={14}/>{title}</span>
-    <div className="reading-place-items">{places.map(card=><button key={card.id} type="button" data-place-id={card.id} aria-label={labels?.[card.id]||prefix+card.name} title={card.name} onClick={()=>onPick(card.id)}>{labels?.[card.id]||card.name.split('：')[0]}</button>)}</div>
+    <div className="reading-place-items">{places.map(card=><button key={card.id} type="button" data-place-id={card.id} data-reading-anchor={'place-'+card.id} aria-label={labels?.[card.id]||prefix+card.name} title={card.name} onClick={()=>onPick(card.id)}>{labels?.[card.id]||card.name.split('：')[0]}</button>)}</div>
   </div>
 }

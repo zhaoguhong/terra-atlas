@@ -1,0 +1,403 @@
+{
+  "id": "satellite",
+  "title": "卫星再拍同一片土地，哪里变了？",
+  "updatedAt": "2026-12-26",
+  "sites": [
+    {
+      "id": "mamore",
+      "name": "马莫雷河",
+      "tag": "河道迁移",
+      "region": "玻利维亚 · 亚马孙流域",
+      "title": "29 年后，河水还绕这个弯吗？",
+      "cue": "左边是北，河水总体向左流。",
+      "sensor": "Landsat 5 TM 与 Landsat 8 OLI",
+      "map": [
+        -65,
+        -15.5,
+        6.2
+      ],
+      "width": 1110,
+      "height": 800,
+      "lens": 204,
+      "checks": [
+        [
+          357,
+          433
+        ],
+        [
+          233,
+          126
+        ],
+        [
+          1068,
+          480
+        ],
+        [
+          610,
+          274
+        ]
+      ],
+      "spots": [
+        {
+          "name": "旧河弯",
+          "x": 521,
+          "y": 131,
+          "text": "1985 年，浅色主河道在这里向右下方兜了个大弯。到 2014 年，河水从左边走了近路，旧弯道还留着一段弧形水面，颜色已经和主流不同。"
+        },
+        {
+          "name": "新河弯",
+          "x": 516,
+          "y": 273,
+          "text": "沿着亮色水道往图中间看。原本向右拐去的一小段河水，后来向上方绕了个紧弯。两期河道在有些地方还能叠上，到了弯顶，位置却错开了。"
+        },
+        {
+          "name": "湖边",
+          "x": 350,
+          "y": 432,
+          "text": "把左侧的浅色湖泊当作参照。湖岸的大致形状在两张图上都能认出来。再把观察框往右挪，林地里还有一段段弧形的旧河道。"
+        }
+      ],
+      "explanation": "河水冲刷弯道的外岸，泥沙更容易在内岸落下。外岸退，内岸长，河弯慢慢挪动。两个弯段彼此靠近时，河水有时会切穿中间的窄地，留下与主流分开的牛轭湖。",
+      "caveat": "这两次拍摄相隔约 29 年。旧河道从主流中分离的具体年份，要靠中间更多期的影像来找。两颗卫星的传感器也不同，不能单凭水色深浅比较含沙量。",
+      "author": "NASA Earth Observatory / Jesse Allen，USGS Landsat 数据",
+      "processing": "两期采用相同的原图裁框，左上角为 (410, 800)，右下角为 (1520, 1600)。本站将裁取的画面转为 WebP，保留原图朝向。",
+      "frames": [
+        {
+          "path": "media/reading/mamore-1985.webp",
+          "date": "1985-06-11",
+          "alt": "林地中的马莫雷河在宽阔平原上绕出一连串紧靠的弯道。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_tm5_1985162_lrg.jpg",
+          "originalSha256": "9243e82232c091974baac797d199706b70376d4c0af46b3de6db8fa1adb3a78a",
+          "sha256": "90ec51a338a2a93ca8dce5e4409096210d779635dad45ebd8d94107d43b01dc7"
+        },
+        {
+          "path": "media/reading/mamore-2014.webp",
+          "date": "2014-07-13",
+          "alt": "同一片林地里，主河道的弯曲位置已经移动，部分旧弯道留在河旁。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84833/meanders_oli_2014194_lrg.jpg",
+          "originalSha256": "64a6dd380f88cde112d314921d1e1ebd4de3bb3156208673d35bbcf686f206f2",
+          "sha256": "fb335eaa82c416c956c904ec0d01f5bce527dc8fc0e6b8f3d7778eada8651ed3"
+        }
+      ]
+    },
+    {
+      "id": "tarim",
+      "name": "塔里木盆地",
+      "tag": "冬夏更替",
+      "region": "中国 · 新疆",
+      "title": "八月的绿意，能走进沙漠多远？",
+      "cue": "上方是天山，下方是昆仑山。",
+      "sensor": "Terra MODIS",
+      "map": [
+        82.6,
+        39.5,
+        5.2
+      ],
+      "width": 1440,
+      "height": 800,
+      "lens": 252,
+      "checks": [
+        [
+          272,
+          202
+        ],
+        [
+          770,
+          304
+        ],
+        [
+          935,
+          559
+        ],
+        [
+          545,
+          604
+        ]
+      ],
+      "spots": [
+        {
+          "name": "盆地北缘",
+          "x": 626,
+          "y": 340,
+          "text": "一月，盆地北缘的山脚下一片灰褐。到了八月，扇形绿地连上了弯弯曲曲的绿带。塔里木河沿着盆地北缘向东流，沿河的林地和农田在夏天格外显眼。"
+        },
+        {
+          "name": "和田河",
+          "x": 606,
+          "y": 530,
+          "text": "从盆地南缘往北追，能看到一条细线伸进沙海。和田河靠南部高山的来水补给，一年中只有一段时间能穿过沙漠。八月的图上，南段河谷旁出现了狭长的绿带。"
+        },
+        {
+          "name": "沙漠腹地",
+          "x": 849,
+          "y": 445,
+          "text": "远离河道，八月的沙地仍是一整片黄褐色。北边和南边的山上都少了大片积雪，靠近水源的绿带却只占盆地的一小部分。"
+        }
+      ],
+      "explanation": "冬天，盆地两侧的山脊被雪盖住。夏天气温升高，山地融水汇进河道，沿途的胡杨林和灌溉农田有了水源。水能走多远，还取决于河道沿途的蒸发、下渗和取水。",
+      "caveat": "一月和八月都在 2011 年。两张图记录了冬夏差别，无法据此断定沙漠逐年缩小。山上的亮白色也可能来自云，不能把每一块白色都算成积雪。",
+      "author": "NASA Goddard Space Flight Center / MODIS Rapid Response Team",
+      "processing": "两期都保留完整画幅，等比缩小后转为 WebP。",
+      "frames": [
+        {
+          "path": "media/reading/tarim-january.webp",
+          "date": "2011-01-26",
+          "alt": "冬季卫星影像中，褐色的塔克拉玛干沙漠夹在两列积雪山地之间。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011026_lrg.jpg",
+          "originalSha256": "d363ecf2edfbae2c9789b39cc155b456a30ccb86706826cf66a0f6e908f0859a",
+          "sha256": "15c899125b9215b3125b8787b288ade60361a4a05c6b60254e444fed3b1ae53a"
+        },
+        {
+          "path": "media/reading/tarim-august.webp",
+          "date": "2011-08-06",
+          "alt": "夏季卫星影像中，绿带沿盆地边缘和河道延伸，中央仍是大片沙地。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/51000/51678/tarim_tmo_2011218_lrg.jpg",
+          "originalSha256": "b7630eebb902def47d84d66db1a0b70ff16e9055a1be237f6fc34037e5abb443",
+          "sha256": "c84fe52e6285f90ee5fad87981d90b96c1c9c5d91cd27fc4d6f51744bbc665fc"
+        }
+      ]
+    },
+    {
+      "id": "aral",
+      "name": "咸海",
+      "tag": "湖岸进退",
+      "region": "中亚 · 哈萨克斯坦与乌兹别克斯坦",
+      "title": "一片湖，为什么只剩下几块水面？",
+      "cue": "黑线标出 1960 年的大致湖岸。",
+      "sensor": "Terra MODIS",
+      "map": [
+        59.65,
+        45.4,
+        6.2
+      ],
+      "width": 720,
+      "height": 720,
+      "lens": 184,
+      "checks": [
+        [
+          581,
+          139
+        ],
+        [
+          42,
+          251
+        ],
+        [
+          269,
+          622
+        ],
+        [
+          477,
+          651
+        ]
+      ],
+      "spots": [
+        {
+          "name": "东部湖盆",
+          "x": 362,
+          "y": 395,
+          "text": "2000 年 8 月，图中部还能看到一大片绿色水面。14 年后的同一个月，这里露出了浅色湖床。那年夏天，南咸海的东部湖盆干涸了。"
+        },
+        {
+          "name": "西侧水带",
+          "x": 194,
+          "y": 356,
+          "text": "沿图左边的黑线往下看。深色水面西侧紧贴旧湖岸，东侧却向西退缩，湖面收成一条狭长的水带。"
+        },
+        {
+          "name": "北咸海",
+          "x": 436,
+          "y": 94,
+          "text": "图上方的北咸海在 2000 年就已经与南咸海分开。到 2014 年，它仍保有大片水面，右上的一条湖湾还伸得更远。"
+        }
+      ],
+      "explanation": "阿姆河和锡尔河给咸海送水。20 世纪中叶以来，两河的大量来水被引去灌溉农田，流入湖里的水减少，湖面逐渐退缩。2014 年，帕米尔一带雨雪偏少，阿姆河来水又少了一截。",
+      "caveat": "东部湖盆在 2009 年就曾接近干涸，2010 年水面又明显扩大。两张八月影像能让人看清湖岸的位置，却看不出这 14 年中间的涨落。",
+      "author": "NASA Earth Observatory / Jesse Allen，LAADS 数据",
+      "processing": "原样使用 NASA 发布的两张 JPEG。黑色的历史湖岸线、英文标注与比例尺均来自原图。",
+      "frames": [
+        {
+          "path": "explore-data/satellite/aralsea_tmo_2000238.jpg",
+          "date": "2000-08-25",
+          "alt": "咸海南部有一大片绿水，西侧分出狭长的深色水域。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84437/aralsea_tmo_2000238.jpg",
+          "originalSha256": "8fe8d495839a1c825cae997f6463daecd16f79f64236f6814982ccec02f29cdb",
+          "sha256": "8fe8d495839a1c825cae997f6463daecd16f79f64236f6814982ccec02f29cdb"
+        },
+        {
+          "path": "explore-data/satellite/aralsea_tmo_2014231.jpg",
+          "date": "2014-08-19",
+          "alt": "南咸海东部只见浅色湖床，西侧和北边仍有成片的水面。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84437/aralsea_tmo_2014231.jpg",
+          "originalSha256": "d4a0208dddb639f352887068f9770ed531b935a95e20d02b5e93ad69f5b57e06",
+          "sha256": "d4a0208dddb639f352887068f9770ed531b935a95e20d02b5e93ad69f5b57e06"
+        }
+      ]
+    },
+    {
+      "id": "vegas",
+      "name": "拉斯维加斯",
+      "tag": "城市扩展",
+      "region": "美国 · 内华达州",
+      "title": "城外的荒地，哪一块先铺上街道？",
+      "cue": "图上方大致朝北，右下方有机场跑道。",
+      "sensor": "Landsat 5 TM · 真彩色",
+      "map": [
+        -115.21,
+        36.12,
+        9.8
+      ],
+      "width": 720,
+      "height": 240,
+      "lens": 108,
+      "checks": [
+        [
+          273,
+          37
+        ],
+        [
+          359,
+          88
+        ],
+        [
+          598,
+          173
+        ],
+        [
+          636,
+          75
+        ]
+      ],
+      "spots": [
+        {
+          "name": "西北角",
+          "x": 71,
+          "y": 55,
+          "text": "1984 年，画面左上还有大片沙地，只看得到几条细线。到 1989 年，弯弯的街道已经围成一片街区。"
+        },
+        {
+          "name": "西南角",
+          "x": 61,
+          "y": 166,
+          "text": "留意左下角的浅色扇形地面。这里比西北角晚开发，到了 2004 年，可以看出一条弧形公路穿过方格状街区。"
+        },
+        {
+          "name": "机场",
+          "x": 489,
+          "y": 184,
+          "text": "画面偏右下方，两条斜着的跑道十分醒目。把这里和西边的荒地对照，城区向外扩展的方向就容易判断了。"
+        }
+      ],
+      "explanation": "Landsat 5 可见光波段的原始像元边长约 30 米。单看一个像元，屋顶、院子和一段街道的反射信号可能已经混在一起。把图放回全景，一段段路连成网，一块块沙地被分割成规则的街区，城市边缘就显出来了。",
+      "caveat": "六幅图都由同一颗卫星拍摄，月份却从 1 月跨到 10 月。草地的颜色随季节变化。判断哪里新建了街区，连续出现的道路和地块轮廓比一块草地变浅更可靠。",
+      "author": "NASA / Jesse Allen 与 Robert Simmon，USGS Global Visualization Viewer 提供 Landsat 5 数据",
+      "processing": "原样使用 NASA 文章中的六幅横向 JPEG。部分年份有英文地名和比例尺，标注的出现和消失与地表变化无关。",
+      "frames": [
+        {
+          "path": "explore-data/satellite/vegas_tm5_1984.jpg",
+          "date": "1984-10-22",
+          "alt": "左边大片浅褐色荒地，右边已有密集街区和机场跑道。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1984.jpg",
+          "originalSha256": "65d007ecfc5573d2860021594652d72d2a08b8649611c0852875c7a6ff44a06d",
+          "sha256": "65d007ecfc5573d2860021594652d72d2a08b8649611c0852875c7a6ff44a06d"
+        },
+        {
+          "path": "explore-data/satellite/vegas_tm5_1989.jpg",
+          "date": "1989-05-29",
+          "alt": "左上角已出现由弯曲道路围成的新街区，左下仍是浅色荒地。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1989.jpg",
+          "originalSha256": "213009e5bf3558f6b4a5a8a24e600b5b57c14b60ee244cc116c64fd2230e7759",
+          "sha256": "213009e5bf3558f6b4a5a8a24e600b5b57c14b60ee244cc116c64fd2230e7759"
+        },
+        {
+          "path": "explore-data/satellite/vegas_tm5_1994.jpg",
+          "date": "1994-06-28",
+          "alt": "西北角的街区向南延伸，西南侧还保留着成片荒地。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1994.jpg",
+          "originalSha256": "fee21d721d5692afceccb55d6c92fe41912d86d99b49397061cdfc198af8e1de",
+          "sha256": "fee21d721d5692afceccb55d6c92fe41912d86d99b49397061cdfc198af8e1de"
+        },
+        {
+          "path": "explore-data/satellite/vegas_tm5_1999.jpg",
+          "date": "1999-05-09",
+          "alt": "街区填满画面北部，西南角出现宽阔弧形道路的轮廓。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_1999.jpg",
+          "originalSha256": "24884df829dcc5ea35a9030f1ac108acbfa6d2ce919461d966525ea42067c6f4",
+          "sha256": "24884df829dcc5ea35a9030f1ac108acbfa6d2ce919461d966525ea42067c6f4"
+        },
+        {
+          "path": "explore-data/satellite/vegas_tm5_2004.jpg",
+          "date": "2004-06-07",
+          "alt": "215 号州际公路穿过西南角，沿途出现规则街区。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_2004.jpg",
+          "originalSha256": "1f85d80ceff10a0407ed7ca590e33ec09cd062a6d0eac63f6ffc19edb40ec92f",
+          "sha256": "1f85d80ceff10a0407ed7ca590e33ec09cd062a6d0eac63f6ffc19edb40ec92f"
+        },
+        {
+          "path": "explore-data/satellite/vegas_tm5_2009.jpg",
+          "date": "2009-01-12",
+          "alt": "大片街区一直延伸到图的左边缘，早年成片的荒地已很难找到。",
+          "originalUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/37000/37228/vegas_tm5_2009.jpg",
+          "originalSha256": "37f275fc95a00aed1dc178d81afbc010eae76a98b45c7903eb16a408ea25f8c6",
+          "sha256": "37f275fc95a00aed1dc178d81afbc010eae76a98b45c7903eb16a408ea25f8c6"
+        }
+      ]
+    }
+  ],
+  "alignment": "每组采用 NASA 已发布的同范围影像，两期按画幅边缘重合，不拉伸、不补画。每组在相对稳定的地物上选 4 处，按 48 × 48 像素的局部纹理与首期核对，所选位置的水平、垂直偏移均不超过本站影像的 1 个像素。这是局部抽查，无法保证整幅图逐像素重合。放大只为辨认形状，不宜拿来量河岸后退的距离。",
+  "color": "卫星能记录人眼看不见的波段。比如把近红外信号显示成红色，强烈反射近红外的健康植被就可能鲜红。这种图叫假彩色影像。拉斯维加斯一组是 NASA 注明的真彩色图。这里沿用各组原配色，读别的影像时，也要先查传感器和配色说明。",
+  "license": "NASA 影像使用说明",
+  "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "sources": [
+    {
+      "id": "mamore",
+      "title": "NASA Earth Observatory · 马莫雷河的河弯，1985 与 2014 年",
+      "url": "https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/"
+    },
+    {
+      "id": "tarim",
+      "title": "NASA Earth Observatory · 塔里木盆地的冬夏，2011 年",
+      "url": "https://science.nasa.gov/earth/earth-observatory/winter-and-summer-in-the-tarim-basin-51678/"
+    },
+    {
+      "id": "aral",
+      "title": "NASA Earth Observatory · 南咸海东部湖盆，2000 与 2014 年",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-aral-sea-loses-its-eastern-lobe-84437/"
+    },
+    {
+      "id": "vegas",
+      "title": "NASA Earth Observatory · 拉斯维加斯的 25 年，1984 至 2009 年",
+      "url": "https://science.nasa.gov/earth/earth-observatory/25-years-of-growth-in-las-vegas-37228/"
+    },
+    {
+      "id": "erosion",
+      "title": "美国地质调查局 · 河流曲流的形成",
+      "url": "https://www.usgs.gov/educational-resources/find-feature-meander"
+    },
+    {
+      "id": "oxbow",
+      "title": "美国地质调查局 · 马莫雷河上的牛轭湖",
+      "url": "https://eros.usgs.gov/earthshots/oxbow-lakes"
+    },
+    {
+      "id": "color",
+      "title": "NASA Earth Observatory · 如何读懂假彩色影像",
+      "url": "https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/"
+    },
+    {
+      "id": "infrared",
+      "title": "NASA Scientific Visualization Studio · 假彩色影像中的拉斯维加斯",
+      "url": "https://science.nasa.gov/svs/las-vegas-1972-2021/"
+    },
+    {
+      "id": "hotan",
+      "title": "《干旱区研究》· 和田河对周边风沙地貌空间格局的影响",
+      "url": "https://www.geores.com.cn/ghqyj/EN/abstract/article/1001-4675/73319"
+    },
+    {
+      "id": "landsat",
+      "title": "美国地质调查局 · Landsat 5 传感器与波段",
+      "url": "https://www.usgs.gov/Landsat-missions/landsat-5"
+    }
+  ]
+}
