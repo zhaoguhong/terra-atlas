@@ -26,7 +26,8 @@ test('draw on the current atlas, inspect the profile, and explore with the line 
     await page.mouse.move(0,0)
     await expect(label).toBeHidden()
     await page.getByRole('button',{name:'打开图层面板'}).focus()
-    await page.keyboard.press('Tab')
+    // Include buttons when macOS WebKit uses its default keyboard navigation.
+    await page.keyboard.press(info.project.use.browserName==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab')
     await expect(draw).toBeFocused()
     await expect(label).toBeVisible()
   }else await expect(label).toBeVisible()
@@ -81,7 +82,7 @@ test('draw on the current atlas, inspect the profile, and explore with the line 
   expect(errors).toEqual([])
 })
 
-test('named endpoints fit the exposed map and the line accepts a new waypoint by dragging',async({page,context,hasTouch},info)=>{
+test('named endpoints fit the exposed map and the line accepts a new waypoint by dragging',async({page,context,hasTouch,browserName},info)=>{
   await stubInteractionTerrain(page)
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('./')
@@ -115,7 +116,7 @@ test('named endpoints fit the exposed map and the line accepts a new waypoint by
     await page.mouse.move(from.x,from.y)
     return canvas.evaluate(el=>(el as HTMLElement).style.cursor)
   }).toBe('grab')
-  if(hasTouch){
+  if(hasTouch&&browserName==='chromium'){
     const cdp=await context.newCDPSession(page)
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[from]})
     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[to]})

@@ -132,7 +132,7 @@ test('mobile reader: follows the finger, snaps to three stops, and leaves a usab
   await expect.poll(()=>page.evaluate(()=>window.__terraAtlas!.map.getPadding().left),'the bottom legend must not reserve a left sidebar').toBe(22)
   await expect.poll(()=>page.evaluate(()=>{
     const map=window.__terraAtlas!.map,rect=map.getContainer().getBoundingClientRect(),legend=document.querySelector('.map-legend')!.getBoundingClientRect()
-    return map.getPadding().bottom-(rect.bottom-legend.top)
+    return (map.getPadding().bottom??0)-(rect.bottom-legend.top)
   }),'the camera leaves the bottom legend clear').toBeGreaterThanOrEqual(0)
   const before=await page.evaluate(()=>window.__terraAtlas!.map.getCenter().toArray())
   const stage=(await page.locator('.map-stage').boundingBox())!

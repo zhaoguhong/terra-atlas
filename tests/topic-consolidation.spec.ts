@@ -1,3 +1,4 @@
+import catalogue from '../src/data/topic-index.json' with {type:'json'}
 import {expect,test,type Page} from '@playwright/test'
 import {studyReady as baseReady,mapSettled,selectedGeometry} from './map-readiness'
 import {openThemeLibrary} from './theme-controls'
@@ -18,9 +19,9 @@ async function openTopic(page:Page,title:string,articleId?:string){
   await expect(reader(page).locator('h1')).toHaveText(title)
 }
 
-test('consolidation: 29 main subjects and direct access to retired titles inside the same article',async({page},info)=>{
+test('consolidation: all main subjects and direct access to retired titles inside the same article',async({page},info)=>{
   await page.goto('/');await baseReady(page);await openThemeLibrary(page)
-  await expect(page.locator('.topic-library-card')).toHaveCount(29)
+  await expect(page.locator('.topic-library-card')).toHaveCount(catalogue.length)
   for(const [query,chapter] of [['四大盆地','中国四大盆地'],['四大高原','中国四大高原']] as const){
     await openThemeLibrary(page)
     await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(query)

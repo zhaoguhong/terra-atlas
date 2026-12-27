@@ -154,3 +154,38 @@ test('theme, rendered climate legend and bundled licenses work', async ({ page, 
   }
   expect(errors, 'theme runtime errors').toEqual([])
 })
+
+test('static exploration, every canonical route and activity deep links respect the configured prefix',async({page,baseURL,request})=>{
+  const problems:string[]=[]
+  page.on('pageerror',e=>problems.push(e.message))
+  page.on('response',r=>{if(r.status()>=400)problems.push(r.url())})
+  const prefix=new URL(baseURL!).pathname
+  const publicOrigin=process.env.SITE_ORIGIN||'https://terraatlas.zhaoguhong.com'
+  const response=await page.goto('explore/')
+  const html=await response!.text()
+  expect(html).toContain('class="works-catalogue"')
+  await expect(page.locator('.story-bar')).toBeVisible()
+  const works=await page.locator('.works-catalogue .works-cover').evaluateAll(items=>items.map(a=>a.getAttribute('href')!))
+  expect(works.length).toBeGreaterThanOrEqual(8)
+  for(const href of works){
+    expect(href.startsWith(prefix+'explore/')).toBe(true)
+    const file=await request.get(href)
+    expect(file.ok(),href).toBe(true)
+    const source=await file.text()
+    expect(source).toContain('rel="canonical" href="'+new URL(href,publicOrigin).href+'"')
+    expect(source).toContain('href="'+prefix+'topics/')
+    expect(source).not.toContain(process.cwd())
+  }
+  await page.locator('.works-cover[href$="/yangtze/"]').click()
+  await expect(page.getByRole('combobox',{name:'跳到沿江地点'})).toHaveValue('tuotuo')
+  await expect(page.locator('.water-projection img')).toHaveJSProperty('naturalWidth',3233)
+  await page.locator('.story-back').click()
+  const experiment=page.locator('.works-labs a[href$="#china-water-journey-section-3"]')
+  await experiment.click()
+  const panel=page.locator('.topic-reading-page:not([hidden])')
+  await expect(panel.locator('[data-reading-section="china-water-journey-section-3"] .activity-anchor')).toBeInViewport()
+  expect(new URL(page.url()).pathname).toBe(prefix+'topics/china-rivers/')
+  const sources=await request.get('data/explore-sources.json')
+  expect((await sources.json()).works.length).toBe(works.length)
+  expect(problems).toEqual([])
+})

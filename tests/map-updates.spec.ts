@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {baseReady,mapSettled,renderFrames,sourceLoaded} from './map-readiness'
+import {defaultMapReady,mapSettled,renderFrames,sourceLoaded} from './map-readiness'
 import {chooseTheme} from './theme-controls'
 
 const sources=['places','selection','relations','relation-labels','religion']
@@ -9,7 +9,9 @@ async function resetWrites(page:Page){
     const map=window.__terraAtlas!.map,element=map.getContainer()
     if(!element.dataset.writesInstalled){
       for(const id of sources){
-        const source=map.getSource(id) as {setData:(...args:unknown[])=>unknown},setData=source.setData
+        const source=map.getSource<import('maplibre-gl').GeoJSONSource>(id)
+        if(!source)throw new Error('Missing GeoJSON source '+id)
+        const setData=source.setData
         source.setData=function(...args){
           const counts=JSON.parse(element.dataset.sourceWrites||'{}')
           counts[id]=(counts[id]||0)+1;element.dataset.sourceWrites=JSON.stringify(counts)
@@ -27,8 +29,8 @@ async function writes(page:Page){
 }
 
 test('map updates: opacity and language filters preserve source geometry while religion metrics update only religion',async({page})=>{
-  await page.goto('/');await baseReady(page)
-  for(const source of ['regions','rivers','lakes','peaks','summits'])await sourceLoaded(page,source)
+  await page.goto('/');await defaultMapReady(page)
+  expect(await page.evaluate(()=>!!window.__terraAtlas!.data.regions)).toBe(false)
   await chooseTheme(page,'气候分布与成因');await sourceLoaded(page,'climate');await resetWrites(page)
   await page.locator('#climate-opacity').fill('0.65')
   expect(await writes(page),'climate opacity must not reserialize any source geometry').toEqual({})
@@ -53,8 +55,7 @@ test('map updates: opacity and language filters preserve source geometry while r
 
 test('loading an auxiliary overlay leaves unrelated label and selection sources untouched',async({page})=>{
   await page.goto('/#place=yangtze')
-  await baseReady(page)
-  for(const source of ['regions','rivers','lakes','peaks','summits'])await sourceLoaded(page,source)
+  await defaultMapReady(page)
   await resetWrites(page)
   await page.getByRole('button',{name:'打开图层面板',exact:true}).click()
   for(const [label,source] of [['城市与首都图层','cities'],['流域与分水岭图层','basins'],['板块边界图层','plates']]){

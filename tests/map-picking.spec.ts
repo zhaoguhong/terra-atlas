@@ -39,6 +39,27 @@ test('boundary references use actual line vertices and polar stations keep their
   expect(coordinates.line).toContainEqual(coordinates.center)
   await expect(page.locator('.knowledge-panel h2')).toHaveText('转换边界')
   await expect.poll(() => page.evaluate(() => window.__terraAtlas!.map.getCenter().lng)).toBeCloseTo(coordinates.center![0], 3)
+  // The panel is already open, so no later panel resize can hide a camera
+  // that was incorrectly aimed at the bounding-box midpoint.
+  await page.goto('/#place=plate-usgs-93')
+  await expect(page.locator('.knowledge-panel h2')).toHaveText('汇聚边界')
+  await selectedGeometry(page)
+  const line=await page.evaluate(()=>{
+    const {map,data}=window.__terraAtlas!
+    const f=data.plates.features.find(f=>f.properties.id==='plate-usgs-93')!
+    const vertices=f.geometry.type==='MultiLineString'?f.geometry.coordinates.flat():[]
+    const center=map.getCenter(),canvas=map.getCanvas()
+    const {top=0,right=0,bottom=0,left=0}=map.getPadding()
+    const visible=vertices.every(([x,y])=>{
+      const point=map.project([x+360*Math.round((center.lng-x)/360),y])
+      return point.x>=left-1&&point.x<=canvas.clientWidth-right+1
+        &&point.y>=top-1&&point.y<=canvas.clientHeight-bottom+1
+    })
+    return {center:center.toArray(),reference:f.properties.center!,vertices,visible}
+  })
+  expect(line.vertices).toContainEqual(line.reference)
+  line.center.forEach((value,index)=>expect(value).toBeCloseTo(line.reference[index],3))
+  expect(line.visible).toBe(true)
   await page.goto('/#place=city-ne-1159146123')
   await expect(page.locator('.knowledge-panel h2')).toContainText('阿蒙森')
   await expect(page.locator('.map-extent-description')).toContainText('超出当前地图的投影范围')

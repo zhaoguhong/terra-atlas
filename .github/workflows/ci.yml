@@ -29,6 +29,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - run: npm run check:compat -- --browser
       - run: npm run test:e2e:smoke
       - run: npm run build -- --base=/terra-atlas/
+      - run: npm run check:compat -- --browser --base /terra-atlas/
       - run: SMOKE_BASE_PATH=/terra-atlas/ npm run test:e2e:smoke

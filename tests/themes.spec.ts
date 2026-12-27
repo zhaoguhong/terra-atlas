@@ -200,8 +200,8 @@ test('themes: a delayed collection load cannot restore the previous theme or mov
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
   await page.route('**/data/regions.geojson{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
-    await page.reload();await baseReady(page);await request
-    await chooseTheme(page,'中国地形格局')
+    await page.reload();await baseReady(page)
+    await chooseTheme(page,'中国地形格局');await request
     await chooseTheme(page,'人口分布、变化与迁移')
     const camera=await page.evaluate(()=>({center:window.__terraAtlas!.map.getCenter().toArray(),zoom:window.__terraAtlas!.map.getZoom()}))
     release();await sourceLoaded(page,'regions');await relations(page,0)
@@ -216,8 +216,8 @@ test('themes: map positioning wins over a delayed theme fit while preserving its
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
   await page.route('**/data/regions.geojson{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
-    await page.reload();await baseReady(page);await request
-    await chooseTheme(page,'中国地形格局')
+    await page.reload();await baseReady(page)
+    await chooseTheme(page,'中国地形格局');await request
     await clickHeaderAction(page,'全球视野');await mapSettled(page)
     const before=await page.evaluate(()=>({center:window.__terraAtlas!.map.getCenter().toArray(),zoom:window.__terraAtlas!.map.getZoom()}))
     release();await sourceLoaded(page,'regions');await relations(page,chinaTerrainCount)

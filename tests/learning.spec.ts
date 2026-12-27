@@ -98,7 +98,8 @@ test('learning: local human layers render, filter real language points, and pres
   await page.getByRole('combobox',{name:'语言语系筛选'}).selectOption(String(first.properties.familyId))
   const filter=await page.evaluate(()=>window.__terraAtlas!.map.getFilter('language-dots'))
   expect(JSON.stringify(filter)).toContain(String(first.properties.familyId))
-  expect(first.properties.center).toEqual((first.geometry as {coordinates:Coordinate}).coordinates)
+  if(first.geometry.type!=='Point')throw new Error('Expected a language reference point')
+  expect(first.properties.center).toEqual(first.geometry.coordinates)
   await closeLayers(page)
   await select(page,first.properties.name)
   await expect(page.locator('.knowledge-panel')).toContainText('Glottolog')
@@ -125,7 +126,7 @@ test('learning: a delayed previous location cannot move the camera away from the
   const gate=new Promise<void>(resolve=>{releaseRivers=resolve}),request=new Promise<void>(resolve=>{requestedRivers=resolve})
   await page.route('**/data/rivers.geojson{,.gz}',async route=>{requestedRivers();await gate;await route.continue()})
   try{
-    await page.reload();await baseReady(page);await sourceLoaded(page,'regions')
+    await page.reload();await baseReady(page)
     await request
     // Deliberately make a second real UI choice while the first locate is
     // pending. Ordinary select() still waits for a complete bound geometry.
@@ -151,11 +152,12 @@ test('learning: a shared camera survives a same-document hash while the previous
   const gate=new Promise<void>(resolve=>{releaseRegions=resolve}),request=new Promise<void>(resolve=>{requestedRegions=resolve})
   await page.route('**/data/regions.geojson{,.gz}',async route=>{requestedRegions();await gate;await route.continue()})
   try{
-    await page.reload();await baseReady(page);await request
+    await page.reload();await baseReady(page)
     await page.evaluate(()=>{const atlas=window.__terraAtlas!,locate=atlas.locate;atlas.locate=selection=>{atlas.map.getContainer().dataset.lastLocateId=selection.card.id;locate(selection)}})
     await page.getByRole('combobox',{name:'搜索地理对象'}).fill('喜马拉雅')
     await page.locator('.search-results>button').first().click()
     await expect(page.locator('.knowledge-panel h2')).toHaveText('喜马拉雅山脉')
+    await request
     await renderFrames(page)
     await expect.poll(()=>page.evaluate(()=>window.__terraAtlas!.map.getContainer().dataset.lastLocateId)).toBe('himalayas')
     expect(await page.evaluate(()=>!!window.__terraAtlas!.data.regions)).toBe(false)

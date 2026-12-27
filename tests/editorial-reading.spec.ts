@@ -1,8 +1,9 @@
 import {readFileSync} from 'node:fs'
 import {expect,test,type Locator,type Page} from '@playwright/test'
-import {studyReady as baseReady} from './map-readiness'
+import {studyReady} from './map-readiness'
 import rawTopics from '../src/data/topics.json' with {type:'json'}
 import rawMedia from '../src/data/reading-media.json' with {type:'json'}
+import inlinePreviews from '../data/reading/explore/inline-previews.json' with {type:'json'}
 
 type Article={id:string;parts?:unknown[];sections:{id:string;mediaIds?:string[]}[]}
 const articles=new Map(rawTopics.map(topic=>[
@@ -19,7 +20,7 @@ test.use({reducedMotion:'reduce'})
 async function catalogue(page:Page){
   if(await reader(page).isVisible()){
     await reader(page).getByRole('button',{name:'主题目录',exact:true}).click()
-  }else{
+  }else if(!await page.locator('.study-library').isVisible()){
     await page.getByRole('navigation',{name:'浏览方式'}).getByRole('link',{name:'学主题',exact:true}).click()
   }
   await expect(page.locator('.study-library')).toBeVisible()
@@ -47,7 +48,10 @@ async function loadedFigure(page:Page,id:string):Promise<Locator>{
   const image=button.locator('img')
   await expect.poll(()=>image.evaluate((element:HTMLImageElement)=>element.complete&&element.naturalWidth>0&&element.naturalHeight>0),{message:`${id} loads its real image`}).toBe(true)
   const media=mediaById.get(id)!
-  expect(await image.evaluate((element:HTMLImageElement,path)=>element.currentSrc.endsWith('/'+path),media.path)).toBe(true)
+  const narrow=await page.evaluate(()=>matchMedia('(max-width: 559px)').matches)
+  const preview=inlinePreviews[id as keyof typeof inlinePreviews]
+  const expected=narrow&&preview?preview.path:media.path
+  expect(await image.evaluate((element:HTMLImageElement,path)=>element.currentSrc.endsWith('/'+path),expected),expected).toBe(true)
   expect(await image.evaluate(element=>{
     const box=element.getBoundingClientRect()
     const panel=element.closest('.reading-body')!.getBoundingClientRect()
@@ -62,7 +66,7 @@ test('editorial: all topics open from the library and every authored illustratio
   test.setTimeout(process.env.SITE_URL?.startsWith('https:')?300000:180000)
   const errors:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
-  await page.goto('/');await baseReady(page)
+  await page.goto('/');await studyReady(page)
   await catalogue(page)
   await expect(page.locator('.topic-library-card')).toHaveCount(rawTopics.length)
   const seen=new Set<string>()
@@ -76,8 +80,20 @@ test('editorial: all topics open from the library and every authored illustratio
       // illustration/map. Reused media do not cause a full-gallery scroll.
       const toCheck=[...new Set([ids[0],...ids.filter(id=>illustratedMedia.has(id)&&!seen.has(id))])]
       for(const id of toCheck){
-        await loadedFigure(page,id)
+        const figure=await loadedFigure(page,id)
         if(illustratedMedia.has(id))seen.add(id)
+        const main=mediaById.get(id)
+        const pair=main&&'comparison' in main?main.comparison:undefined
+        if(pair&&illustratedMedia.has(pair.otherId)){
+          const alternate=mediaById.get(pair.otherId)!
+          const choice=figure.getByRole('button',{name:pair.labels[1],exact:true})
+          await choice.click()
+          await expect(choice).toHaveAttribute('aria-pressed','true')
+          await expect.poll(()=>figure.locator('.reading-image-button img').evaluate((img:HTMLImageElement,path)=>
+            img.complete&&img.naturalWidth>0&&img.currentSrc.endsWith('/'+path),alternate.path)).toBe(true)
+          await noHorizontalOverflow(page)
+          seen.add(pair.otherId)
+        }
       }
     })
   }
@@ -86,7 +102,9 @@ test('editorial: all topics open from the library and every authored illustratio
 })
 
 test('editorial: polar regions are introduced before their differences and the new image enlarges',async({page},info)=>{
-  await page.goto('/');await baseReady(page)
+  // The all-topics case covers entering from the map. These two reading
+  // checks also exercise the cold catalogue without starting WebGL.
+  await page.goto('/topics/');await studyReady(page)
   await openTopic(page,'world-polar-comparison')
   const introduction=await reader(page).locator('.reading-title>p').last().innerText()
   expect(introduction).toMatch(/北极.*北冰洋/s)
@@ -102,6 +120,8 @@ test('editorial: polar regions are introduced before their differences and the n
   const dialog=figure.locator('dialog')
   await expect(dialog).toBeVisible()
   await expect.poll(()=>dialog.locator('img').evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth>0)).toBe(true)
+  const original=mediaById.get('polar-worlds-illustration')!
+  expect(await dialog.locator('img').evaluate((image:HTMLImageElement,path)=>image.currentSrc.endsWith('/'+path),original.path)).toBe(true)
   expect(await dialog.evaluate(element=>element.scrollWidth<=element.clientWidth+1)).toBe(true)
   const fittedWidth=await dialog.locator('img').evaluate(image=>image.getBoundingClientRect().width)
   await dialog.getByRole('button',{name:'放大细节',exact:true}).click()
@@ -122,7 +142,7 @@ test('editorial: mobile chapter selector restores an ungrouped article after rel
   test.skip(!isMobile,'The compact chapter selector is used in phone layouts.')
   const topicId='world-polar-comparison',chapterId='section-2'
   expect(articles.get(topicId)!.parts).toBeUndefined()
-  await page.goto('/');await baseReady(page)
+  await page.goto('/topics/');await studyReady(page)
   await openTopic(page,topicId)
   const select=reader(page).getByRole('combobox',{name:'跳转专题章节',exact:true})
   await expect(select).toBeVisible()
@@ -146,7 +166,7 @@ test('editorial: mobile chapter selector restores an ungrouped article after rel
 test('editorial: night reading keeps maps, illustrations and text within the page',async({page},info)=>{
   test.setTimeout(process.env.SITE_URL?.startsWith('https:')?180000:90000)
   await page.emulateMedia({colorScheme:'dark'})
-  await page.goto('/');await baseReady(page)
+  await page.goto('/');await studyReady(page)
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
   for(const id of ['china-terrain','china-provinces','world-continents','map-language','map-climate','world-polar-comparison']){
     await test.step(id,async()=>{

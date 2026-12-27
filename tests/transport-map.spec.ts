@@ -58,7 +58,7 @@ test('the national network, a local G30 segment and its full route are navigable
     return null
   })
   await page.screenshot({path:test.info().outputPath('zhangye-network.png')})
-  expect(await page.evaluate(()=>(window as Window & {transportMapIssues:string[]}).transportMapIssues)).toEqual([])
+  expect(await page.evaluate(()=>(window as Window & {transportMapIssues?:string[]}).transportMapIssues)).toEqual([])
   expect(sample).not.toBeNull()
   if (isMobile) await page.touchscreen.tap(sample!.x,sample!.y)
   else await page.mouse.click(sample!.x,sample!.y)

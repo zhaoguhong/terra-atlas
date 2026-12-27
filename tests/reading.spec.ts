@@ -55,7 +55,8 @@ test('reading: simple map, searchable catalogue, full article and attributed ima
   const chapters=reader(page).getByRole('navigation',{name:'专题章节'})
   const chapterSelect=chapters.getByRole('combobox',{name:'跳转专题章节'})
   if(await chapterSelect.isVisible()){
-    await expect(chapterSelect.locator('option')).toHaveCount(10)
+    await expect(chapterSelect.locator('option:not([data-extra])')).toHaveCount(10)
+    await expect(chapterSelect.locator('option[value=sources]')).toHaveCount(1)
     await expect(chapterSelect.locator('option[value="introduction"]')).toHaveText('主题概览')
     await expect(chapterSelect.locator('option[value="questions"]')).toHaveCount(0)
   }else{
@@ -64,8 +65,9 @@ test('reading: simple map, searchable catalogue, full article and attributed ima
   }
   await expect(reader(page).getByRole('heading',{name:'看图与思考',exact:true})).toHaveCount(0)
   await expect(reader(page)).toContainText('洞顶向下垂的是钟乳石，洞底向上长的是石笋')
-  const photo=reader(page).locator('img[src$="guilin-photo.jpg"]')
+  const photo=reader(page).locator('[data-media-id="guilin-photo"] .reading-image-button img')
   await photo.scrollIntoViewIfNeeded()
+  await expect(photo).toHaveAttribute('src',/guilin-photo\.jpg$/)
   await expect.poll(()=>photo.evaluate((image:HTMLImageElement)=>image.naturalWidth)).toBeGreaterThan(0)
   await reader(page).getByRole('button',{name:'放大图片：桂林漓江岩溶景观',exact:true}).click()
   const dialog=page.getByRole('dialog',{name:'桂林漓江岩溶景观',exact:true})

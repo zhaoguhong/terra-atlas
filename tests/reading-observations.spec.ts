@@ -68,7 +68,7 @@ test('changing a denominator, power, operating hours, latitude and scale changes
   await hours.press('ArrowRight')
   await article.getByRole('button',{name:'25 兆瓦',exact:true}).click()
   await expect(article.locator('.reading-generation-result strong')).toHaveText('25 兆瓦时')
-  await article.locator('.reading-experiment').screenshot({path:info.outputPath('generation.png')})
+  await article.getByRole('region',{name:'电站发电量实验'}).screenshot({path:info.outputPath('generation.png')})
   article=await openReader(page,'earth-seasons')
   await article.getByText('换个纬度，看白昼有多长',{exact:true}).click()
   await article.getByRole('slider',{name:'观察纬度'}).press('End')

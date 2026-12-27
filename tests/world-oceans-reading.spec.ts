@@ -9,6 +9,7 @@ test('world geography: each library cover and article map displays its own topic
     await page.goto('/topics/')
     const cover=page.getByRole('button',{name:'打开专题：'+title,exact:true}).locator('img')
     await cover.scrollIntoViewIfNeeded()
+    await expect(cover).toHaveAttribute('src',/\.svg$/)
     await cover.evaluate((img:HTMLImageElement)=>img.decode())
     const src=await cover.evaluate((img:HTMLImageElement)=>img.currentSrc)
     const response=await page.request.get(src)

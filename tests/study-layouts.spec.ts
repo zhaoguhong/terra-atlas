@@ -32,7 +32,11 @@ test('study catalogue: layouts preserve filters, reload and reading/map destinat
   await library(page).getByRole('button',{name:'中国地理',exact:true}).click()
   await library(page).getByRole('button',{name:'地形地貌',exact:true}).click()
   await library(page).getByRole('searchbox',{name:'搜索主题和主题成员'}).fill('岩溶')
-  const before=await library(page).locator('.topic-card-open strong').allTextContents()
+  // The full-text index adds a body-only match after the title results.
+  // Compare layouts only after both phases of the same search have settled.
+  const titles=library(page).locator('.topic-card-open strong')
+  await expect(titles).toHaveText(['中国地形格局','常见地貌与中国典型景观','岩石与地貌的形成'])
+  const before=await titles.allTextContents()
   expect(before).toContain('常见地貌与中国典型景观')
   for(const label of ['紧凑列表','分类目录']){
     await layouts(page).getByRole('button',{name:label,exact:true}).click()
@@ -44,6 +48,7 @@ test('study catalogue: layouts preserve filters, reload and reading/map destinat
   await expect(library(page)).toHaveAttribute('data-topic-layout','directory')
   await expect(library(page).getByRole('searchbox')).toHaveValue('岩溶')
   await expect(library(page).getByRole('button',{name:'中国地理',exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(titles).toHaveText(before)
   await library(page).getByRole('button',{name:'打开专题：常见地貌与中国典型景观',exact:true}).click()
   await expect(page.locator('.topic-reading-page:not([hidden]) h1')).toHaveText('常见地貌与中国典型景观')
   await page.goBack()
@@ -59,6 +64,8 @@ test('study catalogue: layout preference synchronizes tabs without replacing the
   const other=await context.newPage()
   await other.goto('/');await baseReady(other);await openThemeLibrary(other)
   await library(other).getByRole('searchbox').fill('河流')
+  const options=library(other).getByRole('button',{name:'筛选',exact:true})
+  if(await options.isVisible())await options.click()
   await layouts(other).getByRole('button',{name:'紧凑列表',exact:true}).click()
   await expect(library(page)).toHaveAttribute('data-topic-layout','list')
   await expect(library(page).getByRole('searchbox')).toHaveValue('气候')

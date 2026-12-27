@@ -1,16 +1,18 @@
 import {test,expect,type Page} from '@playwright/test'
 import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {baseReady,mapSettled,selectedGeometry} from './map-readiness'
 import {clickHeaderAction} from './header-actions'
 import {defaultLayers} from '../src/lib/storage'
 
 test.use({reducedMotion:'reduce'})
 const savedCamera={center:[100,27] as [number,number],zoom:4.5,bearing:0,pitch:0}
-const datasets=[['cities','auxiliary-cities.geojson'],['basins','auxiliary-basins.geojson'],['plates','auxiliary-plates.geojson']] as const
+const datasets=[['cities','auxiliary-cities.geojson'],['basins','auxiliary-basins.geojson.gz'],['plates','auxiliary-plates.geojson']] as const
 async function seed(page:Page,record:unknown){await page.addInitScript(record=>{if(!localStorage.getItem('review-seeded')){localStorage.setItem('terra-atlas-v1',JSON.stringify(record));localStorage.setItem('review-seeded','true')}},record)}
 async function geometry(page:Page){return page.evaluate(()=>{const source=window.__terraAtlas!.map.getSource('selection')!.serialize() as {data:{features:{properties:{id:string};geometry:{type:string}}[]}};return source.data.features.map(f=>({id:f.properties.id,type:f.geometry.type}))})}
 for(const [source,file] of datasets){
-  const features=JSON.parse(fs.readFileSync('public/data/'+file,'utf8')).features
+  const bytes=fs.readFileSync('public/data/'+file)
+  const features=JSON.parse((file.endsWith('.gz')?gunzipSync(bytes):bytes).toString()).features
   const feature=source==='cities'?features.find((f:any)=>f.properties.id==='city-ne-1159147031'):features[0]
   const id=feature.properties.id,name=feature.properties.name
   test(`review fixes: disabled ${source} bookmarks and saved views recover exact features after reload`,async({page})=>{

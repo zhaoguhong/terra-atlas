@@ -16,6 +16,10 @@ test('every topic has crawlable complete HTML and canonical metadata',async({req
     const html=await response.text(),article=JSON.parse(readFileSync(`public/reading/topics/${topic.id}.json`,'utf8'))
     expect(html).toContain(`<title>${topic.title} · 山河图</title>`)
     expect(html).toContain(`href="https://terraatlas.zhaoguhong.com${path(topic.id)}"`)
+    const ids=new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]))
+    for(const [,refs] of html.matchAll(/\saria-(?:labelledby|describedby)="([^"]+)"/g)){
+      for(const id of refs.trim().split(/\s+/))expect(ids.has(id),topic.id+' has a missing label or description: '+id).toBe(true)
+    }
     for(const section of article.sections){expect(html).toContain(section.title);expect(html).toContain(section.paragraphs[0].replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;').replaceAll('<','&lt;').replaceAll('>','&gt;'))}
   }
   const directory=await (await request.get('/topics/')).text()

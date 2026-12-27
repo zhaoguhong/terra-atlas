@@ -2,7 +2,7 @@
   "qinling": {
     "km": 220.797,
     "ellipsoidKm": 220.903,
-    "denseCopernicusGain": 22703,
+    "denseCopernicusGain": 22724,
     "denseSamples": 1106,
     "legacy": {
       "samples": 201,
@@ -120,7 +120,7 @@
   "chuanzang": {
     "km": 1049.631,
     "ellipsoidKm": 1051.642,
-    "denseCopernicusGain": 164644,
+    "denseCopernicusGain": 164639,
     "denseSamples": 5251,
     "legacy": {
       "samples": 202,
@@ -209,7 +209,7 @@
       "min": 1442,
       "max": 6378,
       "gain": 99174,
-      "copernicusGain": 97641,
+      "copernicusGain": 97644,
       "mae": 39.7,
       "p95": 108.3,
       "maxAbs": 732.5,

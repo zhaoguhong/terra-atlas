@@ -1,28 +1,30 @@
-import { fromGeojsonVt } from '@maplibre/vt-pbf'
-import type { GeoJSONVTFeature, GeoJSONVTTile } from '@maplibre/geojson-vt'
+import { fromVectorTileJs, GeoJSONWrapper, type Feature } from '@maplibre/vt-pbf'
 import { deflateSync } from 'node:zlib'
 
 // Deliberately synthetic, test-only geometry. Every requested tile receives
 // this tiny valid MVT; it is never included in the public map or its build.
-const tile = (features: GeoJSONVTFeature[]): GeoJSONVTTile => ({
-  features, transformed: true, source: null, x: 0, y: 0, z: 0,
-})
 export const chineseFixtureName = '测试中文城'
-export const vectorTile = Buffer.from(fromGeojsonVt({
-  place: tile([{ id: 90001, type: 1, geometry: [[2048, 2048]], tags: {
+const featuresByLayer:Record<string,Feature[]> = {
+  place: [{ id: 90001, type: 1, geometry: [[2048, 2048]], tags: {
     name: chineseFixtureName, 'name:zh': chineseFixtureName,
     'name:zh-Hans': chineseFixtureName, 'name:en': 'Test-only town',
     class: 'city', rank: 1, capital: 2,
-  } }]),
-  transportation: tile([{ id: 90002, type: 2,
+  } }],
+  transportation: [{ id: 90002, type: 2,
     geometry: [[[0, 2300], [4096, 2300]]],
     tags: { class: 'primary', subclass: 'primary', brunnel: '' },
-  }]),
-  waterway: tile([{ id: 90003, type: 2,
+  }],
+  waterway: [{ id: 90003, type: 2,
     geometry: [[[0, 2600], [4096, 2600]]], tags: { class: 'river' },
-  }]),
-  water: tile([]), landcover: tile([]), landuse: tile([]),
-}, { version: 2, extent: 4096 }))
+  }],
+  water: [], landcover: [], landuse: [],
+}
+const layers=Object.fromEntries(Object.entries(featuresByLayer).map(([name,features])=>{
+  const layer=new GeoJSONWrapper(features,{version:2,extent:4096})
+  layer.name=name
+  return [name,layer]
+}))
+export const vectorTile = Buffer.from(fromVectorTileJs({layers}))
 
 function crc32(data: Buffer) {
   let crc = 0xffffffff

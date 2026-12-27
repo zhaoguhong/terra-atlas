@@ -1,5 +1,5 @@
 import {expect,test} from '@playwright/test'
-import {articleReady} from './map-readiness'
+import {articleReady,baseReady} from './map-readiness'
 import {clickHeaderAction} from './header-actions'
 
 test('two open readers can save and remove topics without overwriting another tab',async({page,context})=>{
@@ -59,6 +59,72 @@ test('four readers converge across repeated edits using the HTTP-compatible Inde
   await legacy.goto('./topics/landform-landscapes/')
   await articleReady(legacy,'landform-landscapes')
   await expect(legacy.locator('.reading-toolbar [aria-pressed]')).toHaveAttribute('aria-pressed','false')
+})
+
+test('a delayed storage update cannot replace a newer bookmark and clearing storage starts fresh',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined,configurable:true}))
+  const view=()=>page.evaluate(()=>({
+    topics:JSON.parse(localStorage.getItem('terra-atlas-v1')||'{}').savedTopics?.sort(),
+    pending:Object.keys(localStorage).some(key=>key.startsWith('terra-atlas-pending-v1/')),
+    checkpoint:localStorage.getItem('terra-atlas-checkpoint-v1'),
+  }))
+  await page.goto('./topics/world-oceans/')
+  await articleReady(page,'world-oceans')
+  await expect.poll(view).toEqual({topics:[],pending:false,checkpoint:expect.stringMatching(/^[0-9a-f]{32}$/)})
+  const earlier=await page.evaluate(()=>({
+    snapshot:localStorage.getItem('terra-atlas-v1'),
+    checkpoint:localStorage.getItem('terra-atlas-checkpoint-v1'),
+  }))
+  await page.getByRole('button',{name:'收藏专题',exact:true}).click()
+  await expect.poll(view).toEqual({topics:['world-oceans'],pending:false,checkpoint:expect.not.stringMatching(earlier.checkpoint!)})
+
+  await page.goto('./topics/china-rivers/')
+  await articleReady(page,'china-rivers')
+  // Simulate the old localStorage image remaining visible for two lock grants.
+  // The actual IndexedDB transaction and the new tab's journal are unaffected.
+  await page.evaluate(earlier=>{
+    const read=Storage.prototype.getItem
+    let delayed=2
+    Storage.prototype.getItem=function(key){
+      if(this===localStorage&&delayed){
+        if(key==='terra-atlas-v1')return earlier.snapshot
+        if(key==='terra-atlas-checkpoint-v1'){delayed--;return earlier.checkpoint}
+      }
+      return read.call(this,key)
+    }
+    document.querySelector<HTMLButtonElement>('.reading-toolbar [aria-pressed]')!.click()
+  },earlier)
+  const snapshot=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')||'{}').savedTopics?.sort())
+  await expect.poll(snapshot).toEqual(['china-rivers','world-oceans'])
+  await page.evaluate(()=>localStorage.clear())
+  await page.reload()
+  await articleReady(page,'china-rivers')
+  await page.getByRole('button',{name:'收藏专题',exact:true}).click()
+  await expect.poll(view).toEqual({topics:['china-rivers'],pending:false,checkpoint:expect.stringMatching(/^[0-9a-f]{32}$/)})
+})
+
+test('finishing the first map load does not move export out from under a pressed pointer',async({page})=>{
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route('**/data/countries.geojson{,.gz}',async route=>{await gate;await route.continue()})
+  const button=page.getByRole('button',{name:'导出记录',exact:true})
+  let before!:number
+  try{
+    await page.goto('./topics/landform-landscapes/')
+    await articleReady(page,'landform-landscapes')
+    await clickHeaderAction(page,'打开收藏')
+    await button.click({trial:true})
+    await expect(page.locator('.app')).toHaveAttribute('data-map-status','loading')
+    const box=(await button.boundingBox())!
+    before=box.y
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2)
+    await page.mouse.down()
+  }finally{release()}
+  await baseReady(page)
+  expect(Math.abs((await button.boundingBox())!.y-before)).toBeLessThanOrEqual(1)
+  const file=page.waitForEvent('download')
+  await page.mouse.up()
+  expect((await file).suggestedFilename()).toMatch(/\.json$/)
 })
 
 test('quota-limited imports and prior edits can be exported together',async({page})=>{

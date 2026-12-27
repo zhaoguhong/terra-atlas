@@ -16,9 +16,7 @@ test.beforeEach(async({page})=>{
 test.afterEach(()=>expect(errors,'map and legend runtime errors').toEqual([]))
 
 async function theme(page:Page,title:string){
-  await openThemeLibrary(page)
-  const categories=page.locator('.topic-category-filters')
-  if(await categories.getAttribute('open')===null)await categories.locator('summary').click()
+  await openThemeLibrary(page,true)
   await page.locator('.topic-categories').getByRole('button',{name:'全部分类',exact:true}).click()
   await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(title)
   await page.locator('.topic-library-card').filter({has:page.getByText(title,{exact:true})}).getByRole('button',{name:/^在地图上看：/}).click()

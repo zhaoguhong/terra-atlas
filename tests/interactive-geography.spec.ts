@@ -83,6 +83,32 @@ test('Sichuan swipe and hold show registered local map tiles and restore the div
   await expect(dialog).toBeHidden()
 })
 
+test('the Qinling article distinguishes the northern slope from the watershed and reads the same sample on tap',async({page,hasTouch})=>{
+  await page.goto('./topics/china-terrain/#china-mountain-ranges-section-4')
+  const lab=page.locator('.cr-qinling')
+  const plot=lab.locator('.qinling-profile-area')
+  const slider=plot.getByRole('slider')
+  const card=lab.locator('.cr-qinling-card')
+  await plot.scrollIntoViewIfNeeded()
+  const box=(await plot.boundingBox())!
+  const position={x:box.width*42/200,y:box.height/2}
+  if(hasTouch)await plot.tap({position})
+  else{
+    await plot.hover({position})
+    await expect(plot.locator('.route-profile-preview')).toContainText('46.4 公里 · 约 880 米')
+    await plot.click({position})
+  }
+  await expect(slider).toHaveAttribute('aria-valuetext','距西安 46.4 公里，海拔约 880 米')
+  await expect(card).toContainText('秦岭北麓 · 地势陡升')
+  for(let i=0;i<4;i++)await slider.press('ArrowLeft')
+  await expect(card).toContainText('关中平原')
+  await slider.press('ArrowRight')
+  await expect(card).toContainText('地势陡升')
+  await lab.getByRole('button',{name:/秦岭分水岭/}).click()
+  await expect(slider).toHaveValue('465')
+  await expect(card).toContainText('约 102.4 公里处，最近的高程样点在 102.7 公里处')
+})
+
 test('Qinling hides the answer during placement and restores both markers after reveal',async({page})=>{
   await page.goto('./routes/qinling/')
   await page.getByRole('button',{name:'在剖面上找分水岭'}).click()
@@ -94,6 +120,7 @@ test('Qinling hides the answer during placement and restores both markers after 
   await expect(marker).toHaveValue('1000')
   await page.getByRole('button',{name:'揭示分水岭'}).click()
   await expect(page.locator('.divide-actions')).toContainText('你的落点距西安约 221 公里')
+  await expect(page.locator('.divide-actions')).toContainText('图上分界在约 102.4 公里处，最近的高程样点在 102.7 公里处')
   await expect(page.locator('.qr-map-revealed .qr-guess')).toBeVisible()
   await expect(page.locator('.qinling-profile-divide')).toBeVisible()
   await page.reload()

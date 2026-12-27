@@ -3,12 +3,17 @@ import {expect,test,type Page} from '@playwright/test'
 import rawTopics from '../src/data/topics.json' with {type:'json'}
 import rawKnowledge from '../src/data/knowledge.json' with {type:'json'}
 import rawBindings from '../src/data/feature-bindings.json' with {type:'json'}
-import type {Knowledge,Topic} from '../src/types'
+import type {PlaceCard,Topic,TopicGuide} from '../src/types'
 import {baseReady,mapSettled,renderFrames,selectedGeometry,sourceLoaded} from './map-readiness'
 import {openThemeLibrary,readerExpandKey,expandThemeMembers} from './theme-controls'
 
-const topics=rawTopics as Topic[]
-const cards=new Map((rawKnowledge as Knowledge[]).map(card=>[card.id,card]))
+// The source file includes the guide and module details before the browser
+// index splits them into a separate, on-demand payload.
+type SourceTopic=Omit<Topic,'modules'> & Pick<TopicGuide,'mapGuide'|'sections'|'sources'> & {
+  modules:(NonNullable<Topic['modules']>[number]&{detail?:string})[]
+}
+const topics=rawTopics as SourceTopic[]
+const cards=new Map((rawKnowledge as PlaceCard[]).map(card=>[card.id,card]))
 const bindings=rawBindings as Record<string,string[]>
 const timeout=45000
 
@@ -40,11 +45,16 @@ function cardById(id:string){
 async function openLibrary(page:Page){
   await openThemeLibrary(page,true)
 }
+function themeCard(page:Page,topic:Topic){
+  // Other cards can contain the same phrase in their matching chapter links.
+  const title=page.locator('.topic-card-open > strong').and(page.getByText(topic.title,{exact:true}))
+  return page.locator('.topic-library-card').filter({has:title})
+}
 async function searchTheme(page:Page,topic:Topic){
   await openLibrary(page)
   await page.locator('.topic-categories').getByRole('button',{name:'全部分类',exact:true}).click()
   await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(topic.title)
-  const entry=page.locator('.topic-library-card').filter({has:page.getByText(topic.title,{exact:true})})
+  const entry=themeCard(page,topic)
   await expect(entry).toHaveCount(1)
   await entry.getByRole('button',{name:'在地图上看：'+topic.title,exact:true}).click();await expandThemeMembers(page)
   await expect(page.locator('.topic-reader')).toHaveAttribute('data-topic-id',topic.id)
@@ -134,6 +144,7 @@ for(const topic of topics){
     await expect(page.locator('.topic-members>button')).toHaveCount(topic.modules!.reduce((sum,module)=>sum+module.stops.length,0))
     for(const module of topic.modules!){
       const section=page.locator('.topic-module').nth(topic.modules!.indexOf(module))
+      if(!module.description)throw new Error("Missing module description for "+module.id)
       await expect(section).toContainText(module.description)
       const explanation=section.locator('.module-detail')
       if(module.detail){
@@ -166,7 +177,7 @@ for(const topic of topics){
     await page.getByRole('button',{name:'返回主题列表',exact:true}).click()
     await expect(page.locator('.topic-library')).toBeVisible()
     await expect(page.getByRole('searchbox',{name:'搜索主题和主题成员'})).toHaveValue(topic.title)
-    await expect(page.locator('.topic-library-card').filter({has:page.getByText(topic.title,{exact:true})})).toHaveCount(1)
+    await expect(themeCard(page,topic)).toHaveCount(1)
   })
 }
 
@@ -231,7 +242,7 @@ test('theme navigation: all four plateaus locate, reset scroll and restore the w
   expectSameCamera(await camera(page),overview)
   await page.getByRole('button',{name:'返回主题列表',exact:true}).click()
   await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill('黄土高原')
-  await expect(page.locator('.topic-library-card').filter({has:page.getByText(topic.title,{exact:true})})).toHaveCount(1)
+  await expect(themeCard(page,topic)).toHaveCount(1)
   await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill('没有这个地理主题123')
   await expect(page.locator('.topic-empty')).toBeVisible()
   await page.getByRole('button',{name:'查看全部主题',exact:true}).click()
@@ -304,8 +315,8 @@ test('theme navigation: map positioning preserves the theme, member, layers and 
   expectSameCamera(await camera(page),original)
   await openLibrary(page)
   await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill('')
-  await expect(page.locator('.topic-library-card').filter({has:page.getByText(china.title,{exact:true})})).toHaveCount(1)
-  await expect(page.locator('.topic-library-card').filter({has:page.getByText(world.title,{exact:true})})).toHaveCount(1)
+  await expect(themeCard(page,china)).toHaveCount(1)
+  await expect(themeCard(page,world)).toHaveCount(1)
   await searchTheme(page,world)
   await clickHeaderAction(page,'定位中国')
   await mapSettled(page)
@@ -396,7 +407,7 @@ for(const currentId of ['world-terrain','world-rivers','map-population','map-rel
     await returnOverview(page,topic)
     await page.getByRole('button',{name:'返回主题列表',exact:true}).click()
     await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(topic.title)
-    await expect(page.locator('.topic-library-card').filter({has:page.getByText(topic.title,{exact:true})})).toHaveCount(1)
+    await expect(themeCard(page,topic)).toHaveCount(1)
   })
 }
 

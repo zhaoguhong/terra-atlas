@@ -1,5 +1,6 @@
 import {test,expect,type Page} from '@playwright/test'
-import {baseReady,mapSettled,renderFrames,selectedGeometry,sourceLoaded} from './map-readiness'
+import {articleReady,baseReady,mapSettled,renderFrames,selectedGeometry,sourceLoaded} from './map-readiness'
+import topics from '../src/data/topics.json' with {type:'json'}
 import {chooseTheme} from './theme-controls'
 import {clickHeaderAction} from './header-actions'
 
@@ -20,6 +21,78 @@ function sameCamera(actual:Awaited<ReturnType<typeof camera>>,expected:Awaited<R
   expect(actual.zoom).toBeCloseTo(expected.zoom,5)
   actual.center.forEach((value,index)=>expect(value).toBeCloseTo(expected.center[index],5))
 }
+
+test('a warm reader defers map downloads and highlights only the final topic on return',async({page})=>{
+  await page.goto('./');await baseReady(page)
+  const initial=await camera(page)
+  const downloads:string[]=[]
+  page.on('request',request=>{
+    const name=new URL(request.url()).pathname.split('/').pop()!
+    if(/^(climate|learning-provinces|strait-reference-regions|auxiliary-plates)\.geojson/.test(name))downloads.push(name)
+  })
+  const nav=page.getByRole('navigation',{name:'浏览方式'})
+  for(const id of ['map-climate','transport-trade','world-tectonics','china-provinces']){
+    const {title}=topics.find(item=>item.id===id)!
+    await nav.getByRole('link',{name:'学主题',exact:true}).click()
+    await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(title)
+    await page.getByRole('link',{name:'阅读专题：'+title,exact:true}).click()
+    await articleReady(page,id)
+    expect(downloads).toEqual([])
+  }
+  sameCamera(await camera(page),initial)
+  const members=()=>page.evaluate(()=>{
+    const data=window.__terraAtlas!.map.getSource<import('maplibre-gl').GeoJSONSource>('relations')!.serialize().data as GeoJSON.FeatureCollection
+    return data.features.map(f=>f.properties?.id)
+  })
+  expect(await members()).toEqual([])
+  await nav.getByRole('button',{name:'看地图',exact:true}).click()
+  await sourceLoaded(page,'provinces')
+  await expect.poll(members).toContain('province-cn-82')
+  expect(await members()).toHaveLength(34)
+  const shown=await camera(page)
+  await page.goBack();await articleReady(page,'china-provinces')
+  await page.goForward();await expect(page.locator('.app')).toHaveAttribute('data-study-screen','map')
+  await expect.poll(members).toContain('province-cn-82')
+  sameCamera(await camera(page),shown)
+  expect(downloads).toHaveLength(1)
+  expect(downloads[0]).toContain('learning-provinces.geojson')
+})
+
+test('a map that finishes loading behind the reader honors its specific place on return',async({page})=>{
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route('**/data/countries.geojson{,.gz}',async route=>{await gate;await route.continue()})
+  const provinces:string[]=[]
+  page.on('request',request=>{if(request.url().includes('learning-provinces.geojson'))provinces.push(request.url())})
+  try{
+    const started=page.waitForRequest('**/data/countries.geojson{,.gz}')
+    await page.goto('./')
+    await started
+    await page.getByRole('navigation',{name:'浏览方式'}).getByRole('link',{name:'学主题',exact:true}).click()
+    const title=topics.find(t=>t.id==='china-provinces')!.title
+    await page.getByRole('searchbox',{name:'搜索主题和主题成员'}).fill(title)
+    await page.getByRole('link',{name:'阅读专题：'+title,exact:true}).click()
+    await articleReady(page,'china-provinces')
+    await expect(page.locator('.app')).toHaveAttribute('data-map-status','loading')
+  }finally{release()}
+  await baseReady(page)
+  expect(provinces).toEqual([])
+  const target=page.locator('.topic-reading-page button[data-place-id="macao"]').first()
+  await target.click()
+  await expect(page.locator('.knowledge-panel h2')).toContainText('澳门')
+  await selectedGeometry(page)
+  expect(provinces).toHaveLength(1)
+  const focused=await camera(page)
+  expect(focused.zoom).toBeGreaterThan(5)
+  expect(focused.center[0]).toBeCloseTo(113.55,0)
+  expect(focused.center[1]).toBeCloseTo(22.17,0)
+  await page.goBack();await articleReady(page,'china-provinces')
+  await expect(target).toBeFocused()
+  await page.goForward()
+  await expect(page.locator('.knowledge-panel h2')).toBeVisible()
+  await selectedGeometry(page)
+  sameCamera(await camera(page),focused)
+})
 
 async function delayedFavorite(page:Page){
   let release!:()=>void,requested!:()=>void
@@ -64,8 +137,8 @@ for(const destination of ['theme','selection','library'] as const){
         await sourceLoaded(page,'regions')
         await page.waitForFunction(()=>{
           const map=window.__terraAtlas!.map
-          const source=map.getSource('relations').serialize() as {data?:{features?:{properties:{id:string}}[]}}
-          return map.isSourceLoaded('relations')&&source.data?.features?.some(feature=>feature.properties.id==='region-1159104091')
+          const source=map.getSource('relations')?.serialize() as {data?:{features?:{properties:{id:string}}[]}}|undefined
+          return source&&map.isSourceLoaded('relations')&&source.data?.features?.some(feature=>feature.properties.id==='region-1159104091')
         })
       }else if(destination==='selection'){
         await page.getByRole('combobox',{name:'搜索地理对象',exact:true}).fill('Alps')
@@ -103,7 +176,9 @@ test('navigation race: an uncancelled lazy favorite still opens and locates its 
     await sourceLoaded(page,'languages');await selectedGeometry(page)
     const selection=await page.evaluate(()=>{
       const atlas=window.__terraAtlas!
-      const source=atlas.map.getSource('selection').serialize() as {data:{features:{properties:{id:string}}[]}}
+      const selection=atlas.map.getSource('selection')
+      if(!selection)throw new Error('Missing selection source')
+      const source=selection.serialize() as {data:{features:{properties:{id:string}}[]}}
       return {ids:source.data.features.map(feature=>feature.properties.id),zoom:atlas.map.getZoom()}
     })
     expect(selection.ids).toContain('language-aari1239')

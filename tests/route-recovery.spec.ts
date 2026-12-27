@@ -1,5 +1,163 @@
 import {test,expect} from '@playwright/test'
 import {stubInteractionTerrain} from './fixtures/interaction-terrain'
+import {baseReady,mapSettled,renderFrames,studyReady} from './map-readiness'
+import routes from './fixtures/route-terrain/routes.json' with {type:'json'}
+
+test('the first keystroke in a newly mounted route editor keeps focus and suggestions',async({page})=>{
+  await page.goto('./')
+  // Focus at the first opportunity, before passive mount effects run.
+  await page.evaluate(()=>{
+    const observer=new MutationObserver(()=>{
+      const field=document.querySelector<HTMLInputElement>('.atlas-route-panel .planner-point input')
+      if(field){observer.disconnect();field.focus()}
+    })
+    observer.observe(document.body,{childList:true,subtree:true})
+  })
+  await page.getByRole('button',{name:'画路线',exact:true}).click()
+  const start=page.getByRole('textbox',{name:'起点',exact:true})
+  await expect(start).toBeVisible()
+  await renderFrames(page)
+  await expect(start).toBeFocused()
+  await page.keyboard.insertText('西安')
+  await expect(page.getByRole('button',{name:/^西安 108/})).toBeVisible()
+  await expect(start).toHaveValue('西安')
+})
+
+test('a collapsed route keeps its line without downloading terrain or starting the planner in a reader',async({page})=>{
+  const modules:string[]=[],terrain:string[]=[]
+  await stubInteractionTerrain(page)
+  page.on('request',request=>{
+    const url=request.url()
+    if(/\/assets\/(RoutePlanner|map-).*\.js$/.test(url))modules.push(url)
+    if(url.includes('/terrarium/'))terrain.push(url)
+  })
+  await page.goto('./data/climate-legend.json')
+  await page.evaluate(points=>{
+    sessionStorage.setItem('atlas-map-route',new URLSearchParams({points:JSON.stringify(points),km:'[43.171,55.163]'}).toString())
+  },routes.qinling)
+  for(const path of ['./topics/','./topics/world-oceans/']){
+    await page.goto(path)
+    await studyReady(page)
+    await renderFrames(page)
+    expect(modules).toEqual([])
+    expect(terrain).toEqual([])
+  }
+  await page.goto('./')
+  await baseReady(page)
+  await expect(page.locator('.atlas-map .planner-pin')).toHaveCount(3)
+  await expect(page.locator('.atlas-route-panel')).toBeHidden()
+  expect(terrain).toEqual([])
+  const open=page.getByRole('button',{name:'画路线',exact:true})
+  await open.click()
+  await expect(page.getByRole('button',{name:'保留剖面，再改线对照'})).toBeVisible()
+  await expect(page.locator('.planner-chart-pin')).toHaveCount(2)
+  const requests=terrain.length
+  expect(requests).toBeGreaterThan(0)
+  await page.getByRole('button',{name:'收起路线，继续探索地图'}).click()
+  await open.click()
+  await expect(page.locator('.planner-chart-pin')).toHaveCount(2)
+  expect(terrain).toHaveLength(requests)
+})
+
+test('an example chosen before the atlas is ready still frames the new route',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await stubInteractionTerrain(page)
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route('**/data/land.geojson{,.gz}',async route=>{await gate;await route.continue()})
+  try{
+    await page.goto('./')
+    await page.getByRole('button',{name:'画路线',exact:true}).click()
+    await page.getByRole('button',{name:'西安至汉中',exact:true}).click()
+    await expect(page.getByRole('slider',{name:'沿地形剖面移动'})).toBeVisible()
+    await expect(page.locator('.app')).toHaveAttribute('data-map-status','loading')
+  }finally{release()}
+  await expect(page.locator('.app')).toHaveAttribute('data-map-status','ready')
+  await expect(page.locator('.planner-pin')).toHaveCount(3)
+  await expect.poll(()=>page.evaluate(points=>{
+    const map=window.__terraAtlas!.map,canvas=map.getCanvas(),rect=canvas.getBoundingClientRect()
+    return map.getZoom()>5&&points.every(p=>{
+      const at=map.project(p.coordinate as [number,number])
+      return document.elementFromPoint(at.x+rect.x,at.y+rect.y)===canvas
+    })
+  },routes.qinling),{timeout:4000}).toBe(true)
+})
+
+test('collapsing before the map is ready cancels the pending route fit',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await stubInteractionTerrain(page)
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route('**/data/land.geojson{,.gz}',async route=>{await gate;await route.continue()})
+  try{
+    await page.goto('./')
+    await page.getByRole('button',{name:'画路线',exact:true}).click()
+    await page.getByRole('button',{name:'西安至汉中',exact:true}).click()
+    await page.getByRole('button',{name:'收起路线，继续探索地图'}).click()
+    await expect(page.locator('.app')).toHaveAttribute('data-map-status','loading')
+  }finally{release()}
+  await baseReady(page)
+  await mapSettled(page)
+  expect(await page.evaluate(()=>window.__terraAtlas!.map.getZoom())).toBeLessThan(5)
+  await expect(page.locator('.planner-pin')).toHaveCount(3)
+})
+
+test('a shared profile and both pins survive a failed WebGL start and retry',async({page})=>{
+  await stubInteractionTerrain(page)
+  const errors:string[]=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.addInitScript(()=>{
+    const context=HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,kind:string,...args:unknown[]){
+      if(kind.includes('webgl')&&!document.documentElement.dataset.restoreGL)return null
+      return Reflect.apply(context,this,[kind,...args])
+    } as typeof context
+  })
+  const query=new URLSearchParams({points:JSON.stringify(routes.qinling),km:'[43.171,55.163]'})
+  await page.goto('./routes/#'+query)
+  const retry=page.locator('.planner-map-status').getByRole('button',{name:'重试'})
+  await expect(retry).toBeVisible()
+  const slider=page.getByRole('slider',{name:'沿地形剖面移动'})
+  await expect(slider).toHaveAttribute('aria-valuetext',/距起点 55\.2 公里/)
+  const before=page.url()
+  await page.evaluate(()=>{document.documentElement.dataset.restoreGL='yes'})
+  await retry.click()
+  await expect(page.getByRole('button',{name:'查看区间'})).toBeVisible()
+  await expect(page.locator('.planner-map .maplibregl-canvas')).toHaveCount(1)
+  await expect(page.locator('.planner-map .planner-pin')).toHaveCount(3)
+  await expect(slider).toHaveAttribute('aria-valuetext',/距起点 55\.2 公里/)
+  expect(page.url()).toBe(before)
+  expect(errors).toEqual([])
+})
+
+test('reloading missing borders leaves the same map, terrain and inspected interval in place',async({page})=>{
+  await stubInteractionTerrain(page)
+  let borders=0,tiles=0
+  page.on('request',r=>{if(r.url().includes('/terrarium/'))tiles++})
+  await page.route('**/data/countries.geojson{,.gz}',route=>{
+    borders++
+    return borders===1?route.fulfill({status:503,body:'Unavailable'}):route.continue()
+  })
+  const query=new URLSearchParams({points:JSON.stringify(routes.qinling),km:'[43.171,55.163]'})
+  await page.goto('./routes/#'+query)
+  const retry=page.getByRole('button',{name:'重试边界'})
+  const slider=page.getByRole('slider',{name:'沿地形剖面移动'})
+  await expect(retry).toBeVisible()
+  await expect(slider).toHaveAttribute('aria-valuetext',/55\.2 公里，100 米/)
+  const before=tiles
+  expect(before).toBeGreaterThan(0)
+  const canvas=page.locator('.planner-map canvas')
+  await canvas.evaluate(el=>el.setAttribute('data-original','yes'))
+  const response=page.waitForResponse(r=>r.url().includes('/data/countries.geojson')&&r.ok())
+  await retry.click()
+  await response
+  await expect(retry).toBeHidden()
+  await expect(page.getByRole('button',{name:'查看区间'})).toBeVisible()
+  await expect(canvas).toHaveAttribute('data-original','yes')
+  await expect(slider).toHaveAttribute('aria-valuetext',/55\.2 公里，100 米/)
+  expect(tiles).toBe(before)
+  expect(borders).toBe(2)
+})
 
 test('coincident points keep selection editable and a failed gazetteer can be retried',async({page})=>{
   await stubInteractionTerrain(page)
@@ -9,6 +167,7 @@ test('coincident points keep selection editable and a failed gazetteer can be re
   await page.getByRole('button',{name:'画路线',exact:true}).click()
   const editor=page.getByRole('complementary',{name:'地图路线编辑器'})
   const retry=editor.getByRole('button',{name:'重试地名'})
+  await editor.getByRole('textbox',{name:'起点',exact:true}).focus()
   await expect(retry).toBeVisible()
   await page.unroute(gazetteer)
   await retry.click()

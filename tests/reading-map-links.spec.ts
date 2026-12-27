@@ -92,7 +92,7 @@ test('each province has a direct chapter with a relief map and the last chapter 
   await figure.getByRole('button', {name:'查看大图：澳门特别行政区地形图',exact:true}).click()
   const dialog = figure.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect.poll(() => dialog.locator('img').evaluate(image => image.naturalWidth)).toBe(840)
+  await expect.poll(() => dialog.locator('img').evaluate((image:HTMLImageElement) => image.naturalWidth)).toBe(840)
   await dialog.getByRole('button', {name:'关闭大图'}).click()
   await figure.getByRole('button', {name:'看地图：澳门特别行政区地形图'}).click()
   const inset = figure.locator('.reading-inline-map')

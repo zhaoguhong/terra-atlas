@@ -265,7 +265,7 @@ test('a real mountain peak can be searched, bookmarked and shared',async({page,c
 test('without WebGL the error is clear and knowledge remains readable',async({page})=>{
   await page.addInitScript(()=>{
     const native=HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext=function(type:string,...args:unknown[]){
+    HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){
       if(type.includes('webgl'))return null
       return Reflect.apply(native,this,[type,...args])
     } as typeof native

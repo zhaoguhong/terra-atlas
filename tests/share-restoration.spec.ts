@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test'
 import knowledge from '../src/data/knowledge.json' with {type:'json'}
-import {baseReady,mapSettled,renderFrames,selectedGeometry,sourceLoaded} from './map-readiness'
+import {defaultMapReady,mapSettled,renderFrames,selectedGeometry,sourceLoaded} from './map-readiness'
 
 const tianjinName=knowledge.find(card=>card.id==='tianjin')!.name
 test.setTimeout(90000)
@@ -19,13 +19,9 @@ async function closeLayers(page:Page){
   const button=page.getByRole('button',{name:'关闭图层面板',exact:true})
   if(await button.isVisible())await button.click()
 }
-async function baseSources(page:Page){
-  await baseReady(page)
-  for(const source of ['regions','rivers','lakes','peaks','summits'])await sourceLoaded(page,source)
-}
 
 test('shared: an invalid place warns and never resets controls when new data arrives',async({page})=>{
-  await page.goto(shared('river-does-not-exist'));await baseSources(page)
+  await page.goto(shared('river-does-not-exist'));await defaultMapReady(page)
   await expect(page.locator('.map-status')).toContainText('地点已不存在或无法识别')
   await openLayers(page)
   await page.getByRole('checkbox',{name:'经纬网图层',exact:true}).check()
@@ -44,7 +40,7 @@ for(const [id,name,source,layer] of [
   ['language-aari1239','Aari','languages','language-dots'],
 ] as const){
   test(`shared: ${source} place restores while its display layer stays off`,async({page})=>{
-    await page.goto(shared(id,{feature:id,source}));await baseSources(page)
+    await page.goto(shared(id,{feature:id,source}));await defaultMapReady(page)
     await expect(page.locator('.knowledge-panel h2')).toHaveText(name)
     await sourceLoaded(page,source);await selectedGeometry(page)
     await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers[key],source==='languages'?'language':'provinces')).toBe(false)
@@ -62,7 +58,7 @@ test('shared: delayed place resolution keeps newer layer settings and the shared
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
   await page.route('**/data/learning-provinces.geojson{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
-    await page.goto(shared('province-cn-12'));await baseSources(page);await request
+    await page.goto(shared('province-cn-12'));await defaultMapReady(page);await request
     await expect(page.locator('.knowledge-panel h2')).toHaveCount(0)
     await openLayers(page)
     await page.getByRole('checkbox',{name:'经纬网图层',exact:true}).check()
@@ -81,7 +77,7 @@ test('shared: a late place response cannot replace a newer search selection',asy
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
   await page.route('**/data/learning-provinces.geojson{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
-    await page.goto(shared('province-cn-12'));await baseSources(page);await request
+    await page.goto(shared('province-cn-12'));await defaultMapReady(page);await request
     await page.getByRole('combobox',{name:'搜索地理对象'}).fill('Alps')
     await page.locator('.search-results>button').first().click();await selectedGeometry(page)
     const before=await page.evaluate(()=>({center:window.__terraAtlas!.map.getCenter().toArray(),zoom:window.__terraAtlas!.map.getZoom()}))
@@ -98,7 +94,7 @@ test('shared: a late response cannot replace a newer same-document link',async({
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
   await page.route('**/data/learning-provinces.geojson{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
-    await page.goto(shared('province-cn-12'));await baseSources(page);await request
+    await page.goto(shared('province-cn-12'));await defaultMapReady(page);await request
     const response=await page.goto(shared('alps',{lng:'9.3',lat:'46.5',z:'4.5',view:'world'}))
     expect(response).toBeNull()
     await expect(page.locator('.knowledge-panel h2')).toHaveText('阿尔卑斯山脉');await selectedGeometry(page)
@@ -113,10 +109,10 @@ test('shared: a monthly reference waits for its real data without replaying sett
   const gate=new Promise<void>(resolve=>{release=resolve}),request=new Promise<void>(resolve=>{requested=resolve})
   await page.route('**/data/learning-climate.json{,.gz}',async route=>{requested();await gate;await route.continue()})
   try{
-    await page.goto(shared('climate-place-lhasa',{lng:'91.1',lat:'29.65'}));await baseSources(page);await request
+    await page.goto(shared('climate-place-lhasa',{lng:'91.1',lat:'29.65'}));await defaultMapReady(page);await request
     await openLayers(page);await page.getByRole('checkbox',{name:'经纬网图层',exact:true}).check();await closeLayers(page)
     release()
-    await expect(page.locator('.knowledge-panel h2')).toHaveText('拉萨');await selectedGeometry(page)
+    await expect(page.locator('.knowledge-panel h2')).toHaveText('拉萨');await selectedGeometry(page,'climate-place-lhasa')
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
   }finally{release()}
 })
@@ -146,23 +142,28 @@ test('shared: failed monthly data can be retried from the warning and restores s
     else await route.continue()
   })
   try{
-    await page.goto(shared('climate-place-lhasa',{lng:'91.1',lat:'29.65'}));await baseSources(page)
+    await page.goto(shared('climate-place-lhasa',{lng:'91.1',lat:'29.65'}));await defaultMapReady(page)
     // Fail the request shared by the search index and the ready map's resolver.
     release()
     await expect(page.locator('.map-status')).toContainText('分享地点的资料暂未能加载')
     await openLayers(page);await page.getByRole('checkbox',{name:'经纬网图层',exact:true}).check();await closeLayers(page)
     await page.locator('.map-status').getByRole('button',{name:'重试',exact:true}).click()
-    await expect(page.locator('.knowledge-panel h2')).toHaveText('拉萨');await selectedGeometry(page)
+    await expect(page.locator('.knowledge-panel h2')).toHaveText('拉萨');await selectedGeometry(page,'climate-place-lhasa')
     await expect(page.locator('.map-status')).toHaveCount(0)
     expect(attempts).toBe(2)
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('terra-atlas-v1')!).layers.grid)).toBe(true)
     await page.getByRole('combobox',{name:'搜索地理对象'}).fill('拉萨')
-    // Wait for the separate city index too. A city alone must not mask a failed
-    // monthly retry, and a second climate entry would mean we merged it twice.
+    // The combined city result must expose the restored climate series
+    // exactly once. A city card alone would mask a failed monthly retry.
     const exact=page.getByRole('option').filter({has:page.locator('strong').filter({hasText:/^拉萨$/})})
     await expect(exact.filter({hasText:'城市定位点'})).toHaveCount(1)
-    await expect(exact.filter({hasText:'月气候参考点'})).toHaveCount(1)
-    await expect(exact).toHaveCount(2)
+    await expect(exact.filter({hasText:'地理卡片 · 月气候图'})).toHaveCount(1)
+    await expect(exact.filter({hasText:'月气候参考点'})).toHaveCount(0)
+    await expect(exact).toHaveCount(1)
+    await exact.click()
+    await selectedGeometry(page,'lhasa')
+    await page.locator('.knowledge-panel .place-expanded-details>summary').click()
+    await expect(page.locator('.knowledge-panel .climate-chart svg')).toHaveAttribute('aria-label','拉萨十二个月平均气温与降水图')
   }finally{release()}
 })
 

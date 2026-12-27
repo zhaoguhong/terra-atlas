@@ -63,7 +63,13 @@ test('climate selectors cover real classification cells and disclose coastal sub
   const a=widget.getByRole('combobox',{name:'地点 A',exact:true})
   const b=widget.getByRole('combobox',{name:'地点 B',exact:true})
   await expect(a.locator('optgroup')).toHaveCount(28)
-  await expect(a.locator('option')).toHaveCount(223)
+  // Both selectors include the two grassland and irrigation case studies
+  // in addition to the climate reference cities and research stations.
+  const sites=climate.places.filter(p=>!p.referenceCardId).map(p=>p.id.slice('climate-place-'.length))
+  const cases=['hetao-irrigation','xilingol-pasture']
+  const values=()=>a.locator('option').evaluateAll(options=>options.map(o=>o.getAttribute('value')).sort())
+  await expect(a.locator('option')).toHaveCount(234)
+  expect(await values()).toEqual([...sites,...cases].sort())
   await expect(a.locator('optgroup[label^="EF"]')).toContainText('东方站')
   await expect(a.locator('optgroup[label^="Dfd"]')).toContainText('奥伊米亚康')
   const polar=climate.places.find(p=>p.name==='东方站')!
@@ -76,7 +82,9 @@ test('climate selectors cover real classification cells and disclose coastal sub
   await expect(widget.getByRole('table')).toContainText('阿斯塔纳')
   expect(await widget.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
   await page.goto('./topics/china-regions/')
-  await expect(a.locator('option')).toHaveCount(37)
+  const domestic=climate.places.filter(p=>p.inChina&&!p.referenceCardId).map(p=>p.id.slice('climate-place-'.length))
+  await expect(a.locator('option')).toHaveCount(38)
+  expect(await values()).toEqual([...domestic,...cases].sort())
   await expect(a.locator('option[value="city-ne-1159151381"]')).toContainText('天津')
   await expect(a.locator('option[value="city-ne-1159130275"]')).toContainText('根河')
 })

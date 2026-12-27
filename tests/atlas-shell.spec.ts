@@ -1,3 +1,4 @@
+import catalogue from '../src/data/topic-index.json' with {type:'json'}
 import {expect, test} from '@playwright/test'
 import {baseReady, mapSettled, selectedGeometry} from './map-readiness'
 import {openDiscoveries} from './theme-controls'
@@ -50,7 +51,7 @@ test('map topics open directly on phones and keep the same viewport', async ({pa
   const camera=()=>page.evaluate(()=>window.__terraAtlas!.map.getCenter().toArray())
   const before=await camera()
   await page.getByRole('button',{name:'主题地图',exact:true}).click()
-  await expect(page.locator('.map-topic-library .topic-card-open')).toHaveCount(29)
+  await expect(page.locator('.map-topic-library .topic-card-open')).toHaveCount(catalogue.length)
   expect(await camera()).toEqual(before)
 })
 

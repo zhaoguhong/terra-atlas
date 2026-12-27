@@ -13,6 +13,8 @@ export function readerCollapseKey(page:Page){const viewport=page.viewportSize()!
 export async function openThemeLibrary(page:Page,expandFilters=false){
   await page.getByRole('navigation',{name:'浏览方式'}).getByRole('link',{name:'学主题',exact:true}).click()
   await expect(page.locator('.study-library .topic-library')).toBeVisible()
+  const refine=page.locator('.study-library .journal-search-options[aria-expanded="false"]')
+  if(expandFilters&&await refine.isVisible())await refine.click()
   const filters=page.locator('.study-library .topic-category-filters')
   if(expandFilters&&!await filters.evaluate(element=>(element as HTMLDetailsElement).open))await filters.locator('summary').click()
 }
